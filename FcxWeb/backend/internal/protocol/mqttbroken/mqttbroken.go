@@ -35,22 +35,93 @@ func upstreamForTopic(topic string) string {
 	return brokerUpstreams[0]
 }
 
+var (
+	brokerRuntimeMu sync.Mutex
+	brokerListener  net.Listener
+	brokerConns     = map[net.Conn]struct{}{}
+	brokerWG        sync.WaitGroup
+	brokerRunning   bool
+	brokerDone      chan struct{}
+)
+
+// MqttBrokenClose 关闭 MQTT 桥接监听与活跃客户端连接（可重入）。
+func MqttBrokenClose() {
+	brokerRuntimeMu.Lock()
+	ln := brokerListener
+	done := brokerDone
+	brokerListener = nil
+	brokerDone = nil
+	brokerRunning = false
+	conns := make([]net.Conn, 0, len(brokerConns))
+	for conn := range brokerConns {
+		conns = append(conns, conn)
+		delete(brokerConns, conn)
+	}
+	brokerRuntimeMu.Unlock()
+	if ln != nil {
+		_ = ln.Close()
+	}
+	for _, conn := range conns {
+		_ = conn.Close()
+	}
+	if done != nil {
+		<-done
+	}
+	brokerWG.Wait()
+}
+
 // MqttBrokenServer 启动 MQTT 桥接服务：接受本地客户端连接并把 PUBLISH
-// 转发到上游 Broker；监听失败或通道关闭时退出。
+// 转发到上游 Broker；监听失败或关闭时退出（可重入）。
 func MqttBrokenServer() {
+	brokerRuntimeMu.Lock()
+	if brokerRunning {
+		brokerRuntimeMu.Unlock()
+		return
+	}
+	brokerRunning = true
+	brokerRuntimeMu.Unlock()
 	hook := &FcxWebHook{}
 	_ = hook.Init(nil)
 	ln, err := net.Listen("tcp", mqttBrokenListenAddr)
 	if err != nil {
+		brokerRuntimeMu.Lock()
+		brokerRunning = false
+		brokerRuntimeMu.Unlock()
 		return
 	}
-	defer func() { _ = ln.Close() }()
+	done := make(chan struct{})
+	brokerRuntimeMu.Lock()
+	brokerListener = ln
+	brokerDone = done
+	brokerRuntimeMu.Unlock()
+	defer func() {
+		brokerRuntimeMu.Lock()
+		if brokerListener == ln {
+			brokerListener = nil
+		}
+		brokerRunning = false
+		brokerRuntimeMu.Unlock()
+		_ = ln.Close()
+		close(done)
+	}()
 	for {
 		conn, err := ln.Accept()
 		if err != nil {
 			return
 		}
-		go bridgeConnection(hook, conn)
+		brokerRuntimeMu.Lock()
+		brokerConns[conn] = struct{}{}
+		brokerRuntimeMu.Unlock()
+		brokerWG.Add(1)
+		go func() {
+			defer brokerWG.Done()
+			defer func() {
+				brokerRuntimeMu.Lock()
+				delete(brokerConns, conn)
+				brokerRuntimeMu.Unlock()
+			}()
+			bridgeConnection(hook, conn)
+		}()
 	}
 }
 

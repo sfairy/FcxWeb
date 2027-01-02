@@ -6,6 +6,7 @@ import (
 	"context"
 	"time"
 
+	"fcxweb/backend/internal/lifecycle"
 	"fcxweb/backend/internal/models"
 )
 
@@ -49,7 +50,9 @@ func AlarmTriggerTask(ctx context.Context, projectUUID string, intervalSec int) 
 		case <-ctx.Done():
 			return
 		case <-ticker.C:
-			dealWithTriggerAlarm(triggerClass)
+			if lifecycle.IsActive() {
+				dealWithTriggerAlarm(triggerClass)
+			}
 		}
 	}
 }

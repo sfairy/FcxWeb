@@ -1,19 +1,13 @@
 // Package TaskPlan —— 周期任务动作实现（taskJobPthRead.go）。
 //
-// 逆向还原依据：legacy/analysis/symbols.json 的 task/TaskPlan 符号族
-// （GetBeforeTime / MysqlSQLDump / SendEmailAttach / SqliteSQLDump / SyncNTPTime /
-//
-//	backupDb / checkDirSize / delAlarmHistoryData / delHistoryData /
-//	execScriptTimely / exportReportTemplete / exportSQLReportTemplete /
-//	setDeviceData / syncSystemTime）与 (*TaskJobPthread).Run。
-//
 // 语义：任务计划 task_content 路由到的具体动作。
-// 数据库类动作按 keep_history_day 清理历史；文件类动作做目录巡检与清理；
-// 外部依赖动作（NTP/脚本/报表/设备写入）均走真实运行链路并记录执行日志。
+// 所有动作只处理当前传入的 plan（禁止扫描全表），失败返回错误由执行器记录并重试。
 package taskplan
 
 import (
+	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"log"
 	"os"
@@ -22,9 +16,13 @@ import (
 	"strings"
 	"time"
 
+	"gorm.io/gorm"
+
 	"fcxweb/backend/internal/config"
+	"fcxweb/backend/internal/flow/devicewriter"
 	"fcxweb/backend/internal/models"
-	"fcxweb/backend/internal/protocol/common"
+	"fcxweb/backend/internal/safepath"
+	"fcxweb/backend/internal/task/alarm"
 	"fcxweb/backend/internal/task/fcxwebscript"
 )
 
@@ -49,35 +47,32 @@ func GetBeforeTime(keepHistoryDay int) time.Time {
 
 // MysqlSQLDump MySQL 数据备份：当前部署以 SQLite 为持久化存储，委托热备份。
 func MysqlSQLDump() {
-	backupDb()
-}
-
-// SendEmailAttach 发送报表附件邮件；未配置 SMTP 时由通知层返回错误并记录日志。
-func SendEmailAttach() {
-	plans := loadPlansWithField("report_templete_list")
-	for _, plan := range plans {
-		if strings.TrimSpace(plan.ReportTempleteList) == "" {
-			continue
-		}
-		if err := sendPlanReportMail(plan); err != nil {
-			log.Printf("[TaskPlan] SendEmailAttach plan=%s: %v", plan.TaskUuid, err)
-		}
+	if err := backupDatabase(); err != nil {
+		log.Printf("[TaskPlan] MysqlSQLDump: %v", err)
 	}
 }
 
 // SqliteSQLDump SQLite 数据库热备份（复制 fcxweb.db 到备份目录）。
 func SqliteSQLDump() {
-	backupDb()
+	if err := backupDatabase(); err != nil {
+		log.Printf("[TaskPlan] SqliteSQLDump: %v", err)
+	}
 }
 
 // SyncNTPTime 通过系统 NTP 工具同步主机时间。
 func SyncNTPTime() {
+	if err := syncNTPTime(); err != nil {
+		log.Printf("[TaskPlan] SyncNTPTime: %v", err)
+	}
+}
+
+func syncNTPTime() error {
 	cfg, err := config.SysTime()
 	if err != nil || strings.TrimSpace(cfg.NtpServer) == "" {
-		log.Printf("[TaskPlan] SyncNTPTime: 未配置 NTP 服务器")
-		return
+		return errors.New("未配置 NTP 服务器")
 	}
 	synced := false
+	var lastErr error
 	for _, tool := range []string{"sntp", "ntpdate"} {
 		bin, lerr := exec.LookPath(tool)
 		if lerr != nil {
@@ -87,211 +82,489 @@ func SyncNTPTime() {
 		if tool == "sntp" && cfg.NtpPort != 0 && cfg.NtpPort != 123 {
 			args = []string{"-p", fmt.Sprint(cfg.NtpPort), cfg.NtpServer}
 		}
-		if out, rerr := exec.Command(bin, args...).CombinedOutput(); rerr != nil {
-			log.Printf("[TaskPlan] SyncNTPTime %s 失败: %v: %s", tool, rerr, strings.TrimSpace(string(out)))
+		ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
+		out, rerr := exec.CommandContext(ctx, bin, args...).CombinedOutput()
+		cancel()
+		if rerr != nil {
+			lastErr = fmt.Errorf("%s 失败: %v: %s", tool, rerr, strings.TrimSpace(string(out)))
+			log.Printf("[TaskPlan] SyncNTPTime %v", lastErr)
 		} else {
 			synced = true
 			break
 		}
 	}
 	if !synced {
-		log.Printf("[TaskPlan] SyncNTPTime: 未找到可用 NTP 工具 (sntp/ntpdate)")
+		if lastErr != nil {
+			return lastErr
+		}
+		return errors.New("未找到可用 NTP 工具 (sntp/ntpdate)")
 	}
+	return nil
 }
 
-// backupDb 复制数据库文件到 data/backup 目录（按时间戳命名）。
-func backupDb() {
+// backupDatabase 复制数据库文件到 data/backup 目录（按时间戳命名）。
+func backupDatabase() error {
 	src := models.DefaultDBPath()
 	dbData, err := os.ReadFile(src)
 	if err != nil {
-		log.Printf("[TaskPlan] 数据库备份失败（源文件不可读）: %v", err)
-		return
+		return fmt.Errorf("数据库备份失败（源文件不可读）: %w", err)
 	}
 	dir := filepath.Join("data", "backup")
 	if err := os.MkdirAll(dir, 0o750); err != nil {
-		log.Printf("[TaskPlan] 数据库备份失败（创建目录）: %v", err)
-		return
+		return fmt.Errorf("数据库备份失败（创建目录）: %w", err)
 	}
 	dbName := fmt.Sprintf("fcxweb_%s.db", time.Now().Format("20060102_150405"))
-	if err := os.WriteFile(filepath.Join(dir, dbName), dbData, 0o640); err != nil {
-		log.Printf("[TaskPlan] 数据库备份失败（写入）: %v", err)
-		return
+	target, err := safepath.Resolve(dir, dbName)
+	if err != nil {
+		return fmt.Errorf("数据库备份失败（非法路径）: %w", err)
+	}
+	if err := os.WriteFile(target, dbData, 0o640); err != nil {
+		return fmt.Errorf("数据库备份失败（写入）: %w", err)
 	}
 	log.Printf("[TaskPlan] 数据库备份完成: %s", dbName)
+	return nil
 }
 
-// checkDirSize 巡检数据目录大小，超过 max_dir_size 时清理最旧文件。
-func checkDirSize(maxDirSize int) {
-	if maxDirSize <= 0 {
-		return
+// videoRecordRoot 返回录像清理根目录（支持环境变量覆盖，默认取 GB28181 配置/ data/record）。
+func videoRecordRoot() string {
+	if configured := strings.TrimSpace(os.Getenv("FCXWEB_VIDEO_RECORD_DIR")); configured != "" {
+		return configured
 	}
-	dir := filepath.Join("data", "backup")
+	if cfg, err := config.GB28181Server(); err == nil && strings.TrimSpace(cfg.RecordPath) != "" {
+		return cfg.RecordPath
+	}
+	return filepath.Join("data", "record")
+}
+
+// checkDirSizeForPlan 按计划视频容量阈值与保留天数清理录像文件。
+func checkDirSizeForPlan(plan *models.TaskPlanList) error {
+	if plan == nil || plan.MaxDirSize <= 0 {
+		return errors.New("视频容量阈值必须大于 0")
+	}
+	dir := videoRecordRoot()
 	entries, err := os.ReadDir(dir)
 	if err != nil {
-		return
+		if os.IsNotExist(err) {
+			return nil
+		}
+		return err
 	}
-	var total int64
 	type fileInfo struct {
 		path    string
 		modTime time.Time
 		size    int64
 	}
 	files := make([]fileInfo, 0, len(entries))
-	for _, sizeValue := range entries {
-		if sizeValue.IsDir() {
+	var total int64
+	cutoff := time.Time{}
+	if plan.MinFileAge > 0 {
+		cutoff = time.Now().AddDate(0, 0, -plan.MinFileAge)
+	}
+	for _, entry := range entries {
+		if entry.IsDir() {
 			continue
 		}
-		sizeInfo, err := sizeValue.Info()
-		if err != nil {
+		info, statErr := entry.Info()
+		if statErr != nil {
 			continue
 		}
-		total += sizeInfo.Size()
-		files = append(files, fileInfo{path: filepath.Join(dir, sizeValue.Name()), modTime: sizeInfo.ModTime(), size: sizeInfo.Size()})
+		filePath := filepath.Join(dir, entry.Name())
+		if !cutoff.IsZero() && info.ModTime().Before(cutoff) {
+			if rmErr := os.Remove(filePath); rmErr == nil {
+				continue
+			}
+		}
+		total += info.Size()
+		files = append(files, fileInfo{path: filePath, modTime: info.ModTime(), size: info.Size()})
 	}
-	if total <= int64(maxDirSize)*1024*1024 {
-		return
+	limitBytes := int64(plan.MaxDirSize) * 1024 * 1024
+	if total <= limitBytes {
+		return nil
 	}
-	for i := 0; i < len(files) && total > int64(maxDirSize)*1024*1024; i++ {
-		_ = os.Remove(files[i].path)
+	// 按修改时间升序删除最旧文件直到低于阈值
+	for i := 0; i < len(files) && total > limitBytes; i++ {
+		for j := i + 1; j < len(files); j++ {
+			if files[j].modTime.Before(files[i].modTime) {
+				files[i], files[j] = files[j], files[i]
+			}
+		}
+		if err := os.Remove(files[i].path); err != nil {
+			return err
+		}
 		total -= files[i].size
 	}
+	return nil
 }
 
 // delAlarmHistoryData 清理报警历史数据（保留 keepHistoryDay 天，按 happen_time）。
-func delAlarmHistoryData(keepHistoryDay int) {
-	deleteHistoryBefore("devices_alarm_list", "happen_time", GetBeforeTime(keepHistoryDay))
+func delAlarmHistoryData(keepHistoryDay int) error {
+	if keepHistoryDay <= 0 {
+		return errors.New("报警历史保留天数必须大于 0")
+	}
+	return deleteHistoryBefore("devices_alarm_list", "happen_time", GetBeforeTime(keepHistoryDay))
 }
 
 // delHistoryData 清理历史数据（保留 keepHistoryDay 天，按 record_time）。
-func delHistoryData(keepHistoryDay int) {
-	deleteHistoryBefore("devices_history_data_list", "record_time", GetBeforeTime(keepHistoryDay))
+func delHistoryData(keepHistoryDay int) error {
+	if keepHistoryDay <= 0 {
+		return errors.New("历史数据保留天数必须大于 0")
+	}
+	return deleteHistoryBefore("devices_history_data_list", "record_time", GetBeforeTime(keepHistoryDay))
 }
 
 // deleteHistoryBefore 删除指定表 timeColumn 早于 before 的记录。
-func deleteHistoryBefore(table, timeColumn string, before time.Time) {
+func deleteHistoryBefore(table, timeColumn string, before time.Time) error {
+	// 表名/列名使用代码内固定常量白名单，禁止外部输入拼接
+	allowed := map[string]string{
+		"devices_alarm_list":        "happen_time",
+		"devices_history_data_list": "record_time",
+	}
+	if expected, ok := allowed[table]; !ok || expected != timeColumn {
+		return fmt.Errorf("非法清理目标 %s.%s", table, timeColumn)
+	}
 	db := models.EnsureDB()
 	if db == nil {
-		return
+		return errors.New("数据库未初始化")
 	}
 	if err := db.Exec(fmt.Sprintf("DELETE FROM %s WHERE %s < ?", table, timeColumn), before).Error; err != nil {
-		log.Printf("[TaskPlan] 清理 %s 失败: %v", table, err)
+		return fmt.Errorf("清理 %s 失败: %w", table, err)
 	}
+	return nil
 }
 
-// execScriptTimely 执行任务计划 script_list 中关联的 FcxWebScript 脚本。
-func execScriptTimely() {
+// execScriptTimely 仅执行当前计划 script_list 中关联的 FcxWebScript 脚本（项目隔离）。
+func execScriptTimely(ctx context.Context, plan *models.TaskPlanList, triggerType, actorUUID string) error {
+	if plan == nil {
+		return errors.New("任务计划为空")
+	}
 	db := models.EnsureDB()
 	if db == nil {
-		return
+		return errors.New("数据库未初始化")
 	}
-	for _, plan := range loadPlansWithField("script_list") {
-		uuids := parseScriptUUIDs(plan.ScriptList)
-		for _, scriptUUID := range uuids {
-			var script models.FcxWebScript
-			if err := db.Where("script_uuid = ?", scriptUUID).First(&script).Error; err != nil {
-				log.Printf("[TaskPlan] execScriptTimely 脚本不存在 uuid=%s: %v", scriptUUID, err)
-				continue
-			}
-			timelyResult := fcxwebscript.ExecuteScript(plan.ProjectUuid, script.ScriptContent, nil)
-			if !timelyResult.Success {
-				log.Printf("[TaskPlan] execScriptTimely 脚本执行失败 uuid=%s: %s", scriptUUID, timelyResult.Error)
-			}
+	scriptUUIDs := parseScriptUUIDs(plan.ScriptList)
+	if len(scriptUUIDs) == 0 {
+		return errors.New("script_list 为空")
+	}
+	var firstErr error
+	for _, scriptUUID := range scriptUUIDs {
+		var script models.FcxWebScript
+		query := db.Where("script_uuid = ?", scriptUUID)
+		if strings.TrimSpace(plan.ProjectUuid) != "" {
+			query = query.Where("project_uuid = ?", plan.ProjectUuid)
 		}
-	}
-}
-
-// exportReportTemplete 将任务计划关联的报表模板导出为 JSON 文件到 reportTemplete 目录。
-func exportReportTemplete() {
-	db := models.EnsureDB()
-	if db == nil {
-		return
-	}
-	for _, plan := range loadPlansWithField("report_templete_list") {
-		ids := parseScriptUUIDs(plan.ReportTempleteList)
-		for _, reportID := range ids {
-			var tpl models.ReportTemplete
-			if err := db.Where("uuid = ?", reportID).First(&tpl).Error; err != nil {
-				continue
+		if err := query.First(&script).Error; err != nil {
+			if firstErr == nil {
+				firstErr = fmt.Errorf("脚本不存在或不属于当前项目 uuid=%s: %w", scriptUUID, err)
 			}
-			dir := filepath.Join("reportTemplete", plan.ProjectUuid)
-			if err := os.MkdirAll(dir, 0o750); err != nil {
-				continue
-			}
-			payload, _ := json.MarshalIndent(tpl, "", "  ")
-			if err := os.WriteFile(filepath.Join(dir, tpl.Uuid+".json"), payload, 0o640); err != nil {
-				log.Printf("[TaskPlan] exportReportTemplete 写入失败 uuid=%s: %v", tpl.Uuid, err)
-			}
-		}
-	}
-}
-
-// exportSQLReportTemplete 将任务计划关联的 SQL 报表模板导出为 JSON 文件到 reportTemplete 目录。
-func exportSQLReportTemplete() {
-	db := models.EnsureDB()
-	if db == nil {
-		return
-	}
-	for _, plan := range loadPlansWithField("sql_report_templete_list") {
-		ids := parseScriptUUIDs(plan.SqlReportTempleteList)
-		for _, reportID := range ids {
-			var tpl models.SqlReportTemplete
-			if err := db.Where("uuid = ?", reportID).First(&tpl).Error; err != nil {
-				continue
-			}
-			dir := filepath.Join("reportTemplete", plan.ProjectUuid)
-			if err := os.MkdirAll(dir, 0o750); err != nil {
-				continue
-			}
-			payload, _ := json.MarshalIndent(tpl, "", "  ")
-			if err := os.WriteFile(filepath.Join(dir, tpl.Uuid+"_sql.json"), payload, 0o640); err != nil {
-				log.Printf("[TaskPlan] exportSQLReportTemplete 写入失败 uuid=%s: %v", tpl.Uuid, err)
-			}
-		}
-	}
-}
-
-// setDeviceData 按任务计划 set_device_list 批量写入实时点值并下发设备。
-func setDeviceData() {
-	for _, plan := range loadPlansWithField("set_device_list") {
-		var deviceList []struct {
-			DeviceUUID string  `json:"device_uuid"`
-			DeviceUuid string  `json:"deviceUuid"`
-			PointUUID  string  `json:"point_uuid"`
-			PointUuid  string  `json:"pointUuid"`
-			Value      string  `json:"value"`
-			Numeric    float64 `json:"numeric"`
-		}
-		if err := json.Unmarshal([]byte(plan.SetDeviceList), &deviceList); err != nil {
-			log.Printf("[TaskPlan] setDeviceData 解析失败 plan=%s: %v", plan.TaskUuid, err)
 			continue
 		}
-		for _, it := range deviceList {
-			dev := it.DeviceUUID
-			if dev == "" {
-				dev = it.DeviceUuid
+		if script.IsDisable != 0 {
+			if firstErr == nil {
+				firstErr = fmt.Errorf("脚本 %s 已禁用", scriptUUID)
 			}
-			point := it.PointUUID
-			if point == "" {
-				point = it.PointUuid
-			}
-			rawFieldValue := it.Value
-			if rawFieldValue == "" {
-				rawFieldValue = fmt.Sprintf("%v", it.Numeric)
-			}
-			common.SetRealPoint(dev, point, rawFieldValue, it.Numeric, common.QualityGood, time.Now(), true, time.Second)
+			continue
 		}
+		extra := map[string]interface{}{
+			"taskUuid": plan.TaskUuid,
+			"taskName": plan.TaskName,
+		}
+		result := fcxwebscript.RunScript(ctx, plan.ProjectUuid, &script, triggerType, actorUUID, extra)
+		if !result.Success && firstErr == nil {
+			firstErr = fmt.Errorf("脚本 %s 执行失败: %s", scriptUUID, result.Error)
+		}
+	}
+	return firstErr
+}
+
+// projectOutputDir 解析项目受控输出目录（校验项目 UUID 不越界）。
+func projectOutputDir(base, projectUUID string) (string, error) {
+	projectUUID = strings.TrimSpace(projectUUID)
+	if projectUUID == "" || !safepath.IsSafeRelative(projectUUID) {
+		return "", fmt.Errorf("非法项目 UUID: %q", projectUUID)
+	}
+	rootDir, err := safepath.Resolve(base, projectUUID)
+	if err != nil {
+		return "", err
+	}
+	if err := os.MkdirAll(rootDir, 0o750); err != nil {
+		return "", err
+	}
+	return rootDir, nil
+}
+
+// writeTemplateExport 将模板内容写入项目受控导出目录。
+func writeTemplateExport(plan *models.TaskPlanList, tplUUID, suffix string, payload []byte) error {
+	dir, err := projectOutputDir("reportTemplete", plan.ProjectUuid)
+	if err != nil {
+		return err
+	}
+	fileName := tplUUID + suffix
+	if !safepath.IsSafeRelative(fileName) {
+		return fmt.Errorf("非法模板文件名: %q", fileName)
+	}
+	target, err := safepath.Resolve(dir, fileName)
+	if err != nil {
+		return err
+	}
+	if err := os.WriteFile(target, payload, 0o640); err != nil {
+		return fmt.Errorf("写入失败 uuid=%s: %w", tplUUID, err)
+	}
+	return nil
+}
+
+// exportReportTemplete 仅导出当前计划 report_templete_list 中的模板（项目隔离）。
+func exportReportTemplete(ctx context.Context, plan *models.TaskPlanList) error {
+	if plan == nil {
+		return errors.New("任务计划为空")
+	}
+	db := models.EnsureDB()
+	if db == nil {
+		return errors.New("数据库未初始化")
+	}
+	ids := parseScriptUUIDs(plan.ReportTempleteList)
+	if len(ids) == 0 {
+		return errors.New("report_templete_list 为空")
+	}
+	var firstErr error
+	for _, reportID := range ids {
+		var tpl models.ReportTemplete
+		query := db.Where("uuid = ?", reportID)
+		if strings.TrimSpace(plan.ProjectUuid) != "" {
+			query = query.Where("project_uuid = ?", plan.ProjectUuid)
+		}
+		if err := query.First(&tpl).Error; err != nil {
+			if firstErr == nil {
+				firstErr = fmt.Errorf("报表模板不存在或不属于当前项目 uuid=%s: %w", reportID, err)
+			}
+			continue
+		}
+		payload, err := json.MarshalIndent(tpl, "", "  ")
+		if err != nil {
+			if firstErr == nil {
+				firstErr = err
+			}
+			continue
+		}
+		if err := writeTemplateExport(plan, tpl.Uuid, ".json", payload); err != nil {
+			if firstErr == nil {
+				firstErr = err
+			}
+		}
+	}
+	return firstErr
+}
+
+// exportSQLReportTemplete 仅导出当前计划 sql_report_templete_list 中的 SQL 报表模板。
+func exportSQLReportTemplete(ctx context.Context, plan *models.TaskPlanList) error {
+	if plan == nil {
+		return errors.New("任务计划为空")
+	}
+	db := models.EnsureDB()
+	if db == nil {
+		return errors.New("数据库未初始化")
+	}
+	ids := parseScriptUUIDs(plan.SqlReportTempleteList)
+	if len(ids) == 0 {
+		return errors.New("sql_report_templete_list 为空")
+	}
+	var firstErr error
+	for _, reportID := range ids {
+		var tpl models.SqlReportTemplete
+		query := db.Where("uuid = ?", reportID)
+		if strings.TrimSpace(plan.ProjectUuid) != "" {
+			query = query.Where("project_uuid = ?", plan.ProjectUuid)
+		}
+		if err := query.First(&tpl).Error; err != nil {
+			if firstErr == nil {
+				firstErr = fmt.Errorf("SQL 报表模板不存在或不属于当前项目 uuid=%s: %w", reportID, err)
+			}
+			continue
+		}
+		payload, err := json.MarshalIndent(tpl, "", "  ")
+		if err != nil {
+			if firstErr == nil {
+				firstErr = err
+			}
+			continue
+		}
+		if err := writeTemplateExport(plan, tpl.Uuid, "_sql.json", payload); err != nil {
+			if firstErr == nil {
+				firstErr = err
+			}
+		}
+	}
+	return firstErr
+}
+
+// setDeviceListEntry 计划写点条目（兼容多种字段命名）。
+type setDeviceListEntry struct {
+	DeviceUUID    string  `json:"device_uuid"`
+	DeviceUuid    string  `json:"deviceUuid"`
+	DeviceSN      string  `json:"deviceSN"`
+	PointUUID     string  `json:"point_uuid"`
+	PointUuid     string  `json:"pointUuid"`
+	DataSN        string  `json:"DataSN"`
+	DataUuid      string  `json:"data_uuid"`
+	DataUUID      string  `json:"dataUuid"`
+	ModelUUID     string  `json:"model_data_uuid"`
+	ModelDataUUID string  `json:"modelDataUuid"`
+	Value         string  `json:"value"`
+	Numeric       float64 `json:"numeric"`
+}
+
+func entryDeviceKey(item setDeviceListEntry) string {
+	return firstNonEmpty(item.DeviceUUID, item.DeviceUuid, item.DeviceSN)
+}
+
+func entryPointKey(item setDeviceListEntry) string {
+	return firstNonEmpty(item.PointUUID, item.PointUuid, item.DataSN, item.DataUuid, item.DataUUID, item.ModelUUID, item.ModelDataUUID)
+}
+
+func parseSetDeviceList(raw string) ([]setDeviceListEntry, error) {
+	raw = strings.TrimSpace(raw)
+	if raw == "" {
+		return nil, errors.New("set_device_list 为空")
+	}
+	var deviceList []setDeviceListEntry
+	if err := json.Unmarshal([]byte(raw), &deviceList); err != nil {
+		return nil, fmt.Errorf("set_device_list JSON 解析失败: %w", err)
+	}
+	if len(deviceList) == 0 {
+		return nil, errors.New("set_device_list 不能为空数组")
+	}
+	for index, item := range deviceList {
+		device := entryDeviceKey(item)
+		point := entryPointKey(item)
+		if device == "" || point == "" {
+			return nil, fmt.Errorf("set_device_list 第 %d 项缺少设备或点位 UUID", index+1)
+		}
+	}
+	return deviceList, nil
+}
+
+func firstNonEmpty(values ...string) string {
+	for _, value := range values {
+		if strings.TrimSpace(value) != "" {
+			return strings.TrimSpace(value)
+		}
+	}
+	return ""
+}
+
+// setDeviceData 仅写入当前计划 set_device_list 的点位值（统一走 DeviceWriter）。
+func setDeviceData(ctx context.Context, plan *models.TaskPlanList) error {
+	if plan == nil {
+		return errors.New("任务计划为空")
+	}
+	deviceList, err := parseSetDeviceList(plan.SetDeviceList)
+	if err != nil {
+		return err
+	}
+	var firstErr error
+	for _, it := range deviceList {
+		dev := entryDeviceKey(it)
+		point := entryPointKey(it)
+		rawFieldValue := it.Value
+		if rawFieldValue == "" {
+			rawFieldValue = fmt.Sprintf("%v", it.Numeric)
+		}
+		if _, werr := devicewriter.WritePoint(ctx, plan.ProjectUuid, dev, point, rawFieldValue, "taskplan"); werr != nil {
+			if firstErr == nil {
+				firstErr = fmt.Errorf("写值失败 device=%s point=%s: %w", dev, point, werr)
+			}
+		}
+	}
+	return firstErr
+}
+
+func parseFloat(text string) (float64, error) {
+	var parsed float64
+	_, err := fmt.Sscanf(strings.TrimSpace(text), "%g", &parsed)
+	return parsed, err
+}
+
+// SendEmailAttach 发送当前计划 report_templete_list 的报表附件邮件。
+func SendEmailAttach(ctx context.Context, plan *models.TaskPlanList) error {
+	if plan == nil {
+		return errors.New("任务计划为空")
+	}
+	if strings.TrimSpace(plan.ReportTempleteList) == "" {
+		return errors.New("report_templete_list 为空")
+	}
+	db := models.EnsureDB()
+	if db == nil {
+		return errors.New("数据库未初始化")
+	}
+	ids := parseScriptUUIDs(plan.ReportTempleteList)
+	attachments := make([]map[string]interface{}, 0, len(ids))
+	for _, reportID := range ids {
+		var tpl models.ReportTemplete
+		query := db.Where("uuid = ?", reportID)
+		if strings.TrimSpace(plan.ProjectUuid) != "" {
+			query = query.Where("project_uuid = ?", plan.ProjectUuid)
+		}
+		if err := query.First(&tpl).Error; err != nil {
+			return fmt.Errorf("报表模板不存在或不属于当前项目 uuid=%s: %w", reportID, err)
+		}
+		attachments = append(attachments, map[string]interface{}{
+			"uuid": tpl.Uuid, "name": tpl.Name, "describe": tpl.Describe, "path": tpl.TempletePath,
+		})
+	}
+	payload, _ := json.MarshalIndent(attachments, "", "  ")
+	to := strings.TrimSpace(os.Getenv("FCXWEB_TASKPLAN_MAIL_TO"))
+	if to == "" {
+		if sec, err := config.AppConf(); err == nil && sec != nil {
+			to = firstNonEmpty(sec.Key("taskplan_mail_to").String(), sec.Key("alarm_mail_to").String(), sec.Key("mail_to").String())
+		}
+	}
+	if to == "" {
+		return errors.New("未配置任务计划邮件收件人")
+	}
+	return alarm.SendMail(to, "FcxWeb 任务计划报表: "+plan.TaskName, string(payload))
+}
+
+// executeTaskPlanAction 按当前计划 task_content 路由动作（按前端/文档约定映射）。
+func executeTaskPlanAction(ctx context.Context, plan *models.TaskPlanList, triggerType, actorUUID string) error {
+	if plan == nil {
+		return errors.New("任务计划为空")
+	}
+	if ctx == nil {
+		ctx = context.Background()
+	}
+	switch plan.TaskContent {
+	case 1:
+		return backupDatabase()
+	case 2:
+		return setDeviceData(ctx, plan)
+	case 3:
+		return delHistoryData(plan.KeepHistoryDay)
+	case 4:
+		return delAlarmHistoryData(plan.KeepHistoryDay)
+	case 5:
+		return exportReportTemplete(ctx, plan)
+	case 6:
+		return execScriptTimely(ctx, plan, triggerType, actorUUID)
+	case 7:
+		return checkDirSizeForPlan(plan)
+	case 8:
+		return syncNTPTime()
+	case 9:
+		return exportSQLReportTemplete(ctx, plan)
+	default:
+		return fmt.Errorf("未知任务内容 task_content=%d: %s", plan.TaskContent, plan.TaskName)
 	}
 }
 
-// syncSystemTime 同步主机系统时间（NTP）。
-func syncSystemTime() {
-	SyncNTPTime()
-}
-
-// loadPlansWithField 查询启用的任务计划中包含指定字段内容的计划。
+// loadPlansWithField 保留兼容读取辅助（执行路径不再使用，禁止扫描全表执行）。
 func loadPlansWithField(column string) []models.TaskPlanList {
 	db := models.EnsureDB()
 	if db == nil {
+		return nil
+	}
+	allowed := map[string]bool{
+		"script_list": true, "report_templete_list": true, "sql_report_templete_list": true, "set_device_list": true,
+	}
+	if !allowed[column] {
 		return nil
 	}
 	var plans []models.TaskPlanList
@@ -322,11 +595,102 @@ func parseScriptUUIDs(raw string) []string {
 	return dsList
 }
 
-// sendPlanReportMail 发送计划报表邮件（未配置 SMTP 时返回错误）。
-func sendPlanReportMail(plan models.TaskPlanList) error {
-	if strings.TrimSpace(plan.ReportTempleteList) == "" {
-		return fmt.Errorf("report_templete_list 为空")
+// ValidateTaskPlan 校验任务计划 cron、task_content 枚举及对应参数与项目归属。
+func ValidateTaskPlan(plan *models.TaskPlanList, db *gorm.DB) error {
+	if plan == nil {
+		return errors.New("任务计划不能为空")
 	}
-	log.Printf("[TaskPlan] 计划 %s 报表模板列表已处理", plan.TaskUuid)
+	if err := ValidateCronExpression(plan.CronExpression); err != nil {
+		return err
+	}
+	if plan.TaskContent < 1 || plan.TaskContent > 9 {
+		return fmt.Errorf("非法 task_content: %d", plan.TaskContent)
+	}
+	if db == nil {
+		db = models.EnsureDB()
+	}
+	switch plan.TaskContent {
+	case 2:
+		if _, err := parseSetDeviceList(plan.SetDeviceList); err != nil {
+			return err
+		}
+	case 3, 4:
+		if plan.KeepHistoryDay <= 0 {
+			return errors.New("保留天数必须大于 0")
+		}
+	case 5:
+		if err := validateTemplateRefs(db, plan, "report_templete_list", plan.ReportTempleteList); err != nil {
+			return err
+		}
+	case 6:
+		if err := validateScriptRefs(db, plan, plan.ScriptList); err != nil {
+			return err
+		}
+	case 7:
+		if plan.MaxDirSize <= 0 {
+			return errors.New("视频容量阈值(max_dir_size)必须大于 0")
+		}
+		if plan.MinFileAge < 0 {
+			return errors.New("视频保留天数(min_file_age)不能为负数")
+		}
+	case 9:
+		if err := validateTemplateRefs(db, plan, "sql_report_templete_list", plan.SqlReportTempleteList); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func validateScriptRefs(db *gorm.DB, plan *models.TaskPlanList, raw string) error {
+	ids := parseScriptUUIDs(raw)
+	if len(ids) == 0 {
+		return errors.New("script_list 不能为空")
+	}
+	if db == nil {
+		return nil
+	}
+	for _, id := range ids {
+		var script models.FcxWebScript
+		query := db.Where("script_uuid = ?", id)
+		if strings.TrimSpace(plan.ProjectUuid) != "" {
+			query = query.Where("project_uuid = ?", plan.ProjectUuid)
+		}
+		if err := query.First(&script).Error; err != nil {
+			return fmt.Errorf("脚本不存在或不属于当前项目: %s", id)
+		}
+	}
+	return nil
+}
+
+func validateTemplateRefs(db *gorm.DB, plan *models.TaskPlanList, column, raw string) error {
+	ids := parseScriptUUIDs(raw)
+	if len(ids) == 0 {
+		return fmt.Errorf("%s 不能为空", column)
+	}
+	if db == nil {
+		return nil
+	}
+	for _, id := range ids {
+		var err error
+		switch column {
+		case "sql_report_templete_list":
+			var tpl models.SqlReportTemplete
+			query := db.Where("uuid = ?", id)
+			if strings.TrimSpace(plan.ProjectUuid) != "" {
+				query = query.Where("project_uuid = ?", plan.ProjectUuid)
+			}
+			err = query.First(&tpl).Error
+		default:
+			var tpl models.ReportTemplete
+			query := db.Where("uuid = ?", id)
+			if strings.TrimSpace(plan.ProjectUuid) != "" {
+				query = query.Where("project_uuid = ?", plan.ProjectUuid)
+			}
+			err = query.First(&tpl).Error
+		}
+		if err != nil {
+			return fmt.Errorf("报表模板不存在或不属于当前项目: %s", id)
+		}
+	}
 	return nil
 }

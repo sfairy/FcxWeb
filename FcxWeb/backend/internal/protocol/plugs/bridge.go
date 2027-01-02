@@ -23,15 +23,23 @@ var (
 	plugsCloseSignal = make(chan struct{})
 )
 
-// PlugsCloseChan 触发插件采集关闭。
+// PlugsCloseChan 触发插件采集关闭并停止全部插件宿主（可重入）。
 func PlugsCloseChan() {
 	plugsCloseMu.Lock()
-	defer plugsCloseMu.Unlock()
 	select {
 	case <-plugsCloseSignal:
 	default:
 		close(plugsCloseSignal)
 	}
+	plugsCloseMu.Unlock()
+	plugsGatherLifecycle.Lock()
+	running := plugsGatherLifecycle.running
+	plugsGatherLifecycle.running = false
+	plugsGatherLifecycle.Unlock()
+	if running {
+		plugsGatherLifecycle.wg.Wait()
+	}
+	GetManager().StopAll()
 }
 
 // _Cfunc_CString cgo 边界：Go 字符串按 C 字符串语义透传（保留符号名）。

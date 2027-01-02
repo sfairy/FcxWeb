@@ -43,22 +43,22 @@ func writeTDengineHistoryData(batch *historyBatch) error {
 		log.Printf("[historydata] TDengine 探测失败: %v，%d 条历史降级内置 sqlite", err, len(batch.batchRecords))
 		return insertHistoryData(batch.batchRecords)
 	}
-	_, _ = db.ExecContext(ctx, `CREATE TABLE IF NOT EXISTS devices_history_data_list (record_time TIMESTAMP, project_uuid NCHAR(64), device_uuid NCHAR(64), device_name NCHAR(128), data_uuid NCHAR(64), data_name NCHAR(128), data_value NCHAR(64), data_unit NCHAR(32))`)
+	_, _ = db.ExecContext(ctx, `CREATE TABLE IF NOT EXISTS devices_history_data_list (record_time TIMESTAMP, project_uuid NCHAR(64), device_uuid NCHAR(64), device_name NCHAR(128), data_uuid NCHAR(64), data_name NCHAR(128), data_value NCHAR(64), data_unit NCHAR(32), delivery_id NCHAR(32))`)
 	written := 0
-	for _, rec := range batch.batchRecords {
+	for index, rec := range batch.batchRecords {
 		if rec == nil {
+			written++
 			continue
 		}
-		if _, err := db.ExecContext(ctx, `INSERT INTO devices_history_data_list (record_time, project_uuid, device_uuid, device_name, data_uuid, data_name, data_value, data_unit) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-			rec.RecordTime, rec.ProjectUUID, rec.DeviceUUID, rec.DeviceName, rec.DataUUID, rec.DataName, rec.DataValue, rec.DataUnit); err != nil {
+		if _, err := db.ExecContext(ctx, `INSERT INTO devices_history_data_list (record_time, project_uuid, device_uuid, device_name, data_uuid, data_name, data_value, data_unit, delivery_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+			rec.RecordTime, rec.ProjectUUID, rec.DeviceUUID, rec.DeviceName, rec.DataUUID, rec.DataName, rec.DataValue, rec.DataUnit, rec.DeliveryID); err != nil {
 			log.Printf("[historydata] TDengine 写入失败: %v", err)
-			break
+			// 仅将失败及后续未写入记录回落本地，避免整批重复。
+			return insertHistoryData(batch.batchRecords[index:])
 		}
 		written++
 	}
-	if written < len(batch.batchRecords) {
-		return insertHistoryData(batch.batchRecords)
-	}
+	_ = written
 	return nil
 }
 
@@ -84,29 +84,24 @@ func writeClickHouseHistoryData(batch *historyBatch) error {
 		log.Printf("[historydata] ClickHouse 探测失败: %v，%d 条历史降级内置 sqlite", err, len(batch.batchRecords))
 		return insertHistoryData(batch.batchRecords)
 	}
-	_ = conn.Exec(ctx, `CREATE TABLE IF NOT EXISTS devices_history_data_list (record_time DateTime, project_uuid String, device_uuid String, device_name String, data_uuid String, data_name String, data_value String, data_unit String) ENGINE = MergeTree ORDER BY (device_uuid, data_uuid, record_time)`)
-	historyValue, err := conn.PrepareBatch(ctx, "INSERT INTO devices_history_data_list (record_time, project_uuid, device_uuid, device_name, data_uuid, data_name, data_value, data_unit)")
+	_ = conn.Exec(ctx, `CREATE TABLE IF NOT EXISTS devices_history_data_list (record_time DateTime, project_uuid String, device_uuid String, device_name String, data_uuid String, data_name String, data_value String, data_unit String, delivery_id String) ENGINE = ReplacingMergeTree ORDER BY (delivery_id, device_uuid, data_uuid, record_time)`)
+	historyValue, err := conn.PrepareBatch(ctx, "INSERT INTO devices_history_data_list (record_time, project_uuid, device_uuid, device_name, data_uuid, data_name, data_value, data_unit, delivery_id)")
 	if err != nil {
 		log.Printf("[historydata] ClickHouse prepare 失败: %v，%d 条历史降级内置 sqlite", err, len(batch.batchRecords))
 		return insertHistoryData(batch.batchRecords)
 	}
-	written := 0
-	for _, rec := range batch.batchRecords {
+	for index, rec := range batch.batchRecords {
 		if rec == nil {
 			continue
 		}
-		if err := historyValue.Append(rec.RecordTime, rec.ProjectUUID, rec.DeviceUUID, rec.DeviceName, rec.DataUUID, rec.DataName, rec.DataValue, rec.DataUnit); err != nil {
-			log.Printf("[historydata] ClickHouse append 失败: %v，%d 条历史降级内置 sqlite", err, len(batch.batchRecords))
-			written = -1
-			break
+		if err := historyValue.Append(rec.RecordTime, rec.ProjectUUID, rec.DeviceUUID, rec.DeviceName, rec.DataUUID, rec.DataName, rec.DataValue, rec.DataUnit, rec.DeliveryID); err != nil {
+			log.Printf("[historydata] ClickHouse append 失败: %v，未写入记录降级内置 sqlite", err)
+			return insertHistoryData(batch.batchRecords[index:])
 		}
-		written++
-	}
-	if written < 0 {
-		return insertHistoryData(batch.batchRecords)
 	}
 	if err := historyValue.Send(); err != nil {
 		log.Printf("[historydata] ClickHouse 提交失败: %v，%d 条历史降级内置 sqlite", err, len(batch.batchRecords))
+		// 未提交成功的批次整批回落本地；本地仍按 delivery_id 幂等去重。
 		return insertHistoryData(batch.batchRecords)
 	}
 	return nil
@@ -143,8 +138,7 @@ func writeInfluxHistoryData(batch *historyBatch) error {
 		log.Printf("[historydata] Influxdb 未配置，%d 条历史降级内置 sqlite", len(batch.batchRecords))
 		return insertHistoryData(batch.batchRecords)
 	}
-	var firstErr error
-	written := 0
+	failed := make([]*common.HistoryDataRecord, 0)
 	for _, rec := range batch.batchRecords {
 		if rec == nil {
 			continue
@@ -157,18 +151,14 @@ func writeInfluxHistoryData(batch *historyBatch) error {
 			"data_unit":   rec.DataUnit,
 		}
 		if err := client.WritePoint("history", tags, fields, rec.RecordTime); err != nil {
-			if firstErr == nil {
-				firstErr = err
-			}
-			continue
+			// 仅失败的记录回落本地 sqlite，已成功写入远端的记录不再重复落本地。
+			failed = append(failed, rec)
 		}
-		written++
 	}
-	// 远端失败的记录回落到 sqlite，保证本地历史完整
-	if len(batch.batchRecords)-written > 0 {
-		return insertHistoryData(batch.batchRecords)
+	if len(failed) > 0 {
+		return insertHistoryData(failed)
 	}
-	return firstErr
+	return nil
 }
 
 // influxHistoryClientRef 返回 Influx 客户端（按配置惰性构造）

@@ -7,15 +7,34 @@ import (
 	"fcxweb/backend/internal/protocol/common"
 )
 
-// plugsGatherOnce 保证采集循环只启动一次。
-var plugsGatherOnce sync.Once
+// plugsGatherLifecycle 保护插件采集循环的可重入启停。
+var plugsGatherLifecycle = struct {
+	sync.Mutex
+	running bool
+	wg      sync.WaitGroup
+}{}
 
-// PlugsGatherStart 启动插件采集：拉起运行主循环。
+// PlugsGatherStart 启动插件采集：拉起运行主循环（可重入）。
 func PlugsGatherStart() {
-	plugsGatherOnce.Do(func() {
-		GetManager().StartAll()
-		go plugsRun()
-	})
+	plugsGatherLifecycle.Lock()
+	if plugsGatherLifecycle.running {
+		plugsGatherLifecycle.Unlock()
+		return
+	}
+	resetPlugsChan()
+	plugsGatherLifecycle.running = true
+	plugsGatherLifecycle.wg.Add(1)
+	plugsGatherLifecycle.Unlock()
+	GetManager().StartAll()
+	go func() {
+		defer plugsGatherLifecycle.wg.Done()
+		defer func() {
+			plugsGatherLifecycle.Lock()
+			plugsGatherLifecycle.running = false
+			plugsGatherLifecycle.Unlock()
+		}()
+		plugsRun()
+	}()
 }
 
 // pushStaticPlugsDeviceOffline 推送静态插件设备离线状态。

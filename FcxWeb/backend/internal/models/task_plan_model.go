@@ -38,3 +38,42 @@ type TaskPlanList struct {
 func (TaskPlanList) TableName() string {
 	return "task_plan_list"
 }
+
+// TaskPlanRun 任务计划执行记录表 task_plan_run：
+// 记录每次调度/手动执行的触发方式、执行者、状态、耗时与错误。
+type TaskPlanRun struct {
+	ID          uint           `gorm:"primaryKey;column:id;type:integer"`
+	CreatedAt   time.Time      `gorm:"column:created_at;type:datetime"`
+	UpdatedAt   time.Time      `gorm:"column:updated_at;type:datetime"`
+	DeletedAt   gorm.DeletedAt `gorm:"index"`
+	RunUuid     string         `gorm:"column:run_uuid;type:varchar;not null"`
+	TaskUuid    string         `gorm:"column:task_uuid;type:varchar;not null"`
+	ProjectUuid string         `gorm:"column:project_uuid;type:varchar"`
+	TaskName    string         `gorm:"column:task_name;type:varchar"`
+	TriggerType string         `gorm:"column:trigger_type;type:varchar"`
+	ActorUuid   string         `gorm:"column:actor_uuid;type:varchar"`
+	Status      string         `gorm:"column:status;type:varchar;not null"`
+	Error       string         `gorm:"column:error;type:text"`
+	StartedAt   time.Time      `gorm:"column:started_at;type:datetime"`
+	FinishedAt  time.Time      `gorm:"column:finished_at;type:datetime"`
+	DurationMs  int64          `gorm:"column:duration_ms;type:integer"`
+}
+
+// TableName 返回表名
+func (TaskPlanRun) TableName() string {
+	return "task_plan_run"
+}
+
+// TaskPlanLease 任务计划多实例执行租约锁表 task_plan_lease。
+type TaskPlanLease struct {
+	ID          uint      `gorm:"primaryKey;column:id;type:integer"`
+	TaskUuid    string    `gorm:"column:task_uuid;type:varchar;uniqueIndex;not null"`
+	Owner       string    `gorm:"column:owner;type:varchar"`
+	LockedUntil time.Time `gorm:"column:locked_until;type:datetime"`
+	UpdatedAt   time.Time `gorm:"column:updated_at;type:datetime"`
+}
+
+// TableName 返回表名
+func (TaskPlanLease) TableName() string {
+	return "task_plan_lease"
+}

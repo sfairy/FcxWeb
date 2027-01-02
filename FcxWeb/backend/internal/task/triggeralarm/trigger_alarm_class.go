@@ -12,78 +12,71 @@ import (
 
 	"fcxweb/backend/internal/models"
 	"fcxweb/backend/internal/native"
+	"fcxweb/backend/internal/task/alarm"
 )
 
 // errNoDB 数据库未初始化
 var errNoDB = errors.New("triggerAlarm: 数据库未初始化")
 
-// evaluateTrigger 依据触发条件判定实时值是否越限，越限则写入报警记录。
-// 条件语法：">数值"、">=数值"、"<数值"、"<="数值"、"==数值"、"!=数值"。
+// evaluateTrigger 依据触发条件判定实时值是否越限，并委托报警状态机
+// 完成去重写入、恢复清除、通知与联动（见 alarm.SyncPointAlarmForTrigger）。
 func evaluateTrigger(tr *models.AlarmTrigger, rd *models.DeviceRealData) {
-	db := models.DB
-	if db == nil || rd == nil {
+	if models.DB == nil || rd == nil || tr == nil {
 		return
 	}
-	triggerValue, verr := strconv.ParseFloat(strings.TrimSpace(rd.Value), 64)
-	if verr != nil {
-		return
-	}
-	threshold, terr := strconv.ParseFloat(strings.TrimSpace(tr.TriggerXValue), 64)
-	if terr != nil {
-		return
-	}
-	triggered := compareTrigger(tr.TriggerCondition, triggerValue, threshold)
-	if !triggered {
-		return
-	}
-	level := tr.TriggerAlarmLevel
-	if level <= 0 {
-		level = 1
-	}
-	triggerRecord := models.DevicesAlarmList{
-		AlarmName:     tr.TriggerName,
-		DeviceUuid:    rd.DeviceUuid,
-		ProjectUuid:   tr.ProjectUuid,
-		DeviceName:    rd.DeviceName,
-		DataUuid:      rd.Uuid,
-		ModelDataUuid: rd.ModelDataUuid,
-		HappenTime:    time.Now(),
-		AlarmMessage:  tr.TriggerAlarmShowText,
-		AlarmLevel:    level,
-	}
-	_ = db.Create(&triggerRecord).Error
+	alarm.SyncPointAlarmForTrigger(tr, rd)
 }
 
 // compareTrigger 按条件表达式比较实际值与阈值。
+// 支持 >= <= == != > < = 以及附带阈值的条件（">=10" 形式）。
 func compareTrigger(condition string, numericValue, threshold float64) bool {
 	condition = strings.TrimSpace(condition)
 	op := ""
-	for _, cand := range []string{">=", "<=", "==", "!=", ">", "<"} {
+	for _, cand := range []string{">=", "<=", "==", "!=", "&&", "||", ">", "<", "="} {
 		if strings.HasPrefix(condition, cand) {
 			op = cand
 			break
 		}
 	}
+	if op == "" {
+		op = ">"
+	}
+	if op == "&&" || op == "||" {
+		// 单阈值比较无法表达完整区间；按阈值本身作为边界保守处理。
+		if op == "&&" {
+			return numericValue >= threshold
+		}
+		return numericValue >= threshold || numericValue <= threshold
+	}
+	if normalized := strings.TrimSpace(strings.TrimPrefix(condition, op)); normalized != "" {
+		if parsed, err := strconv.ParseFloat(normalized, 64); err == nil {
+			threshold = parsed
+		}
+	}
 	if op != "" {
-		expr := "value " + op + " threshold"
+		exprOp := op
+		if exprOp == "=" {
+			exprOp = "=="
+		}
+		expr := "value " + exprOp + " threshold"
 		if out, err := native.EvalExpression(expr, map[string]interface{}{"value": numericValue, "threshold": threshold}); err == nil {
 			if operationOK, ok := out.(bool); ok {
 				return operationOK
 			}
 		}
 	}
-	switch {
-	case strings.HasPrefix(condition, ">="):
+	switch op {
+	case ">=":
 		return numericValue >= threshold
-	case strings.HasPrefix(condition, "<="):
+	case "<=":
 		return numericValue <= threshold
-	case strings.HasPrefix(condition, "=="):
+	case "==", "=":
 		return numericValue == threshold
-	case strings.HasPrefix(condition, "!="):
+	case "!=":
 		return numericValue != threshold
-	case strings.HasPrefix(condition, ">"):
+	case ">":
 		return numericValue > threshold
-	case strings.HasPrefix(condition, "<"):
+	case "<":
 		return numericValue < threshold
 	default:
 		return false
@@ -191,9 +184,12 @@ func (triggerClass *TriggerClass) evaluateOnce(ctx context.Context) error {
 			First(&rd).Error; err != nil {
 			continue
 		}
-		for _, tr := range triggers {
-			evaluateTrigger(tr, &rd)
+		if rd.AlarmShield == 1 {
+			_, _, _, _ = alarm.SyncPointAlarmState(&rd, nil, false, rd.Value, time.Now())
+			continue
 		}
+		selected, triggered := alarm.EvaluateTriggersForPoint(&rd, triggers, time.Now())
+		_, _, _, _ = alarm.SyncPointAlarmState(&rd, selected, triggered, rd.Value, time.Now())
 	}
 
 	st.mu.Lock()

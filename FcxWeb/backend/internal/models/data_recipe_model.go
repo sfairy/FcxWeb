@@ -116,12 +116,12 @@ type DataRecipe struct {
 	Name                 string         `gorm:"column:name;type:varchar;not null"`
 	Description          string         `gorm:"column:description;type:varchar"`
 	Status               int            `gorm:"column:status;type:integer;not null;default:0"`
-	PublishedVersion     string         `gorm:"column:published_version;type:varchar;not null;default:"`
+	PublishedVersion     string         `gorm:"column:published_version;type:varchar;not null;default:''"`
 	PublishedVersionUuid string         `gorm:"column:published_version_uuid;type:varchar"`
 	DraftJson            string         `gorm:"column:draft_json;type:longtext;not null"`
 	RequireApproval      bool           `gorm:"column:require_approval;type:numeric;not null;default:0"`
 	ApprovalStatus       int            `gorm:"column:approval_status;type:integer;not null;default:0"`
-	RecipeNo             string         `gorm:"column:recipe_no;type:varchar;not null;default:"`
+	RecipeNo             string         `gorm:"column:recipe_no;type:varchar;not null;default:''"`
 }
 
 // TableName 返回表名

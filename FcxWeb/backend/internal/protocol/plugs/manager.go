@@ -247,6 +247,22 @@ func (manager *PluginManager) StartAll() int {
 	return started
 }
 
+// StopAll 停止并移除全部运行中的插件宿主（保留注册表）。
+func (manager *PluginManager) StopAll() {
+	manager.mu.Lock()
+	hosts := make([]*PluginHost, 0, len(manager.hosts))
+	for recordID, host := range manager.hosts {
+		hosts = append(hosts, host)
+		delete(manager.hosts, recordID)
+	}
+	manager.mu.Unlock()
+	for _, host := range hosts {
+		if host != nil {
+			_ = host.close()
+		}
+	}
+}
+
 // Notify 向指定插件广播通知，pluginID 为空时广播到所有插件。
 func (manager *PluginManager) Notify(pluginID string, kind string, payload string) int {
 	manager.mu.Lock()

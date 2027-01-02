@@ -114,15 +114,34 @@ func SL651CRC16(payloadBytes []byte) uint16 {
 // errSL651Frame 帧格式错误。
 var errSL651Frame = fmt.Errorf("sl651: invalid frame")
 
-// SL651CloseChan 触发 SL651 采集关闭。
+// SL651CloseChan 触发 SL651 采集关闭并释放监听与客户端连接（可重入）。
 func SL651CloseChan() {
 	sl651CloseMu.Lock()
-	defer sl651CloseMu.Unlock()
 	select {
 	case <-sl651CloseSignal:
 	default:
 		close(sl651CloseSignal)
 	}
+	sl651CloseMu.Unlock()
+	sl651ServerGuard.Lock()
+	ln := sl651ServerGuard.ln
+	done := sl651ServerGuard.done
+	sl651ServerGuard.ln = nil
+	sl651ServerGuard.running = false
+	sl651ServerGuard.Unlock()
+	if ln != nil {
+		_ = ln.Close()
+	}
+	sl651ClientMu.Lock()
+	for key, conn := range sl651Clients {
+		_ = conn.Close()
+		delete(sl651Clients, key)
+	}
+	sl651ClientMu.Unlock()
+	if done != nil {
+		<-done
+	}
+	sl651GatherLifecycle.wg.Wait()
 }
 
 // SL651ReloadStations 重新加载站点注册表。
@@ -368,6 +387,11 @@ func sl651ServeListener(addr string) error {
 		return err
 	}
 	defer func() { _ = ln.Close() }()
+	return sl651ServeListenerOn(ln)
+}
+
+// sl651ServeListenerOn 在已建立的监听器上接受站点接入。
+func sl651ServeListenerOn(ln net.Listener) error {
 	for {
 		conn, err := ln.Accept()
 		if err != nil {

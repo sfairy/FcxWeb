@@ -5,7 +5,7 @@ import "time"
 // GetHistoryYearDifferenceSeries 年差分序列（按年分组，年内按月细分）
 func GetHistoryYearDifferenceSeries(currentHistoryQuery *historyQuery) (map[int]HistoryDifferenceResult, error) {
 	currentHistoryQuery = currentHistoryQuery.normalize()
-	historyRows, err := historyRowsOf(newHistoryStore(currentHistoryQuery.DataSource), currentHistoryQuery)
+	historyRows, err := historyRowsOf(historyStoreOrDefault(currentHistoryQuery.DataSource), currentHistoryQuery)
 	if err != nil {
 		return nil, err
 	}

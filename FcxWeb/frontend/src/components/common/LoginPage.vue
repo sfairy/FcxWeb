@@ -168,6 +168,7 @@ function resolveAuthErrorMessage(t: DynamicValue, code: DynamicValue, serverMsg:
   if (/机器码/.test(msg) && /不匹配|不一致/.test(msg)) return t("loginPage.MachineCodeMismatch");
   if (/过期/.test(msg) || /expired/i.test(msg)) return t("loginPage.LicenseExpired");
   if (/创建时间/.test(msg)) return t("loginPage.LicenseCreateDateInvalid");
+  if (/签名|密钥不受信任|未知.*密钥/.test(msg)) return t("loginPage.LicenseCodeError");
   if (/密文|格式|填充|解密|解析|无效|invalid|cipher|decrypt|padding/i.test(msg)) {
     return t("loginPage.LicenseCodeFormatError");
   }

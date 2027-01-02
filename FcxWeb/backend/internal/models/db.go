@@ -63,6 +63,7 @@ func InitDB(path string) (*gorm.DB, error) {
 			initErr = err
 			return
 		}
+		_ = EnsureOperationalSchema(db)
 		if dbValue, xerr := OpenXorm(path); xerr == nil {
 			XORM = dbValue
 		}
@@ -81,3 +82,18 @@ func ensureDB() *gorm.DB {
 
 // EnsureDB 导出 ensureDB 供协议/任务层获取全局 DB
 func EnsureDB() *gorm.DB { return ensureDB() }
+
+// CloseDB 关闭全局数据库连接并重置初始化标记（优雅关闭/测试隔离用）。
+func CloseDB() {
+	if DB != nil {
+		if sqlDB, err := DB.DB(); err == nil {
+			_ = sqlDB.Close()
+		}
+		DB = nil
+	}
+	if XORM != nil {
+		_ = XORM.Close()
+		XORM = nil
+	}
+	dbOnce = sync.Once{}
+}

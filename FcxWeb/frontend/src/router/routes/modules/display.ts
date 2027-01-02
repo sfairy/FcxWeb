@@ -119,7 +119,7 @@ export const routes: RouteRecordRaw[] = [
 {
     path: "/AppRun/:uid",
     name: "组态预览",
-    component: () => import("@/views/device/UserDisplayModelList.vue"),
+    component: () => import("@/views/device/Display2DPreview.vue"),
     meta:   {
     "name": "AppRun",
     "title": "组态预览",

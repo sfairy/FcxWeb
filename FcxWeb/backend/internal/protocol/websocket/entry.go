@@ -23,12 +23,19 @@ var wsServerSingleton = struct {
 	server *WsServer
 }{}
 
+var (
+	wsHTTPServerMu sync.Mutex
+	wsHTTPServer   *http.Server
+	wsHTTPDone     chan struct{}
+	wsHTTPRunning  bool
+)
+
 // NewWsServer 新建 WebSocket 服务端。
 func NewWsServer() *WsServer {
 	return &WsServer{addr: wsDefaultAddr, conns: make(map[string]*WsConnection)}
 }
 
-// RunWebSocketServer 启动 WebSocket 服务端（HTTP 升级入口）。
+// RunWebSocketServer 启动 WebSocket 服务端（HTTP 升级入口，可重入）。
 func RunWebSocketServer(addr string) {
 	if addr == "" {
 		addr = wsDefaultAddr
@@ -36,11 +43,59 @@ func RunWebSocketServer(addr string) {
 	wsServerSingleton.Once.Do(func() {
 		wsServerSingleton.server = NewWsServer()
 	})
+	wsHTTPServerMu.Lock()
+	if wsHTTPRunning {
+		wsHTTPServerMu.Unlock()
+		return
+	}
+	wsHTTPRunning = true
+	done := make(chan struct{})
+	wsHTTPDone = done
 	server := &http.Server{
 		Addr:    addr,
 		Handler: wsServerSingleton.server,
 	}
+	wsHTTPServer = server
+	wsHTTPServerMu.Unlock()
+	defer func() {
+		wsHTTPServerMu.Lock()
+		if wsHTTPDone == done {
+			wsHTTPDone = nil
+		}
+		wsHTTPRunning = false
+		wsHTTPServer = nil
+		wsHTTPServerMu.Unlock()
+		close(done)
+	}()
 	_ = server.ListenAndServe()
+}
+
+// StopWebSocketServer 停止 WebSocket 监听并断开现有连接（等待监听协程退出）。
+func StopWebSocketServer() {
+	wsHTTPServerMu.Lock()
+	server := wsHTTPServer
+	done := wsHTTPDone
+	wsHTTPServerMu.Unlock()
+	if server != nil {
+		_ = server.Close()
+	}
+	if wsServerSingleton.server != nil {
+		wsServerSingleton.server.mu.Lock()
+		conns := make([]*WsConnection, 0, len(wsServerSingleton.server.conns))
+		for _, conn := range wsServerSingleton.server.conns {
+			conns = append(conns, conn)
+		}
+		wsServerSingleton.server.conns = make(map[string]*WsConnection)
+		wsServerSingleton.server.mu.Unlock()
+		for _, conn := range conns {
+			if conn != nil {
+				_ = conn.Close()
+			}
+		}
+	}
+	if done != nil {
+		<-done
+	}
 }
 
 // WSSend 向所有连接按类型发送消息。

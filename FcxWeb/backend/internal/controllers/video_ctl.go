@@ -1,8 +1,12 @@
 package controllers
 
 import (
+	"bytes"
+	"context"
+	"encoding/json"
 	"errors"
 	"fcxweb/backend/internal/models"
+	"fcxweb/backend/internal/protocol/gb28181server"
 	"fcxweb/backend/internal/protocol/videoanalysis"
 	"fcxweb/backend/internal/protocol/videoserver"
 	"fcxweb/backend/internal/service"
@@ -12,6 +16,8 @@ import (
 	"os/exec"
 	"path/filepath"
 	"strings"
+	"sync"
+	"time"
 
 	"github.com/beego/beego/v2/server/web"
 )
@@ -126,22 +132,173 @@ func (videoController *VideoController) EditRTSPStream() {
 	videoController.videoOK(body)
 }
 
-// ExecCommand 执行视频侧命令（ffmpeg/ffprobe 探测、转码等），返回输出
+// 视频侧命令执行仅允许固定二进制白名单，且必须通过结构化参数数组传参。
+var videoExecAllowList = map[string]bool{
+	"ffmpeg":  true,
+	"ffprobe": true,
+}
+
+const (
+	videoExecTimeout    = 15 * time.Second
+	videoExecOutputCap  = 256 * 1024
+	videoExecMaxArgs    = 128
+	videoExecMaxArgSize = 4096
+)
+
+type limitedExecBuffer struct {
+	mu        sync.Mutex
+	buf       bytes.Buffer
+	limit     int
+	truncated bool
+}
+
+func (b *limitedExecBuffer) Write(p []byte) (int, error) {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	remaining := b.limit - b.buf.Len()
+	if remaining > 0 {
+		if len(p) > remaining {
+			_, _ = b.buf.Write(p[:remaining])
+			b.truncated = true
+		} else {
+			_, _ = b.buf.Write(p)
+		}
+	} else if len(p) > 0 {
+		b.truncated = true
+	}
+	return len(p), nil
+}
+
+func (b *limitedExecBuffer) String() string {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	text := b.buf.String()
+	if b.truncated {
+		text += "\n... (output truncated)"
+	}
+	return text
+}
+
+func decodeVideoExecArgs(raw interface{}) ([]string, error) {
+	switch typed := raw.(type) {
+	case nil:
+		return nil, nil
+	case []string:
+		return typed, nil
+	case []interface{}:
+		out := make([]string, 0, len(typed))
+		for _, item := range typed {
+			str, ok := item.(string)
+			if !ok {
+				return nil, errors.New("args must be string array")
+			}
+			out = append(out, str)
+		}
+		return out, nil
+	case string:
+		trimmed := strings.TrimSpace(typed)
+		if trimmed == "" {
+			return nil, nil
+		}
+		if strings.HasPrefix(trimmed, "[") {
+			var out []string
+			if err := json.Unmarshal([]byte(trimmed), &out); err != nil {
+				return nil, errors.New("args must be JSON string array")
+			}
+			return out, nil
+		}
+		return nil, errors.New("args must be structured string array")
+	default:
+		return nil, errors.New("args must be string array")
+	}
+}
+
+func parseVideoExecArgs(videoController *VideoController) ([]string, error) {
+	// 优先读取表单/查询参数中的结构化 args 数组。
+	if formArgs := videoController.GetStrings("args"); len(formArgs) > 0 {
+		return formArgs, nil
+	}
+	bodyBytes := videoController.Ctx.Input.RequestBody
+	if len(bodyBytes) == 0 {
+		return nil, nil
+	}
+	var body map[string]interface{}
+	if err := json.Unmarshal(bodyBytes, &body); err != nil {
+		return nil, errors.New("invalid request body")
+	}
+	if rawArgs, ok := body["args"]; ok {
+		return decodeVideoExecArgs(rawArgs)
+	}
+	return nil, nil
+}
+
+// ExecCommand 执行视频侧命令（仅 ffmpeg/ffprobe），采用结构化参数数组、超时与输出上限。
 func (videoController *VideoController) ExecCommand() {
-	cmdline := strings.TrimSpace(videoController.GetString("cmd"))
-	if cmdline == "" {
+	commandName := strings.TrimSpace(videoController.GetString("cmd", "binary", "executable"))
+	args, argsErr := parseVideoExecArgs(videoController)
+	if commandName == "" && len(videoController.Ctx.Input.RequestBody) > 0 {
+		var body map[string]interface{}
+		if err := json.Unmarshal(videoController.Ctx.Input.RequestBody, &body); err == nil {
+			if rawCmd, ok := body["cmd"].(string); ok {
+				commandName = strings.TrimSpace(rawCmd)
+			}
+			if rawArgs, ok := body["args"]; ok && argsErr == nil && len(args) == 0 {
+				args, argsErr = decodeVideoExecArgs(rawArgs)
+			}
+		}
+	}
+	if commandName == "" {
 		videoController.videoFail(errors.New("cmd required"))
 		return
 	}
-	fields := strings.Fields(cmdline)
-	out, err := exec.Command(fields[0], fields[1:]...).CombinedOutput()
+	if argsErr != nil {
+		videoController.videoFail(argsErr)
+		return
+	}
+	// 二进制名必须为纯名称且在白名单内，禁止 shell 拼接与任意路径。
+	if strings.ContainsAny(commandName, " \t\r\n/\\;|&`$><(){}") {
+		videoController.videoFail(errors.New("command not allowed"))
+		return
+	}
+	commandName = strings.ToLower(commandName)
+	if !videoExecAllowList[commandName] {
+		videoController.videoFail(errors.New("command not allowed"))
+		return
+	}
+	if len(args) > videoExecMaxArgs {
+		videoController.videoFail(errors.New("too many args"))
+		return
+	}
+	for _, arg := range args {
+		if len(arg) > videoExecMaxArgSize || strings.ContainsRune(arg, 0) {
+			videoController.videoFail(errors.New("invalid arg"))
+			return
+		}
+	}
+	binaryPath, err := exec.LookPath(commandName)
+	if err != nil {
+		videoController.videoFail(errors.New("executable not found"))
+		return
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), videoExecTimeout)
+	defer cancel()
+	cmd := exec.CommandContext(ctx, binaryPath, args...)
+	out := &limitedExecBuffer{limit: videoExecOutputCap}
+	cmd.Stdout = out
+	cmd.Stderr = out
+	runErr := cmd.Run()
+	if ctx.Err() == context.DeadlineExceeded {
+		videoController.Data["json"] = map[string]interface{}{"code": 1, "msg": "command timeout", "output": out.String()}
+		videoController.ServeJSON()
+		return
+	}
 	videoController.Data["json"] = map[string]interface{}{
 		"code":   0,
 		"msg":    "ok",
-		"output": string(out),
+		"output": out.String(),
 	}
-	if err != nil {
-		videoController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error(), "output": string(out)}
+	if runErr != nil {
+		videoController.Data["json"] = map[string]interface{}{"code": 1, "msg": runErr.Error(), "output": out.String()}
 	}
 	videoController.ServeJSON()
 }
@@ -338,25 +495,99 @@ func (videoController *VideoController) PlayVideo() {
 // PtzControl 下发云台控制指令并记录云台位置
 func (videoController *VideoController) PtzControl() {
 	uuid := videoController.GetString("uuid")
-	cmd := videoController.GetString("cmd")
+	cmd := strings.TrimSpace(videoController.GetString("cmd", "action"))
 	if uuid == "" || cmd == "" {
 		videoController.videoFail(errors.New("uuid and cmd required"))
 		return
 	}
+	normalizedCmd := strings.ToLower(cmd)
+	validCmd := false
+	for _, allowed := range []string{"up", "down", "left", "right", "zoomin", "zoom+", "zoomout", "zoom-", "stop"} {
+		if normalizedCmd == allowed {
+			validCmd = true
+			break
+		}
+	}
+	if !validCmd {
+		videoController.videoFail(errors.New("unsupported ptz cmd: " + cmd))
+		return
+	}
+	speed := 128
+	if rawSpeed, speedErr := videoController.GetInt("speed"); speedErr == nil && rawSpeed > 0 {
+		speed = rawSpeed
+	}
+	if speed > 255 {
+		speed = 255
+	}
+	deviceID := strings.TrimSpace(videoController.GetString("device_id", "deviceId"))
+	channelID := strings.TrimSpace(videoController.GetString("channel_id", "channelId"))
+	projectUUID := videoController.GetString("project_uuid")
+	if deviceID == "" || channelID == "" {
+		if videoValue, err := videoController.videoFind(videoController.GetString("id"), uuid); err == nil && videoValue != nil {
+			if projectUUID == "" {
+				projectUUID = videoValue.ProjectUuid
+			}
+			if channelID == "" {
+				if strings.TrimSpace(videoValue.GbCode) != "" {
+					channelID = strings.TrimSpace(videoValue.GbCode)
+				} else {
+					channelID = videoValue.Uuid
+				}
+			}
+			if deviceID == "" {
+				if len(channelID) > 10 {
+					deviceID = channelID[:10]
+				} else {
+					deviceID = channelID
+				}
+			}
+		}
+	}
+	if deviceID == "" {
+		deviceID = uuid
+	}
+	if channelID == "" {
+		channelID = deviceID
+	}
+	if strings.TrimSpace(channelID) == "" {
+		videoController.videoFail(errors.New("channel not found"))
+		return
+	}
+	// 调用 GB28181 SIP 真实云台控制会话；服务端未启动或会话失败时拒绝并返回错误。
+	if err := gb28181server.BridgePTZControl(deviceID, channelID, normalizedCmd, uint8(speed)); err != nil {
+		videoController.videoFail(err)
+		return
+	}
+	positionText := ""
+	if pos, posErr := gb28181server.BridgeQueryPTZPosition(deviceID); posErr == nil {
+		positionText = pos
+	}
+	rawPayload, _ := json.Marshal(map[string]interface{}{
+		"request": map[string]interface{}{
+			"uuid": uuid, "device_id": deviceID, "channel_id": channelID,
+			"cmd": normalizedCmd, "speed": speed,
+		},
+		"response_code": 0, "position": positionText,
+	})
 	now := fcxwebtime.Now()
 	rec := &models.Gb28181PtzPosition{
-		DeviceId:     videoController.GetString("device_id"),
-		ChannelId:    videoController.GetString("channel_id"),
-		Result:       cmd,
+		DeviceId:     deviceID,
+		ChannelId:    channelID,
+		Result:       "success",
+		Raw:          string(rawPayload),
 		PositionTime: now.Format("2006-01-02 15:04:05"),
 		HappenTime:   now,
-		ProjectUuid:  videoController.GetString("project_uuid"),
+		ProjectUuid:  projectUUID,
 	}
 	if err := service.CreateRecord(rec); err != nil {
 		videoController.videoFail(err)
 		return
 	}
-	videoController.videoOK(map[string]interface{}{"uuid": uuid, "cmd": cmd})
+	videoController.videoOK(map[string]interface{}{
+		"uuid": uuid, "cmd": normalizedCmd, "device_id": deviceID,
+		"channel_id": channelID, "response_code": 0, "position": positionText,
+		"result": "success",
+	})
 }
 
 // SetVideoRecord 设置视频通道录像参数
@@ -366,6 +597,7 @@ func (videoController *VideoController) SetVideoRecord() {
 		videoController.videoFail(err)
 		return
 	}
+	previous := *videoValue
 	if enable, videoError := videoController.GetBool("is_record"); videoError == nil {
 		if enable {
 			videoValue.IsRecord = 1
@@ -376,11 +608,32 @@ func (videoController *VideoController) SetVideoRecord() {
 	if interval, currentVideoError := videoController.GetInt("record_inter", videoValue.RecordInter); currentVideoError == nil {
 		videoValue.RecordInter = interval
 	}
+	format := strings.TrimSpace(videoController.GetString("format", "record_format"))
+	if format == "" {
+		format = "mp4"
+	}
 	if err := service.VideoUpdate(videoValue); err != nil {
 		videoController.videoFail(err)
 		return
 	}
-	videoController.videoOK(videoValue)
+	// 同步实际录像器状态；运行通道存在时必须与数据库配置一致，失败回滚。
+	if ctl := videoserver.ActiveVideoChannel(videoValue.Uuid); ctl != nil {
+		if err := ctl.ApplyRecording(videoValue.IsRecord == 1, format); err != nil {
+			_ = service.VideoUpdate(&previous)
+			videoController.videoFail(err)
+			return
+		}
+	}
+	recording := false
+	if ctl := videoserver.ActiveVideoChannel(videoValue.Uuid); ctl != nil {
+		recording = ctl.IsRecording()
+	}
+	videoController.videoOK(map[string]interface{}{
+		"video":     videoValue,
+		"is_record": videoValue.IsRecord,
+		"recording": recording,
+		"record_inter": videoValue.RecordInter,
+	})
 }
 
 // SetVideoStopOrStart 启停视频通道采集
@@ -406,16 +659,31 @@ func (videoController *VideoController) SetVideoStopOrStart() {
 		}
 		if videoValue.IsRecord == 1 {
 			if ctl := videoserver.ActiveVideoChannel(uuid); ctl != nil {
-				_ = ctl.BegenRecord("mp4")
+				if err := ctl.BegenRecord("mp4"); err != nil {
+					_ = videoserver.StopVideoChannel(uuid)
+					cfg.UpdateState(uuid, videoserver.VideoStateError)
+					videoController.videoFail(err)
+					return
+				}
 			}
 		}
+		videoValue.IsUsed = 1
+		videoValue.Status = 1
+		_ = service.VideoUpdate(videoValue)
 	} else {
 		if err := videoserver.StopVideoChannel(uuid); err != nil {
 			videoController.videoFail(err)
 			return
 		}
+		videoValue.IsUsed = 0
+		videoValue.Status = 0
+		_ = service.VideoUpdate(videoValue)
 	}
-	videoController.videoOK(map[string]interface{}{"uuid": uuid, "state": cfg.GetVideoState(uuid)})
+	recording := false
+	if ctl := videoserver.ActiveVideoChannel(uuid); ctl != nil {
+		recording = ctl.IsRecording()
+	}
+	videoController.videoOK(map[string]interface{}{"uuid": uuid, "state": cfg.GetVideoState(uuid), "recording": recording})
 }
 
 // SnapRTSPStreamToJpg 抓拍指定流当前画面为 jpg

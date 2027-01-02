@@ -86,13 +86,36 @@ var ethernetIPFailedTimes = map[string]int{}
 // ethernetIPFailedMu 失败计数互斥量。
 var ethernetIPFailedMu sync.Mutex
 
+// EthernetIPCloseChan 关闭 EtherNet/IP 采集并释放全部会话（可重入）。
 func EthernetIPCloseChan() {
 	eipCloseMu.Lock()
-	defer eipCloseMu.Unlock()
 	select {
 	case <-eipCloseSignal:
 	default:
 		close(eipCloseSignal)
+	}
+	eipCloseMu.Unlock()
+	eipSessionsMu.Lock()
+	sessions := make([]*ethernetIPSession, 0, len(eipSessions))
+	for key, session := range eipSessions {
+		sessions = append(sessions, session)
+		delete(eipSessions, key)
+	}
+	eipSessionsMu.Unlock()
+	for _, session := range sessions {
+		if session != nil {
+			_ = session.Close()
+		}
+	}
+	ethernetIPFailedMu.Lock()
+	ethernetIPFailedTimes = map[string]int{}
+	ethernetIPFailedMu.Unlock()
+	ethernetIPGatherLifecycle.Lock()
+	running := ethernetIPGatherLifecycle.running
+	ethernetIPGatherLifecycle.running = false
+	ethernetIPGatherLifecycle.Unlock()
+	if running {
+		ethernetIPGatherLifecycle.wg.Wait()
 	}
 }
 

@@ -51,7 +51,11 @@ func (CustomReportController *CustomReportController) Groups() {
 }
 
 func (CustomReportController *CustomReportController) Retention() {
-	dispatchControllerAction(&CustomReportController.Controller, "CustomReport", "Retention")
+	dispatchControllerAction(&CustomReportController.Controller, "CustomReport", "RetentionGet")
+}
+
+func (CustomReportController *CustomReportController) RetentionSet() {
+	dispatchControllerAction(&CustomReportController.Controller, "CustomReport", "RetentionSet")
 }
 
 func (CustomReportController *CustomReportController) RetryRun() {

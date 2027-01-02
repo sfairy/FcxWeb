@@ -1,6 +1,6 @@
 // Package opcuapub —— FcxWeb 逆向还原（Server.go）。
-// OPC UA 发布订阅服务端：无第三方 uasc 依赖，实现为发布节点地址空间
-// + 实时总线订阅的数据映射层（HTTP/TCP 服务端骨架，日志降级）。
+// OPC UA 发布订阅服务端：基于 awcullen/opcua 提供真实 OPC UA TCP 服务，
+// 发布节点地址空间并持续映射实时总线数据。
 package opcuapub
 
 import (
@@ -155,12 +155,23 @@ func floatAsUint64(count float64) uint64 {
 	return uint64(count)
 }
 
-// generateServerCertificate 生成服务端证书（降级：返回空路径，日志提示）。
+// generateServerCertificate 生成并落盘服务端自签名证书与私钥，返回实际路径。
 func generateServerCertificate(dir string) (string, string, error) {
 	if strings.TrimSpace(dir) == "" {
 		return "", "", fmt.Errorf("opcuapub: empty pki dir")
 	}
-	return filepath.Join(dir, "own.cer"), filepath.Join(dir, "own.key"), nil
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		return "", "", err
+	}
+	certPath := filepath.Join(dir, "own.cer")
+	keyPath := filepath.Join(dir, "own.key")
+	if fileExists(certPath) && fileExists(keyPath) {
+		return certPath, keyPath, nil
+	}
+	if err := generateSelfSignedCert(certPath, keyPath); err != nil {
+		return "", "", err
+	}
+	return certPath, keyPath, nil
 }
 
 // getConfigBool 读配置布尔键。

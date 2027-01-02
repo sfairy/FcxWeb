@@ -17,11 +17,20 @@ import (
 	shared "fcxweb/license"
 )
 
-// embeddedLicensePublicKeyPEM 是内置的 Ed25519 授权验签公钥（与授权商店默认开发密钥配对）。
-// 生产环境可通过 FCXWEB_LICENSE_PUBLIC_KEY / FCXWEB_LICENSE_PUBLIC_KEY_PATH 追加或替换受信公钥。
-const embeddedLicensePublicKeyPEM = `-----BEGIN PUBLIC KEY-----
+// legacyDevLicensePublicKeyPEM 是与已移除/已泄露开发私钥配对的旧公钥。
+// 仅在升级期显式设置 FCXWEB_LICENSE_ALLOW_LEGACY_DEV_KEY=1 时才作为受信公钥加载，
+// 默认不再内置任何生产/开发公钥，必须通过 FCXWEB_LICENSE_PUBLIC_KEY(S) 或 *_PATH 注入。
+const legacyDevLicensePublicKeyPEM = `-----BEGIN PUBLIC KEY-----
 MCowBQYDK2VwAyEA+c7uUKGJarhpKks8b8M6BBbwoElR+31G8gxWCg4FyOA=
 -----END PUBLIC KEY-----`
+
+func allowLegacyDevKey() bool {
+	switch strings.ToLower(strings.TrimSpace(os.Getenv("FCXWEB_LICENSE_ALLOW_LEGACY_DEV_KEY"))) {
+	case "1", "true", "yes", "on":
+		return true
+	}
+	return false
+}
 
 var (
 	publicKeysMu    sync.Mutex
@@ -32,7 +41,10 @@ var (
 // TrustedPublicKeys 返回当前受信任的授权签名公钥集合。
 // 默认包含内嵌公钥，并支持通过环境变量追加（PEM 内容或路径）以支持密钥轮换。
 func TrustedPublicKeys() (map[string]ed25519.PublicKey, error) {
-	pemTexts := []string{embeddedLicensePublicKeyPEM}
+	pemTexts := []string{}
+	if allowLegacyDevKey() {
+		pemTexts = append(pemTexts, legacyDevLicensePublicKeyPEM)
+	}
 	if text := strings.TrimSpace(os.Getenv("FCXWEB_LICENSE_PUBLIC_KEY")); text != "" {
 		pemTexts = append(pemTexts, text)
 	}
@@ -53,9 +65,13 @@ func TrustedPublicKeys() (map[string]ed25519.PublicKey, error) {
 	if cachedKeys != nil && cachedKeysStamp == stamp {
 		return cachedKeys, nil
 	}
-	keys, err := shared.KeysFromPEM(pemTexts...)
-	if err != nil {
-		return nil, err
+	keys := map[string]ed25519.PublicKey{}
+	if len(pemTexts) > 0 {
+		parsed, err := shared.KeysFromPEM(pemTexts...)
+		if err != nil {
+			return nil, err
+		}
+		keys = parsed
 	}
 	fileKeys, err := shared.LoadPublicKeys(paths...)
 	if err != nil {
@@ -409,7 +425,7 @@ func decryptActiveBytes(data []byte) (shared.ActiveLicense, error) {
 	if err != nil {
 		return shared.ActiveLicense{}, err
 	}
-	return shared.DecryptActiveBytesCompat(data, keys)
+	return shared.DecryptActiveBytesPolicy(data, keys)
 }
 
 func decryptActiveCode(code string) (shared.ActiveLicense, error) {
@@ -417,7 +433,7 @@ func decryptActiveCode(code string) (shared.ActiveLicense, error) {
 	if err != nil {
 		return shared.ActiveLicense{}, err
 	}
-	return shared.DecryptActiveCodeCompat(strings.TrimSpace(code), keys)
+	return shared.DecryptActiveCodePolicy(strings.TrimSpace(code), keys)
 }
 
 func decryptOEMBytes(data []byte) (shared.OEMLicense, error) {
@@ -425,5 +441,5 @@ func decryptOEMBytes(data []byte) (shared.OEMLicense, error) {
 	if err != nil {
 		return shared.OEMLicense{}, err
 	}
-	return shared.DecryptOEMLicenseBytesCompat(data, keys)
+	return shared.DecryptOEMLicenseBytesPolicy(data, keys)
 }

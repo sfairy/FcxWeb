@@ -72,45 +72,98 @@ func wsPthreadSend(kind string) int {
 	return sent
 }
 
+// wsQueueLifecycle 管理推送线程的可重入启停。
+var wsQueueLifecycle = struct {
+	sync.Mutex
+	running map[string]bool
+	stopCh  chan struct{}
+	stopped bool
+	wg      sync.WaitGroup
+}{running: map[string]bool{}}
+
+func startWsPthread(kind string) {
+	wsQueueLifecycle.Lock()
+	if wsQueueLifecycle.running == nil {
+		wsQueueLifecycle.running = map[string]bool{}
+	}
+	if wsQueueLifecycle.running[kind] {
+		wsQueueLifecycle.Unlock()
+		return
+	}
+	if wsQueueLifecycle.stopCh == nil || wsQueueLifecycle.stopped {
+		wsQueueLifecycle.stopCh = make(chan struct{})
+		wsQueueLifecycle.stopped = false
+	}
+	stop := wsQueueLifecycle.stopCh
+	wsQueueLifecycle.running[kind] = true
+	wsQueueLifecycle.wg.Add(1)
+	wsQueueLifecycle.Unlock()
+	go func() {
+		defer func() {
+			wsQueueLifecycle.wg.Done()
+			wsQueueLifecycle.Lock()
+			delete(wsQueueLifecycle.running, kind)
+			wsQueueLifecycle.Unlock()
+		}()
+		runWsPthread(kind, stop)
+	}()
+}
+
+// StopWebSocketQueues 停止全部 WebSocket 推送队列线程并等待退出。
+func StopWebSocketQueues() {
+	wsQueueLifecycle.Lock()
+	if wsQueueLifecycle.stopCh != nil && !wsQueueLifecycle.stopped {
+		close(wsQueueLifecycle.stopCh)
+		wsQueueLifecycle.stopped = true
+	}
+	wsQueueLifecycle.Unlock()
+	wsQueueLifecycle.wg.Wait()
+}
+
 // PthreadSendDataQueue 启动实时数据推送线程。
 func PthreadSendDataQueue() {
-	go runWsPthread("data")
+	startWsPthread("data")
 }
 
 // PthreadSendAlarmQueue 启动告警推送线程。
 func PthreadSendAlarmQueue() {
-	go runWsPthread("alarm")
+	startWsPthread("alarm")
 }
 
 // PthreadSendSystemDataQueue 启动系统数据推送线程。
 func PthreadSendSystemDataQueue() {
-	go runWsPthread("system")
+	startWsPthread("system")
 }
 
 // PthreadSendNodeDataQueue 启动节点数据推送线程。
 func PthreadSendNodeDataQueue() {
-	go runWsPthread("node")
+	startWsPthread("node")
 }
 
 // PthreadSendGB28181PositionQueue 启动 GB28181 位置推送线程。
 func PthreadSendGB28181PositionQueue() {
-	go runWsPthread("gb28181")
+	startWsPthread("gb28181")
 }
 
 // PthreadSendGB28181PTZPositionQueue 启动 GB28181 云台位置推送线程。
 func PthreadSendGB28181PTZPositionQueue() {
-	go runWsPthread("gb28181ptz")
+	startWsPthread("gb28181ptz")
 }
 
 // runWsPthread 通道推送循环。
-func runWsPthread(kind string) {
+func runWsPthread(kind string, stop <-chan struct{}) {
 	ticker := time.NewTicker(wsBatchInterval)
 	defer ticker.Stop()
-	for range ticker.C {
-		if !hasWebSocketConnections() {
-			continue
+	for {
+		select {
+		case <-stop:
+			return
+		case <-ticker.C:
+			if !hasWebSocketConnections() {
+				continue
+			}
+			wsPthreadSend(kind)
 		}
-		wsPthreadSend(kind)
 	}
 }
 

@@ -160,22 +160,31 @@ func NormalizePlan(plan *models.MaintenancePlan) error {
 	return nil
 }
 
-// AddCycle 在起始日期上加一个周期，返回 yyyy-MM-dd（解析失败返回空串）
+// AddCycle 在起始日期上加一个周期；小时级周期保留完整时间戳（解析失败返回空串）。
 func AddCycle(startDate string, numberValue int, unit string) string {
 	if startDate == "" || numberValue <= 0 {
 		return ""
 	}
-	base, err := time.ParseInLocation("2006-01-02", startDate, time.Local)
+	text := strings.TrimSpace(startDate)
+	base, err := time.ParseInLocation("2006-01-02 15:04:05", text, time.Local)
+	if err != nil {
+		base, err = time.ParseInLocation("2006-01-02", text, time.Local)
+	}
+	if err != nil {
+		base, err = time.ParseInLocation(time.RFC3339, text, time.Local)
+	}
 	if err != nil {
 		return ""
 	}
-	switch unit {
-	case "month":
+	switch strings.ToLower(strings.TrimSpace(unit)) {
+	case "month", "月":
 		return base.AddDate(0, numberValue, 0).Format("2006-01-02")
-	case "year":
+	case "year", "年":
 		return base.AddDate(numberValue, 0, 0).Format("2006-01-02")
-	case "hour":
-		return base.Add(time.Duration(numberValue) * time.Hour).Format("2006-01-02")
+	case "hour", "小时", "时":
+		return base.Add(time.Duration(numberValue) * time.Hour).Format("2006-01-02 15:04:05")
+	case "week", "周", "星期":
+		return base.AddDate(0, 0, numberValue*7).Format("2006-01-02")
 	default: // day
 		return base.AddDate(0, 0, numberValue).Format("2006-01-02")
 	}

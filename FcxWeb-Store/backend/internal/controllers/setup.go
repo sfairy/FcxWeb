@@ -58,7 +58,8 @@ func (c *SetupController) Admin() {
 	tokenVal, _ := lookupCI(body, "setupToken", "setup_token", "token")
 	setupToken := strings.TrimSpace(asString(tokenVal))
 	ip := c.clientIP()
-	if setupToken == "" && Svc.Config.AllowLocalSetup && isLoopbackIP(ip) {
+	// 本地初始化仅按 TCP 直连源地址判定，不信任任何转发头。
+	if setupToken == "" && Svc.Config.AllowLocalSetup && isLoopbackIP(c.directClientIP()) {
 		setupToken = Svc.Config.SetupToken
 	}
 	admin, rawToken, err := Svc.SetupAdmin(setupToken, asString(usernameVal), asString(emailVal), asString(passwordVal), ip, c.userAgent())

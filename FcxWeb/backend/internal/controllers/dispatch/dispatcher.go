@@ -59,15 +59,6 @@ func SetGenericHandler(handler Handler) {
 // canonicalAction 将 ELF 原始路由动作名归一到分发器内部动作名。
 func canonicalAction(controller, action string) string {
 	maps := map[string]map[string]string{
-		"DisplayModel": {
-			"ModelGet": "GetModelDetail", "ModelLayerGet": "GetModelDetail", "ModelLayerGetByToken": "GetModelLayerByToken",
-			"ModelLayerPagerGet": "GetModelDetail", "ModelLayerSave": "PageAdd", "ModelLayerCopy": "PageCopy",
-			"ModelPageAdd": "PageAdd", "ModelPageDel": "PageDel", "ModelPageEdit": "PageEdit",
-			"ModelPageSort": "PageSort", "ModelPageSetHome": "SetHome", "GetUserModelList": "UserList",
-			"DisplayImageUpload": "ImageUpload", "DisplayTempleteList": "TemplateList", "DisplayTempleteGet": "TemplateGet",
-			"ModelGetLoginPage": "GetLoginPage", "ModelAddUser": "UserAdd", "ModelDelUser": "UserDel",
-			"GetModelUsers": "UserList", "DiscoverRuntimeDevices": "RuntimeDiscover", "DownloadToRuntime": "RuntimeDownload",
-		},
 		"CustomReport": {
 			"List": "TemplateList", "Create": "TemplateCreate", "Update": "TemplateEdit", "Delete": "TemplateDel",
 			"Version": "TemplateVersionGet", "Versions": "TemplateVersions", "Publish": "TemplatePublish",

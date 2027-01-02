@@ -11,6 +11,7 @@ import (
 	"encoding/pem"
 	"errors"
 	"fmt"
+	"log"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -121,12 +122,10 @@ const (
 	rateLimitMaxAttempts = 20
 )
 
-// embeddedDevLicensePrivateKeyPEM 是开发/单机部署默认私钥（与 FcxWeb 内嵌公钥配对）。
-// 生产环境应通过 FCXWEB_LICENSE_PRIVATE_KEY 或 FCXWEB_LICENSE_KEY_PATH/config.LicenseKeyPath 注入独立私钥。
-const embeddedDevLicensePrivateKeyPEM = `-----BEGIN PRIVATE KEY-----
-MC4CAQAwBQYDK2VwBCIEIIrts7Gsdz8979jU5NZG11+48nw6dANsDRsa3Ft/pvZx
------END PRIVATE KEY-----`
-
+// loadStoreSigningKey 加载授权签名私钥（禁止内置任何生产/开发私钥）：
+//  1. FCXWEB_LICENSE_PRIVATE_KEY 内联 PEM；
+//  2. FCXWEB_LICENSE_KEY_PATH / STORE_LICENSE_KEY_PATH / STORE_LICENSE_PRIVATE_KEY_PATH / config.LicenseKeyPath 指向的文件；
+//  3. 文件不存在时在配置路径生成新的 Ed25519 密钥对（0600），并输出对应公钥供 FcxWeb 侧配置。
 func loadStoreSigningKey(cfg config.Config) (ed25519.PrivateKey, string, error) {
 	if inline := strings.TrimSpace(os.Getenv("FCXWEB_LICENSE_PRIVATE_KEY")); inline != "" {
 		block, _ := pem.Decode([]byte(inline))
@@ -143,31 +142,37 @@ func loadStoreSigningKey(cfg config.Config) (ed25519.PrivateKey, string, error) 
 		}
 		return privateKey, shared.KeyID(privateKey.Public().(ed25519.PublicKey)), nil
 	}
-	keyPath := strings.TrimSpace(os.Getenv("FCXWEB_LICENSE_KEY_PATH"))
+	keyPath := ""
+	for _, envName := range []string{"FCXWEB_LICENSE_KEY_PATH", "STORE_LICENSE_PRIVATE_KEY_PATH", "STORE_LICENSE_KEY_PATH", "STORE_LICENSE_PRIVATE_KEY"} {
+		if v := strings.TrimSpace(os.Getenv(envName)); v != "" {
+			keyPath = v
+			break
+		}
+	}
 	if keyPath == "" {
 		keyPath = strings.TrimSpace(cfg.LicenseKeyPath)
 	}
-	if keyPath != "" {
-		if _, statErr := os.Stat(keyPath); statErr == nil {
-			return shared.LoadPrivateKey(keyPath)
-		} else if !os.IsNotExist(statErr) {
-			return nil, "", statErr
-		}
+	if keyPath == "" {
+		keyPath = filepath.Join(cfg.DataDir, "keys", "license-private.pem")
 	}
-	// 未显式配置密钥文件时回退到内置开发密钥（保证与 FcxWeb 内嵌公钥一致）。
-	block, _ := pem.Decode([]byte(embeddedDevLicensePrivateKeyPEM))
-	if block == nil {
-		return nil, "", errors.New("内置开发私钥无效")
+	created := false
+	if _, statErr := os.Stat(keyPath); statErr == nil {
+		return shared.LoadPrivateKey(keyPath)
+	} else if !os.IsNotExist(statErr) {
+		return nil, "", statErr
 	}
-	parsed, err := x509.ParsePKCS8PrivateKey(block.Bytes)
+	// 未找到密钥文件：运行时生成新的 Ed25519 密钥对（0600 落盘）。
+	privateKey, keyID, err := shared.LoadOrCreateSigningKey(keyPath)
 	if err != nil {
 		return nil, "", err
 	}
-	privateKey, ok := parsed.(ed25519.PrivateKey)
-	if !ok {
-		return nil, "", errors.New("内置开发私钥不是 Ed25519 类型")
+	created = true
+	if created {
+		if publicPEM, pemErr := shared.EncodePublicKeyPEM(privateKey.Public().(ed25519.PublicKey)); pemErr == nil {
+			log.Printf("[store] 已生成授权签名密钥对 key_id=%s，私钥=%s；请将以下公钥配置到 FcxWeb (FCXWEB_LICENSE_PUBLIC_KEY):\n%s", keyID, keyPath, publicPEM)
+		}
 	}
-	return privateKey, shared.KeyID(privateKey.Public().(ed25519.PublicKey)), nil
+	return privateKey, keyID, nil
 }
 
 // New 创建服务：加载/生成签名密钥、执行存量迁移；不会创建任何默认管理员。
@@ -193,8 +198,8 @@ func New(cfg config.Config, repo *repository.Repository) (*Service, error) {
 	return svc, nil
 }
 
-// migrateLegacySignedAuthCodes 将历史签名信封格式（FCXLSIG1.active.*）的授权码
-// 原地改写为无签名 SM4-CBC(Hex)，保持机器码、创建时间与有效期语义不变。
+// migrateLegacySignedAuthCodes 处理历史签名信封授权码：禁止降级为无签名格式。
+// 旧签名仍可验签时使用当前密钥重新签名保存；无法验签的保持原样（不破坏既有数据）。
 func (s *Service) migrateLegacySignedAuthCodes() {
 	records, err := s.Repo.ListAllAuthCodes("")
 	if err != nil {
@@ -205,16 +210,19 @@ func (s *Service) migrateLegacySignedAuthCodes() {
 		if !strings.HasPrefix(trimmed, shared.EnvelopePrefix+".") {
 			continue
 		}
+		if strings.Contains(trimmed, "."+s.signingID+".") {
+			continue
+		}
 		parsed, err := shared.DecryptSignedActiveCode(trimmed, s.publicKeys)
 		if err != nil {
 			continue
 		}
-		unsigned, err := shared.EncryptActiveCode(parsed)
+		resigned, err := shared.EncryptSignedActiveCode(parsed, s.signingKey, s.signingID)
 		if err != nil {
 			continue
 		}
 		_ = s.Repo.Transaction(func(tx *gorm.DB) error {
-			return tx.Model(&models.SystemAuthCode{}).Where("id = ?", record.ID).Update("auth_code", unsigned).Error
+			return tx.Model(&models.SystemAuthCode{}).Where("id = ?", record.ID).Update("auth_code", resigned).Error
 		})
 	}
 }
@@ -250,7 +258,10 @@ func newUUID() string {
 }
 
 // StaticLicenseURL 是商店公开发布 license.lic 的固定地址（文件存放在 static/company/ 目录）。
-const StaticLicenseURL = "/static/company/license.lic"
+const StaticLicenseURL = "/store/v1/license/download"
+
+// PublishedStaticLicenseURL 是管理员手工发布静态 license.lic 的地址（不再自动写入）。
+const PublishedStaticLicenseURL = "/static/company/license.lic"
 
 // ValidatePassword 统一口令策略：8-64 位、至少一个字母与一个数字、首尾不能为空白。
 func ValidatePassword(password string) error {
@@ -1114,18 +1125,18 @@ func (s *Service) generateAuthCode(machineCode string, isAuthLimit, authorizatio
 	if createDate == "" {
 		createDate = s.now().Format(shared.CreateDateLayout)
 	}
-	// 商店生成的授权码采用无签名 SM4-CBC(Hex) 格式；兼容读取历史签名信封。
-	return shared.EncryptActiveCode(shared.ActiveLicense{
+	// 商店生成的授权码始终使用当前签名私钥签发 Ed25519 签名信封，不再产出无签名格式。
+	return shared.EncryptSignedActiveCode(shared.ActiveLicense{
 		ISMProtectedID:    strings.TrimSpace(machineCode),
 		CreateDate:        createDate,
 		IsBatch:           0,
 		AuthorizationDays: normalizeDays(authorizationDays),
 		IsAuthLimit:       normalizeLimit(isAuthLimit),
-	})
+	}, s.signingKey, s.signingID)
 }
 
 func (s *Service) decodeAuthCode(code string) (shared.ActiveLicense, error) {
-	return shared.DecryptActiveCodeCompat(strings.TrimSpace(code), s.publicKeys)
+	return shared.DecryptActiveCodePolicy(strings.TrimSpace(code), s.publicKeys)
 }
 
 // ListAuthCodes 返回当前用户的授权码列表。
@@ -1475,29 +1486,16 @@ func (s *Service) publishStaticLicense(userUUID string) error {
 	return s.writeStaticLicense(data)
 }
 
-// StaticLicenseFile 读取 static/company/license.lic；文件缺失时按最近更新的 OEM 配置补生成。
+// StaticLicenseFile 仅读取管理员手工发布的 static/company/license.lic。
+// 不再按最近更新的租户 OEM 配置自动生成/覆盖静态文件，避免跨租户串号。
 func (s *Service) StaticLicenseFile() ([]byte, error) {
 	path := s.staticLicensePath()
 	if data, err := os.ReadFile(path); err == nil && len(data) > 0 {
 		return data, nil
-	} else if err != nil && !os.IsNotExist(err) {
-		return nil, err
-	}
-	record, err := s.Repo.LatestCompanyLicense()
-	if err != nil {
-		return nil, err
-	}
-	if record == nil {
+	} else if err != nil {
 		return nil, ErrNotFound
 	}
-	data, _, err := s.LicenseFileForUser(record.UserUUID)
-	if err != nil {
-		return nil, err
-	}
-	if err := s.writeStaticLicense(data); err != nil {
-		return nil, err
-	}
-	return data, nil
+	return nil, ErrNotFound
 }
 
 // SaveCompanyLicense 保存指定用户自己的 OEM 配置（只更新该用户行）。
@@ -1529,9 +1527,6 @@ func (s *Service) SaveCompanyLicenseWithAudit(actorUUID, targetUUID string, oem 
 	if err := s.Repo.SaveCompanyLicense(&record); err != nil {
 		return err
 	}
-	if err := s.publishStaticLicense(targetUUID); err != nil {
-		return err
-	}
 	if err := s.Repo.UpdateUser(targetUUID, map[string]interface{}{
 		"license_count": gorm.Expr("license_count + 1"),
 	}); err != nil {
@@ -1548,7 +1543,7 @@ func (s *Service) UploadCompanyLicense(userUUID string, data []byte) (shared.OEM
 
 // UploadCompanyLicenseWithAudit 管理员代用户上传 OEM 授权文件并审计。
 func (s *Service) UploadCompanyLicenseWithAudit(actorUUID, targetUUID string, data []byte, ip string) (shared.OEMLicense, error) {
-	oem, err := shared.DecryptOEMLicenseBytesCompat(data, s.publicKeys)
+	oem, err := shared.DecryptOEMLicenseBytesPolicy(data, s.publicKeys)
 	if err != nil {
 		return shared.OEMLicense{}, err
 	}
@@ -1561,13 +1556,13 @@ func (s *Service) UploadCompanyLicenseWithAudit(actorUUID, targetUUID string, da
 	return oem, nil
 }
 
-// LicenseFileForUser 生成该用户的 license.lic（AES 加密 OEM 内容，不做签名信封）。
+// LicenseFileForUser 生成该用户的 license.lic：AES 加密 OEM 内容并使用当前私钥签名。
 func (s *Service) LicenseFileForUser(userUUID string) ([]byte, shared.OEMLicense, error) {
 	oem, err := s.GetCompanyLicense(userUUID)
 	if err != nil {
 		return nil, shared.OEMLicense{}, err
 	}
-	text, err := shared.EncryptOEMLicense(oem)
+	text, err := shared.EncryptSignedOEMLicense(oem, s.signingKey, s.signingID)
 	if err != nil {
 		return nil, shared.OEMLicense{}, err
 	}
@@ -1638,7 +1633,7 @@ func (s *Service) ListCompanyLicenses() ([]map[string]interface{}, error) {
 		}
 		url := ""
 		if strings.TrimSpace(record.UserUUID) != "" {
-			url = StaticLicenseURL
+			url = "/store-admin/v1/company-licenses/" + record.UserUUID + "/download"
 		}
 		out = append(out, map[string]interface{}{
 			"userUuid":          record.UserUUID,

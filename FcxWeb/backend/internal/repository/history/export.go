@@ -73,7 +73,7 @@ func HandClickHouseExportModel(queryRows []HistoryRow) ([]byte, error) {
 
 // HandExportModelBySource 按数据源路由导出（dataSource 决定后端）
 func HandExportModelBySource(currentHistoryQuery *historyQuery) ([]byte, error) {
-	sourceRows, err := historyRowsOf(newHistoryStore(currentHistoryQuery.DataSource), currentHistoryQuery)
+	sourceRows, err := historyRowsOf(historyStoreOrDefault(currentHistoryQuery.DataSource), currentHistoryQuery)
 	if err != nil {
 		return nil, err
 	}

@@ -52,7 +52,7 @@ func (gormRepository *GormRepository) Create(definition *Definition) (*models.Da
 		ApprovalStatus:   DecisionPending,
 		RecipeNo:         normalizeRecipeHeader(definition.RecipeNo),
 	}
-	if err := db.Create(dataRecipe).Error; err != nil {
+	if err := db.Select("*").Create(dataRecipe).Error; err != nil {
 		return nil, err
 	}
 	return dataRecipe, nil
@@ -253,7 +253,6 @@ func (gormRepository *GormRepository) Publish(recipeUUID, version string, stopOn
 				"status":                 StatusPublished,
 				"published_version":      version,
 				"published_version_uuid": dataRecipeVersion.VersionUuid,
-				"published_at":           time.Now(),
 			}).Error
 	})
 	if err != nil {
@@ -271,13 +270,11 @@ func (gormRepository *GormRepository) Rollback(recipeUUID, targetVersionUUID str
 	if target.RecipeUuid != recipeUUID {
 		return nil, errors.New("recipe: 目标版本不属于该配方")
 	}
-	now := time.Now()
 	if err := gormRepository.db().Model(&models.DataRecipe{}).Where("recipe_uuid = ?", recipeUUID).
 		Updates(map[string]interface{}{
 			"status":                 StatusPublished,
 			"published_version":      target.Version,
 			"published_version_uuid": target.VersionUuid,
-			"published_at":           now,
 		}).Error; err != nil {
 		return nil, err
 	}
@@ -471,7 +468,15 @@ func (gormRepository *GormRepository) CreateExecution(execution *Execution) (*mo
 	if err != nil {
 		return nil, err
 	}
+	if prev == "" {
+		prev = GenesisHash
+	}
 	execution.PrevHash = prev
+	startedAt := execution.StartedAt
+	if startedAt.IsZero() {
+		startedAt = time.Now()
+	}
+	execution.StartedAt = startedAt
 	execution.Hash = ComputeHash(ExecutionHashInput(*execution))
 	dataRecipeExecution := &models.DataRecipeExecution{
 		ExecutionUuid: execution.ExecutionUUID,
@@ -482,7 +487,7 @@ func (gormRepository *GormRepository) CreateExecution(execution *Execution) (*mo
 		Total:         execution.Total,
 		Succeeded:     execution.Succeeded,
 		Failed:        execution.Failed,
-		StartedAt:     time.Now(),
+		StartedAt:     startedAt,
 		TriggeredBy:   execution.TriggeredBy,
 		BatchNo:       execution.BatchNo,
 		PrevHash:      execution.PrevHash,
@@ -550,16 +555,28 @@ func (gormRepository *GormRepository) AddExecutionResult(executionUUID string, r
 	})
 }
 
-// FinishExecution 结束执行：写入终态、完成时间与重算哈希。
+// FinishExecution 结束执行：写入终态、完成时间并基于最终状态重算哈希。
 func (gormRepository *GormRepository) FinishExecution(executionUUID string, status int, errMsg string) error {
 	now := time.Now()
-	return gormRepository.db().Model(&models.DataRecipeExecution{}).
-		Where("execution_uuid = ?", executionUUID).
-		Updates(map[string]interface{}{
-			"status":        status,
-			"error_message": errMsg,
-			"finished_at":   now,
-		}).Error
+	return gormRepository.db().Transaction(func(tx *gorm.DB) error {
+		var record models.DataRecipeExecution
+		if err := tx.Where("execution_uuid = ?", executionUUID).First(&record).Error; err != nil {
+			return err
+		}
+		record.Status = status
+		record.ErrorMessage = errMsg
+		record.FinishedAt = now
+		execution := executionFromModel(&record)
+		record.Hash = ComputeHash(ExecutionHashInput(*execution))
+		return tx.Model(&models.DataRecipeExecution{}).
+			Where("execution_uuid = ?", executionUUID).
+			Updates(map[string]interface{}{
+				"status":        status,
+				"error_message": errMsg,
+				"finished_at":   now,
+				"hash":          record.Hash,
+			}).Error
+	})
 }
 
 // HasRunningExecution 判断配方是否有正在执行的记录。
@@ -578,7 +595,7 @@ func (gormRepository *GormRepository) LastExecutionHash(recipeUUID string) (stri
 	err := gormRepository.db().Where("recipe_uuid = ?", recipeUUID).Order("id DESC").First(&dataRecipeExecution).Error
 	if err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {
-			return "", nil
+			return GenesisHash, nil
 		}
 		return "", err
 	}

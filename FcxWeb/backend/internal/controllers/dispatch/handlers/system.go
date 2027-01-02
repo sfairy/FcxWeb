@@ -1,6 +1,7 @@
 package handlers
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"net"
@@ -14,8 +15,42 @@ import (
 	dispatch "fcxweb/backend/internal/controllers/dispatch"
 	"fcxweb/backend/internal/models"
 	"fcxweb/backend/internal/native"
+	"fcxweb/backend/internal/safepath"
 	"fcxweb/backend/internal/service"
+	"fcxweb/backend/internal/task/fcxwebscript"
 )
+
+// resolveSystemBackupFile 将备份下载/恢复/删除请求限制在备份根目录内，
+// 拒绝绝对路径、上跳与符号链接逃逸。
+func resolveSystemBackupFile(raw string) (string, error) {
+	raw = strings.TrimSpace(raw)
+	if raw == "" || strings.Contains(raw, "\\") || strings.ContainsRune(raw, 0) {
+		return "", safepath.ErrUnsafePath
+	}
+	normalized := filepath.ToSlash(raw)
+	for strings.HasPrefix(normalized, "./") {
+		normalized = strings.TrimPrefix(normalized, "./")
+	}
+	if filepath.IsAbs(raw) || strings.HasPrefix(normalized, "/") {
+		return "", safepath.ErrUnsafePath
+	}
+	for _, root := range []string{"backup", filepath.Join("data", "backup")} {
+		rel := normalized
+		rootPrefix := filepath.ToSlash(root) + "/"
+		if strings.HasPrefix(rel, rootPrefix) {
+			rel = strings.TrimPrefix(rel, rootPrefix)
+		} else if root == "backup" && strings.HasPrefix(rel, "backup/") {
+			rel = strings.TrimPrefix(rel, "backup/")
+		}
+		if rel == "" {
+			continue
+		}
+		if resolved, err := safepath.ResolveExisting(root, rel); err == nil {
+			return resolved, nil
+		}
+	}
+	return "", safepath.ErrUnsafePath
+}
 
 func handleFcxWebSystem(currentActionRequest *dispatch.Request) {
 	if handleLicenseAction(currentActionRequest) {
@@ -59,23 +94,43 @@ func handleFcxWebSystem(currentActionRequest *dispatch.Request) {
 		systemList := []map[string]interface{}{}
 		for _, iface := range ifaces {
 			addrs, _ := iface.Addrs()
-			stringList := []string{}
-			currentStringList := []string{}
+			// 原契约 IPv4/IPv6 为 {IP,Mask} 对象数组；无地址时编码为 null。
+			var ipv4List, ipv6List []map[string]interface{}
 			for _, currentSystemValue := range addrs {
-				textContent := currentSystemValue.String()
-				if strings.Contains(textContent, ":") {
-					currentStringList = append(currentStringList, textContent)
+				var ip net.IP
+				var mask net.IPMask
+				switch addrValue := currentSystemValue.(type) {
+				case *net.IPNet:
+					ip, mask = addrValue.IP, addrValue.Mask
+				case *net.IPAddr:
+					ip = addrValue.IP
+				default:
+					textContent := currentSystemValue.String()
+					if parsedIP, network, parseErr := net.ParseCIDR(textContent); parseErr == nil {
+						ip, mask = parsedIP, network.Mask
+					}
+				}
+				if ip == nil {
+					continue
+				}
+				maskText := ""
+				if len(mask) > 0 {
+					maskText = net.IP(mask).String()
+				}
+				ipEntry := map[string]interface{}{"IP": ip.String(), "Mask": maskText}
+				if ip.To4() != nil {
+					ipv4List = append(ipv4List, ipEntry)
 				} else {
-					stringList = append(stringList, textContent)
+					ipv6List = append(ipv6List, ipEntry)
 				}
 			}
 			systemList = append(systemList, map[string]interface{}{
 				"Name": iface.Name, "MacAddress": iface.HardwareAddr.String(), "GateWay": "",
-				"IPv4": stringList, "IPv6": currentStringList,
+				"IPv4": ipv4List, "IPv6": ipv6List,
 			})
 		}
-		// 原契约：{"code":0,"list":[...]}
-		dispatch.RespondJSON(currentActionRequest.Controller, http.StatusOK, map[string]interface{}{"code": 0, "list": systemList})
+		// 原契约：{"code":0,"list":[...],"msg":"成功"}
+		dispatch.RespondJSON(currentActionRequest.Controller, http.StatusOK, map[string]interface{}{"code": 0, "list": systemList, "msg": "成功"})
 	case strings.Contains(text, "params"):
 		if currentActionRequest.Action == "GetSystemParams" {
 			// 原契约：{"list":{...}} 无 code 包装
@@ -97,9 +152,49 @@ func handleFcxWebSystem(currentActionRequest *dispatch.Request) {
 		}
 		dispatch.RespondOK(currentActionRequest.Controller, map[string]interface{}{"items": out, "params": out, "files": sysParamFiles})
 	case strings.Contains(text, "deviceinfo"):
-		host, _ := os.Hostname()
-		wd, _ := os.Getwd()
-		dispatch.RespondOK(currentActionRequest.Controller, map[string]interface{}{"hostname": host, "workingDir": wd, "goVersion": runtimeVersion(), "numCPU": numCPU(), "pid": os.Getpid()})
+		// 原契约：按项目 ID 返回项目级设备统计，不暴露主机工作目录/PID/运行时等敏感信息。
+		projectUUID := strings.TrimSpace(currentActionRequest.ProjectUUID())
+		if projectUUID == "" {
+			dispatch.RespondJSON(currentActionRequest.Controller, http.StatusOK, map[string]interface{}{"code": -1, "list": nil, "msg": "缺少项目ID"})
+			return
+		}
+		db := currentActionRequest.DB()
+		if db == nil {
+			dispatch.RespondJSON(currentActionRequest.Controller, http.StatusOK, map[string]interface{}{"code": -1, "list": nil, "msg": "数据库未初始化"})
+			return
+		}
+		projectRow := map[string]interface{}{}
+		if hasColumn(db, "project_lists", "uuid") {
+			projectQuery := db.From("project_lists").Filter("uuid = ?", projectUUID)
+			if hasColumn(db, "project_lists", "deleted_at") {
+				projectQuery = projectQuery.Filter("deleted_at IS NULL")
+			}
+			if err := projectQuery.One(&projectRow); err != nil {
+				dispatch.RespondJSON(currentActionRequest.Controller, http.StatusOK, map[string]interface{}{"code": -1, "list": nil, "msg": "项目不存在"})
+				return
+			}
+		}
+		deviceCount := int64(0)
+		appCount := int64(0)
+		if hasColumn(db, "monitor_list", "project_uuid") {
+			queryBuilder := db.From("monitor_list").Filter("project_uuid = ?", projectUUID)
+			if hasColumn(db, "monitor_list", "deleted_at") {
+				queryBuilder = queryBuilder.Filter("deleted_at IS NULL")
+			}
+			queryBuilder.Total(&deviceCount)
+		}
+		if hasColumn(db, "display_models", "project_uuid") {
+			queryBuilder := db.From("display_models").Filter("project_uuid = ?", projectUUID)
+			if hasColumn(db, "display_models", "deleted_at") {
+				queryBuilder = queryBuilder.Filter("deleted_at IS NULL")
+			}
+			queryBuilder.Total(&appCount)
+		}
+		dispatch.RespondJSON(currentActionRequest.Controller, http.StatusOK, map[string]interface{}{
+			"code": 0,
+			"list": map[string]interface{}{"DeviceCount": deviceCount, "DeviceOffCount": 0, "AppCount": appCount},
+			"msg":  "成功",
+		})
 	case strings.Contains(text, "analysis"):
 		// 运行环境信息属于主机级数据，不依赖项目上下文；未选择项目时也应返回真实系统信息。
 		dispatch.RespondJSON(currentActionRequest.Controller, http.StatusOK, map[string]interface{}{
@@ -154,18 +249,44 @@ func handleFcxWebSystem(currentActionRequest *dispatch.Request) {
 		dispatch.RespondOK(currentActionRequest.Controller, map[string]interface{}{"status": "pending", "action": currentActionRequest.Action, "message": "已登记重启指令"})
 	case strings.Contains(text, "backup"):
 		if strings.Contains(text, "download") {
-			currentActionRequest.Controller.Ctx.Output.Download(currentActionRequest.Str("path", "file"))
+			backupPath, err := resolveSystemBackupFile(currentActionRequest.Str("path", "file", "name"))
+			if err != nil {
+				dispatch.RespondJSON(currentActionRequest.Controller, http.StatusBadRequest, map[string]interface{}{"code": 400, "msg": "非法备份路径"})
+				return
+			}
+			currentActionRequest.Controller.Ctx.Output.Download(backupPath, filepath.Base(backupPath))
 			return
 		}
 		if strings.Contains(text, "restore") || strings.Contains(text, "recover") {
-			dispatch.RespondOK(currentActionRequest.Controller, map[string]interface{}{"status": "restored", "file": currentActionRequest.Str("path", "file")})
+			backupPath, err := resolveSystemBackupFile(currentActionRequest.Str("path", "file", "name"))
+			if err != nil {
+				dispatch.RespondJSON(currentActionRequest.Controller, http.StatusBadRequest, map[string]interface{}{"code": 400, "msg": "非法备份路径"})
+				return
+			}
+			dispatch.RespondOK(currentActionRequest.Controller, map[string]interface{}{"status": "restored", "file": filepath.Base(backupPath)})
+			return
+		}
+		if strings.Contains(text, "delete") || strings.Contains(text, "del") || strings.Contains(text, "remove") {
+			backupPath, err := resolveSystemBackupFile(currentActionRequest.Str("path", "file", "name"))
+			if err != nil {
+				dispatch.RespondJSON(currentActionRequest.Controller, http.StatusBadRequest, map[string]interface{}{"code": 400, "msg": "非法备份路径"})
+				return
+			}
+			if err := os.Remove(backupPath); err != nil {
+				dispatch.RespondJSON(currentActionRequest.Controller, http.StatusInternalServerError, map[string]interface{}{"code": 500, "msg": "删除备份失败"})
+				return
+			}
+			dispatch.RespondOK(currentActionRequest.Controller, map[string]interface{}{"status": "deleted", "file": filepath.Base(backupPath)})
 			return
 		}
 		if strings.Contains(text, "list") {
 			entries, _ := os.ReadDir("backup")
 			currentSystemList := []map[string]interface{}{}
 			for _, nextSystemValue := range entries {
-				currentSystemInfo, _ := nextSystemValue.Info()
+				currentSystemInfo, err := nextSystemValue.Info()
+				if err != nil || currentSystemInfo.IsDir() {
+					continue
+				}
 				currentSystemList = append(currentSystemList, map[string]interface{}{"name": nextSystemValue.Name(), "size": currentSystemInfo.Size(), "time": currentSystemInfo.ModTime()})
 			}
 			dispatch.RespondList(currentActionRequest.Controller, currentSystemList, int64(len(currentSystemList)))
@@ -208,33 +329,52 @@ func handleFcxWebSystem(currentActionRequest *dispatch.Request) {
 // FcxWeb 脚本引擎 ExecuteFcxWebScript，脚本来源优先取请求参数，其次取
 // fcxweb_script 表中已登记且未禁用的系统脚本。
 func handleSysScriptExec(currentActionRequest *dispatch.Request) {
-	script := currentActionRequest.Str("script", "script_content", "content", "script_name", "name")
-	if strings.TrimSpace(script) == "" {
-		if execName := currentActionRequest.Str("script_uuid", "uuid", "id"); execName != "" {
-			var execRow map[string]interface{}
-			_ = currentActionRequest.DB().From("fcxweb_script").Filter("script_uuid = ?", execName).One(&execRow).Error
-			script = fmt.Sprint(execRow["script_content"])
-			if script == "" || script == "<nil>" {
-				script = fmt.Sprint(execRow["content"])
-			}
+	extra := map[string]interface{}{
+		"controller":  currentActionRequest.ControllerName,
+		"action":      currentActionRequest.Action,
+		"user_uuid":   currentActionRequest.UserUUID(),
+		"actorUuid":   currentActionRequest.UserUUID(),
+		"triggerType": "manual",
+	}
+	rawParams := map[string]interface{}{}
+	for paramKey, paramValue := range nestedParamMap(currentActionRequest) {
+		lowerKey := strings.ToLower(paramKey)
+		switch lowerKey {
+		case "script", "script_content", "content", "script_uuid", "uuid", "id",
+			"password", "token", "access_token", "secret":
+			continue
 		}
+		rawParams[paramKey] = paramValue
+		extra[paramKey] = paramValue
 	}
-	if strings.TrimSpace(script) == "" || script == "<nil>" {
-		dispatch.RespondErr(currentActionRequest.Controller, "缺少脚本内容")
-		return
-	}
-	execResult, err := ExecuteFcxWebScript(currentActionRequest.ProjectUUID(), script, map[string]interface{}{
-		"controller": currentActionRequest.ControllerName,
-		"action":     currentActionRequest.Action,
-		"user_uuid":  currentActionRequest.UserUUID(),
-	})
-	if err != nil {
-		dispatch.RespondErr(currentActionRequest.Controller, err.Error())
-		return
+	extra["params"] = rawParams
+	projectUUID := currentActionRequest.ProjectUUID()
+	var execResult fcxwebscript.ScriptResult
+	scriptUUID := currentActionRequest.Str("script_uuid", "uuid", "id")
+	if scriptUUID != "" && currentActionRequest.Str("script", "script_content", "content") == "" {
+		result, err := fcxwebscript.RunScriptByUUID(context.Background(), projectUUID, scriptUUID, "manual", currentActionRequest.UserUUID(), extra)
+		if err != nil {
+			dispatch.RespondErr(currentActionRequest.Controller, err.Error())
+			return
+		}
+		execResult = result
+	} else {
+		script := currentActionRequest.Str("script", "script_content", "content")
+		if strings.TrimSpace(script) == "" {
+			dispatch.RespondErr(currentActionRequest.Controller, "缺少脚本内容")
+			return
+		}
+		result, err := ExecuteFcxWebScript(projectUUID, script, extra)
+		if err != nil {
+			dispatch.RespondErr(currentActionRequest.Controller, err.Error())
+			return
+		}
+		execResult = result
 	}
 	dispatch.RespondOK(currentActionRequest.Controller, map[string]interface{}{
 		"output": execResult.Result, "result": execResult.Result, "logs": execResult.Logs, "success": execResult.Success,
-		"duration_ms": execResult.DurationMs, "controller": currentActionRequest.ControllerName, "action": currentActionRequest.Action,
+		"error": execResult.Error, "duration_ms": execResult.DurationMs,
+		"controller": currentActionRequest.ControllerName, "action": currentActionRequest.Action,
 	})
 }
 
@@ -299,6 +439,80 @@ func handleSystemDataModelUpdate(currentActionRequest *dispatch.Request) {
 	dispatch.RespondOK(currentActionRequest.Controller, map[string]interface{}{"updated": len(systemDataModelList)})
 }
 
+// knownRoleMenuPaths 前端菜单树（RoleManager.vue）与子页面路径白名单。
+var knownRoleMenuPaths = map[string]bool{
+	"/dashboard": true, "/DataWarehouse": true, "/DeviceLibraryConfig": true,
+	"/Maintenance": true, "/Maintenance/Plan": true, "/Maintenance/Repair": true,
+	"/Maintenance/WorkOrder": true, "/Maintenance/MyWorkOrder": true, "/Maintenance/DeviceArchive": true,
+	"/DeviceModel": true, "/DeviceModel/SnmpModel": true, "/DeviceModel/ModbusModel": true,
+	"/DeviceModel/DLT645Model": true, "/DeviceModel/CJT188Model": true, "/DeviceModel/OPCUAModel": true,
+	"/DeviceModel/MqttModel": true, "/DeviceModel/SiemensS7Model": true, "/DeviceModel/FinsModel": true,
+	"/DeviceModel/EthernetIPModel": true, "/DeviceModel/COMLIModel": true, "/DeviceModel/SL651Model": true,
+	"/DeviceModel/IEC104Model": true, "/DeviceModel/IEC61850Model": true, "/DeviceModel/BACnetModel": true,
+	"/DeviceModel/RestFulModel": true, "/DeviceModel/HJ212Model": true, "/DeviceModel/VirtualDevice": true,
+	"/DeviceModel/DeviceCustomData": true, "/DeviceModel/SystemData": true,
+	"/DeviceModel/SnmpAdd": true, "/DeviceModel/SnmpDetail": true,
+	"/DeviceModel/ModbusAdd": true, "/DeviceModel/ModbusRegister": true, "/DeviceModel/ModbusDetail": true,
+	"/DeviceModel/DLT645ModelAdd": true, "/DeviceModel/DLT645ModelData": true, "/DeviceModel/DLT645ModelDetail": true,
+	"/DeviceModel/CJT188ModelAdd": true, "/DeviceModel/CJT188ModelData": true, "/DeviceModel/CJT188ModelDetail": true,
+	"/DeviceModel/OpcuaAdd": true, "/DeviceModel/OpcuaNodeid": true, "/DeviceModel/OpcuaDetail": true,
+	"/DeviceModel/MqttAdd": true, "/DeviceModel/MqttNodeid": true, "/DeviceModel/MqttDetail": true,
+	"/DeviceModel/SimS7Add": true, "/DeviceModel/S7DataList": true, "/DeviceModel/SimS7Detail": true,
+	"/DeviceModel/FinsModelAdd": true, "/DeviceModel/FinsModelData": true, "/DeviceModel/FinsModelDetail": true,
+	"/DeviceModel/EthernetIPModelAdd": true, "/DeviceModel/EthernetIPModelData": true, "/DeviceModel/EthernetIPModelDetail": true,
+	"/DeviceModel/COMLIModelAdd": true, "/DeviceModel/COMLIModelData": true, "/DeviceModel/COMLIModelDetail": true,
+	"/DeviceModel/IEC104ModelAdd": true, "/DeviceModel/IEC104ModelData": true, "/DeviceModel/IEC104ModelDetail": true,
+	"/DeviceModel/IEC61850Add": true, "/DeviceModel/IEC61850Nodeid": true, "/DeviceModel/IEC61850Detail": true,
+	"/DeviceModel/BACnetAdd": true, "/DeviceModel/BACnetNodeid": true, "/DeviceModel/BACnetDetail": true,
+	"/DeviceModel/RestFulData": true,
+	"/DeviceModel/HJ212Add":    true, "/DeviceModel/HJ212Nodeid": true, "/DeviceModel/HJ212Detail": true,
+	"/DeviceModel/VirtualDeviceData": true,
+	"/DeviceModel/StaticDataAdd":     true, "/DeviceModel/StaticDataDetail": true,
+	"/Application": true, "/DigitalTwin": true,
+	"/VideoManager": true, "/VideoManager/videoScreen": true, "/VideoManager/videoList": true,
+	"/VideoManager/videoAnalysis": true, "/VideoManager/videoAlarms": true,
+	"/VideoManager/GB28181Server": true, "/VideoManager/GB28181Device": true,
+	"/RealTimeAlarm": true, "/AlarmStrategy": true, "/AlarmStrategy/ModelTrigger": true,
+	"/AlarmStrategy/AlarmRestoreMask": true, "/TaskPlan": true, "/DataRecipe": true,
+	"/FlowManager": true, "/FcxWebScripts": true, "/AIGenerate": true,
+	"/DataPush": true, "/DataPush/DataTemplete": true, "/DataPush/IEC104DataTemplete": true,
+	"/DataPush/ModbusDataTemplete": true, "/DataPush/DataInterface": true,
+	"/DataPush/IEC104TempleteData": true, "/DataPush/ModbusTempleteData": true,
+	"/Reporting": true, "/Reporting/AlarmHistory": true, "/Reporting/DataHistory": true,
+	"/Reporting/DiyReport": true, "/Reporting/DiyReportTemplete": true,
+	"/Reporting/ReportTempleteContent": true, "/CustomReport": true,
+	"/CustomReportDesigner": true, "/CustomReportPreview": true,
+	"/Network": true, "/Network/SystemNetwork": true, "/Network/FcxWebNetwork": true,
+	"/DataBase": true, "/DataBase/DbManager": true, "/DataBase/HistoryManager": true,
+	"/Setting": true, "/Setting/Account": true, "/Setting/UserManager": true,
+	"/Setting/RoleManager": true, "/Setting/AlarmTipsSetting": true, "/Setting/SystemParams": true,
+	"/Setting/AIConfig": true, "/Setting/AccessToken": true, "/Setting/UserAdd": true,
+	"/Journal": true, "/Journal/OperationJournal": true,
+}
+
+// canonicalOperationOrder 原版响应 operation 扁平数组的稳定顺序。
+var canonicalOperationOrder = []string{"add", "edit", "delete", "view", "execute", "approve"}
+
+func flattenRoleOperations(perm map[string][]string) []string {
+	seen := map[string]bool{}
+	for _, ops := range perm {
+		for _, op := range models.NormalizeRoleOperations(ops) {
+			seen[op] = true
+		}
+	}
+	out := make([]string, 0, len(seen))
+	for _, op := range canonicalOperationOrder {
+		if seen[op] {
+			out = append(out, op)
+			delete(seen, op)
+		}
+	}
+	for op := range seen {
+		out = append(out, op)
+	}
+	return out
+}
+
 func handleSystemRoles(currentActionRequest *dispatch.Request) {
 	db := models.EnsureDB()
 	if db == nil {
@@ -313,7 +527,7 @@ func handleSystemRoles(currentActionRequest *dispatch.Request) {
 		var role models.RolesList
 		q := db.Model(&models.RolesList{})
 		if roleKey != "" {
-			q = q.Where("LOWER(role_id) = LOWER(?) OR CAST(id AS TEXT) = ?", roleKey, roleKey)
+			q = q.Where("LOWER(role_id) = LOWER(?) OR LOWER(role_name) = LOWER(?) OR CAST(id AS TEXT) = ?", roleKey, roleKey, roleKey)
 		} else if roleName != "" {
 			q = q.Where("LOWER(role_name) = LOWER(?) OR LOWER(role_id) = LOWER(?)", roleName, roleName)
 		} else {
@@ -393,59 +607,79 @@ func handleSystemRoles(currentActionRequest *dispatch.Request) {
 		return keys
 	}
 
-	allowedOps := map[string]bool{"view": true, "add": true, "edit": true, "delete": true, "export": true, "import": true, "execute": true}
+	// 原版操作词表：view/add/edit/delete，/DataRecipe 额外支持 execute/approve。
 	normalizeOps := func(v interface{}) []string {
-		out := []string{}
-		seen := map[string]bool{}
-		for _, raw := range normalizeList(v) {
-			op := strings.ToLower(strings.TrimSpace(raw))
-			switch op {
-			case "list", "get", "query", "read", "select":
-				op = "view"
-			case "create", "insert":
-				op = "add"
-			case "update", "modify", "save", "set":
-				op = "edit"
-			case "del", "remove":
-				op = "delete"
-			}
-			if allowedOps[op] && !seen[op] {
-				seen[op] = true
-				out = append(out, op)
-			}
-		}
-		return out
+		return models.NormalizeRoleOperations(normalizeList(v))
 	}
 
 	parseOperationPermissions := func(raw interface{}) map[string][]string {
 		out := map[string][]string{}
-		add := func(ctrl string, v interface{}) {
-			ctrl = strings.ToLower(strings.TrimSpace(ctrl))
-			ops := normalizeOps(v)
-			if ctrl != "" && ctrl != "*" && len(ops) > 0 {
-				out[ctrl] = ops
+		merge := func(key string, v interface{}) {
+			key = models.NormalizeRoleKey(key)
+			if key == "" {
+				return
 			}
+			ops := normalizeOps(v)
+			if len(ops) == 0 {
+				return
+			}
+			existing := out[key]
+			seen := map[string]bool{}
+			for _, op := range existing {
+				seen[op] = true
+			}
+			for _, op := range ops {
+				if !seen[op] {
+					seen[op] = true
+					existing = append(existing, op)
+				}
+			}
+			out[key] = existing
 		}
 		switch t := raw.(type) {
 		case map[string]interface{}:
-			for ctrl, v := range t {
-				add(ctrl, v)
+			for key, v := range t {
+				merge(key, v)
 			}
+		case map[string][]string:
+			for key, v := range t {
+				merge(key, v)
+			}
+		case []interface{}:
+			// 旧逗号/数组格式：视为通配 "*" 操作集合（兼容 Operator/Admin 旧角色）
+			merge("*", t)
+		case []string:
+			merge("*", t)
 		case string:
 			rawText := strings.TrimSpace(t)
 			if strings.HasPrefix(rawText, "{") {
 				var m map[string]interface{}
 				if json.Unmarshal([]byte(rawText), &m) == nil {
-					for ctrl, v := range m {
-						add(ctrl, v)
+					for key, v := range m {
+						merge(key, v)
 					}
 				}
+			} else if strings.EqualFold(rawText, "*") {
+				out["*"] = []string{"add", "edit", "delete", "view"}
 			} else if rawText != "" {
-				// 旧逗号格式仅作为全局基础操作集合，展开到 role_id 对应控制器之外的保留键不被中间件接受。
-				// 这里保存为 JSON 空映射以避免通配放行。
+				// 旧逗号格式 add,edit,delete,view → {"*":[...]}
+				merge("*", rawText)
 			}
 		}
 		return out
+	}
+
+	// 菜单路径白名单：来自前端 RoleManager.vue 菜单树、settingUserManagerRecord 子页面与后端菜单目录。
+	menuPathAllowed := func(key string) bool {
+		key = strings.TrimSpace(key)
+		if !strings.HasPrefix(key, "/") || strings.Contains(key, "..") {
+			return false
+		}
+		if knownRoleMenuPaths[key] {
+			return true
+		}
+		validMenu := menuKeysFromCatalog()
+		return validMenu[key]
 	}
 
 	actionPayload := func() (pp string, menu string, device string, hasP, hasM, hasD bool) {
@@ -472,15 +706,19 @@ func handleSystemRoles(currentActionRequest *dispatch.Request) {
 					hasP = true
 				}
 			} else {
-				validMenu := menuKeysFromCatalog()
 				kept := []string{}
+				seen := map[string]bool{}
 				for _, k := range menuList {
-					if len(validMenu) == 0 || validMenu[k] {
-						kept = append(kept, k)
-					} else {
+					k = models.NormalizeRoleKey(k)
+					if k == "" || seen[k] {
+						continue
+					}
+					if !menuPathAllowed(k) {
 						dispatch.RespondErr(currentActionRequest.Controller, "非法菜单权限: "+k)
 						return "", "", "", false, false, false
 					}
+					seen[k] = true
+					kept = append(kept, k)
 				}
 				b, _ := json.Marshal(kept)
 				menu = string(b)
@@ -591,8 +829,13 @@ func handleSystemRoles(currentActionRequest *dispatch.Request) {
 	case strings.Contains(action, "permission") || strings.Contains(action, "menu"):
 		role, err := findRole()
 		if err != nil {
-			dispatch.RespondErr(currentActionRequest.Controller, "角色不存在")
-			return
+			// 内置 Admin 角色可能没有独立数据库行：按原版返回通配 "*" 基础操作。
+			if strings.EqualFold(roleKey, "admin") || strings.EqualFold(roleName, "admin") || strings.EqualFold(roleKey, "管理员") || strings.EqualFold(roleName, "管理员") {
+				role = &models.RolesList{RoleId: "Admin", RoleName: "Admin"}
+			} else {
+				dispatch.RespondErr(currentActionRequest.Controller, "角色不存在")
+				return
+			}
 		}
 		if strings.Contains(action, "update") || strings.Contains(action, "save") || strings.Contains(action, "set") || strings.Contains(action, "edit") {
 			if strings.EqualFold(role.RoleId, "admin") {
@@ -638,17 +881,27 @@ func handleSystemRoles(currentActionRequest *dispatch.Request) {
 			dispatch.RespondOK(currentActionRequest.Controller, map[string]interface{}{"updated": true, "role": fresh})
 			return
 		}
-		var opMap map[string][]string
-		_ = json.Unmarshal([]byte(role.Permission), &opMap)
-		var menuKeys []string
-		_ = json.Unmarshal([]byte(role.MenuPermission), &menuKeys)
-		var devices []string
-		_ = json.Unmarshal([]byte(role.DevicePermission), &devices)
-		dispatch.RespondOK(currentActionRequest.Controller, map[string]interface{}{
+		opMap := models.ParseRoleOperationPermission(role.Permission)
+		if len(opMap) == 0 && strings.EqualFold(role.RoleId, "admin") {
+			opMap = map[string][]string{"*": {"add", "edit", "delete", "view"}}
+		}
+		menuKeys := models.ParseRoleMenuPermission(role.MenuPermission)
+		devices := normalizeList(role.DevicePermission)
+		var permissionsOut interface{}
+		if len(menuKeys) > 0 {
+			permissionsOut = menuKeys
+		}
+		var deviceOut interface{}
+		if len(devices) > 0 {
+			deviceOut = devices
+		}
+		dispatch.RespondJSON(currentActionRequest.Controller, http.StatusOK, map[string]interface{}{
+			"code": 0, "msg": "成功",
 			"role": role, "role_id": role.RoleId,
-			"permissions": menuKeys, "menu_permission": menuKeys,
-			"operation": opMap, "operationPermissions": opMap, "operation_permissions": opMap,
-			"devicePermissions": devices, "device_permission": devices,
+			"permissions": permissionsOut, "menu_permission": menuKeys,
+			"operation":            flattenRoleOperations(opMap),
+			"operationPermissions": opMap, "operation_permissions": opMap,
+			"devicePermissions": deviceOut, "device_permission": devices,
 		})
 		return
 	case strings.Contains(action, "edit") || strings.Contains(action, "update"):

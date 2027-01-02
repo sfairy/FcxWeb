@@ -9,9 +9,19 @@ import (
 	"time"
 )
 
-// IEC104InterfaceCloseChan 返回 IEC104 接口关闭通知通道。
+// IEC104InterfaceCloseChan 关闭 IEC104 接口并返回关闭通知通道（可重入）。
 func IEC104InterfaceCloseChan() chan struct{} {
-	return getIEC104InterfaceChan()
+	iec104ChanMu.Lock()
+	ch := GIEC104InterfaceChan
+	if ch != nil {
+		select {
+		case <-ch:
+		default:
+			close(ch)
+		}
+	}
+	iec104ChanMu.Unlock()
+	return ch
 }
 
 // Params 返回调试连接采用的 ASDU 参数（默认宽参数）。

@@ -8,6 +8,9 @@ import (
 	"fcxweb/backend/internal/models"
 )
 
+// GenesisHash 审计链创世前驱值（首条执行记录 prev_hash）。
+const GenesisHash = "0000000000000000000000000000000000000000000000000000000000000000"
+
 // VerifyAuditChain 校验配方的执行审计链完整性：
 // 从最早一条执行记录开始，逐条比对 prev_hash 与前一条的 hash，
 // 并验证自身 hash 与 ExecutionHashInput 重算结果一致。
@@ -21,7 +24,7 @@ func VerifyAuditChain(recipeUUID string) (string, error) {
 	if err := db.Where("recipe_uuid = ?", recipeUUID).Order("id ASC").Find(&dataRecipeExecutionList).Error; err != nil {
 		return "", err
 	}
-	prevHash := ""
+	prevHash := GenesisHash
 	for _, chainValue := range dataRecipeExecutionList {
 		currentChainValue := executionFromModel(chainValue)
 		if currentChainValue == nil {

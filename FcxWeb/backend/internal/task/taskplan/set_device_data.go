@@ -17,8 +17,9 @@ var taskServerOnce sync.Once
 // 供 main/任务总线调用；重复调用只生效一次。
 func StartTask() {
 	taskServerOnce.Do(func() {
-		RegisterTaskPlans()
-		go TasksServer()
+		if lifecycle.IsActive() {
+			RegisterTaskPlans()
+		}
 		go watchTaskRole()
 	})
 }
@@ -45,18 +46,24 @@ func startTask() {
 	TaskPlanPthread()
 }
 
-// watchTaskRole 监视任务角色变化：主备切换（runstate）时重启任务调度，
-// 备机停机/主机接管后由新主机重新拉起任务循环。
+// watchTaskRole 监视任务角色变化：主备切换时启停任务调度（基于状态变更订阅，无忙轮询）。
 func watchTaskRole() {
-	last := lifecycle.Active()
+	if lifecycle.IsActive() {
+		RegisterTaskPlans()
+	}
+	last := lifecycle.Current()
 	for {
-		cur := lifecycle.Active()
-		if cur != last {
-			last = cur
-			log.Printf("[task] 运行态切换: %s，重启任务调度", cur)
-			StopTaskPlans()
-			RegisterTaskPlans()
+		next := lifecycle.WaitChange(last, 5*time.Second)
+		if next == last {
+			continue
 		}
-		time.Sleep(5 * time.Second)
+		last = next
+		if next == lifecycle.StateActive {
+			log.Printf("[task] 运行态切换: active，启动任务调度")
+			RegisterTaskPlans()
+		} else {
+			log.Printf("[task] 运行态切换: %s，停止任务调度", lifecycle.Active())
+			StopTaskPlans()
+		}
 	}
 }

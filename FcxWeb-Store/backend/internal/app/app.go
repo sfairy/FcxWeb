@@ -88,6 +88,8 @@ func registerRoutes() {
 	web.Router("/store/v1/company-license", &controllers.StoreLicenseController{}, "get:Get;put:Save;post:Save")
 	web.Router("/store/v1/company-license/upload", &controllers.StoreLicenseController{}, "post:Upload")
 	web.Router("/store/v1/license", &controllers.StoreLicenseController{}, "get:Get;put:Save;post:Save")
+	web.Router("/store/v1/license/download", &controllers.StoreLicenseController{}, "get:Download")
+	web.Router("/store/v1/company-license/download", &controllers.StoreLicenseController{}, "get:Download")
 	web.Router("/store/v1/license/upload", &controllers.StoreLicenseController{}, "post:Upload")
 
 	// ---- 管理员后台 ----
@@ -106,12 +108,13 @@ func registerRoutes() {
 
 	web.Router("/store-admin/v1/company-licenses", &controllers.AdminCompanyLicensesController{}, "get:List")
 	web.Router("/store-admin/v1/company-licenses/:user_uuid", &controllers.AdminCompanyLicensesController{}, "get:Get;put:Save;post:Save")
+	web.Router("/store-admin/v1/company-licenses/:user_uuid/download", &controllers.AdminCompanyLicensesController{}, "get:Download")
 	web.Router("/store-admin/v1/company-licenses/:user_uuid/upload", &controllers.AdminCompanyLicensesController{}, "post:Upload")
 
 	web.Router("/store-admin/v1/audits", &controllers.AdminAuditsController{}, "get:List")
 	web.Router("/store-admin/v1/settings", &controllers.AdminSettingsController{}, "get:Get;put:Update;patch:Update")
 
-	// ---- 公开 license.lic 拉取：固定存放在 static/company/license.lic ----
+	// ---- 公开 license.lic 拉取：仅管理员手工发布后的只读文件，不再自动覆盖 ----
 	web.Router("/static/company/license.lic", &controllers.PublicLicenseController{}, "get:StaticLicense")
 
 	// ---- 旧扁平接口统一返回 410 Gone ----

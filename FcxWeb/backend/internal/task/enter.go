@@ -16,12 +16,14 @@ package task
 import (
 	"context"
 	"log"
+	"sync"
+	"time"
 
 	"fcxweb/backend/internal/config"
 	"fcxweb/backend/internal/lifecycle"
+	"fcxweb/backend/internal/models"
 	"fcxweb/backend/internal/protocol"
 	"fcxweb/backend/internal/protocol/common"
-	"fcxweb/backend/internal/protocol/datainterface"
 	"fcxweb/backend/internal/task/alarm"
 	"fcxweb/backend/internal/task/customreport"
 	"fcxweb/backend/internal/task/dealwithcustomdata"
@@ -35,7 +37,60 @@ import (
 	"fcxweb/backend/internal/task/systemconfigfile"
 	"fcxweb/backend/internal/task/taskplan"
 	"fcxweb/backend/internal/task/triggeralarm"
+	"fcxweb/backend/internal/taskstatus"
 )
+
+// taskIntervals 后台任务注册表：名称与巡检间隔（0 表示一次性任务）。
+var taskIntervals = map[string]time.Duration{
+	"ProtocolCommonInit":                   0,
+	"SyncDevicesDataToMemory":              0,
+	"flow.StartFlowRuntime":                0,
+	"taskplan.RegisterTaskPlans":           time.Second,
+	"alarm.AlarmNoticeScriptDefine":        0,
+	"alarm.DealWithAlarm":                  5 * time.Second,
+	"alarm.DealWithVideoAlarm":             5 * time.Second,
+	"triggeralarm.AlarmTriggerTask":        5 * time.Second,
+	"historydata.DealWithHistoryData":      5 * time.Second,
+	"realdata.DealWithRealData":            5 * time.Second,
+	"protocol.ProtocolsServer":             5 * time.Second,
+	"systemconfigfile.CheckAllConfigFiles": 0,
+	"customreport.CustomReportPthread":     time.Second,
+	"maintenance.MaintenancePthread":       time.Hour,
+	"fcxwebscript.StartSysScript":          100 * time.Millisecond,
+	"dealwithcustomdata.CustomDataTask":    100 * time.Millisecond,
+	"staticdata.PushStaticDataTask":        time.Second,
+	"recipeschedule.RecipeSchedulePthread": time.Second,
+	"lifecycle.Enter":                      0,
+}
+
+// registerTaskSpecs 注册全部后台任务到运行态注册表。
+func registerTaskSpecs() {
+	for name, interval := range taskIntervals {
+		taskstatus.Register(name, interval)
+	}
+}
+
+// TaskStatuses 返回全部后台任务运行态快照（供管理员运维接口查询）。
+func TaskStatuses() []taskstatus.Status {
+	return taskstatus.Snapshot()
+}
+
+var shutdownOnce sync.Once
+
+// Shutdown 按顺序优雅停止后台任务与协议采集、刷盘并关闭数据库（可重复调用）。
+func Shutdown() {
+	shutdownOnce.Do(func() {
+		lifecycle.Standby()
+		taskplan.StopTaskPlans()
+		maintenance.StopMaintenance()
+		dealwithcustomdata.CustomDataCloseChan()
+		staticdata.PushStaticCloseChan()
+		fcxwebscript.ScriptCloseChan()
+		_ = protocol.StopProtocols()
+		common.HistoryDataFlush()
+		models.CloseDB()
+	})
+}
 
 // StartAllInterface 启动全部运行期任务（main 启动时调用一次，幂等）。
 //
@@ -47,6 +102,7 @@ import (
 //
 // 各任务以 guard 包裹独立协程运行：任一任务 panic 只终止自身并记日志。
 func StartAllInterface() {
+	registerTaskSpecs()
 	// 1. 实时总线初始化（订阅/发布基础设施）
 	safeGo("ProtocolCommonInit", func() {
 		common.ProtocolCommonInit()
@@ -55,6 +111,14 @@ func StartAllInterface() {
 	// 2. 设备与点模型同步进内存缓存
 	safeGo("SyncDevicesDataToMemory", func() {
 		syncdata.SyncDevicesDataToMemory()
+	})
+
+	// 2.1 Flow 流程运行时：长生命周期上下文加载全部已发布流程并注入 DeviceWriter
+	safeGo("flow.StartFlowRuntime", func() {
+		_, err := StartFlowRuntime(context.Background())
+		if err != nil {
+			log.Printf("[task] Flow 运行时初始化异常: %v", err)
+		}
 	})
 
 	// 3. 任务计划调度（周期扫描 task_plan_list）
@@ -89,13 +153,8 @@ func StartAllInterface() {
 		realdata.DealWithRealData()
 	})
 
-	// 7. 数据接口服务（IEC104/Modbus/MQTT/URL 推送等）
-	safeGo("datainterface.StartAllInterface", func() {
-		datainterface.StartAllInterface()
-	})
-
-	// 7.1 协议采集基础设施（modbus/iec61850/bacnet/opcua/MqttBroken/
-	// comli/sl651/plugs/ethernetip/fins 等，内部幂等且逐协议 recover 隔离）
+	// 7. 协议采集基础设施与数据接口服务（modbus/iec61850/bacnet/opcua/MqttBroken/
+	// comli/sl651/plugs/ethernetip/fins/datainterface 等，由协议生命周期管理器统一启停）
 	safeGo("protocol.ProtocolsServer", protocol.ProtocolsServer)
 
 	// 8. 自定义报表、保养计划、FcxWebScript、系统配置检查
@@ -135,12 +194,44 @@ func alarmDealIntervalSec() int {
 	return config.AppInt("alarmdealwithdelaytime", 5)
 }
 
-// safeGo 以 recover 保护启动单个任务协程：panic 只记日志终止自身，不影响其他任务。
+// safeGo 以 recover 保护启动单个任务协程：panic 记录运行态并记日志，不影响其他任务。
 func safeGo(itemName string, callbackFunc func()) {
+	interval := taskIntervals[itemName]
+	taskstatus.MarkStart(itemName)
 	go func() {
+		var heartbeatDone chan struct{}
+		if interval > 0 {
+			heartbeatDone = make(chan struct{})
+			go func() {
+				tick := interval
+				if tick < time.Second {
+					tick = time.Second
+				}
+				ticker := time.NewTicker(tick)
+				defer ticker.Stop()
+				for {
+					select {
+					case <-heartbeatDone:
+						return
+					case <-ticker.C:
+						taskstatus.MarkSuccess(itemName)
+					}
+				}
+			}()
+		}
 		defer func() {
+			if heartbeatDone != nil {
+				close(heartbeatDone)
+			}
 			if goValue := recover(); goValue != nil {
-				log.Printf("[task] 任务 %s 启动失败: %v", itemName, goValue)
+				taskstatus.MarkPanic(itemName, goValue)
+				log.Printf("[task] 任务 %s 异常退出: %v", itemName, goValue)
+				return
+			}
+			if interval > 0 {
+				taskstatus.MarkStopped(itemName)
+			} else {
+				taskstatus.MarkSuccess(itemName)
 			}
 		}()
 		callbackFunc()

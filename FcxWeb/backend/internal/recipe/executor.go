@@ -90,7 +90,8 @@ func (deviceExecutor *DeviceExecutor) executeItem(ctx context.Context, itemIndex
 				resultResult.Success = true
 			}
 		} else {
-			resultResult.Success = true
+			resultResult.Success = false
+			resultResult.ErrorMessage = "未配置设备写入通道"
 		}
 
 		if !resultResult.Success {

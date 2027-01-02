@@ -42,9 +42,13 @@ func OpcuaCloseChan() {
 	chanClosed = true
 }
 
-// OpcuaGatherStart 触发一轮 OPC UA 采集。
+// OpcuaGatherStart 触发一轮 OPC UA 采集（关闭后再次调用会重建通道）。
 func OpcuaGatherStart() {
 	gatherMu.Lock()
+	if chanClosed || gatherCh == nil {
+		gatherCh = make(chan struct{}, 1)
+		chanClosed = false
+	}
 	ch := gatherCh
 	gatherMu.Unlock()
 	if ch == nil {

@@ -21,6 +21,7 @@ import (
 	"fcxweb/backend/internal/config"
 	"fcxweb/backend/internal/license"
 	"fcxweb/backend/internal/middleware"
+	"fcxweb/backend/internal/models"
 )
 
 func getEnv(text string) string { return os.Getenv(text) }
@@ -134,6 +135,9 @@ func apiPermission(ctx *bctx.Context) {
 		rejectNoRight(ctx, "无权访问该项目或缺少项目上下文")
 		return
 	}
+	if permissionExemptRoute(controller, action, path) {
+		return
+	}
 	perm := getAPIPermission(claims.Role)
 	if !hasAPIOperationPermission(perm, controller, action, path) {
 		rejectNoRight(ctx, "无该操作权限")
@@ -148,6 +152,15 @@ func resolveRoute(path, method string) (string, string) {
 	}
 	if path == "/GetMonibucaVideoList" {
 		return "Video", "GetMonibucaVideoList"
+	}
+	if path == "/protocol/status" {
+		return "Redundancy", "ProtocolStatus"
+	}
+	if path == "/protocol/control" {
+		return "Redundancy", "ProtocolControl"
+	}
+	if path == "/task/status" {
+		return "Redundancy", "TaskStatus"
 	}
 	for _, route := range originalRoutes {
 		if !routePathMatch(route.Path, path) {
@@ -350,76 +363,51 @@ func getAPIPermission(role string) rolePermission {
 func loadRolePermission(role string) rolePermission {
 	db := getDB()
 	if db == nil {
+		if strings.EqualFold(strings.TrimSpace(role), "admin") {
+			return defaultAdminPermission()
+		}
 		return rolePermission{}
 	}
 	var permission string
 	err := db.QueryRow(`SELECT permission FROM roles_list WHERE (LOWER(role_id)=LOWER(?) OR LOWER(role_name)=LOWER(?)) AND deleted_at IS NULL LIMIT 1`, role, role).Scan(&permission)
 	if err != nil || strings.TrimSpace(permission) == "" {
+		if strings.EqualFold(strings.TrimSpace(role), "admin") {
+			return defaultAdminPermission()
+		}
 		return rolePermission{}
 	}
 	return parseRolePermission(permission)
 }
 
+// defaultAdminPermission 内置管理员默认权限：通配 "*" 拥有基础四操作。
+func defaultAdminPermission() rolePermission {
+	return rolePermission{"*": {"add", "edit", "delete", "view"}}
+}
+
 func parseRolePermission(raw string) rolePermission {
-	raw = strings.TrimSpace(raw)
-	out := rolePermission{}
-	if raw == "" {
-		return out
-	}
-	if strings.HasPrefix(raw, "{") {
-		var mapping map[string][]string
-		if json.Unmarshal([]byte(raw), &mapping) == nil {
-			for ctrl, ops := range mapping {
-				out[strings.ToLower(strings.TrimSpace(ctrl))] = normalizeOperations(ops)
-			}
-		}
-		return out
-	}
-	return out
+	return models.ParseRoleOperationPermission(raw)
 }
 
 func normalizeOperations(ops []string) []string {
-	seen := map[string]bool{}
-	out := make([]string, 0, len(ops))
-	for _, op := range ops {
-		op = strings.ToLower(strings.TrimSpace(strings.Trim(op, `"'[] `)))
-		switch op {
-		case "":
-			continue
-		case "del", "remove", "delete":
-			op = "delete"
-		case "list", "get", "query", "read", "select", "view":
-			op = "view"
-		case "create", "insert", "add":
-			op = "add"
-		case "update", "modify", "edit", "save", "set":
-			op = "edit"
-		}
-		if op == "*" {
-			continue
-		}
-		if !seen[op] {
-			seen[op] = true
-			out = append(out, op)
-		}
-	}
-	return out
+	return models.NormalizeRoleOperations(ops)
 }
 
 func hasAPIOperationPermission(perm rolePermission, controller, action, path string) bool {
-	controller = strings.ToLower(strings.TrimSpace(controller))
-	action = strings.ToLower(strings.TrimSpace(action))
-	op := routeOperationFor(controller, action, path)
+	menuPath, op := lookupAPIPermission(controller, action, path)
 	if op == "" {
 		return false
 	}
-	if ops, ok := perm[controller]; ok && hasAnyOperation(ops, op) {
+	if ops, ok := permissionOperationsFor(perm, "*"); ok && hasAnyOperation(ops, op) {
 		return true
 	}
-	if permissionValue, _ := findCustomAPI(path); permissionValue != "" {
-		if cops, found := perm[strings.ToLower(permissionValue)]; found && hasAnyOperation(cops, op) {
-			return true
-		}
+	if menuPath == "" {
+		// 无菜单归属的已认证路由（自助/项目选择接口）在映射为空时不放大权限：
+		// 由 permissionExemptRoute 显式放行；这里保持拒绝。
+		ops, ok := permissionOperationsFor(perm, path)
+		return ok && hasAnyOperation(ops, op)
+	}
+	if ops, ok := permissionOperationsFor(perm, menuPath); ok && hasAnyOperation(ops, op) {
+		return true
 	}
 	return false
 }
@@ -430,9 +418,8 @@ func hasAnyOperation(ops []string, action string) bool {
 		return false
 	}
 	target := want[0]
-	for _, op := range ops {
-		norm := normalizeOperations([]string{op})
-		if len(norm) > 0 && norm[0] == target {
+	for _, op := range normalizeOperations(ops) {
+		if op == target {
 			return true
 		}
 	}
@@ -650,7 +637,8 @@ func isLicenseReadRoute(path, method string) bool {
 		return true
 	case "/GetSystemParams", "/GetSystemParamsList", "/GetSystemDeviceInfo",
 		"/GetSystemNetworkInfo", "/GetCustomPel", "/DisplayLoginPage":
-		return isGet
+		// 原版路由映射为 "*"，匿名 GET/POST 均放行；只返回公开系统信息，不含敏感配置。
+		return true
 	}
 	return false
 }
@@ -685,37 +673,15 @@ func isPublicRoute(path, method string) bool {
 }
 
 func isAdminOnlyRoute(controller, action, path string) bool {
-	ctrl := strings.ToLower(strings.TrimSpace(controller))
 	act := strings.ToLower(strings.TrimSpace(action))
-	switch ctrl {
-	case "systemparams", "dbopt", "plugin", "fcxwebsystem", "authlicense":
+	lowerPath := strings.ToLower(strings.TrimSpace(path))
+	// 原版管理员专属前缀/动作（apiPermissionMap 特殊规则）。
+	switch act {
+	case "updatedatamodel", "updatesqltemplate", "updateiec104datamodel", "updatemodbustcpdatamodel":
 		return true
-	case "user":
-		switch act {
-		case "getuserinfo", "setuserinfo", "setuserpassword", "uploadavatar", "getaccesstokenlist", "createaccesstoken", "delaccesstoken", "routes":
-			return false
-		}
-		return true
-	case "customreport":
-		switch act {
-		case "datasourcesqlpreview", "testdatasource":
-			return true
-		}
-	case "sqlreporttemplete":
-		switch act {
-		case "run", "execute", "query", "sqlcreateandview":
-			return true
-		}
-	case "systemdatainterface":
-		if act == "execsqlquery" {
-			return true
-		}
-	case "redundancy":
-		if act != "health" && act != "status" && act != "live" && act != "ready" {
-			return true
-		}
-	case "project":
-		if act == "exportproject" || act == "importproject" {
+	}
+	for _, prefix := range []string{"/updatedatamodel", "/updatesqltemplate", "/updateiec104datamodel", "/updatemodbustcpdatamodel", "/protocol/control", "/task/status"} {
+		if strings.HasPrefix(lowerPath, prefix) {
 			return true
 		}
 	}

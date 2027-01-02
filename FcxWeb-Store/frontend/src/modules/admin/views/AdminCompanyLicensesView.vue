@@ -3,7 +3,7 @@
     <div class="head">
       <div>
         <h2>OEM 管理（跨用户，全程审计）</h2>
-        <p class="hint">列表覆盖全部账号；编辑保存或导入 license.lic 均会更新 static/company/license.lic 并写入审计日志。</p>
+        <p class="hint">列表覆盖全部账号；编辑保存或导入 license.lic 均会更新该账号专属的签名 license.lic 并写入审计日志（不再覆盖共享静态文件）。</p>
       </div>
       <div class="head-actions">
         <input v-model="search" class="search" placeholder="搜索用户名 / 邮箱 / 系统名称 / 公司" />

@@ -1,41 +1,65 @@
 // Package alarm —— FcxWeb 逆向还原（GbVideoAlarm.go）。
-// 视频报警 → GB28181 报警事件转换与推送。
+// 视频报警 → 报警记录/通知/GB28181 SIP 告警推送。
 package alarm
 
 import (
+	"log"
 	"time"
 
 	"fcxweb/backend/internal/models"
+	gb28181server "fcxweb/backend/internal/protocol/gb28181server"
 )
 
-// videoAlarmPushAlarm 将视频报警事件写入 video_alarm_records 并经通知链路分发。
+// bridgeSendAlarmNotify 调用 GB28181 服务端发送真实 SIP 告警通知。
+var bridgeSendAlarmNotify = func(deviceID, alarmType string) error {
+	return gb28181server.BridgeSendAlarmNotify(deviceID, alarmType)
+}
+
+// videoAlarmPushAlarm 将视频报警事件幂等写入记录表并分发通知与 SIP 告警。
 func videoAlarmPushAlarm(ev *models.Gb28181AlarmEvent) {
 	if ev == nil {
 		return
 	}
+	db := models.DB
+	if db != nil && ev.ID != 0 {
+		if err := ensureVideoAlarmSchema(db); err == nil {
+			if _, err := processVideoAlarmEvent(db, ev); err != nil {
+				notifyLog(err)
+			}
+			return
+		}
+	}
+	// 无持久化事件 ID 时保持最小降级链路：幂等写记录后通知。
 	if err := pushVideoAlarmRecord(ev); err != nil {
 		notifyLog(err)
 		return
 	}
+	happenAt := extractEventTime(ev)
+	alarmName := firstNonEmptyStr(ev.AlarmType, ev.AlarmDescription, "视频报警")
+	alarmLevel := videoAlarmLevel(ev.AlarmPriority)
 	alarmRecord := &models.DevicesAlarmList{
-		AlarmName:     ev.AlarmType,
+		AlarmName:     alarmName,
 		DeviceUuid:    ev.DeviceId,
 		ProjectUuid:   ev.ProjectUuid,
 		DeviceName:    ev.DeviceId,
 		DataUuid:      ev.DeviceId,
 		ModelDataUuid: ev.ChannelId,
-		HappenTime:    firstTimeOrNow(ev.HappenTime, ev.AlarmTime),
+		HappenTime:    happenAt,
 		AlarmMessage:  ev.AlarmDescription,
-		AlarmLevel:    videoAlarmLevel(ev.AlarmPriority),
+		AlarmLevel:    alarmLevel,
 	}
 	SendAlarmNotice(alarmRecord, alarmNoticeParams{
-		DeviceName: ev.DeviceId,
-		AlarmName:  ev.AlarmType,
-		Value:      ev.AlarmDescription,
-		AlarmLevel: alarmRecord.AlarmLevel,
-		HappenTime: alarmRecord.HappenTime.Format("2006-01-02 15:04:05"),
+		DeviceName:   ev.DeviceId,
+		AlarmName:    alarmName,
+		Value:        ev.AlarmDescription,
+		AlarmLevel:   alarmLevel,
+		HappenTime:   happenAt.Format("2006-01-02 15:04:05"),
+		ProjectUUID:  ev.ProjectUuid,
+		DeviceUUID:   ev.DeviceId,
+		DataUUID:     ev.DeviceId,
+		AlarmMessage: ev.AlarmDescription,
 	})
-	reportVideoAlarmToGB28181(ev)
+	_ = reportVideoAlarmToGB28181(ev)
 }
 
 // videoAlarmLevel 将 GB28181 报警优先级映射为内部报警等级。
@@ -61,31 +85,18 @@ func firstTimeOrNow(timestamp time.Time, gbTime string) time.Time {
 	return time.Now()
 }
 
-// reportVideoAlarmToGB28181 将视频报警回注 GB28181 通道（resolveGBAlarmChannel 解析通道）。
-func reportVideoAlarmToGB28181(ev *models.Gb28181AlarmEvent) {
+// reportVideoAlarmToGB28181 通过 GB28181 SIP 通道主动通知告警。
+// 不再向 gb28181_alarm_event 回注新事件，避免自递归循环。
+func reportVideoAlarmToGB28181(ev *models.Gb28181AlarmEvent) error {
 	if ev == nil {
-		return
+		return nil
 	}
-	db := models.DB
-	if db == nil {
-		return
+	alarmType := firstNonEmptyStr(ev.AlarmType, ev.AlarmDescription, "视频报警")
+	if err := bridgeSendAlarmNotify(ev.DeviceId, alarmType); err != nil {
+		log.Printf("[alarm] GB28181 告警通知失败 device=%s type=%s: %v", ev.DeviceId, alarmType, err)
+		return err
 	}
-	event := models.Gb28181AlarmEvent{
-		DeviceId:         ev.DeviceId,
-		ChannelId:        resolveGBAlarmChannel(ev.DeviceId),
-		AlarmPriority:    videoAlarmGBPriority(ev.AlarmPriority),
-		AlarmMethod:      ev.AlarmMethod,
-		AlarmTime:        ev.AlarmTime,
-		AlarmDescription: ev.AlarmDescription,
-		AlarmType:        ev.AlarmType,
-		Longitude:        ev.Longitude,
-		Latitude:         ev.Latitude,
-		HappenTime:       firstTimeOrNow(ev.HappenTime, ev.AlarmTime),
-		ProjectUuid:      ev.ProjectUuid,
-	}
-	if err := db.Create(&event).Error; err != nil {
-		notifyLog(err)
-	}
+	return nil
 }
 
 // resolveGBAlarmChannel 依据设备 UUID 解析 GB28181 报警上报通道；

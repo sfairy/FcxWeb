@@ -4,6 +4,8 @@ package poc
 
 import (
 	"context"
+	"fmt"
+	"strings"
 	"sync"
 	"time"
 )
@@ -159,23 +161,27 @@ func (engine *Engine) drainDebugEventsOnce(limit int) []DebugEvent {
 	return out
 }
 
-// DrainDebugEventsWithGrace 排空调试事件，最多等待 grace 收敛。
+// DrainDebugEventsWithGrace 排空调试事件（同步执行完成后事件已在缓冲通道内）。
 func (engine *Engine) DrainDebugEventsWithGrace(grace time.Duration) []DebugEvent {
 	if engine.debugEvents == nil {
 		return nil
 	}
+	out := make([]DebugEvent, 0, 16)
 	deadline := time.Now().Add(grace)
-	for time.Now().Before(deadline) {
-		batch := engine.drainDebugEventsOnce(64)
-		if len(batch) == 0 {
-			return nil
+	for {
+		batch := engine.drainDebugEventsOnce(256)
+		if len(batch) > 0 {
+			out = append(out, batch...)
+			continue
 		}
-		// 继续排空直到通道暂时为空
+		if len(out) > 0 || !time.Now().Before(deadline) {
+			return out
+		}
+		time.Sleep(5 * time.Millisecond)
 	}
-	return engine.drainDebugEventsOnce(1024)
 }
 
-// Process 执行流程：从起始节点开始按拓扑推进，逐节点处理消息。
+// Process 执行流程：从起始节点开始按拓扑推进，逐节点处理消息并沿连线路由。
 // ctx 取消时立即中止；返回本次执行产生的终止消息。
 func (engine *Engine) Process(ctx context.Context, startID string, in Message) ([]Message, error) {
 	if ctx == nil {
@@ -185,55 +191,150 @@ func (engine *Engine) Process(ctx context.Context, startID string, in Message) (
 		startID = engine.startNode
 	}
 	engine.mu.RLock()
-	node := engine.nodes[startID]
+	startNode := engine.nodes[startID]
 	engine.mu.RUnlock()
-	if node == nil {
+	if startNode == nil {
 		return nil, ErrNodeNotFound(startID)
 	}
-	engine.onDebug(DebugEvent{FlowUUID: in.FlowUUID, NodeID: startID, Phase: "run", Message: "start"})
-
-	msgs := []Message{in}
-	processed := 0
-	const maxHops = 1024
-	for i := 0; i < maxHops && len(msgs) > 0; i++ {
-		if err := ctx.Err(); err != nil {
-			engine.onDebug(DebugEvent{FlowUUID: in.FlowUUID, Phase: "error", Message: err.Error()})
-			return msgs, err
-		}
-		current := msgs[0]
-		msgs = msgs[1:]
-		processed++
-
-		out, err := node.OnMsg(ctx, current)
+	if startNode != nil && len(engine.edges) == 0 {
+		engine.onDebug(DebugEvent{FlowUUID: in.FlowUUID, NodeID: startID, Phase: "run", Message: "start"})
+		out, err := startNode.OnMsg(ctx, in)
 		if err != nil {
-			engine.onDebug(DebugEvent{FlowUUID: current.FlowUUID, NodeID: node.Type(), Phase: "error", Message: err.Error()})
-			return msgs, err
+			engine.onDebug(DebugEvent{FlowUUID: in.FlowUUID, NodeID: startID, Phase: "error", Message: err.Error()})
+			return nil, err
 		}
-		for _, engineValue := range out {
-			if engineValue.Timestamp.IsZero() {
-				engineValue.Timestamp = time.Now()
+		done := make([]Message, 0, len(out))
+		for _, m := range out {
+			if m.Timestamp.IsZero() {
+				m.Timestamp = time.Now()
 			}
-			if engineValue.FlowUUID == "" {
-				engineValue.FlowUUID = current.FlowUUID
+			if m.FlowUUID == "" {
+				m.FlowUUID = in.FlowUUID
 			}
-			if engineValue.NodeID == "" {
-				engineValue.NodeID = node.Type()
+			if m.NodeID == "" {
+				m.NodeID = startID
 			}
-			if !engine.skipTellNext && !engineValue.TellNext {
+			if !engine.skipTellNext && !m.TellNext {
 				continue
 			}
-			msgs = append(msgs, engineValue)
+			done = append(done, m)
 		}
+		engine.onDebug(DebugEvent{FlowUUID: in.FlowUUID, NodeID: startID, Phase: "end", Message: "processed"})
+		if engine.onEnd != nil && len(done) > 0 {
+			engine.onEnd(done[len(done)-1])
+		}
+		if engine.onAllNodeCompleted != nil {
+			engine.onAllNodeCompleted()
+		}
+		return done, nil
 	}
 
-	if engine.onEnd != nil && len(msgs) > 0 {
-		engine.onEnd(msgs[len(msgs)-1])
+	type pendingMessage struct {
+		nodeID string
+		msg    Message
+	}
+	queue := []pendingMessage{{nodeID: startID, msg: in}}
+	results := make([]Message, 0, 8)
+	processed := 0
+	const maxHops = 2048
+	for len(queue) > 0 && processed < maxHops {
+		if err := ctx.Err(); err != nil {
+			engine.onDebug(DebugEvent{FlowUUID: in.FlowUUID, Phase: "error", Message: err.Error()})
+			return results, err
+		}
+		current := queue[0]
+		queue = queue[1:]
+		engine.mu.RLock()
+		node := engine.nodes[current.nodeID]
+		nodeEdges := append([]EdgeDef(nil), engine.edges[current.nodeID]...)
+		engine.mu.RUnlock()
+		if node == nil {
+			return results, ErrNodeNotFound(current.nodeID)
+		}
+		processed++
+		engine.onDebug(DebugEvent{FlowUUID: in.FlowUUID, NodeID: current.nodeID, Phase: "run", Message: "start"})
+		out, err := node.OnMsg(ctx, current.msg)
+		if err != nil {
+			engine.onDebug(DebugEvent{FlowUUID: in.FlowUUID, NodeID: current.nodeID, Phase: "error", Message: err.Error()})
+			return results, err
+		}
+		engine.onDebug(DebugEvent{FlowUUID: in.FlowUUID, NodeID: current.nodeID, Phase: "end", Message: "processed"})
+		for _, nextMsg := range out {
+			if nextMsg.Timestamp.IsZero() {
+				nextMsg.Timestamp = time.Now()
+			}
+			if nextMsg.FlowUUID == "" {
+				nextMsg.FlowUUID = in.FlowUUID
+			}
+			if nextMsg.NodeID == "" {
+				nextMsg.NodeID = current.nodeID
+			}
+			if len(nodeEdges) == 0 {
+				if !engine.skipTellNext && !nextMsg.TellNext {
+					continue
+				}
+				results = append(results, nextMsg)
+				continue
+			}
+			route := messageRoute(nextMsg)
+			matched := matchEdges(nodeEdges, route)
+			if len(matched) == 0 {
+				continue
+			}
+			for _, edge := range matched {
+				queue = append(queue, pendingMessage{nodeID: edge.To, msg: nextMsg})
+			}
+		}
+	}
+	if engine.onEnd != nil && len(results) > 0 {
+		engine.onEnd(results[len(results)-1])
 	}
 	engine.onDebug(DebugEvent{FlowUUID: in.FlowUUID, Phase: "end", Message: "processed"})
 	if engine.onAllNodeCompleted != nil && processed > 0 {
 		engine.onAllNodeCompleted()
 	}
-	return msgs, nil
+	return results, nil
+}
+
+func messageRoute(msg Message) string {
+	if msg.Payload != nil {
+		for _, key := range []string{"_route", "route", "relation"} {
+			if raw, ok := msg.Payload[key]; ok && raw != nil {
+				if text := strings.TrimSpace(fmt.Sprint(raw)); text != "" && text != "<nil>" {
+					return text
+				}
+			}
+		}
+		if _, hasErr := msg.Payload["error"]; hasErr && strings.Contains(strings.ToLower(msg.DataType), "error") {
+			return "Failure"
+		}
+	}
+	return "Success"
+}
+
+func matchEdges(edges []EdgeDef, route string) []EdgeDef {
+	if route == "" {
+		route = "Success"
+	}
+	matched := make([]EdgeDef, 0, 2)
+	for _, edge := range edges {
+		relation := edge.Relation
+		if relation == "" {
+			relation = "Success"
+		}
+		if strings.EqualFold(relation, route) {
+			matched = append(matched, edge)
+		}
+	}
+	if len(matched) == 0 && strings.EqualFold(route, "Success") {
+		// 兼容仅有未标注 relation 的连线
+		for _, edge := range edges {
+			if edge.Relation == "" {
+				matched = append(matched, edge)
+			}
+		}
+	}
+	return matched
 }
 
 // Stop 停止引擎：销毁全部节点并关闭调试通道。
@@ -258,6 +359,9 @@ type Engine struct {
 
 	nodes     map[string]Node
 	factories map[string]NodeFactory
+	edges     map[string][]EdgeDef
+	order     map[string]int
+	startNodes []string
 
 	// debugEvents 调试事件通道
 	debugEvents chan DebugEvent

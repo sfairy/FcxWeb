@@ -12,6 +12,10 @@ import (
 	"time"
 
 	dispatch "fcxweb/backend/internal/controllers/dispatch"
+
+	"fcxweb/backend/internal/reporting"
+	historyrepo "fcxweb/backend/internal/repository/history"
+	"fcxweb/backend/internal/safepath"
 )
 
 func parseTimeParam(currentActionRequest *dispatch.Request, keys ...string) time.Time {
@@ -40,14 +44,56 @@ func timeRange(currentActionRequest *dispatch.Request) (time.Time, time.Time) {
 }
 
 func reportRows(currentActionRequest *dispatch.Request) []map[string]interface{} {
+	rows, _ := reportRowsChecked(currentActionRequest)
+	return rows
+}
+
+func respondReportQueryError(currentActionRequest *dispatch.Request, err error) {
+	dispatch.RespondJSON(currentActionRequest.Controller, http.StatusOK, map[string]interface{}{
+		"code": 1, "msg": "历史数据查询失败: " + err.Error(), "degraded": true, "list": []interface{}{},
+	})
+}
+
+func reportRowsChecked(currentActionRequest *dispatch.Request) ([]map[string]interface{}, error) {
 	db := currentActionRequest.DB()
 	start, end := timeRange(currentActionRequest)
-	table := "devices_history_data_list"
-	timeCol := "record_time"
-	if currentActionRequest.Str("report_type", "type") == "alarm" {
-		table = "devices_alarm_list"
-		timeCol = "happen_time"
+	reportType := currentActionRequest.Str("report_type", "type")
+	if reportType != "alarm" {
+		// 历史报表统一通过当前配置的历史后端查询（Influx/TDengine/ClickHouse/SQLite）。
+		limit := 5000
+		if v := currentActionRequest.IntVal(0, "limit", "size"); v > 0 && v < limit {
+			limit = v
+		}
+		queryRows, err := historyrepo.QueryReportHistoryRows(historyrepo.ReportHistoryQuery{
+			ProjectUUID: currentActionRequest.ProjectUUID(),
+			DeviceUUID:  currentActionRequest.Str("device_uuid", "deviceUuid"),
+			DataUUID:    currentActionRequest.Str("data_uuid", "dataUuid"),
+			Start:       start,
+			End:         end,
+			Limit:       limit,
+			DataSource:  currentActionRequest.Str("data_source", "dataSource"),
+		})
+		if err == nil {
+			out := make([]map[string]interface{}, 0, len(queryRows))
+			for _, row := range queryRows {
+				out = append(out, map[string]interface{}{
+					"record_time":  row.Timestamp,
+					"data_value":   row.Value,
+					"data_unit":    row.Unit,
+					"device_name":  row.DeviceName,
+					"data_name":    row.DataName,
+					"device_uuid":  row.DeviceUUID,
+					"data_uuid":    row.DataUUID,
+					"project_uuid": row.ProjectUUID,
+				})
+			}
+			return out, nil
+		}
+		// 远端查询失败时返回明确错误与降级标记，不冒充 0 行成功。
+		return nil, err
 	}
+	table := "devices_alarm_list"
+	timeCol := "happen_time"
 	reportValue := db.From(table).Filter(timeCol+" BETWEEN ? AND ?", start, end)
 	if currentActionRequest.Str("device_uuid", "deviceUuid") != "" {
 		reportValue = reportValue.Filter("device_uuid = ?", currentActionRequest.Str("device_uuid", "deviceUuid"))
@@ -60,10 +106,13 @@ func reportRows(currentActionRequest *dispatch.Request) []map[string]interface{}
 	}
 	var currentReportRows []map[string]interface{}
 	reportValue.Sort(timeCol + " asc").LimitN(5000).All(&currentReportRows)
-	return currentReportRows
+	return currentReportRows, nil
 }
 
 func parseReportTime(rawFieldValue interface{}) time.Time {
+	if ts, ok := rawFieldValue.(time.Time); ok {
+		return ts
+	}
 	text := fmt.Sprint(rawFieldValue)
 	for _, layout := range []string{time.RFC3339, "2006-01-02 15:04:05.999999999-07:00", "2006-01-02 15:04:05", "2006-01-02T15:04:05Z07:00"} {
 		if timestamp, err := time.ParseInLocation(layout, text, time.Local); err == nil {
@@ -92,10 +141,13 @@ func parseReportValue(rawFieldValue interface{}) float64 {
 
 func aggregateReportRows(queryRows []map[string]interface{}, period string) []map[string]interface{} {
 	type agg struct {
-		count        int
-		sum, min, mx float64
-		label        string
-		first        time.Time
+		count                int
+		sum, min, mx         float64
+		label                string
+		deviceUUID, dataUUID string
+		deviceName, dataName string
+		first                time.Time
+		groupKey             string
 	}
 	groups := map[string]*agg{}
 	order := []string{}
@@ -121,12 +173,22 @@ func aggregateReportRows(queryRows []map[string]interface{}, period string) []ma
 		case "year":
 			label = ts.Format("2006")
 		}
-		reportItem := groups[label]
+		deviceUUID := fmt.Sprint(firstNonNil(reportRow["device_uuid"], reportRow["deviceUuid"], reportRow["device_name"], ""))
+		dataUUID := fmt.Sprint(firstNonNil(reportRow["data_uuid"], reportRow["dataUuid"], reportRow["data_name"], ""))
+		groupKey := label + "\x00" + deviceUUID + "\x00" + dataUUID
+		reportItem := groups[groupKey]
 		reportValue := parseReportValue(reportRow["data_value"])
 		if reportItem == nil {
-			reportItem = &agg{label: label, min: reportValue, mx: reportValue, first: ts}
-			groups[label] = reportItem
-			order = append(order, label)
+			reportItem = &agg{
+				label:      label,
+				deviceUUID: deviceUUID,
+				dataUUID:   dataUUID,
+				deviceName: fmt.Sprint(firstNonNil(reportRow["device_name"], reportRow["deviceName"], "")),
+				dataName:   fmt.Sprint(firstNonNil(reportRow["data_name"], reportRow["dataName"], "")),
+				min:        reportValue, mx: reportValue, first: ts, groupKey: groupKey,
+			}
+			groups[groupKey] = reportItem
+			order = append(order, groupKey)
 		}
 		reportItem.count++
 		reportItem.sum += reportValue
@@ -138,7 +200,11 @@ func aggregateReportRows(queryRows []map[string]interface{}, period string) []ma
 		}
 	}
 	sort.Slice(order, func(i, count int) bool {
-		return groups[order[i]].first.Before(groups[order[count]].first)
+		left, right := groups[order[i]], groups[order[count]]
+		if !left.first.Equal(right.first) {
+			return left.first.Before(right.first)
+		}
+		return left.groupKey < right.groupKey
 	})
 	out := []map[string]interface{}{}
 	for _, currentReportValue := range order {
@@ -147,18 +213,38 @@ func aggregateReportRows(queryRows []map[string]interface{}, period string) []ma
 		if currentReportItem.count > 0 {
 			avg = currentReportItem.sum / float64(currentReportItem.count)
 		}
-		out = append(out, map[string]interface{}{
+		row := map[string]interface{}{
 			"time": currentReportItem.label, "count": currentReportItem.count, "sum": currentReportItem.sum, "avg": avg, "min": currentReportItem.min, "max": currentReportItem.mx,
-		})
+			"device_uuid": currentReportItem.deviceUUID, "data_uuid": currentReportItem.dataUUID,
+			"device_name": currentReportItem.deviceName, "data_name": currentReportItem.dataName,
+		}
+		out = append(out, row)
 	}
 	return out
+}
+
+func firstNonNil(values ...interface{}) interface{} {
+	for _, value := range values {
+		if value == nil {
+			continue
+		}
+		if text, ok := value.(string); ok && strings.TrimSpace(text) == "" {
+			continue
+		}
+		return value
+	}
+	return ""
 }
 
 func handleReport(currentActionRequest *dispatch.Request) {
 	db := currentActionRequest.DB()
 	switch currentActionRequest.Action {
 	case "GetHistoryDataReport", "GetDataHistoryReport", "HistoryDataReport", "QueryHistoryData":
-		currentReportRows := reportRows(currentActionRequest)
+		currentReportRows, err := reportRowsChecked(currentActionRequest)
+		if err != nil {
+			respondReportQueryError(currentActionRequest, err)
+			return
+		}
 		dispatch.RespondList(currentActionRequest.Controller, currentReportRows, int64(len(currentReportRows)))
 	case "GetAlarmDataReport", "AlarmDataReport":
 		currentActionRequest.Params["report_type"] = "alarm"
@@ -176,11 +262,19 @@ func handleReport(currentActionRequest *dispatch.Request) {
 		reportValue.Sort("id desc").LimitN(500).All(&nextReportRows)
 		dispatch.RespondList(currentActionRequest.Controller, nextReportRows, int64(len(nextReportRows)))
 	case "GetDataDifferenceReport", "DataDifferenceReport", "GetDataDifference":
-		selectedReportRows := reportRows(currentActionRequest)
+		selectedReportRows, err := reportRowsChecked(currentActionRequest)
+		if err != nil {
+			respondReportQueryError(currentActionRequest, err)
+			return
+		}
 		agg := aggregateReportRows(selectedReportRows, currentActionRequest.Str("period"))
 		dispatch.RespondList(currentActionRequest.Controller, agg, int64(len(agg)))
 	case "GetHistoryHourReport", "GetHistoryDayReport", "GetHistoryWeeklyReport", "GetHistoryMonthReport", "GetHistoryYearReport", "GetHistoryDataReportByTime":
-		parsedReportRows := reportRows(currentActionRequest)
+		parsedReportRows, err := reportRowsChecked(currentActionRequest)
+		if err != nil {
+			respondReportQueryError(currentActionRequest, err)
+			return
+		}
 		period := "hour"
 		switch {
 		case strings.Contains(currentActionRequest.Action, "Day"):
@@ -198,7 +292,11 @@ func handleReport(currentActionRequest *dispatch.Request) {
 		agg := aggregateReportRows(parsedReportRows, period)
 		dispatch.RespondList(currentActionRequest.Controller, agg, int64(len(agg)))
 	case "GetDiyReport", "DiyReport", "DiyReportData":
-		resolvedReportRows := reportRows(currentActionRequest)
+		resolvedReportRows, err := reportRowsChecked(currentActionRequest)
+		if err != nil {
+			respondReportQueryError(currentActionRequest, err)
+			return
+		}
 		dispatch.RespondList(currentActionRequest.Controller, resolvedReportRows, int64(len(resolvedReportRows)))
 	case "SaveReportQueryScheme", "SaveQueryScheme", "AddReportQueryScheme":
 		reportRow := sanitizeRow(currentActionRequest, "report_query_scheme", currentActionRequest.Params, true)
@@ -216,13 +314,32 @@ func handleReport(currentActionRequest *dispatch.Request) {
 	case "GetReportQuerySchemeList", "ReportQuerySchemeList", "QuerySchemeList":
 		listTable(currentActionRequest, "report_query_scheme", map[string]interface{}{"user_uuid": currentActionRequest.UserUUID()})
 	case "ExportReport", "Export":
-		candidateReportRows := reportRows(currentActionRequest)
-		dir := "upload/report"
-		_ = os.MkdirAll(dir, 0o755)
-		reportName := fmt.Sprintf("report_%d.json", time.Now().Unix())
-		path := filepath.Join(dir, reportName)
-		_ = writeJSONFile(path, candidateReportRows)
-		dispatch.RespondOK(currentActionRequest.Controller, map[string]interface{}{"file": path, "rows": len(candidateReportRows)})
+		candidateReportRows, err := reportRowsChecked(currentActionRequest)
+		if err != nil {
+			respondReportQueryError(currentActionRequest, err)
+			return
+		}
+		projectUUID := currentActionRequest.ProjectUUID()
+		reportName := fmt.Sprintf("report_%d.json", time.Now().UnixNano())
+		projectRoot := reporting.ProjectRoot(projectUUID)
+		rel := filepath.ToSlash(filepath.Join("exports", reportName))
+		path, err := safepath.Resolve(projectRoot, rel)
+		if err != nil {
+			dispatch.RespondErr(currentActionRequest.Controller, "报表导出路径非法: "+err.Error())
+			return
+		}
+		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+			dispatch.RespondErr(currentActionRequest.Controller, err.Error())
+			return
+		}
+		if err := writeJSONFile(path, candidateReportRows); err != nil {
+			dispatch.RespondErr(currentActionRequest.Controller, err.Error())
+			return
+		}
+		urn := filepath.ToSlash(filepath.Join("project", projectUUID, "report", reportName))
+		dispatch.RespondOK(currentActionRequest.Controller, map[string]interface{}{
+			"file": path, "path": path, "urn": urn, "project_uuid": projectUUID, "rows": len(candidateReportRows),
+		})
 	default:
 		handleGenericAction(currentActionRequest)
 	}

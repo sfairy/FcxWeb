@@ -10,7 +10,9 @@
 package opcua
 
 import (
+	"encoding/base64"
 	"encoding/binary"
+	"encoding/hex"
 	"errors"
 	"fmt"
 	"math"
@@ -132,33 +134,56 @@ func decodeString(payload []byte) (string, []byte, error) {
 	return string(payload[4 : 4+numberValue]), payload[4+numberValue:], nil
 }
 
-// encodeNodeId 编码 NodeId 为 UA 二进制。
-func encodeNodeId(opcuaNodeId2Value opcuaNodeId) []byte {
-	out := make([]byte, 0, 16)
-	switch opcuaNodeId2Value.Kind {
+// encodeNodeId 按 OPC UA Part 6 NodeId 二进制编码（TwoByte/FourByte/Numeric/String/GUID/ByteString）。
+func encodeNodeId(nid opcuaNodeId) []byte {
+	out := make([]byte, 0, 24)
+	ns := uint16(0)
+	if nid.Namespace > 0 {
+		ns = uint16(nid.Namespace)
+	}
+	switch nid.Kind {
 	case uasNodeNum:
-		out = append(out, uasNodeTwoByte, 0x00)
-		var nodeList [2]byte
-		number, _ := strconv.Atoi(opcuaNodeId2Value.ID)
-		binary.BigEndian.PutUint16(nodeList[:], uint16(number))
-		out = append(out, nodeList[:]...)
+		number64, _ := strconv.ParseUint(strings.TrimSpace(nid.ID), 10, 32)
+		number := uint32(number64)
+		switch {
+		case ns == 0 && number <= 0xFF:
+			return []byte{uasNodeTwoByte, byte(number)}
+		case ns <= 0xFF && number <= 0xFFFF:
+			out = append(out, uasNodeFourByte, byte(ns))
+			return binary.BigEndian.AppendUint16(out, uint16(number))
+		default:
+			out = append(out, uasNodeNum)
+			out = binary.BigEndian.AppendUint16(out, ns)
+			return binary.BigEndian.AppendUint32(out, number)
+		}
 	case uasNodeGUID:
-		out = append(out, uasNodeGUID, 0x00)
-		out = append(out, opcuaNodeId2Value.ID...)
+		raw := strings.ReplaceAll(nid.ID, "-", "")
+		decoded, err := hex.DecodeString(raw)
+		if err != nil || len(decoded) != 16 {
+			decoded = make([]byte, 16)
+		}
+		out = append(out, uasNodeGUID)
+		out = binary.BigEndian.AppendUint16(out, ns)
+		return append(out, decoded...)
+	case uasNodeByte:
+		decoded, err := base64.StdEncoding.DecodeString(nid.ID)
+		if err != nil {
+			decoded = []byte(nid.ID)
+		}
+		out = append(out, uasNodeByte)
+		out = binary.BigEndian.AppendUint16(out, ns)
+		out = binary.BigEndian.AppendUint32(out, uint32(len(decoded)))
+		return append(out, decoded...)
 	default:
-		out = append(out, uasNodeString, 0x00)
-		out = append(out, encodeString(opcuaNodeId2Value.ID)...)
+		out = append(out, uasNodeString)
+		out = binary.BigEndian.AppendUint16(out, ns)
+		return append(out, encodeString(nid.ID)...)
 	}
-	// 命名空间索引（0 省略）
-	if opcuaNodeId2Value.Namespace != 0 {
-		out = append(out, byte(opcuaNodeId2Value.Namespace))
-	}
-	return out
 }
 
-// encodeVariant 编码一个 Double 值。
+// encodeVariant 编码一个 Double 值（Builtin 类型字节 + 8 字节 IEEE754）。
 func encodeVariant(count float64) []byte {
-	out := []byte{uasVSDouble, 0x00}
+	out := []byte{uasVSDouble}
 	var variantList [8]byte
 	binary.BigEndian.PutUint64(variantList[:], math.Float64bits(count))
 	return append(out, variantList[:]...)
@@ -226,42 +251,54 @@ func decodeVariant(payload []byte) (float64, []byte, error) {
 	}
 }
 
-// buildReadRequest 构造 Read 服务请求体。
+// appendRequestHeader 写入标准 OPC UA Binary RequestHeader：
+// AuthenticationToken(NodeId 空) + Timestamp + RequestHandle + DiagnosticsMask
+// + AuditEntryId + TimeoutHint + AdditionalHeader(ExtensionObject 空)。
+func appendRequestHeader(out []byte, requestHandle uint32, timeoutHint uint32) []byte {
+	out = append(out, 0x00, 0x00)                                     // TwoByte NodeId ns=0 id=0（空认证令牌）
+	out = append(out, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF) // DateTime 空值
+	out = binary.BigEndian.AppendUint32(out, requestHandle)
+	out = binary.BigEndian.AppendUint32(out, 0)          // DiagnosticsMask
+	out = binary.BigEndian.AppendUint32(out, 0xFFFFFFFF) // AuditEntryId = null String
+	out = binary.BigEndian.AppendUint32(out, timeoutHint)
+	out = append(out, 0x00, 0x00, 0x00) // AdditionalHeader ExtensionObject null
+	return out
+}
+
+// buildReadRequest 构造符合 OPC UA Binary 编码的 ReadRequest 消息体。
 func buildReadRequest(nodes []string) ([]byte, error) {
-	out := make([]byte, 0, 64)
-	// 请求头：结点 ID + 时间戳占位
-	out = append(out, 0) // 结点编码位 0
-	out = append(out, 0, 0, 0, 0)
-	out = append(out, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF) // 空时间戳
-	var count int32 = int32(len(nodes))
-	out = binary.BigEndian.AppendUint32(out, uint32(count))
+	out := make([]byte, 0, 64+len(nodes)*16)
+	out = appendRequestHeader(out, 1, 10000)
+	out = binary.BigEndian.AppendUint64(out, math.Float64bits(10000)) // maxAge Double
+	out = binary.BigEndian.AppendUint32(out, 0)                       // TimestampsToReturn = Source
+	out = binary.BigEndian.AppendUint32(out, uint32(len(nodes)))
 	for _, requestValue := range nodes {
 		nid, err := parseOpcuaNodeID(requestValue)
 		if err != nil {
 			return nil, err
 		}
 		out = append(out, encodeNodeId(nid)...)
-		out = append(out, 0x00) // 索引范围：无
-		out = append(out, 0x00) // attributeId 占位（调用方按值追加）
+		out = binary.BigEndian.AppendUint32(out, 13)         // AttributeId = Value(13)
+		out = binary.BigEndian.AppendUint32(out, 0xFFFFFFFF) // IndexRange = null String
+		out = append(out, 0x00, 0x00)                        // DataEncoding.QualifiedName ns=0
+		out = binary.BigEndian.AppendUint32(out, 0xFFFFFFFF) // DataEncoding name = null String
 	}
 	return out, nil
 }
 
-// buildWriteRequest 构造 Write 服务请求体。
+// buildWriteRequest 构造符合 OPC UA Binary 编码的 WriteRequest 消息体。
 func buildWriteRequest(node string, count float64) ([]byte, error) {
 	nid, err := parseOpcuaNodeID(node)
 	if err != nil {
 		return nil, err
 	}
-	out := []byte{0, 0, 0, 0, 0}
-	out = append(out, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF)
-	var currentCount int32 = 1
-	out = binary.BigEndian.AppendUint32(out, uint32(currentCount))
+	out := make([]byte, 0, 64)
+	out = appendRequestHeader(out, 1, 10000)
+	out = binary.BigEndian.AppendUint32(out, 1)
 	out = append(out, encodeNodeId(nid)...)
-	out = append(out, 0x00)                   // 索引范围
-	out = append(out, 0x00, 0x00, 0x00, 0x00) // attributeId = Value
-	var sn int32 = 1
-	out = binary.BigEndian.AppendUint32(out, uint32(sn))
+	out = binary.BigEndian.AppendUint32(out, 13)         // AttributeId = Value(13)
+	out = binary.BigEndian.AppendUint32(out, 0xFFFFFFFF) // IndexRange = null String
+	out = append(out, 0x01)                              // DataValue encoding mask: Value
 	out = append(out, encodeVariant(count)...)
 	return out, nil
 }

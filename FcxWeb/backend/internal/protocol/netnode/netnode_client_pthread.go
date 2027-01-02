@@ -267,23 +267,71 @@ func NetNodeTcpClient() {
 	_ = clientValue.NetNodeConnect(ctx, netNodeClientDefaultAddr, clientValue.nodeID)
 }
 
-// NetNodeTcpServer 启动网络节点 TCP 服务端监听。
-func NetNodeTcpServer() {
-	initNodeServerChan()
-	server := newNodeServerCtl()
-	ctx, cancel := context.WithCancel(context.Background())
-	defer cancel()
-	_ = server.NetNodeServerInit()
-	go func() { _ = server.Start(ctx) }()
+// netnodeServerRuntime 跟踪节点服务端启停，支持热生命周期重建。
+var netnodeServerRuntime struct {
+	sync.Mutex
+	cancel context.CancelFunc
+	done   chan struct{}
 }
 
-// NodeClientCloseChan 关闭网络节点客户端并释放连接表。
+// NetNodeServerStop 停止节点服务端并等待监听协程退出。
+func NetNodeServerStop() {
+	netnodeServerRuntime.Lock()
+	cancel := netnodeServerRuntime.cancel
+	done := netnodeServerRuntime.done
+	netnodeServerRuntime.cancel = nil
+	netnodeServerRuntime.done = nil
+	netnodeServerRuntime.Unlock()
+	if cancel != nil {
+		cancel()
+	}
+	if done != nil {
+		<-done
+	}
+}
+
+// NetNodeTcpServer 启动网络节点 TCP 服务端监听（可重入）。
+func NetNodeTcpServer() {
+	initNodeServerChan()
+	netnodeServerRuntime.Lock()
+	if netnodeServerRuntime.cancel != nil {
+		netnodeServerRuntime.Unlock()
+		return
+	}
+	server := newNodeServerCtl()
+	ctx, cancel := context.WithCancel(context.Background())
+	done := make(chan struct{})
+	netnodeServerRuntime.cancel = cancel
+	netnodeServerRuntime.done = done
+	netnodeServerRuntime.Unlock()
+	_ = server.NetNodeServerInit()
+	go func() {
+		defer close(done)
+		_ = server.Start(ctx)
+	}()
+}
+
+// NodeClientCloseChan 关闭网络节点客户端并释放连接表（可重入）。
 func NodeClientCloseChan() {
 	nodeServerMu.Lock()
-	defer nodeServerMu.Unlock()
 	for recordID, conn := range nodeServerConns {
-		_ = conn.Close()
+		if conn != nil {
+			_ = conn.Close()
+		}
 		delete(nodeServerConns, recordID)
+	}
+	nodeServerMu.Unlock()
+	netnodeServerRuntime.Lock()
+	cancel := netnodeServerRuntime.cancel
+	done := netnodeServerRuntime.done
+	netnodeServerRuntime.cancel = nil
+	netnodeServerRuntime.done = nil
+	netnodeServerRuntime.Unlock()
+	if cancel != nil {
+		cancel()
+	}
+	if done != nil {
+		<-done
 	}
 	resetNodeClientChan()
 }

@@ -125,6 +125,13 @@ func init() {
 		web.Router("/User/Logout", userController, "post:Logout")
 	}
 
+	// 协议生命周期运维接口：状态查询与热启停/重载控制。
+	if redundancyController, ok := ctrlMap["Redundancy"]; ok {
+		web.Router("/protocol/status", redundancyController, "get:ProtocolStatus")
+		web.Router("/protocol/control", redundancyController, "post:ProtocolControl")
+		web.Router("/task/status", redundancyController, "get:TaskStatus")
+	}
+
 	// /health 健康检查
 	web.Get("/health", func(ctx *bctx.Context) {
 		ctx.Output.JSON(map[string]interface{}{"status": "ok"}, false, false)

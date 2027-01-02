@@ -17,6 +17,7 @@ import (
 	"time"
 
 	"fcxweb/backend/internal/config"
+	"fcxweb/backend/internal/lifecycle"
 	"fcxweb/backend/internal/models"
 )
 
@@ -72,7 +73,9 @@ func PushStaticDataTask() {
 		case <-pushChan:
 			return
 		case <-ticker.C:
-			captureStaticDeviceSnapshot()
+			if lifecycle.IsActive() {
+				captureStaticDeviceSnapshot()
+			}
 		}
 	}
 }

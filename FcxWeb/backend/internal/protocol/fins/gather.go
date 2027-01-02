@@ -8,14 +8,39 @@ import (
 	"fcxweb/backend/internal/models"
 )
 
-// finsGatherOnce 保证采集循环只启动一次。
-var finsGatherOnce sync.Once
+// finsGatherLifecycle 保护 FINS 采集循环的可重入启停。
+var finsGatherLifecycle = struct {
+	sync.Mutex
+	running bool
+	wg      sync.WaitGroup
+}{}
 
-// FinsGatherStart 启动 FINS 采集：拉起逐设备采集线程。
+// FinsGatherStart 启动 FINS 采集：拉起逐设备采集线程（可重入）。
 func FinsGatherStart() {
-	finsGatherOnce.Do(func() {
-		go runFinsGather()
-	})
+	finsGatherLifecycle.Lock()
+	if finsGatherLifecycle.running {
+		finsGatherLifecycle.Unlock()
+		return
+	}
+	finsCloseMu.Lock()
+	select {
+	case <-finsCloseSignal:
+		finsCloseSignal = make(chan struct{})
+	default:
+	}
+	finsCloseMu.Unlock()
+	finsGatherLifecycle.running = true
+	finsGatherLifecycle.wg.Add(1)
+	finsGatherLifecycle.Unlock()
+	go func() {
+		defer finsGatherLifecycle.wg.Done()
+		defer func() {
+			finsGatherLifecycle.Lock()
+			finsGatherLifecycle.running = false
+			finsGatherLifecycle.Unlock()
+		}()
+		runFinsGather()
+	}()
 }
 
 // runFinsGather 采集主循环：加载启用设备并逐台拉起采集线程。

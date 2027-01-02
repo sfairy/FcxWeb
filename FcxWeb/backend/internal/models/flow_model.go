@@ -26,7 +26,7 @@ type DevicesHistoryDataList struct {
 	RecordInterval   int            `gorm:"column:record_interval;type:integer"`
 	RecordType       int            `gorm:"column:record_type;type:integer"`
 	RecordDataCharge string         `gorm:"column:record_data_charge;type:varchar"`
-	DeliveryId       string         `gorm:"column:delivery_id;type:char"`
+	DeliveryId       string         `gorm:"column:delivery_id;type:char(32);uniqueIndex:idx_devices_history_data_list_delivery_id"`
 	RecordDataTimely string         `gorm:"column:record_data_timely;type:varchar"`
 }
 

@@ -27,16 +27,17 @@ const (
 
 // PointValue 单个实时点的值
 type PointValue struct {
-	Value    string        // 原始字符串值（与 device_real_data.value 一致）
-	Numeric  float64       // 数值化结果（不可解析时为 0）
-	Quality  Quality       // 质量码
-	Version  int64         // 写入版本（单调递增）
-	Epoch    int64         // 纪元（冗余主备切换时递增，用于丢弃旧主数据）
-	TS       int64         // 采集时间戳（UnixNano）
-	Remote   bool          // 是否来自远端节点（冗余同步）
-	Device   string        // 设备 uuid
-	Record   bool          // 是否需要历史落库
-	Interval time.Duration // 历史落库最小间隔（Record=true 时生效）
+	Value     string        // 原始字符串值（与 device_real_data.value 一致）
+	Numeric   float64       // 数值化结果（不可解析时为 0）
+	Quality   Quality       // 质量码
+	Version   int64         // 写入版本（单调递增）
+	Epoch     int64         // 纪元（冗余主备切换时递增，用于丢弃旧主数据）
+	TS        int64         // 采集时间戳（UnixNano）
+	Remote    bool          // 是否来自远端节点（冗余同步）
+	Device    string        // 设备 uuid
+	PointUUID string        // 点 uuid（与实时总线点键尾部一致）
+	Record    bool          // 是否需要历史落库
+	Interval  time.Duration // 历史落库最小间隔（Record=true 时生效）
 }
 
 // DeviceStatus 设备通信心跳状态
@@ -201,14 +202,15 @@ func SetRealPoint(deviceUUID, pointUUID, textContent string, numeric float64, qu
 	busMu.Lock()
 	version := nextRealDataVersion()
 	pv := &PointValue{
-		Value:    textContent,
-		Numeric:  numeric,
-		Quality:  quality,
-		Version:  version,
-		TS:       ts.UnixNano(),
-		Device:   deviceUUID,
-		Record:   saveHistory,
-		Interval: interval,
+		Value:     textContent,
+		Numeric:   numeric,
+		Quality:   quality,
+		Version:   version,
+		TS:        ts.UnixNano(),
+		Device:    deviceUUID,
+		PointUUID: pointUUID,
+		Record:    saveHistory,
+		Interval:  interval,
 	}
 	prev, ok := busPoints[pointKey]
 	if ok {
@@ -234,14 +236,15 @@ func SetRemoteRealPoint(deviceUUID, pointUUID, textContent string, numeric float
 		return false
 	}
 	busPoints[pointKey] = &PointValue{
-		Value:   textContent,
-		Numeric: numeric,
-		Quality: quality,
-		Version: nextRealDataVersion(),
-		Epoch:   epoch,
-		TS:      ts,
-		Device:  deviceUUID,
-		Remote:  true,
+		Value:     textContent,
+		Numeric:   numeric,
+		Quality:   quality,
+		Version:   nextRealDataVersion(),
+		Epoch:     epoch,
+		TS:        ts,
+		Device:    deviceUUID,
+		PointUUID: pointUUID,
+		Remote:    true,
 	}
 	return true
 }

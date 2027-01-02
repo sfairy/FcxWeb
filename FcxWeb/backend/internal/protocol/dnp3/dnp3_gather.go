@@ -59,15 +59,23 @@ func DNP3GatherStart() {
 						dnp3RunGuard.Unlock()
 						_ = currentConn.Close()
 					}()
-					payloadBytes := make([]byte, 512)
+					payloadBytes := make([]byte, 4096)
 					for {
 						_ = currentConn.SetReadDeadline(time.Now().Add(30 * time.Second))
 						gatherValue, err := currentConn.Read(payloadBytes)
 						if err != nil || gatherValue == 0 {
 							return
 						}
-						// 回显/应答占位，保持链路有效性；真实点表由下方采集循环同步。
-						_, _ = currentConn.Write(payloadBytes[:gatherValue])
+						reply, handleErr := handleDNP3LinkFrame(payloadBytes[:gatherValue])
+						if handleErr != nil {
+							log.Printf("[dnp3] reject peer frame: %v", handleErr)
+							return
+						}
+						if len(reply) > 0 {
+							if _, err := currentConn.Write(reply); err != nil {
+								return
+							}
+						}
 					}
 				}(conn)
 			}

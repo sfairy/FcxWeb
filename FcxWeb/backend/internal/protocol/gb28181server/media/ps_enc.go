@@ -61,44 +61,53 @@ func encPSMPEGCRC32(payloadBytes []byte) uint32 {
 // crc32MPEG 兼容别名：MPEG CRC32。
 func crc32MPEG(payloadBytes []byte) uint32 { return encPSMPEGCRC32(payloadBytes) }
 
-// encPSPackHeader 构造 PS pack header（0x000001BA + SCR(90kHz) + mux rate + stuffing）。
+// encPSPackHeader 构造 MPEG-2 PS pack header（14 字节，含 4 字节起始码）。
 func encPSPackHeader(scr uint32) []byte {
-	// 位域：0010 11B SCR[32..30] 111 SCR[29..15] '1' SCR[14..0] '1'
-	//       mux_rate(22bit) '1' stuffing_length
-	var encPSBits2Value encPSBits
-	encPSBitsInit(&encPSBits2Value)
-	encPSBitsWrite(&encPSBits2Value, 0x0B, 4) // 0010 11B
-	encPSBitsWrite(&encPSBits2Value, scr>>29, 3)
-	encPSBitsWrite(&encPSBits2Value, 0x07, 3) // marker 111
-	encPSBitsWrite(&encPSBits2Value, scr&0x7FFF, 15)
-	encPSBitsWrite(&encPSBits2Value, 1, 1)                                   // marker
-	encPSBitsWrite(&encPSBits2Value, 0x3_FFFF, 22)                           // mux_rate 固定 0x3_FFFF (50MB/s 上限)
-	encPSBitsWrite(&encPSBits2Value, 1, 1)                                   // marker
-	encPSBitsWrite(&encPSBits2Value, 0xFF, 8)                                // stuffing_length = 0xFF? 应为 0，补一个字节
-	encPSBits2Value.payloadBytes[len(encPSBits2Value.payloadBytes)-1] = 0xF8 // marker 1 + stuffing 0
-	return encPSBits2Value.payloadBytes
+	out := []byte{0x00, 0x00, 0x01, 0xBA}
+	var bw encPSBits
+	encPSBitsInit(&bw)
+	encPSBitsWrite(&bw, 0x1, 2)               // '01'
+	encPSBitsWrite(&bw, (scr>>30)&0x07, 3)    // SCR[32..30]
+	encPSBitsWrite(&bw, 1, 1)                 // marker
+	encPSBitsWrite(&bw, (scr>>15)&0x7FFF, 15) // SCR[29..15]
+	encPSBitsWrite(&bw, 1, 1)                 // marker
+	encPSBitsWrite(&bw, scr&0x7FFF, 15)       // SCR[14..0]
+	encPSBitsWrite(&bw, 1, 1)                 // marker
+	encPSBitsWrite(&bw, 0, 9)                 // SCR_ext = 0
+	encPSBitsWrite(&bw, 1, 1)                 // marker
+	encPSBitsWrite(&bw, 0x3FFFF, 22)          // program_mux_rate
+	encPSBitsWrite(&bw, 1, 1)                 // marker
+	encPSBitsWrite(&bw, 1, 1)                 // marker
+	encPSBitsWrite(&bw, 0x1F, 5)              // reserved
+	encPSBitsWrite(&bw, 0, 3)                 // pack_stuffing_length = 0
+	bw.flush()
+	return append(out, bw.payloadBytes...)
 }
 
-// encPSPESPacket 封装 PES 包（stream_id + 可选 PTS + payload），payload 上限 0xFFFF。
+// encPSPESPacket 封装 PES 包（stream_id + 5 字节 PTS + payload）。
 func encPSPESPacket(streamID byte, pts uint32, hasPTS bool, payloadBytes []byte) []byte {
-	stuffed := make([]byte, 0, 5)
+	headerData := make([]byte, 0, 5)
+	flags2 := byte(0x00)
 	if hasPTS {
-		numberValue := uint64(pts)
-		stuffed = append(stuffed,
-			byte(0x21|((numberValue>>30)&0x0E)),
-			byte(numberValue>>22), 0x01,
-			byte(numberValue>>14), byte((numberValue>>6)&0xFE), byte((numberValue&0x3F)<<2)|0x01)
+		flags2 = 0x80 // PTS_DTS_flags = '10'
+		headerData = append(headerData,
+			byte(0x21|((pts>>29)&0x0E)),
+			byte(pts>>22),
+			byte(((pts>>14)&0xFE)|0x01),
+			byte(pts>>7),
+			byte(((pts<<1)&0xFE)|0x01),
+		)
 	}
-	pesLen := 3 + len(stuffed) + len(payloadBytes) // PES_header_data_length + stuffing + payload
-	out := make([]byte, 0, 9+len(stuffed)+len(payloadBytes))
+	pesLen := 3 + len(headerData) + len(payloadBytes)
+	out := make([]byte, 0, 9+len(headerData)+len(payloadBytes))
 	out = append(out, 0x00, 0x00, 0x01, streamID)
 	if pesLen > 0xFFFF {
-		out = append(out, 0xFF) // 长度未知流
+		out = append(out, 0x00, 0x00) // 视频 PES 长度允许为 0（未限定）
 	} else {
 		out = append(out, byte(pesLen>>8), byte(pesLen))
 	}
-	out = append(out, 0x80, 0x00, 0x00, byte(len(stuffed)))
-	out = append(out, stuffed...)
+	out = append(out, 0x80, flags2, byte(len(headerData)))
+	out = append(out, headerData...)
 	out = append(out, payloadBytes...)
 	return out
 }
@@ -109,48 +118,66 @@ type psStreamEntry struct {
 	pid        uint16
 }
 
-// encPSProgramStreamMap 构造 PSM PES 包（stream_map + descriptor + CRC32）。
+// encPSProgramStreamMap 构造 PSM PES 包（program_stream_map + CRC32，无 PES 可选头）。
 func encPSProgramStreamMap(pcrPID uint16, entries ...psStreamEntry) []byte {
-	sec := make([]byte, 0, 8+8*len(entries))
-	sec = append(sec, 0xE2, 0x00, 0x00) // placeholder，长度后填
-	// current_next_marker=01 由 section_end 后固定字节承载
-	body := make([]byte, 0, 32)
-	for _, mapValue := range entries {
-		body = append(body, mapValue.streamType|byte(mapValue.pid>>8), byte(mapValue.pid), 0xF0) // 无描述符长度
+	_ = pcrPID
+	body := make([]byte, 0, 6+4*len(entries))
+	body = append(body, 0xE0)       // current_next_indicator=1, reserved=11, version=0
+	body = append(body, 0xFF)       // reserved + marker_bit
+	body = append(body, 0x00, 0x00) // program_stream_info_length = 0
+	esMapLen := 4 * len(entries)
+	body = append(body, byte(esMapLen>>8), byte(esMapLen))
+	for _, entry := range entries {
+		body = append(body, entry.streamType, byte(entry.pid), 0x00, 0x00)
 	}
-	body = append(body, 0xE0|byte(pcrPID>>8), byte(pcrPID), 0xFF) // PCR PID + 无额外信息
-	sectionLen := 6 + len(body) + 4                               // 6=固定头+长度+currentnext+info + body + CRC32
-	sec = sec[:2]
-	sec = append(sec, byte(sectionLen>>8), byte(sectionLen))
-	sec = append(sec, body...)
-	crc := encPSMPEGCRC32(sec[6:])
-	sec = binary.BigEndian.AppendUint32(sec, crc)
-	return encPSPESPacket(0xBC, 0, false, sec)
+	body = binary.BigEndian.AppendUint32(body, encPSMPEGCRC32(body))
+	out := []byte{0x00, 0x00, 0x01, 0xBC}
+	out = append(out, byte(len(body)>>8), byte(len(body)))
+	return append(out, body...)
 }
 
-// encPSSystemHeader 构造 system header（0x000001BB，携带 PSM section）。
+// encPSSystemHeader 构造标准 MPEG-2 system header（0x000001BB）。
+// 保留原签名用于兼容调用方；psmSection 不嵌入 system header。
 func encPSSystemHeader(psmSection []byte) []byte {
-	secLen := len(psmSection) + 6
-	out := make([]byte, 0, secLen)
-	out = append(out, 0x00, 0x00, 0x01, 0xBB)
-	out = append(out, byte(secLen>>8), byte(secLen))
-	out = binary.BigEndian.AppendUint32(out, encPSMPEGCRC32(psmSection))
-	out = append(out, 0xE2, byte(secLen>>8), byte(secLen))
-	out = append(out, psmSection...)
-	out = binary.BigEndian.AppendUint32(out, encPSMPEGCRC32(out[6:]))
-	return out
+	_ = psmSection
+	var bw encPSBits
+	encPSBitsInit(&bw)
+	encPSBitsWrite(&bw, 1, 1)    // marker
+	encPSBitsWrite(&bw, 400, 22) // rate_bound
+	encPSBitsWrite(&bw, 1, 1)    // marker
+	encPSBitsWrite(&bw, 0, 6)    // audio_bound
+	encPSBitsWrite(&bw, 0, 1)    // fixed_flag
+	encPSBitsWrite(&bw, 0, 1)    // CSPS_flag
+	encPSBitsWrite(&bw, 1, 1)    // system_audio_lock_flag
+	encPSBitsWrite(&bw, 1, 1)    // system_video_lock_flag
+	encPSBitsWrite(&bw, 1, 1)    // marker
+	encPSBitsWrite(&bw, 1, 5)    // video_bound
+	encPSBitsWrite(&bw, 0, 1)    // packet_rate_restriction_flag
+	encPSBitsWrite(&bw, 0x7F, 7) // reserved_bits
+	bw.flush()
+	content := append([]byte{}, bw.payloadBytes...)
+	// stream_id=0xE0(video), '11' scale=0 size_bound=232
+	content = append(content, 0xE0, 0xC0, 0xE8)
+	out := []byte{0x00, 0x00, 0x01, 0xBB}
+	out = append(out, byte(len(content)>>8), byte(len(content)))
+	return append(out, content...)
 }
 
-// buildPSPacket 将 ES 帧打包成完整 PS 单元：pack header + PSM + 首帧对应 PES。
-// 以 videoPID/audioPID 标识 ES 流；pts 单位为毫秒。
+// buildPSPacket 将 ES 帧打包成完整 PS 单元：pack header + PSM + 对应 PES。
+// pts 单位为毫秒。
 func buildPSPacket(frame []byte, pts uint32, isVideo bool, withHeader bool) []byte {
 	out := encPSPackHeader(pts * 90)
-	if withHeader {
-		out = append(out, encPSProgramStreamMap(0xE0, psStreamEntry{0x1B, 0xE0})...)
-	}
 	streamID := byte(0xE0)
 	if !isVideo {
 		streamID = 0xC0
+	}
+	if withHeader {
+		out = append(out, encPSSystemHeader(nil)...)
+		st := byte(0x1B)
+		if !isVideo {
+			st = 0x0F
+		}
+		out = append(out, encPSProgramStreamMap(0xE0, psStreamEntry{st, uint16(streamID)})...)
 	}
 	return append(out, encPSPESPacket(streamID, pts*90, true, frame)...)
 }

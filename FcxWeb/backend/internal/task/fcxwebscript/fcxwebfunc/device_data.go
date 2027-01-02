@@ -3,71 +3,70 @@
 package fcxwebfunc
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
 	"net/http"
-	"net/url"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 
+	"fcxweb/backend/internal/flow/devicewriter"
 	"fcxweb/backend/internal/models"
 	"fcxweb/backend/internal/protocol/common"
 	"fcxweb/backend/internal/protocol/videoserver"
 	historyrepo "fcxweb/backend/internal/repository/history"
+	"fcxweb/backend/internal/safepath"
+	"fcxweb/backend/internal/security/netguard"
 )
 
 // ---- 实时数据读写 ----
 
 // GetDeviceData 读取设备点位实时值（字符串）。
 func GetDeviceData(nodeID string) (string, error) {
-	return scopedScriptDeviceValue(nodeID)
+	return scopedScriptDeviceValue("", nodeID)
 }
 
 // GetDeviceDataForProject 项目作用域读取实时值。
 func GetDeviceDataForProject(projectUUID, nodeID string) (string, error) {
-	return scopedScriptDeviceValue(projectUUID + "/" + nodeID)
+	return scopedScriptDeviceValue(projectUUID, nodeID)
 }
 
 // GetDeviceRealData 读取设备点位实时值（含时间戳/质量）。
 func GetDeviceRealData(nodeID string) (common.PointValue, error) {
-	realKey := realDataPointKeyOf(nodeID)
-	numberValue, ok := common.GetRealPoint("", realKey)
-	if !ok {
-		return common.PointValue{}, fmt.Errorf("脚本: 点位 %s 无实时数据", nodeID)
-	}
-	return numberValue, nil
+	return getDeviceRealData("", nodeID)
 }
 
 // GetDeviceRealDataForProject 项目作用域读取实时值（含时间戳/质量）。
 func GetDeviceRealDataForProject(projectUUID, nodeID string) (common.PointValue, error) {
-	return GetDeviceRealData(projectUUID + "/" + nodeID)
+	return getDeviceRealData(projectUUID, nodeID)
 }
 
 // SetDeviceData 写入设备点位实时值（脚本下发）。
 func SetDeviceData(nodeID string, rawFieldValue any) error {
-	return setDeviceData(realDataPointKeyOf(nodeID), rawFieldValue)
+	return setDeviceDataWithProject("", nodeID, rawFieldValue)
 }
 
 // SetDeviceDataForProject 项目作用域写入实时值。
 func SetDeviceDataForProject(projectUUID, nodeID string, rawFieldValue any) error {
-	return setDeviceData(realDataPointKeyOf(projectUUID+"/"+nodeID), rawFieldValue)
+	return setDeviceDataWithProject(projectUUID, nodeID, rawFieldValue)
 }
 
 // SaveDeviceData 保存设备点位到历史（强制落库）。
 func SaveDeviceData(nodeID string) error {
-	return saveDeviceData(realDataPointKeyOf(nodeID))
+	return saveDeviceDataWithProject("", nodeID)
 }
 
 // SaveDeviceDataForProject 项目作用域保存历史。
 func SaveDeviceDataForProject(projectUUID, nodeID string) error {
-	return saveDeviceData(realDataPointKeyOf(projectUUID + "/" + nodeID))
+	return saveDeviceDataWithProject(projectUUID, nodeID)
 }
 
 // GetLocalHistoryData 读取本地历史数据（时间窗内记录）。
@@ -127,7 +126,11 @@ func BitGet(nodeID string, bit int) (bool, error) {
 
 // BitGetForProject 项目作用域位读取。
 func BitGetForProject(projectUUID, nodeID string, bit int) (bool, error) {
-	return BitGet(projectUUID+"/"+nodeID, bit)
+	bitValue, err := GetDeviceDataForProject(projectUUID, nodeID)
+	if err != nil {
+		return false, err
+	}
+	return bitGet(bitValue, bit)
 }
 
 // BitSet 置位/清位点位第 bit 位（写回）。
@@ -145,7 +148,15 @@ func BitSet(nodeID string, bit int, on bool) error {
 
 // BitSetForProject 项目作用域位写入。
 func BitSetForProject(projectUUID, nodeID string, bit int, on bool) error {
-	return BitSet(projectUUID+"/"+nodeID, bit, on)
+	bitValue, err := GetDeviceDataForProject(projectUUID, nodeID)
+	if err != nil {
+		return err
+	}
+	nv, err := bitSet(bitValue, bit, on)
+	if err != nil {
+		return err
+	}
+	return SetDeviceDataForProject(projectUUID, nodeID, nv)
 }
 
 // bitGet 位读取核心：值按整数解析后取位。
@@ -233,13 +244,22 @@ func ExecCommand(cmd string) (string, error) {
 			return "", fmt.Errorf("脚本: 未找到可执行文件 %s", bin)
 		}
 	}
+	if len(fields) > 128 {
+		return "", errors.New("脚本: 命令参数过多")
+	}
+	for _, arg := range fields {
+		if len(arg) > 4096 || strings.ContainsRune(arg, 0) {
+			return "", errors.New("脚本: 命令参数非法")
+		}
+	}
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 	defer cancel()
-	out, err := exec.CommandContext(ctx, path, fields[1:]...).CombinedOutput()
-	text := string(out)
-	if len(text) > 1<<20 {
-		text = text[:1<<20]
-	}
+	execCmd := exec.CommandContext(ctx, path, fields[1:]...)
+	out := &scriptExecBuffer{limit: 1 << 20}
+	execCmd.Stdout = out
+	execCmd.Stderr = out
+	err = execCmd.Run()
+	text := out.String()
 	if err != nil {
 		if ctx.Err() == context.DeadlineExceeded {
 			return text, errors.New("脚本: 命令执行超时")
@@ -247,6 +267,40 @@ func ExecCommand(cmd string) (string, error) {
 		return text, fmt.Errorf("脚本: 命令执行失败: %v", err)
 	}
 	return text, nil
+}
+
+type scriptExecBuffer struct {
+	mu        sync.Mutex
+	buf       bytes.Buffer
+	limit     int
+	truncated bool
+}
+
+func (b *scriptExecBuffer) Write(p []byte) (int, error) {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	remaining := b.limit - b.buf.Len()
+	if remaining > 0 {
+		if len(p) > remaining {
+			_, _ = b.buf.Write(p[:remaining])
+			b.truncated = true
+		} else {
+			_, _ = b.buf.Write(p)
+		}
+	} else if len(p) > 0 {
+		b.truncated = true
+	}
+	return len(p), nil
+}
+
+func (b *scriptExecBuffer) String() string {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	text := b.buf.String()
+	if b.truncated {
+		text += "\n... (output truncated)"
+	}
+	return text
 }
 
 // splitCommandArgs 解析命令行参数，支持单/双引号包裹。
@@ -298,12 +352,16 @@ func RequestRESTApi(method, rawURL string, body string) (string, error) {
 	default:
 		return "", fmt.Errorf("脚本: 不支持的 HTTP 方法 %s", method)
 	}
-	apiValue, err := url.Parse(strings.TrimSpace(rawURL))
-	if err != nil || apiValue == nil || (apiValue.Scheme != "http" && apiValue.Scheme != "https") || apiValue.Host == "" {
-		return "", errors.New("脚本: 非法 URL")
+	if len(body) > 2<<20 {
+		return "", errors.New("脚本: 请求体超过 2MB 上限")
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
 	defer cancel()
+	allowlist := netguard.AllowlistFromEnv("FCXWEB_SCRIPT_URL_ALLOWLIST")
+	apiValue, err := netguard.ValidateURL(ctx, rawURL, allowlist)
+	if err != nil {
+		return "", fmt.Errorf("脚本: 非法 URL 或目标被拒绝: %w", err)
+	}
 	var reader io.Reader
 	if body != "" {
 		reader = strings.NewReader(body)
@@ -315,7 +373,7 @@ func RequestRESTApi(method, rawURL string, body string) (string, error) {
 	if body != "" {
 		req.Header.Set("Content-Type", "application/json")
 	}
-	resp, err := (&http.Client{Timeout: 15 * time.Second}).Do(req)
+	resp, err := netguard.NewSafeClient(15*time.Second, allowlist).Do(req)
 	if err != nil {
 		return "", fmt.Errorf("脚本: REST 调用失败: %w", err)
 	}
@@ -325,6 +383,9 @@ func RequestRESTApi(method, rawURL string, body string) (string, error) {
 		return "", err
 	}
 	text := string(apiData)
+	if resp.StatusCode >= 300 && resp.StatusCode < 400 {
+		return text, fmt.Errorf("脚本: 禁止自动重定向（状态 %d）", resp.StatusCode)
+	}
 	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
 		return text, fmt.Errorf("脚本: REST 返回状态 %d", resp.StatusCode)
 	}
@@ -353,12 +414,48 @@ func FcxWebSpeeker(text string) error {
 	return nil
 }
 
+// resolveMediaOutputPath 将脚本传入的相对输出路径限制在指定根目录内并做文件名净化。
+func resolveMediaOutputPath(rootEnv, defaultRoot, rawPath, defaultPrefix, ext string) (string, error) {
+	root := strings.TrimSpace(os.Getenv(rootEnv))
+	if root == "" {
+		root = defaultRoot
+	}
+	if err := os.MkdirAll(root, 0o750); err != nil {
+		return "", fmt.Errorf("脚本: 创建媒体目录失败: %w", err)
+	}
+	rawPath = strings.TrimSpace(rawPath)
+	if rawPath == "" {
+		rawPath = fmt.Sprintf("%s_%s%s", defaultPrefix, time.Now().Format("20060102_150405.000"), ext)
+	}
+	rawPath = strings.ReplaceAll(rawPath, "\\", "/")
+	target, err := safepath.Resolve(root, rawPath)
+	if err != nil {
+		return "", fmt.Errorf("脚本: 非法媒体输出路径: %w", err)
+	}
+	if filepath.Ext(target) == "" {
+		target += ext
+		if _, err := safepath.Resolve(root, strings.TrimPrefix(target, root+string(filepath.Separator))); err != nil {
+			return "", fmt.Errorf("脚本: 非法媒体输出路径: %w", err)
+		}
+	}
+	if dir := filepath.Dir(target); dir != "" && dir != "." {
+		if err := os.MkdirAll(dir, 0o750); err != nil {
+			return "", fmt.Errorf("脚本: 创建媒体输出目录失败: %w", err)
+		}
+	}
+	return target, nil
+}
+
 // RecordVideo 录像（脚本→视频服务）：录制指定通道 seconds 秒。
 func RecordVideo(deviceID, path string, seconds int) error {
 	if strings.TrimSpace(deviceID) == "" {
 		return errors.New("脚本: 设备为空")
 	}
-	_, err := videoserver.RecordChannelVideo(deviceID, path, seconds)
+	outPath, err := resolveMediaOutputPath("FCXWEB_VIDEO_RECORD_DIR", filepath.Join("data", "record"), path, "record", ".mp4")
+	if err != nil {
+		return err
+	}
+	_, err = videoserver.RecordChannelVideo(deviceID, outPath, seconds)
 	return err
 }
 
@@ -367,30 +464,133 @@ func SnapImage(deviceID, path string) error {
 	if strings.TrimSpace(deviceID) == "" {
 		return errors.New("脚本: 设备为空")
 	}
-	_, err := videoserver.SnapChannelImage(deviceID, path)
+	outPath, err := resolveMediaOutputPath("FCXWEB_SNAP_DIR", filepath.Join("data", "snap"), path, "snap", ".jpg")
+	if err != nil {
+		return err
+	}
+	_, err = videoserver.SnapChannelImage(deviceID, outPath)
 	return err
 }
 
 // ---- 内部辅助 ----
 
-// scopedScriptDeviceValue 作用域点位值读取（实时缓存）。
-func scopedScriptDeviceValue(lookupKey string) (string, error) {
-	numberValue, ok := common.GetRealPoint("", realDataPointKeyOf(lookupKey))
-	if !ok {
-		return "", fmt.Errorf("脚本: 点位 %s 无实时数据", lookupKey)
+// resolveScriptTarget 将脚本点位标识解析为项目/设备/点位，并校验项目归属。
+func resolveScriptTarget(projectUUID, nodeID string) (string, string, string, error) {
+	nodeID = strings.TrimSpace(nodeID)
+	if nodeID == "" {
+		return "", "", "", errors.New("脚本: 点位为空")
 	}
-	return numberValue.Value, nil
+	deviceUUID, pointUUID := "", nodeID
+	if idx := strings.Index(nodeID, "/"); idx > 0 {
+		deviceUUID = strings.TrimSpace(nodeID[:idx])
+		pointUUID = strings.TrimSpace(nodeID[idx+1:])
+	}
+	if pointUUID == "" {
+		return "", "", "", errors.New("脚本: 点位为空")
+	}
+	projectUUID = strings.TrimSpace(projectUUID)
+	if db := models.EnsureDB(); db != nil && db.Migrator().HasTable("device_real_data") {
+		var row struct {
+			DeviceUuid  string
+			ProjectUuid string
+		}
+		query := db.Table("device_real_data").
+			Select("device_uuid, project_uuid").
+			Where("uuid = ? AND deleted_at IS NULL", pointUUID)
+		if deviceUUID != "" {
+			query = query.Where("device_uuid = ?", deviceUUID)
+		}
+		if err := query.Take(&row).Error; err == nil {
+			if projectUUID != "" && strings.TrimSpace(row.ProjectUuid) != "" && row.ProjectUuid != projectUUID {
+				return "", "", "", fmt.Errorf("脚本: 点位 %s 不属于项目 %s", pointUUID, projectUUID)
+			}
+			if projectUUID == "" {
+				projectUUID = strings.TrimSpace(row.ProjectUuid)
+			}
+			if deviceUUID == "" {
+				deviceUUID = strings.TrimSpace(row.DeviceUuid)
+			}
+		} else if projectUUID != "" {
+			// 点位未落库时允许 device/point 组合（由统一写通道校验作用域）。
+		}
+	}
+	if deviceUUID == "" {
+		return "", "", "", fmt.Errorf("脚本: 无法解析点位 %s 所属设备", nodeID)
+	}
+	if projectUUID == "" {
+		return "", "", "", errors.New("脚本: 缺少项目上下文")
+	}
+	return projectUUID, deviceUUID, pointUUID, nil
 }
 
-// setDeviceData 实时值写入（下发）。
-func setDeviceData(lookupKey string, rawFieldValue any) error {
-	common.SetRealPoint("", realDataPointKeyOf(lookupKey), fmt.Sprintf("%v", rawFieldValue), 0, common.QualityGood, time.Now(), false, 0)
+// scopedScriptDeviceValue 作用域点位值读取（协议回读优先，回退实时总线）。
+func scopedScriptDeviceValue(projectUUID, nodeID string) (string, error) {
+	project, device, point, err := resolveScriptTarget(projectUUID, nodeID)
+	if err != nil {
+		return "", err
+	}
+	value, ok, rerr := devicewriter.ReadPoint(context.Background(), project, device, point)
+	if rerr == nil && ok {
+		return value, nil
+	}
+	if pv, found := common.GetRealPoint(device, point); found {
+		return pv.Value, nil
+	}
+	return "", fmt.Errorf("脚本: 点位 %s 无实时数据", nodeID)
+}
+
+func getDeviceRealData(projectUUID, nodeID string) (common.PointValue, error) {
+	project, device, point, err := resolveScriptTarget(projectUUID, nodeID)
+	if err != nil {
+		return common.PointValue{}, err
+	}
+	if pv, ok := common.GetRealPoint(device, point); ok {
+		return pv, nil
+	}
+	if value, ok, rerr := devicewriter.ReadPoint(context.Background(), project, device, point); rerr == nil && ok {
+		return common.PointValue{Value: value, Device: device, PointUUID: point, Quality: common.QualityGood, TS: time.Now().UnixNano()}, nil
+	}
+	return common.PointValue{}, fmt.Errorf("脚本: 点位 %s 无实时数据", nodeID)
+}
+
+func scriptValueText(rawFieldValue any) string {
+	switch typed := rawFieldValue.(type) {
+	case bool:
+		return strconv.FormatBool(typed)
+	case nil:
+		return ""
+	default:
+		return fmt.Sprintf("%v", rawFieldValue)
+	}
+}
+
+// setDeviceDataWithProject 实时值写入（统一下发）：经 DeviceWriter 协议写+回读+总线/落库。
+func setDeviceDataWithProject(projectUUID, nodeID string, rawFieldValue any) error {
+	project, device, point, err := resolveScriptTarget(projectUUID, nodeID)
+	if err != nil {
+		return err
+	}
+	text := scriptValueText(rawFieldValue)
+	if _, werr := devicewriter.WritePoint(context.Background(), project, device, point, text, "fcxweb-script"); werr != nil {
+		return werr
+	}
+	publishControlNotice(device+"/"+point, rawFieldValue)
 	return nil
 }
 
-// saveDeviceData 强制历史落库。
-func saveDeviceData(lookupKey string) error {
-	common.HistoryDataWrite("", lookupKey, "", time.Now().Unix())
+// saveDeviceDataWithProject 强制历史落库（取当前实时值）。
+func saveDeviceDataWithProject(projectUUID, nodeID string) error {
+	project, device, point, err := resolveScriptTarget(projectUUID, nodeID)
+	if err != nil {
+		return err
+	}
+	text := ""
+	if value, ok, rerr := devicewriter.ReadPoint(context.Background(), project, device, point); rerr == nil && ok {
+		text = value
+	} else if current, found := common.GetRealPoint(device, point); found {
+		text = current.Value
+	}
+	common.HistoryDataWrite(device, point, text, time.Now().UnixNano())
 	return nil
 }
 
@@ -465,9 +665,9 @@ func publishControlNotice(lookupKey string, rawFieldValue any) {
 
 // updateDeviceRealDataValue 更新设备实时值（带重试判定）。
 func updateDeviceRealDataValue(lookupKey string, rawFieldValue any) error {
-	err := setDeviceData(lookupKey, rawFieldValue)
+	err := setDeviceDataWithProject("", lookupKey, rawFieldValue)
 	if err != nil && isRetryableRealDataUpdateError(err) {
-		err = setDeviceData(lookupKey, rawFieldValue)
+		err = setDeviceDataWithProject("", lookupKey, rawFieldValue)
 	}
 	return err
 }

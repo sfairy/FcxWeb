@@ -134,10 +134,12 @@ type HourDataPair struct {
 
 // HourDataBucket 单个时间桶的聚合结果
 type HourDataBucket struct {
-	Timestamp time.Time // 桶起始时间
-	Value     float64   // 聚合值（末值）
-	Count     int
-	Sample    HourDataPair
+	Timestamp  time.Time // 桶起始时间
+	DeviceName string    // 所属设备名（分组标识）
+	DataName   string    // 所属点名（分组标识）
+	Value      float64   // 聚合值（末值）
+	Count      int
+	Sample     HourDataPair
 }
 
 // HistoryChartPoint 图表点
@@ -156,19 +158,24 @@ type HistoryChartSeries struct {
 
 // HistoryRow 报表行
 type HistoryRow struct {
-	DeviceName string
-	DataName   string
-	Unit       string
-	Timestamp  time.Time
-	Value      string
+	DeviceUUID  string
+	DataUUID    string
+	ProjectUUID string
+	DeviceName  string
+	DataName    string
+	Unit        string
+	Timestamp   time.Time
+	Value       string
 }
 
 // HistoryDifferenceBucket 差分桶
 type HistoryDifferenceBucket struct {
-	Timestamp time.Time
-	Value     string
-	Count     int
-	Missing   bool
+	Timestamp  time.Time
+	DeviceName string
+	DataName   string
+	Value      string
+	Count      int
+	Missing    bool
 }
 
 // HistoryDifferenceResult 差分结果集
@@ -179,11 +186,13 @@ type HistoryDifferenceResult struct {
 
 // TrendChartPoint 趋势图点
 type TrendChartPoint struct {
-	Timestamp time.Time
-	Min       float64
-	Max       float64
-	Avg       float64
-	Count     int
+	Timestamp  time.Time
+	DeviceName string
+	DataName   string
+	Min        float64
+	Max        float64
+	Avg        float64
+	Count      int
 }
 
 // HandExportModel 导出描述（CSV 行 + 可选表头）

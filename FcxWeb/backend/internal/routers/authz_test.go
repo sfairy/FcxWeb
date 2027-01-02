@@ -22,7 +22,7 @@ func TestEveryRouteHasExplicitOperation(t *testing.T) {
 			}
 			op := routeOperationFor(entry.Controller, action, entry.Path)
 			switch op {
-			case "view", "add", "edit", "delete", "export", "import", "execute":
+			case "view", "add", "edit", "delete", "execute", "approve":
 			default:
 				missing = append(missing, entry.Controller+"|"+action+" -> "+entry.Path)
 			}
@@ -49,7 +49,11 @@ func TestPublicWhitelistIsExact(t *testing.T) {
 	if isPublicRoute("/login", "GET") {
 		t.Fatal("GET /login must not be treated as API login")
 	}
-	if isPublicRoute("/GetSystemParams", "POST") {
-		t.Fatal("sensitive config must only allow whitelisted method")
+	// 原版公开系统信息接口映射为 "*"：匿名 GET/POST 均放行且响应不含敏感字段。
+	if !isPublicRoute("/GetSystemParams", "POST") {
+		t.Fatal("public system info route must allow anonymous POST per original contract")
+	}
+	if !isPublicRoute("/GetSystemNetworkInfo", "POST") || !isPublicRoute("/GetSystemDeviceInfo", "GET") {
+		t.Fatal("public system info routes must allow anonymous GET/POST")
 	}
 }

@@ -10,6 +10,7 @@ import (
 	protocolrepo "fcxweb/backend/internal/repository/protocol"
 	systemrepo "fcxweb/backend/internal/repository/system"
 	videorepo "fcxweb/backend/internal/repository/video"
+	"fcxweb/backend/internal/task/dealwithcustomdata"
 )
 
 // DB/TableQuery/Cursor expose repository-owned query types through the
@@ -21,15 +22,27 @@ type Cursor = repository.Cursor
 func OpenDispatchDB() *repository.DB { return repository.OpenDB() }
 
 func CustomDataAdd(customData *models.CustomData) error {
-	return devicerepo.CustomDataAdd(customData)
+	err := devicerepo.CustomDataAdd(customData)
+	if err == nil {
+		dealwithcustomdata.InvalidateCustomDataCache()
+	}
+	return err
 }
 
 func CustomDataDel(recordID uint) error {
-	return devicerepo.CustomDataDel(recordID)
+	err := devicerepo.CustomDataDel(recordID)
+	if err == nil {
+		dealwithcustomdata.InvalidateCustomDataCache()
+	}
+	return err
 }
 
 func CustomDataEdit(customData *models.CustomData) error {
-	return devicerepo.CustomDataEdit(customData)
+	err := devicerepo.CustomDataEdit(customData)
+	if err == nil {
+		dealwithcustomdata.InvalidateCustomDataCache()
+	}
+	return err
 }
 
 func CustomDataList(page, size int, projectUuid string) ([]*models.CustomData, int64, error) {

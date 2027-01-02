@@ -245,39 +245,35 @@ type HistoryDataConfig struct {
 	Influxdb            InfluxdbConfig // InfluxDB 连接参数
 }
 
-var (
-	historyOnce   sync.Once
-	historyCfg    HistoryDataConfig
-	historyLoadEr error
-)
-
-// HistoryData 加载并缓存 historyData.conf。
+// HistoryData 解析 historyData.conf（每次读取最新文件，支持保存后热加载）。
 func HistoryData() (HistoryDataConfig, error) {
-	historyOnce.Do(func() {
-		historyValue, err := ini.Load(filepath.Join(confDir, "historyData.conf"))
-		if err != nil {
-			historyLoadEr = err
-			return
-		}
-		historyCfg = HistoryDataConfig{
-			HistoryRecordDbType: parseIntDefault(historyValue.Section("").Key("HistoryRecordDbType").String(), 1),
-		}
-		td := historyValue.Section("TDengine")
-		historyCfg.TDengine = TDengineConfig{
-			TDenginePort: parseIntDefault(strings.Trim(td.Key("TDenginePort").String(), `"`), 6030),
-			TDengineHost: strings.Trim(td.Key("TDengineHost").String(), `"`),
-			UserName:     strings.Trim(td.Key("UserName").String(), `"`),
-			PassWord:     strings.Trim(td.Key("PassWord").String(), `"`),
-		}
-		ifd := historyValue.Section("Influxdb")
-		historyCfg.Influxdb = InfluxdbConfig{
-			Url:    ifd.Key("Url").String(),
-			Token:  ifd.Key("Token").String(),
-			Org:    ifd.Key("Org").String(),
-			Bucket: strings.Trim(ifd.Key("Bucket").String(), `"`),
-		}
-	})
-	return historyCfg, historyLoadEr
+	var cfg HistoryDataConfig
+	cfg.HistoryRecordDbType = 1
+	historyValue, err := ini.Load(filepath.Join(confDir, "historyData.conf"))
+	if err != nil {
+		return cfg, err
+	}
+	cfg.HistoryRecordDbType = parseIntDefault(historyValue.Section("").Key("HistoryRecordDbType").String(), 1)
+	td := historyValue.Section("TDengine")
+	cfg.TDengine = TDengineConfig{
+		TDenginePort: parseIntDefault(strings.Trim(td.Key("TDenginePort").String(), `"`), 6030),
+		TDengineHost: strings.Trim(td.Key("TDengineHost").String(), `"`),
+		UserName:     strings.Trim(td.Key("UserName").String(), `"`),
+		PassWord:     strings.Trim(td.Key("PassWord").String(), `"`),
+	}
+	ifd := historyValue.Section("Influxdb")
+	cfg.Influxdb = InfluxdbConfig{
+		Url:    ifd.Key("Url").String(),
+		Token:  ifd.Key("Token").String(),
+		Org:    ifd.Key("Org").String(),
+		Bucket: strings.Trim(ifd.Key("Bucket").String(), `"`),
+	}
+	return cfg, nil
+}
+
+// ReloadHistoryData 重新加载 historyData.conf（保存配置后调用，避免永久缓存旧值）。
+func ReloadHistoryData() (HistoryDataConfig, error) {
+	return HistoryData()
 }
 
 // ---------------- mqtt.conf ----------------

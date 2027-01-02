@@ -12,10 +12,12 @@ import (
 
 // bacnetCtlIns 包级单例（惰性建采集通道）。
 var (
-	bacnetOnce   sync.Once
-	bacnetCtlIns *BacnetCtl
-	bacnetCh     chan struct{}
-	bacnetClosed bool
+	bacnetOnce    sync.Once
+	bacnetCtlIns  *BacnetCtl
+	bacnetCh      chan struct{}
+	bacnetClosed  bool
+	bacnetRunning bool
+	bacnetWG      sync.WaitGroup
 )
 
 func bacnetCtl() *BacnetCtl {
@@ -26,28 +28,55 @@ func bacnetCtl() *BacnetCtl {
 	return bacnetCtlIns
 }
 
-// BacnetCloseChan 关闭采集通道：停止采集循环并清空实时缓存。
+// BacnetCloseChan 关闭采集通道：停止采集循环并清空实时缓存（可重入）。
 func BacnetCloseChan() {
 	chanValue := bacnetCtl()
 	chanValue.mu.Lock()
-	defer chanValue.mu.Unlock()
 	if !bacnetClosed {
 		bacnetClosed = true
-		close(bacnetCh)
+		if bacnetCh != nil {
+			close(bacnetCh)
+		}
 		bacnetCh = nil
 	}
+	bacnetRunning = false
+	chanValue.mu.Unlock()
+	bacnetWG.Wait()
 	chanValue.ClearRealData()
 }
 
-// BacnetGatherStart 启动 BACnet 采集服务（幂等）：
+// BacnetGatherStart 启动 BACnet 采集服务（可重入幂等）：
 // 装载设备点表 → 周期采集全部设备 → 写实时总线。
 func BacnetGatherStart() {
 	gatherValue := bacnetCtl()
+	gatherValue.mu.Lock()
+	if bacnetRunning {
+		gatherValue.mu.Unlock()
+		return
+	}
+	if bacnetCh == nil || bacnetClosed {
+		bacnetCh = make(chan struct{}, 1)
+		bacnetClosed = false
+	}
+	bacnetRunning = true
+	bacnetWG.Add(1)
+	gatherValue.mu.Unlock()
 	if err := gatherValue.InitDeviceInfo(); err != nil {
+		gatherValue.mu.Lock()
+		bacnetRunning = false
+		gatherValue.mu.Unlock()
+		bacnetWG.Done()
 		return
 	}
 	go func() {
+		defer bacnetWG.Done()
 		defer func() { _ = recover() }()
+		gatherValue.mu.Lock()
+		ch := bacnetCh
+		gatherValue.mu.Unlock()
+		if ch == nil {
+			return
+		}
 		ticker := time.NewTicker(5 * time.Second)
 		defer ticker.Stop()
 		for {
@@ -71,7 +100,10 @@ func BacnetGatherStart() {
 				gatherValue.mu.Unlock()
 			}
 			select {
-			case <-bacnetCh:
+			case <-ch:
+				if isBacnetChanClose() {
+					return
+				}
 			case <-ticker.C:
 			case <-time.After(60 * time.Second):
 				return
@@ -157,7 +189,7 @@ func resetBacnetChan() {
 	chanValue := bacnetCtl()
 	chanValue.mu.Lock()
 	defer chanValue.mu.Unlock()
-	if bacnetCh != nil {
+	if bacnetCh != nil && !bacnetClosed {
 		close(bacnetCh)
 	}
 	bacnetCh = make(chan struct{}, 1)

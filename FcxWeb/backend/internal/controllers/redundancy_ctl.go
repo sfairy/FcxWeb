@@ -4,13 +4,16 @@ package controllers
 
 import (
 	"encoding/json"
+	"strings"
 	"time"
 
 	"github.com/beego/beego/v2/server/web"
 
 	"fcxweb/backend/internal/lifecycle"
 	"fcxweb/backend/internal/middleware"
+	"fcxweb/backend/internal/protocol"
 	"fcxweb/backend/internal/redundancy"
+	"fcxweb/backend/internal/task"
 )
 
 type RedundancyController struct {
@@ -145,6 +148,94 @@ func (redundancyController *RedundancyController) Switchover() {
 		return
 	}
 	redundancyController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": getRedundancyMgr().Snapshot()}
+	redundancyController.ServeJSON()
+}
+
+// ProtocolStatus 返回全部协议实例运行状态快照（供运维/诊断查询）。
+func (redundancyController *RedundancyController) ProtocolStatus() {
+	redundancyController.Data["json"] = map[string]interface{}{
+		"code": 0,
+		"data": protocol.ProtocolStatuses(),
+	}
+	redundancyController.ServeJSON()
+}
+
+// TaskStatus 返回全部后台任务运行态快照（管理员运维查询）。
+func (redundancyController *RedundancyController) TaskStatus() {
+	if !redundancyController.isAdmin() {
+		redundancyController.Data["json"] = map[string]interface{}{"code": 1, "msg": "无权限"}
+		redundancyController.ServeJSON()
+		return
+	}
+	statuses := task.TaskStatuses()
+	running := 0
+	stopped := 0
+	panics := 0
+	for _, item := range statuses {
+		if item.Running {
+			running++
+		}
+		if item.Stopped {
+			stopped++
+		}
+		panics += item.Panics
+	}
+	redundancyController.Data["json"] = map[string]interface{}{
+		"code": 0,
+		"data": map[string]interface{}{
+			"total": len(statuses), "running": running, "stopped": stopped, "panics": panics,
+			"tasks": statuses,
+		},
+	}
+	redundancyController.ServeJSON()
+}
+
+// ProtocolControl 运维控制协议实例：action=start|stop|reload，可指定 name（为空表示全部）。
+func (redundancyController *RedundancyController) ProtocolControl() {
+	if !redundancyController.isAdmin() {
+		redundancyController.Data["json"] = map[string]interface{}{"code": 1, "msg": "无权限"}
+		redundancyController.ServeJSON()
+		return
+	}
+	var req struct {
+		Name   string `json:"name"`
+		Action string `json:"action"`
+	}
+	if err := json.Unmarshal(redundancyController.Ctx.Input.RequestBody, &req); err != nil {
+		redundancyController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		redundancyController.ServeJSON()
+		return
+	}
+	name := strings.TrimSpace(req.Name)
+	action := strings.ToLower(strings.TrimSpace(req.Action))
+	manager := protocol.Lifecycle()
+	var err error
+	switch action {
+	case "start":
+		if name == "" {
+			err = manager.Start()
+		} else {
+			err = manager.StartOne(name)
+		}
+	case "stop":
+		if name == "" {
+			err = manager.Stop()
+		} else {
+			err = manager.StopOne(name)
+		}
+	case "reload":
+		err = manager.Reload(name)
+	default:
+		redundancyController.Data["json"] = map[string]interface{}{"code": 1, "msg": "不支持的操作: " + req.Action}
+		redundancyController.ServeJSON()
+		return
+	}
+	if err != nil {
+		redundancyController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error(), "data": manager.Statuses()}
+		redundancyController.ServeJSON()
+		return
+	}
+	redundancyController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": manager.Statuses()}
 	redundancyController.ServeJSON()
 }
 

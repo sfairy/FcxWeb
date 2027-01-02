@@ -16,12 +16,14 @@ func markHistoryWriteBatchFailed(batch *historyBatch, err error) {
 		quarantineHistoryQueueEntry(batch.batchRecords)
 		return
 	}
-	batch.next = time.Now().Add(historyWriteRetryDelay(batch.attempt))
-	dispatchPostgresRetryBatches()
-	historyRetryMu.Lock()
+	delay := historyWriteRetryDelay(batch.attempt)
+	batch.next = time.Now().Add(delay)
 	failedKey := historyRetryKey(batch)
+	historyRetryMu.Lock()
 	historyRetry[failedKey] = batch
 	historyRetryMu.Unlock()
+	// 退避后自动重排该批次（避免异步失败批次长期滞留重试表）。
+	time.AfterFunc(delay+10*time.Millisecond, dispatchPostgresRetryBatches)
 }
 
 // quarantineHistoryQueueEntry 把重试用尽的记录放入隔离区（超出上限丢最旧）

@@ -3,24 +3,108 @@
 package alarm
 
 import (
+	"bytes"
+	"context"
+	"errors"
 	"fmt"
 	"net"
 	"net/smtp"
 	"os"
 	"os/exec"
+	"path/filepath"
+	"regexp"
 	"strings"
+	"sync"
 	"time"
+
+	"fcxweb/backend/internal/safepath"
+
+	"golang.org/x/text/encoding/simplifiedchinese"
 )
 
-// transformGBK 简化 GBK 转换：ASCII 直通；含非 ASCII 字符时返回 nil，
-// 由调用方回退原始字节（逆向工程不引入第三方编码表）。
-func transformGBK(text string) []byte {
-	for _, gbkValue := range text {
-		if gbkValue > 0x7f {
-			return nil
+const (
+	defaultNoticeScriptDir = "upload/script/notice"
+	noticeScriptTimeout    = 15 * time.Second
+	noticeScriptOutputCap  = 64 * 1024
+)
+
+var noticeScriptEnvKeyPattern = regexp.MustCompile(`^[A-Za-z_][A-Za-z0-9_]*$`)
+
+// limitedBuffer 将命令输出限制在固定上限内，避免恶意/异常脚本耗尽内存。
+type limitedBuffer struct {
+	mu        sync.Mutex
+	buf       bytes.Buffer
+	limit     int
+	truncated bool
+}
+
+func (b *limitedBuffer) Write(p []byte) (int, error) {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	remaining := b.limit - b.buf.Len()
+	if remaining > 0 {
+		if len(p) > remaining {
+			_, _ = b.buf.Write(p[:remaining])
+			b.truncated = true
+		} else {
+			_, _ = b.buf.Write(p)
 		}
+	} else if len(p) > 0 {
+		b.truncated = true
 	}
-	return []byte(text)
+	return len(p), nil
+}
+
+func (b *limitedBuffer) String() string {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	text := b.buf.String()
+	if b.truncated {
+		text += "\n... (output truncated)"
+	}
+	return text
+}
+
+func noticeScriptRoot() string {
+	if configured := strings.TrimSpace(os.Getenv("FCXWEB_NOTICE_SCRIPT_DIR")); configured != "" {
+		return configured
+	}
+	return defaultNoticeScriptDir
+}
+
+// resolveNoticeScriptPath 仅允许管理员在受控通知脚本目录内配置的脚本文件，
+// 拒绝绝对路径、路径穿越、符号链接逃逸以及内联脚本文本。
+func resolveNoticeScriptPath(script string) (string, string, error) {
+	script = strings.TrimSpace(script)
+	if script == "" || strings.ContainsAny(script, "\r\n\x00") {
+		return "", "", errors.New("alarm: 通知脚本路径非法")
+	}
+	root := noticeScriptRoot()
+	normalized := filepath.ToSlash(script)
+	cleanRoot := filepath.ToSlash(filepath.Clean(root))
+	cleanRoot = strings.TrimSuffix(cleanRoot, "/")
+	if cleanRoot != "" && cleanRoot != "." && strings.HasPrefix(normalized, cleanRoot+"/") {
+		normalized = strings.TrimPrefix(normalized, cleanRoot+"/")
+	}
+	normalized = strings.TrimPrefix(normalized, "./")
+	if strings.HasPrefix(normalized, "/") || strings.Contains(normalized, "\\") || filepath.IsAbs(normalized) {
+		return "", "", errors.New("alarm: 通知脚本必须位于受控脚本目录内")
+	}
+	scriptPath, err := safepath.ResolveExisting(root, normalized)
+	if err != nil {
+		return "", "", fmt.Errorf("alarm: 通知脚本必须位于受控脚本目录 %s 内", root)
+	}
+	return root, scriptPath, nil
+}
+
+// transformGBK 将 UTF-8 文本转换为 GBK 编码字节流（GBK 协议设备/语音终端使用）。
+// 转换失败时返回 nil，由调用方决定回退策略。
+func transformGBK(text string) []byte {
+	encoded, err := simplifiedchinese.GBK.NewEncoder().Bytes([]byte(text))
+	if err != nil {
+		return nil
+	}
+	return encoded
 }
 
 // smtpSendMail 通过 SMTP 发送纯文本邮件（失败仅记录，不 panic）。
@@ -64,34 +148,37 @@ func smtpSendMail(host, port, user, password, from, to, subject, content string)
 	_ = currentMailValue.Close()
 }
 
-// runNoticeScript 以 POSIX shell 执行通知脚本；
-// script 为脚本路径或脚本文本内容，params 以 KEY=VALUE 环境变量传入。
+// runNoticeScript 以固定解释器/固定参数执行管理员配置目录内的通知脚本；
+// params 仅作为合法环境变量 KEY=VALUE 传入，不进行任何 shell 命令拼接。
 func runNoticeScript(script string, requestParams map[string]string) error {
-	scriptPath := script
-	if _, err := os.Stat(scriptPath); err != nil {
-		// 直接传脚本文本内容：写入临时文件后执行
-		scratchValue, terr := os.CreateTemp("", "fcxweb-notice-*.sh")
-		if terr != nil {
-			return terr
-		}
-		scriptPath = scratchValue.Name()
-		defer func() { _ = os.Remove(scriptPath) }()
-		if _, werr := scratchValue.WriteString(script); werr != nil {
-			_ = scratchValue.Close()
-			return werr
-		}
-		_ = scratchValue.Close()
-		_ = os.Chmod(scriptPath, 0o700)
+	root, scriptPath, err := resolveNoticeScriptPath(script)
+	if err != nil {
+		return err
 	}
-	cmd := exec.Command("/bin/sh", scriptPath)
+	ctx, cancel := context.WithTimeout(context.Background(), noticeScriptTimeout)
+	defer cancel()
+	cmd := exec.CommandContext(ctx, "/bin/sh", scriptPath)
+	cmd.Dir = root
 	env := os.Environ()
 	for scriptKey, scriptValue := range requestParams {
+		if !noticeScriptEnvKeyPattern.MatchString(scriptKey) {
+			return fmt.Errorf("alarm: 通知脚本参数名非法: %q", scriptKey)
+		}
+		if strings.ContainsRune(scriptValue, 0) || len(scriptValue) > 16*1024 {
+			return fmt.Errorf("alarm: 通知脚本参数值非法: %q", scriptKey)
+		}
 		env = append(env, scriptKey+"="+scriptValue)
 	}
 	cmd.Env = env
-	out, err := cmd.CombinedOutput()
-	if err != nil {
-		return fmt.Errorf("alarm: 脚本通知执行失败: %v: %s", err, strings.TrimSpace(string(out)))
+	out := &limitedBuffer{limit: noticeScriptOutputCap}
+	cmd.Stdout = out
+	cmd.Stderr = out
+	runErr := cmd.Run()
+	if ctx.Err() == context.DeadlineExceeded {
+		return errors.New("alarm: 脚本通知执行超时")
+	}
+	if runErr != nil {
+		return fmt.Errorf("alarm: 脚本通知执行失败: %v: %s", runErr, strings.TrimSpace(out.String()))
 	}
 	return nil
 }

@@ -116,12 +116,13 @@ func SeedRealDataIfUnobserved(deviceUUID, pointUUID, textContent string, numeric
 		return false
 	}
 	busPoints[unobservedKey] = &PointValue{
-		Value:   textContent,
-		Numeric: numeric,
-		Quality: QualityUninitialized,
-		Version: nextRealDataVersion(),
-		TS:      ts.UnixNano(),
-		Device:  deviceUUID,
+		Value:     textContent,
+		Numeric:   numeric,
+		Quality:   QualityUninitialized,
+		Version:   nextRealDataVersion(),
+		TS:        ts.UnixNano(),
+		Device:    deviceUUID,
+		PointUUID: pointUUID,
 	}
 	return true
 }
@@ -228,13 +229,14 @@ func recordLegacyRealDataObservation(deviceUUID, pointUUID, textContent string, 
 		epoch = existing.Epoch
 	}
 	busPoints[observationKey] = &PointValue{
-		Value:   textContent,
-		Numeric: numeric,
-		Quality: quality,
-		Version: version,
-		Epoch:   epoch,
-		TS:      ts,
-		Device:  deviceUUID,
+		Value:     textContent,
+		Numeric:   numeric,
+		Quality:   quality,
+		Version:   version,
+		Epoch:     epoch,
+		TS:        ts,
+		Device:    deviceUUID,
+		PointUUID: pointUUID,
 	}
 	busMu.Unlock()
 }

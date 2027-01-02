@@ -24,3 +24,14 @@ func StartAllInterface() {
 	}
 	wg.Wait()
 }
+
+// StopAllInterfaces 关闭全部数据接口并等待当前接口服务退出（可重入）。
+func StopAllInterfaces() {
+	IEC104InterfaceCloseChan()
+	ModbusTcpInterfaceCloseChan()
+	ModbusRTUInterfaceCloseChan()
+	MqttPushInterfaceCloseChan()
+	UrlInterfaceCloseChan()
+	UrlPushInterfaceCloseChan()
+	urlWg.Wait()
+}

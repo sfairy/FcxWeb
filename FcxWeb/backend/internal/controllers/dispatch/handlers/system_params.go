@@ -2,6 +2,7 @@
 package handlers
 
 import (
+	"encoding/json"
 	"fmt"
 	"net"
 	"net/http"
@@ -14,7 +15,9 @@ import (
 	"fcxweb/backend/internal/config"
 	dispatch "fcxweb/backend/internal/controllers/dispatch"
 	"fcxweb/backend/internal/license"
+	"fcxweb/backend/internal/protocol"
 	"fcxweb/backend/internal/protocol/common"
+	"fcxweb/backend/internal/task/historydata"
 )
 
 var sysParamFiles = map[string]string{
@@ -114,8 +117,181 @@ func mergeKVConfig(path string, updates map[string]interface{}) error {
 			lines = append(lines, currentConfigKey+"="+fmt.Sprint(configValue))
 		}
 	}
-	_ = os.MkdirAll(filepath.Dir(path), 0o755)
-	return os.WriteFile(path, []byte(strings.Join(lines, "\n")), 0o644)
+	return writeFileAtomic(path, []byte(strings.Join(lines, "\n")))
+}
+
+// writeFileAtomic 原子写入配置（tmp + rename），失败时清理临时文件。
+func writeFileAtomic(path string, payload []byte) error {
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		return err
+	}
+	scratchPath := path + ".tmp"
+	if err := os.WriteFile(scratchPath, payload, 0o644); err != nil {
+		return err
+	}
+	if err := os.Rename(scratchPath, path); err != nil {
+		_ = os.Remove(scratchPath)
+		return err
+	}
+	return nil
+}
+
+// restoreConfigFile 热加载失败时恢复保存前配置内容与存在性。
+func restoreConfigFile(path string, previous []byte, existed bool) {
+	if !existed {
+		_ = os.Remove(path)
+		return
+	}
+	_ = writeFileAtomic(path, previous)
+}
+
+// valueAsInt 将配置值解析为整数（兼容 JSON 数字、字符串与表单值）。
+func valueAsInt(value interface{}) (int, bool) {
+	switch typed := value.(type) {
+	case int:
+		return typed, true
+	case int64:
+		return int(typed), true
+	case float64:
+		if typed != float64(int(typed)) {
+			return 0, false
+		}
+		return int(typed), true
+	case json.Number:
+		n, err := typed.Int64()
+		if err != nil {
+			return 0, false
+		}
+		return int(n), true
+	case string:
+		n, err := strconv.Atoi(strings.TrimSpace(typed))
+		if err != nil {
+			return 0, false
+		}
+		return n, true
+	default:
+		return 0, false
+	}
+}
+
+func valueAsBool(value interface{}) (bool, bool) {
+	switch typed := value.(type) {
+	case bool:
+		return typed, true
+	case string:
+		lower := strings.ToLower(strings.TrimSpace(typed))
+		switch lower {
+		case "true", "1", "yes", "on":
+			return true, true
+		case "false", "0", "no", "off", "":
+			return false, true
+		}
+	}
+	return false, false
+}
+
+func validatePortValue(key string, value interface{}) error {
+	n, ok := valueAsInt(value)
+	if !ok || n < 1 || n > 65535 {
+		return fmt.Errorf("配置项 %s 端口无效: %v（需为 1-65535）", key, value)
+	}
+	return nil
+}
+
+// validateSystemParamUpdates 校验系统配置更新项：端口范围、枚举、时区与必填依赖。
+func validateSystemParamUpdates(typ string, updates map[string]interface{}) error {
+	for rawKey, value := range updates {
+		key := strings.ToLower(strings.TrimSpace(rawKey))
+		switch key {
+		case "httpport", "httpsport", "wsport", "brokerport", "modbusserverport",
+			"sipport", "port", "rtpport", "http_port", "ws_port", "mqttport":
+			if err := validatePortValue(rawKey, value); err != nil {
+				return err
+			}
+		case "ntpport":
+			if err := validatePortValue(rawKey, value); err != nil {
+				return err
+			}
+		case "iec104calldelaytime", "ntpchecktime", "serverport", "sip_port":
+			if n, ok := valueAsInt(value); !ok || n < 0 {
+				return fmt.Errorf("配置项 %s 必须为非负整数: %v", rawKey, value)
+			}
+		case "enablehttps", "tls", "isenable", "enabled":
+			if _, ok := valueAsBool(value); !ok {
+				return fmt.Errorf("配置项 %s 必须为布尔值: %v", rawKey, value)
+			}
+		case "timezone":
+			tz := strings.TrimSpace(fmt.Sprint(value))
+			if tz != "" {
+				if _, err := time.LoadLocation(tz); err != nil {
+					return fmt.Errorf("时区无效 %s: %w", tz, err)
+				}
+			}
+		case "historyrecorddbtype":
+			n, ok := valueAsInt(value)
+			if !ok || n < 0 || n > 4 {
+				return fmt.Errorf("历史存储类型无效: %v", value)
+			}
+		case "influxdburl":
+			if text := strings.TrimSpace(fmt.Sprint(value)); text != "" && !strings.HasPrefix(text, "http://") && !strings.HasPrefix(text, "https://") {
+				return fmt.Errorf("InfluxDB 地址需以 http:// 或 https:// 开头: %s", text)
+			}
+		}
+	}
+	if typ == "web" {
+		if enabled, ok := updateBool(updates, "enablehttps"); ok && enabled {
+			cert := strings.TrimSpace(updateString(updates, "httpscertfile"))
+			keyFile := strings.TrimSpace(updateString(updates, "httpskeyfile"))
+			if cert == "" || keyFile == "" {
+				return fmt.Errorf("启用 HTTPS 时证书与私钥路径不能为空")
+			}
+		}
+	}
+	return nil
+}
+
+func updateLookupCI(updates map[string]interface{}, key string) (interface{}, bool) {
+	for k, v := range updates {
+		if strings.EqualFold(strings.TrimSpace(k), key) {
+			return v, true
+		}
+	}
+	return nil, false
+}
+
+func updateBool(updates map[string]interface{}, key string) (bool, bool) {
+	if v, ok := updateLookupCI(updates, key); ok {
+		return valueAsBool(v)
+	}
+	return false, false
+}
+
+func updateString(updates map[string]interface{}, key string) string {
+	if v, ok := updateLookupCI(updates, key); ok && v != nil {
+		return fmt.Sprint(v)
+	}
+	return ""
+}
+
+// reloadSystemParamConfig 将落盘后的系统配置热加载到运行时；失败返回可诊断错误。
+func reloadSystemParamConfig(typ string) error {
+	switch typ {
+	case "history":
+		return historydata.ReloadConfig()
+	case "web", "app", "systime", "time":
+		return config.ReloadAppConf()
+	case "mqtt":
+		return protocol.ReloadProtocol("mqtt")
+	case "modbus":
+		return protocol.ReloadProtocol("modbus")
+	case "opcua":
+		return protocol.ReloadProtocol("opcua")
+	case "mqttbroker":
+		return protocol.ReloadProtocol("mqttbroken")
+	case "gb28181":
+		return protocol.ReloadProtocol("gb28181server")
+	}
+	return nil
 }
 
 func normalizeSystemParamUpdates(typ string, updates map[string]interface{}) map[string]interface{} {
@@ -388,16 +564,40 @@ func handleSystemParams(currentActionRequest *dispatch.Request) {
 			for currentParamsKey, currentParamsValue := range updates {
 				existing[currentParamsKey] = currentParamsValue
 			}
+			if err := validateSystemParamUpdates(typ, existing); err != nil {
+				dispatch.RespondErr(currentActionRequest.Controller, err.Error())
+				return
+			}
+			previous, readErr := os.ReadFile(path)
+			existed := readErr == nil
 			if err := writeJSONFile(path, existing); err != nil {
 				dispatch.RespondErr(currentActionRequest.Controller, err.Error())
+				return
+			}
+			if err := reloadSystemParamConfig(typ); err != nil {
+				restoreConfigFile(path, previous, existed)
+				_ = reloadSystemParamConfig(typ)
+				dispatch.RespondErr(currentActionRequest.Controller, "配置热加载失败，已回滚: "+err.Error())
 				return
 			}
 			dispatch.RespondOK(currentActionRequest.Controller, existing)
 			return
 		}
 		updates = normalizeSystemParamUpdates(typ, updates)
+		if err := validateSystemParamUpdates(typ, updates); err != nil {
+			dispatch.RespondErr(currentActionRequest.Controller, err.Error())
+			return
+		}
+		previous, readErr := os.ReadFile(path)
+		existed := readErr == nil
 		if err := mergeKVConfig(path, updates); err != nil {
 			dispatch.RespondErr(currentActionRequest.Controller, err.Error())
+			return
+		}
+		if err := reloadSystemParamConfig(typ); err != nil {
+			restoreConfigFile(path, previous, existed)
+			_ = reloadSystemParamConfig(typ)
+			dispatch.RespondErr(currentActionRequest.Controller, "配置热加载失败，已回滚: "+err.Error())
 			return
 		}
 		content, _ := os.ReadFile(path)

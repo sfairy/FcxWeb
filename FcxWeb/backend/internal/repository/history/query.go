@@ -24,7 +24,7 @@ func historyChartDataOf(store historyStore, currentHistoryQuery *historyQuery) (
 
 // GetChartDataHistoryList 内置 TS 图表曲线
 func GetChartDataHistoryList(currentHistoryQuery *historyQuery) (*HistoryChartSeries, error) {
-	return historyChartDataOf(newHistoryStore(currentHistoryQuery.DataSource), currentHistoryQuery)
+	return historyChartDataOf(historyStoreOrDefault(currentHistoryQuery.DataSource), currentHistoryQuery)
 }
 
 // GetChartDataInfluxHistoryList InfluxDB 图表曲线
@@ -55,7 +55,7 @@ func historyRowsOf(store historyStore, currentHistoryQuery *historyQuery) ([]His
 
 // GetDataHistoryList 内置 TS 原始数据列表
 func GetDataHistoryList(currentHistoryQuery *historyQuery) ([]HistoryRow, error) {
-	return historyRowsOf(newHistoryStore(currentHistoryQuery.DataSource), currentHistoryQuery)
+	return historyRowsOf(historyStoreOrDefault(currentHistoryQuery.DataSource), currentHistoryQuery)
 }
 
 // GetDataInfluxHistoryList InfluxDB 原始数据列表
@@ -75,7 +75,7 @@ func GetDataTsHistoryList(currentHistoryQuery *historyQuery) ([]HistoryRow, erro
 
 // GetDiyDataHistoryList 内置 TS 自定义点数据列表
 func GetDiyDataHistoryList(currentHistoryQuery *historyQuery) ([]HistoryRow, error) {
-	return historyRowsOf(newHistoryStore(currentHistoryQuery.DataSource), currentHistoryQuery)
+	return historyRowsOf(historyStoreOrDefault(currentHistoryQuery.DataSource), currentHistoryQuery)
 }
 
 // GetDiyDataInfluxHistoryList InfluxDB 自定义点数据列表
@@ -295,7 +295,7 @@ func GetDataHistoryReport(currentHistoryQuery *historyQuery, dateType string) (*
 	currentHistoryQuery = currentHistoryQuery.normalize()
 	start, end, reportValue := getDifferenceQueryRange(dateType, time.Now())
 	currentHistoryQuery.Start, currentHistoryQuery.End, currentHistoryQuery.Granularity = start, end, reportValue
-	store := newHistoryStore(currentHistoryQuery.DataSource)
+	store := historyStoreOrDefault(currentHistoryQuery.DataSource)
 	if _, err := historyRowsOf(store, currentHistoryQuery); err != nil {
 		return nil, HistoryDifferenceResult{}, err
 	}

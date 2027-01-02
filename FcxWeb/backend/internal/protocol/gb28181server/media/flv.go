@@ -232,22 +232,38 @@ func buildHEVCSequence(annexb []byte) ([]byte, error) {
 
 // splitAnnexB 按 00 00 01 / 00 00 00 01 起始码切分 Annex-B 流为 NALU 列表。
 func splitAnnexB(payloadBytes []byte) [][]byte {
-	var out [][]byte
-	i := 0
-	start := -1
-	for i < len(payloadBytes) {
-		annexValue, ok := findStartCode(payloadBytes[i:])
-		if !ok {
-			break
+	var starts, prefixLens []int
+	for i := 0; i+3 <= len(payloadBytes); {
+		if i+4 <= len(payloadBytes) && payloadBytes[i] == 0 && payloadBytes[i+1] == 0 && payloadBytes[i+2] == 0 && payloadBytes[i+3] == 1 {
+			starts = append(starts, i)
+			prefixLens = append(prefixLens, 4)
+			i += 4
+			continue
 		}
-		if start >= 0 {
-			out = append(out, payloadBytes[start:i])
+		if payloadBytes[i] == 0 && payloadBytes[i+1] == 0 && payloadBytes[i+2] == 1 {
+			starts = append(starts, i)
+			prefixLens = append(prefixLens, 3)
+			i += 3
+			continue
 		}
-		i += annexValue
-		start = i
+		i++
 	}
-	if start >= 0 && start < len(payloadBytes) {
-		out = append(out, payloadBytes[start:])
+	if len(starts) == 0 {
+		if len(payloadBytes) > 0 {
+			return [][]byte{payloadBytes}
+		}
+		return nil
+	}
+	var out [][]byte
+	for k, startPos := range starts {
+		naluStart := startPos + prefixLens[k]
+		naluEnd := len(payloadBytes)
+		if k+1 < len(starts) {
+			naluEnd = starts[k+1]
+		}
+		if naluStart < naluEnd {
+			out = append(out, payloadBytes[naluStart:naluEnd])
+		}
 	}
 	return out
 }
@@ -289,7 +305,7 @@ func isAudioCodec(codec byte) bool {
 	return false
 }
 
-// parsePTS 从 PES 头解析 PTS（33bit, 90kHz 时钟），返回毫秒。
+// parsePTS 从 PES 头解析 33 位 PTS（90kHz 时钟），返回毫秒。
 func parsePTS(pes []byte) (uint32, bool) {
 	if len(pes) < 14 || pes[0] != 0x00 || pes[1] != 0x00 || pes[2] != 0x01 {
 		return 0, false
@@ -297,10 +313,10 @@ func parsePTS(pes []byte) (uint32, bool) {
 	if pes[7]&0xC0 != 0x80 { // PTS_DTS_flags=10
 		return 0, false
 	}
-	ts := uint32(pes[9]&0x0E) >> 1
-	ts = ts<<8 | uint32(pes[10])
-	ts = ts<<8 | uint32(pes[11])
-	ts = ts<<8 | uint32(pes[12])
-	ts = ts<<3 | uint32(pes[13])>>5
-	return ts / 90, true
+	p := uint64((pes[9]>>1)&0x07)<<30 |
+		uint64(pes[10])<<22 |
+		uint64((pes[11]>>1)&0x7F)<<15 |
+		uint64(pes[12])<<7 |
+		uint64((pes[13]>>1)&0x7F)
+	return uint32(p / 90), true
 }

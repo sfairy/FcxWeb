@@ -36,9 +36,15 @@ func dlt645GatherLoop(ch chan struct{}) {
 	ticker := time.NewTicker(5 * time.Second)
 	defer ticker.Stop()
 	for {
+		if isChanClose() {
+			return
+		}
 		select {
 		case <-ch:
-			return
+			if isChanClose() {
+				return
+			}
+			continue
 		case <-ticker.C:
 			dlt645PollOnce(ctl)
 		}

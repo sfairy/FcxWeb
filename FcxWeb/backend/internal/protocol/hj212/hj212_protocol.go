@@ -28,12 +28,14 @@ var (
 func HJ212CloseChan() {
 	gatherMu.Lock()
 	ch := gatherCh
-	gatherMu.Unlock()
-	select {
-	case <-ch:
-	default:
-		close(ch)
+	if ch != nil {
+		select {
+		case <-ch:
+		default:
+			close(ch)
+		}
 	}
+	gatherMu.Unlock()
 	HJ212TcpServerStop()
 }
 

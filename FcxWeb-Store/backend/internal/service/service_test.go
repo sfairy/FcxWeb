@@ -124,22 +124,32 @@ func TestRegisterSettingsAndIsolation(t *testing.T) {
 	if err != nil || oemB.SystemName != "B系统" {
 		t.Fatalf("bob oem mismatch: %+v %v", oemB, err)
 	}
-	// 静态 license.lic 固定存放在 static/company/license.lic，保存后即更新。
+	// 保存 OEM 不再自动覆盖共享 static/company/license.lic；按租户下载隔离且带签名。
 	staticPath := filepath.Join(svc.Config.DataDir, "static", "company", "license.lic")
-	data, err := os.ReadFile(staticPath)
+	if _, err := os.Stat(staticPath); !os.IsNotExist(err) {
+		t.Fatalf("shared static license must not be auto-written on save, stat err=%v", err)
+	}
+	dataA, _, err := svc.LicenseFileForUser(a.Uuid)
 	if err != nil {
-		t.Fatalf("read static license: %v", err)
+		t.Fatalf("alice license file: %v", err)
 	}
-	decoded, err := shared.DecryptOEMLicenseBytesCompat(data, svc.TrustedPublicKeys())
-	if err != nil || decoded.SystemName != "B系统" {
-		t.Fatalf("static license decode failed: %+v %v", decoded, err)
+	dataB, _, err := svc.LicenseFileForUser(b.Uuid)
+	if err != nil {
+		t.Fatalf("bob license file: %v", err)
 	}
-	if strings.HasPrefix(string(data), shared.EnvelopePrefix+".") {
-		t.Fatalf("license.lic should be unsigned AES-encrypted content, got signed envelope")
+	if !strings.HasPrefix(string(dataA), shared.EnvelopePrefix+".") || !strings.HasPrefix(string(dataB), shared.EnvelopePrefix+".") {
+		t.Fatalf("license.lic must be signed envelope")
 	}
-	served, err := svc.StaticLicenseFile()
-	if err != nil || string(served) != string(data) {
-		t.Fatalf("static license file mismatch: %v", err)
+	decodedA, err := shared.DecryptOEMLicenseBytesPolicy(dataA, svc.TrustedPublicKeys())
+	if err != nil || decodedA.SystemName != "A系统" {
+		t.Fatalf("alice license decode failed: %+v %v", decodedA, err)
+	}
+	decodedB, err := shared.DecryptOEMLicenseBytesPolicy(dataB, svc.TrustedPublicKeys())
+	if err != nil || decodedB.SystemName != "B系统" {
+		t.Fatalf("bob license decode failed: %+v %v", decodedB, err)
+	}
+	if _, err := shared.DecryptOEMLicenseBytesPolicy(dataA, svc.TrustedPublicKeys()); err != nil || decodedA.SystemName == decodedB.SystemName {
+		t.Fatalf("tenant licenses must not be mixed")
 	}
 }
 
@@ -160,10 +170,10 @@ func TestAdminAuthCodeCrossUserAndEdit(t *testing.T) {
 	if record.UserUuid != bob.Uuid {
 		t.Fatalf("record owner = %q, want %q", record.UserUuid, bob.Uuid)
 	}
-	if strings.HasPrefix(record.AuthCode, shared.EnvelopePrefix+".") {
-		t.Fatalf("store generated auth code should not be signed envelope: %s", record.AuthCode[:40])
+	if !strings.HasPrefix(record.AuthCode, shared.EnvelopePrefix+".") {
+		t.Fatalf("store generated auth code must be signed envelope: %s", record.AuthCode)
 	}
-	original, err := shared.DecryptActiveCodeCompat(record.AuthCode, svc.TrustedPublicKeys())
+	original, err := shared.DecryptActiveCodePolicy(record.AuthCode, svc.TrustedPublicKeys())
 	if err != nil {
 		t.Fatalf("decode original auth code: %v", err)
 	}
@@ -193,10 +203,10 @@ func TestAdminAuthCodeCrossUserAndEdit(t *testing.T) {
 	if updated.Code != newCode || updated.AuthorizationDays != 90 || updated.IsAuthLimit != 1 {
 		t.Fatalf("updated record mismatch: %+v", updated)
 	}
-	if strings.HasPrefix(updated.AuthCode, shared.EnvelopePrefix+".") {
-		t.Fatalf("edited auth code should not be signed envelope")
+	if !strings.HasPrefix(updated.AuthCode, shared.EnvelopePrefix+".") {
+		t.Fatalf("edited auth code must be signed envelope")
 	}
-	decoded, err := shared.DecryptActiveCodeCompat(updated.AuthCode, svc.TrustedPublicKeys())
+	decoded, err := shared.DecryptActiveCodePolicy(updated.AuthCode, svc.TrustedPublicKeys())
 	if err != nil {
 		t.Fatalf("decode edited auth code: %v", err)
 	}
@@ -337,10 +347,10 @@ func TestUnsignedAuthCodeAndAdminGuards(t *testing.T) {
 	if err != nil {
 		t.Fatalf("create auth code: %v", err)
 	}
-	if strings.HasPrefix(record.AuthCode, shared.EnvelopePrefix+".") {
-		t.Fatalf("auth code should not be signed envelope")
+	if !strings.HasPrefix(record.AuthCode, shared.EnvelopePrefix+".") {
+		t.Fatalf("auth code must be signed envelope, got %q", record.AuthCode)
 	}
-	decoded, err := shared.DecryptActiveCodeCompat(record.AuthCode, svc.TrustedPublicKeys())
+	decoded, err := shared.DecryptActiveCodePolicy(record.AuthCode, svc.TrustedPublicKeys())
 	if err != nil {
 		t.Fatalf("decrypt auth code: %v", err)
 	}

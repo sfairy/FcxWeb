@@ -48,6 +48,9 @@ type Gb28181AlarmEvent struct {
 	Latitude         string         `gorm:"column:latitude;type:varchar"`
 	HappenTime       time.Time      `gorm:"column:happen_time;type:datetime"`
 	ProjectUuid      string         `gorm:"column:project_uuid;type:varchar"`
+	Processed        int            `gorm:"column:processed;type:integer;default:0"`
+	ProcessedAt      time.Time      `gorm:"column:processed_at;type:datetime"`
+	NotifyStatus     string         `gorm:"column:notify_status;type:varchar"`
 }
 
 // TableName 返回表名

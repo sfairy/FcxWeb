@@ -457,6 +457,32 @@ func (c *AdminCompanyLicensesController) Upload() {
 	c.respondOK(payload, "已代用户导入 license.lic")
 }
 
+// Download GET /store-admin/v1/company-licenses/:user_uuid/download
+// 管理员下载指定用户的 license.lic（按当前签名私钥生成）并审计。
+func (c *AdminCompanyLicensesController) Download() {
+	actor, _, ok := c.adminUser()
+	if !ok {
+		return
+	}
+	target := targetUUIDParam(&c.baseController, "user_uuid")
+	if target == "" {
+		c.respondError(http.StatusBadRequest, "缺少 user_uuid")
+		return
+	}
+	data, _, err := Svc.LicenseFileForUser(target)
+	if err != nil {
+		c.respondServiceError(err)
+		return
+	}
+	Svc.Audit(actor.Uuid, "oem.download", target, "", c.clientIP())
+	c.Ctx.Output.SetStatus(http.StatusOK)
+	c.Ctx.Output.Header("Content-Type", "text/plain; charset=utf-8")
+	c.Ctx.Output.Header("Content-Disposition", `attachment; filename="license.lic"`)
+	c.Ctx.Output.Header("Cache-Control", "no-store")
+	c.Ctx.Output.Header("X-Content-Type-Options", "nosniff")
+	_ = c.Ctx.Output.Body(data)
+}
+
 // AdminAuditsController 管理员审计日志查询：GET /store-admin/v1/audits。
 type AdminAuditsController struct {
 	baseController

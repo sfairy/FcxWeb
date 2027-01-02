@@ -75,6 +75,16 @@ type Manager struct {
 	engines map[string]*poc.Engine
 	// running 运行中的流程定义，键为 flow_uuid
 	running map[string]*models.FlowDefinition
+	// projects 流程 UUID → 项目 UUID
+	projects map[string]string
+	// ctx 管理器生命周期上下文
+	ctx context.Context
+	// dispatchStarted 数据/报警分发协程是否已启动
+	dispatchStarted bool
+	// stateMu 节点运行时状态保护
+	stateMu sync.Mutex
+	// nodeStates 节点缓存（变更过滤/聚合/陈旧检测等）
+	nodeStates map[string]*nodeRuntimeState
 	// dataQueue 设备数据分发队列
 	dataQueue chan deviceData
 	// alarmQueue 报警联动队列
@@ -112,6 +122,8 @@ func NewManager(queueSize, monitorInterval time.Duration) *Manager {
 	return &Manager{
 		engines:    make(map[string]*poc.Engine),
 		running:    make(map[string]*models.FlowDefinition),
+		projects:   make(map[string]string),
+		nodeStates: make(map[string]*nodeRuntimeState),
 		dataQueue:  make(chan deviceData, queueSize),
 		alarmQueue: make(chan alarmDispatch, queueSize),
 		monitors:   make(map[string]*runtimeMonitor),
@@ -130,18 +142,19 @@ func (manager *Manager) SetDeviceWriter(deviceWriter DeviceWriter) {
 
 // LoadPublished 加载项目下已发布的流程定义。
 func (manager *Manager) LoadPublished(projectUUID string) ([]*models.FlowDefinition, error) {
-	db := models.DB
+	db := models.EnsureDB()
 	if db == nil {
 		return nil, nil
 	}
 	var flowDefinitionList []*models.FlowDefinition
-	err := db.Where("project_uuid = ? AND status = ?", projectUUID, flowStatusPublished).
+	err := db.Where("project_uuid = ? AND (status = ? OR status = ?)", projectUUID, flowStatusPublished, "published").
 		Order("id ASC").Find(&flowDefinitionList).Error
 	if err != nil {
 		return nil, err
 	}
 	manager.mu.Lock()
 	for _, publishedValue := range flowDefinitionList {
+		manager.projects[publishedValue.FlowUuid] = publishedValue.ProjectUuid
 		if _, ok := manager.running[publishedValue.FlowUuid]; !ok {
 			manager.running[publishedValue.FlowUuid] = publishedValue
 		}
@@ -155,6 +168,12 @@ const flowStatusPublished = 1
 
 // StartPublished 启动项目下全部已发布流程。
 func (manager *Manager) StartPublished(projectUUID string, ctx context.Context) (int, error) {
+	if ctx == nil {
+		ctx = context.Background()
+	}
+	manager.mu.Lock()
+	manager.ctx = ctx
+	manager.mu.Unlock()
 	defs, err := manager.LoadPublished(projectUUID)
 	if err != nil {
 		return 0, err
@@ -164,15 +183,55 @@ func (manager *Manager) StartPublished(projectUUID string, ctx context.Context) 
 		if err := manager.StartFlow(ctx, def.FlowUuid, def.PublishedJson); err != nil {
 			continue
 		}
+		if def.ProjectUuid != "" {
+			manager.mu.Lock()
+			manager.projects[def.FlowUuid] = def.ProjectUuid
+			manager.mu.Unlock()
+		}
 		started++
 	}
+	manager.startDispatch(ctx)
 	manager.startRuntimeMonitor(ctx)
 	return started, nil
 }
 
-// Publish 发布流程定义：把草稿 JSON 固化到 published_json 并置为已发布。
+// startDispatch 幂等启动数据/报警后台分发协程。
+func (manager *Manager) startDispatch(ctx context.Context) {
+	if ctx == nil {
+		ctx = context.Background()
+	}
+	manager.mu.Lock()
+	if manager.dispatchStarted || manager.stopped {
+		manager.mu.Unlock()
+		return
+	}
+	manager.dispatchStarted = true
+	manager.ctx = ctx
+	manager.mu.Unlock()
+	manager.dispatchWG.Add(2)
+	go func() {
+		defer manager.dispatchWG.Done()
+		for currentData := range manager.dataQueue {
+			if ctx.Err() != nil {
+				return
+			}
+			manager.DispatchDeviceData(ctx, currentData)
+		}
+	}()
+	go func() {
+		defer manager.dispatchWG.Done()
+		for alarmItem := range manager.alarmQueue {
+			if ctx.Err() != nil {
+				return
+			}
+			_ = manager.DispatchAlarm(ctx, alarmItem)
+		}
+	}()
+}
+
+// Publish 发布流程定义：校验草稿 → 固化 published_json → 重建运行引擎；失败回滚。
 func (manager *Manager) Publish(flowUUID string) error {
-	db := models.DB
+	db := models.EnsureDB()
 	if db == nil {
 		return gorm.ErrInvalidDB
 	}
@@ -183,30 +242,85 @@ func (manager *Manager) Publish(flowUUID string) error {
 	if strings.TrimSpace(def.DraftJson) == "" {
 		return gorm.ErrRecordNotFound
 	}
-	// 校验草稿 JSON 可解析后再发布
-	var probe map[string]interface{}
-	if err := json.Unmarshal([]byte(def.DraftJson), &probe); err != nil {
+	if err := manager.ValidateFlowDefinition(def.ProjectUuid, def.DraftJson); err != nil {
 		return err
 	}
+	oldPublished := def.PublishedJson
+	oldStatus := def.Status
+	oldVersion := def.Version
 	now := time.Now()
-	return db.Model(&models.FlowDefinition{}).Where("flow_uuid = ?", flowUUID).
+	if err := db.Model(&models.FlowDefinition{}).Where("flow_uuid = ?", flowUUID).
 		Updates(map[string]interface{}{
 			"status":         flowStatusPublished,
 			"published_json": def.DraftJson,
 			"published_at":   now,
-			"version":        def.Version + 1,
-		}).Error
+			"version":        oldVersion + 1,
+		}).Error; err != nil {
+		return err
+	}
+	ctx := manager.lifecycleContext()
+	manager.mu.Lock()
+	manager.projects[flowUUID] = def.ProjectUuid
+	manager.mu.Unlock()
+	if err := manager.StartFlow(ctx, flowUUID, def.DraftJson); err != nil {
+		// 回滚数据库与旧运行引擎
+		_ = db.Model(&models.FlowDefinition{}).Where("flow_uuid = ?", flowUUID).
+			Updates(map[string]interface{}{
+				"status": oldStatus, "published_json": oldPublished,
+				"version": oldVersion,
+			}).Error
+		if strings.TrimSpace(oldPublished) != "" {
+			_ = manager.StartFlow(ctx, flowUUID, oldPublished)
+		} else {
+			manager.Stop(flowUUID)
+		}
+		return err
+	}
+	return nil
+}
+
+// Enable 重新启用已发布流程。
+func (manager *Manager) Enable(flowUUID string) error {
+	db := models.EnsureDB()
+	if db == nil {
+		return gorm.ErrInvalidDB
+	}
+	var def models.FlowDefinition
+	if err := db.Where("flow_uuid = ?", flowUUID).First(&def).Error; err != nil {
+		return err
+	}
+	if strings.TrimSpace(def.PublishedJson) == "" {
+		return gorm.ErrRecordNotFound
+	}
+	if err := db.Model(&models.FlowDefinition{}).Where("flow_uuid = ?", flowUUID).
+		Update("status", flowStatusPublished).Error; err != nil {
+		return err
+	}
+	manager.mu.Lock()
+	manager.projects[flowUUID] = def.ProjectUuid
+	manager.mu.Unlock()
+	return manager.StartFlow(manager.lifecycleContext(), flowUUID, def.PublishedJson)
 }
 
 // Disable 停用流程（停止运行并置为未发布）。
 func (manager *Manager) Disable(flowUUID string) error {
 	manager.Stop(flowUUID)
-	db := models.DB
+	db := models.EnsureDB()
 	if db == nil {
 		return gorm.ErrInvalidDB
 	}
 	return db.Model(&models.FlowDefinition{}).Where("flow_uuid = ?", flowUUID).
 		Update("status", 0).Error
+}
+
+func (manager *Manager) lifecycleContext() context.Context {
+	manager.mu.RLock()
+	ctx := manager.ctx
+	manager.mu.RUnlock()
+	if ctx == nil {
+		return context.Background()
+	}
+	return ctx
 }
 
 // Stop 停止并移除单个流程引擎。
@@ -215,6 +329,7 @@ func (manager *Manager) Stop(flowUUID string) {
 	engine := manager.engines[flowUUID]
 	delete(manager.engines, flowUUID)
 	delete(manager.running, flowUUID)
+	delete(manager.projects, flowUUID)
 	manager.mu.Unlock()
 	if engine != nil {
 		engine.Stop()
@@ -226,13 +341,20 @@ func (manager *Manager) Stop(flowUUID string) {
 // StopAll 停止全部流程与分发协程。
 func (manager *Manager) StopAll() {
 	manager.mu.Lock()
+	if manager.stopped {
+		manager.mu.Unlock()
+		return
+	}
 	engines := make([]*poc.Engine, 0, len(manager.engines))
 	for _, allValue := range manager.engines {
 		engines = append(engines, allValue)
 	}
 	manager.engines = make(map[string]*poc.Engine)
 	manager.running = make(map[string]*models.FlowDefinition)
+	manager.projects = make(map[string]string)
 	manager.stopped = true
+	started := manager.dispatchStarted
+	manager.dispatchStarted = false
 	manager.mu.Unlock()
 
 	for _, currentAllValue := range engines {
@@ -251,30 +373,82 @@ func (manager *Manager) StopAll() {
 	}
 	manager.monitorMu.Unlock()
 
-	close(manager.dataQueue)
-	close(manager.alarmQueue)
-	manager.dispatchWG.Wait()
+	if started {
+		close(manager.dataQueue)
+		close(manager.alarmQueue)
+		manager.dispatchWG.Wait()
+	}
 }
 
-// StartFlow 以指定 JSON 启动一个流程。
+// StartFlow 以指定 JSON 启动（或重建）一个流程。
 func (manager *Manager) StartFlow(ctx context.Context, flowUUID, publishedJSON string) error {
 	if strings.TrimSpace(publishedJSON) == "" {
 		return gorm.ErrRecordNotFound
 	}
-	var def map[string]interface{}
-	if err := json.Unmarshal([]byte(publishedJSON), &def); err != nil {
+	if ctx == nil {
+		ctx = context.Background()
+	}
+	def, err := poc.ParseDefinition(publishedJSON)
+	if err != nil {
 		return err
 	}
-	engine := poc.NewEngine(256)
-	startID := nodeStartID(def)
-	if len(startID) == 0 {
-		return gorm.ErrRecordNotFound
+	projectUUID := manager.projectOf(flowUUID)
+	engine := poc.NewEngine(256, poc.WithContext(ctx))
+	engine.RegisterNode("*", func() poc.Node {
+		return &runtimeNode{manager: manager, flowUUID: flowUUID, projectUUID: projectUUID}
+	})
+	if err := engine.CompileDefinition(publishedJSON); err != nil {
+		return err
 	}
 	manager.mu.Lock()
+	oldEngine := manager.engines[flowUUID]
 	manager.engines[flowUUID] = engine
+	if currentDef, loadErr := manager.loadFlowDefinition(flowUUID); loadErr == nil {
+		manager.running[flowUUID] = currentDef
+		manager.projects[flowUUID] = currentDef.ProjectUuid
+	} else {
+		manager.running[flowUUID] = &models.FlowDefinition{
+			FlowUuid: flowUUID, ProjectUuid: projectUUID, Status: flowStatusPublished, PublishedJson: publishedJSON,
+		}
+	}
 	manager.mu.Unlock()
+	if oldEngine != nil && oldEngine != engine {
+		oldEngine.Stop()
+	}
 	initRulegoFlow(flowUUID)
+	_ = def
+	manager.mu.Lock()
+	manager.stopped = false
+	manager.mu.Unlock()
 	return nil
+}
+
+func (manager *Manager) loadFlowDefinition(flowUUID string) (*models.FlowDefinition, error) {
+	db := models.EnsureDB()
+	if db == nil {
+		return nil, gorm.ErrInvalidDB
+	}
+	var def models.FlowDefinition
+	if err := db.Where("flow_uuid = ?", flowUUID).First(&def).Error; err != nil {
+		return nil, err
+	}
+	return &def, nil
+}
+
+func (manager *Manager) projectOf(flowUUID string) string {
+	manager.mu.RLock()
+	project := manager.projects[flowUUID]
+	manager.mu.RUnlock()
+	if project != "" {
+		return project
+	}
+	if def, err := manager.loadFlowDefinition(flowUUID); err == nil && def != nil {
+		project = def.ProjectUuid
+		manager.mu.Lock()
+		manager.projects[flowUUID] = project
+		manager.mu.Unlock()
+	}
+	return project
 }
 
 // nodeStartID 从定义中提取起始节点标识。
@@ -300,20 +474,44 @@ func (manager *Manager) Trigger(ctx context.Context, flowUUID string, currentDev
 		return nil, gorm.ErrRecordNotFound
 	}
 	rulegoPreprocess(flowUUID, currentDeviceData)
+	deviceUUID, pointUUID := currentDeviceData.DeviceKey, currentDeviceData.PointKey
+	if strings.Contains(deviceUUID, "/") && pointUUID == "" {
+		parts := strings.SplitN(deviceUUID, "/", 2)
+		deviceUUID, pointUUID = parts[0], parts[1]
+	}
 	triggerMessage := poc.Message{
 		FlowUUID:  flowUUID,
 		NodeID:    "",
 		DataType:  "device_data",
-		Key:       currentDeviceData.DeviceKey + "::" + currentDeviceData.PointKey,
+		Key:       deviceUUID + "::" + pointUUID,
 		Value:     currentDeviceData.Value,
 		Timestamp: currentDeviceData.At,
 		Payload: map[string]interface{}{
-			"device_key": currentDeviceData.DeviceKey,
-			"point_key":  currentDeviceData.PointKey,
+			"device_key": deviceUUID,
+			"point_key":  pointUUID,
+			"device_uuid": deviceUUID,
+			"point_uuid":  pointUUID,
+			"value":       currentDeviceData.Value,
 		},
 		TellNext: true,
 	}
-	return engine.Process(ctx, nodeStartIDFromEngine(flowUUID, manager)[0], triggerMessage)
+	startNodes := engine.StartNodes()
+	if len(startNodes) == 0 {
+		startNodes = nodeStartIDFromEngine(flowUUID, manager)
+	}
+	if len(startNodes) == 0 {
+		return nil, gorm.ErrRecordNotFound
+	}
+	var allOut []poc.Message
+	var firstErr error
+	for _, startID := range startNodes {
+		out, err := engine.Process(ctx, startID, triggerMessage)
+		allOut = append(allOut, out...)
+		if err != nil && firstErr == nil {
+			firstErr = err
+		}
+	}
+	return allOut, firstErr
 }
 
 // nodeStartIDFromEngine 返回引擎起始节点（当前实现取 running 定义的首节点）。
@@ -428,29 +626,69 @@ func (manager *Manager) QueueDeviceData(currentDeviceData deviceData) {
 
 // DispatchDeviceData 分发单条设备数据到流程与联动。
 func (manager *Manager) DispatchDeviceData(ctx context.Context, currentDeviceData deviceData) {
-	deviceKey := currentDeviceData.DeviceKey + "::" + currentDeviceData.PointKey
+	if ctx == nil {
+		ctx = context.Background()
+	}
+	deviceUUID, pointUUID := currentDeviceData.DeviceKey, currentDeviceData.PointKey
+	if strings.Contains(deviceUUID, "/") && pointUUID == "" {
+		parts := strings.SplitN(deviceUUID, "/", 2)
+		deviceUUID, pointUUID = parts[0], parts[1]
+	}
+	deviceKey := deviceUUID + "::" + pointUUID
 	manager.mu.RLock()
-	engines := make([]*poc.Engine, 0, len(manager.engines))
-	flows := make([]string, 0, len(manager.engines))
-	for deviceID, deviceValue := range manager.engines {
-		engines = append(engines, deviceValue)
-		flows = append(flows, deviceID)
+	type flowEntry struct {
+		uuid   string
+		engine *poc.Engine
+		def    *models.FlowDefinition
+	}
+	entries := make([]flowEntry, 0, len(manager.engines))
+	for deviceID, engineValue := range manager.engines {
+		entries = append(entries, flowEntry{uuid: deviceID, engine: engineValue, def: manager.running[deviceID]})
 	}
 	manager.mu.RUnlock()
-
-	deviceMessage := poc.Message{
-		DataType:  "device_data",
-		Key:       deviceKey,
-		Value:     currentDeviceData.Value,
-		Timestamp: currentDeviceData.At,
-		Payload:   map[string]interface{}{"device_key": currentDeviceData.DeviceKey, "point_key": currentDeviceData.PointKey},
-		TellNext:  true,
-	}
-	for i, currentDeviceValue := range engines {
-		if i >= len(flows) {
-			break
+	for _, entry := range entries {
+		if ctx.Err() != nil {
+			return
 		}
-		_, _ = currentDeviceValue.Process(ctx, nodeStartIDFromEngine(flows[i], manager)[0], deviceMessage)
+		if !manager.flowAcceptsData(entry.def, deviceUUID, pointUUID) {
+			continue
+		}
+		startNodes := entry.engine.StartNodes()
+		if len(startNodes) == 0 {
+			continue
+		}
+		basePayload := map[string]interface{}{
+			"device_key": deviceUUID, "point_key": pointUUID,
+			"device_uuid": deviceUUID, "point_uuid": pointUUID,
+			"value": currentDeviceData.Value,
+		}
+		payloadJSON, _ := json.Marshal(basePayload)
+		_, _ = manager.executeWithRun(ctx, entry.uuid, "device_data", string(payloadJSON), func(runCtx context.Context, runUUID string) ([]poc.Message, error) {
+			payload := map[string]interface{}{}
+			for k, v := range basePayload {
+				payload[k] = v
+			}
+			payload["_run_uuid"] = runUUID
+			deviceMessage := poc.Message{
+				FlowUUID:  entry.uuid,
+				DataType:  "device_data",
+				Key:       deviceKey,
+				Value:     currentDeviceData.Value,
+				Timestamp: currentDeviceData.At,
+				Payload:   payload,
+				TellNext:  true,
+			}
+			var out []poc.Message
+			var firstErr error
+			for _, startID := range startNodes {
+				msgs, err := entry.engine.Process(runCtx, startID, deviceMessage)
+				out = append(out, msgs...)
+				if err != nil && firstErr == nil {
+					firstErr = err
+				}
+			}
+			return out, firstErr
+		})
 	}
 }
 

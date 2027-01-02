@@ -8,14 +8,39 @@ import (
 	"fcxweb/backend/internal/models"
 )
 
-// comliGatherOnce 保证采集循环只启动一次。
-var comliGatherOnce sync.Once
+// comliGatherLifecycle 保护 COMLI 采集循环的可重入启停。
+var comliGatherLifecycle = struct {
+	sync.Mutex
+	running bool
+	wg      sync.WaitGroup
+}{}
 
-// COMLIGatherStart 启动 COMLI 采集：拉起逐设备采集线程。
+// COMLIGatherStart 启动 COMLI 采集：拉起逐设备采集线程（可重入）。
 func COMLIGatherStart() {
-	comliGatherOnce.Do(func() {
-		go runCOMLIGather()
-	})
+	comliGatherLifecycle.Lock()
+	if comliGatherLifecycle.running {
+		comliGatherLifecycle.Unlock()
+		return
+	}
+	comliCloseMu.Lock()
+	select {
+	case <-comliCloseSignal:
+		comliCloseSignal = make(chan struct{})
+	default:
+	}
+	comliCloseMu.Unlock()
+	comliGatherLifecycle.running = true
+	comliGatherLifecycle.wg.Add(1)
+	comliGatherLifecycle.Unlock()
+	go func() {
+		defer comliGatherLifecycle.wg.Done()
+		defer func() {
+			comliGatherLifecycle.Lock()
+			comliGatherLifecycle.running = false
+			comliGatherLifecycle.Unlock()
+		}()
+		runCOMLIGather()
+	}()
 }
 
 // runCOMLIGather 采集主循环。

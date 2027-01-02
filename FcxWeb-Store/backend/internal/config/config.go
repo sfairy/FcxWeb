@@ -27,6 +27,7 @@ type Config struct {
 	LicenseKeyPath    string
 	AdminUsername     string // 仅用于迁移存量库时指定提升为管理员的账号
 	AllowedOrigins    string
+	TrustedProxies    string
 }
 
 func env(key, fallback string) string {
@@ -93,6 +94,7 @@ func Load() Config {
 		LicenseKeyPath:    licenseKeyPath,
 		AdminUsername:     strings.TrimSpace(os.Getenv("STORE_ADMIN_USERNAME")),
 		AllowedOrigins:    strings.TrimSpace(os.Getenv("STORE_ALLOWED_ORIGINS")),
+		TrustedProxies:    strings.TrimSpace(env("STORE_TRUSTED_PROXIES", "")),
 	}
 	return cfg
 }

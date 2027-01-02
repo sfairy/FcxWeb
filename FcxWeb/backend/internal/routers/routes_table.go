@@ -484,7 +484,7 @@ var originalRoutes = []routeEntry{
 	{Path: "/CustomReport/Runs", Controller: "CustomReport", Mapping: "get:Runs"},
 	{Path: "/CustomReport/Run/:runUuid/Download", Controller: "CustomReport", Mapping: "get:DownloadRun"},
 	{Path: "/CustomReport/Run/:runUuid/Retry", Controller: "CustomReport", Mapping: "post:RetryRun"},
-	{Path: "/CustomReport/Retention", Controller: "CustomReport", Mapping: "get:Retention;post:Retention"},
+	{Path: "/CustomReport/Retention", Controller: "CustomReport", Mapping: "get:Retention;post:RetentionSet"},
 	{Path: "/CustomReport/ArchiveDirs", Controller: "CustomReport", Mapping: "get:ArchiveDirs"},
 	{Path: "/CustomReport/Schemes", Controller: "CustomReport", Mapping: "get:Schemes"},
 	{Path: "/CustomReport/Scheme", Controller: "CustomReport", Mapping: "post:SaveScheme"},

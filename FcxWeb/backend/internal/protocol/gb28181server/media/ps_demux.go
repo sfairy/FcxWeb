@@ -22,115 +22,164 @@ type FrameSink func(f PSFrame)
 
 // PSDemuxer PS 解封装器（有状态：缓存 pack header、PSM 表与未完成 PES）。
 type PSDemuxer struct {
-	mu       sync.Mutex
-	videoPID uint16
-	audioPID uint16
-	pcmReady bool
+	mu         sync.Mutex
+	videoPID   uint16
+	audioPID   uint16
+	videoCodec byte
+	pcmReady   bool
 
 	pesBuf  map[uint16][]byte // 按 PID 缓存 PES 分片
 	frames  uint64
 	sink    FrameSink
-	fragBuf []byte // 跨 chunk 剩余数据
+	fragBuf []byte // 跨 chunk 未完成片段
 }
 
 // NewPSDemuxer 创建 PS 解封装器，可选 sink 回调收帧。
 func NewPSDemuxer(sink FrameSink) *PSDemuxer {
-	return &PSDemuxer{pesBuf: map[uint16][]byte{}, sink: sink}
+	return &PSDemuxer{pesBuf: map[uint16][]byte{}, sink: sink, videoCodec: 0x09}
 }
 
-// Push 输入一段 PS 字节流，内部按 0x000001xxx 起始码切分并分发解析。
+// nextPSStartCode 查找下一个 3 字节 MPEG start code prefix (00 00 01)。
+func nextPSStartCode(payload []byte, from int) int {
+	for i := from; i+3 <= len(payload); i++ {
+		if payload[i] == 0 && payload[i+1] == 0 && payload[i+2] == 1 {
+			return i
+		}
+	}
+	return -1
+}
+
+// psSegmentNeed 返回当前起始码段的完整字节数（0 表示需由下一个起始码界定）。
+func psSegmentNeed(seg []byte) int {
+	if len(seg) < 4 {
+		return 4
+	}
+	switch seg[3] {
+	case 0xBA:
+		return 14
+	case 0xBB, 0xBC:
+		if len(seg) < 6 {
+			return 6
+		}
+		return 6 + int(binary.BigEndian.Uint16(seg[4:6]))
+	case 0xBD, 0xE0, 0xC0, 0x10:
+		if len(seg) < 9 {
+			return 9
+		}
+		declared := int(binary.BigEndian.Uint16(seg[4:6]))
+		if declared > 0 {
+			return 6 + declared
+		}
+		return 0
+	}
+	return 0
+}
+
+// Push 输入一段 PS 字节流，按 3 字节起始码切分并分发解析，保留残缺尾段。
 func (pSDemuxer *PSDemuxer) Push(payloadBytes []byte) {
 	pSDemuxer.mu.Lock()
 	defer pSDemuxer.mu.Unlock()
-	payloadBytes = append(pSDemuxer.fragBuf, payloadBytes...)
-	pSDemuxer.fragBuf = pSDemuxer.fragBuf[:0]
-	i := 0
-	for i < len(payloadBytes) {
-		// 查找下一个起始码
-		pushIndex := -1
-		for pushValue := i; pushValue+3 <= len(payloadBytes); pushValue++ {
-			if payloadBytes[pushValue] == 0 && payloadBytes[pushValue+1] == 0 && payloadBytes[pushValue+2] == 0 && payloadBytes[pushValue+3] == 1 {
-				pushIndex = pushValue
-				break
-			}
-		}
-		if pushIndex < 0 {
-			break
-		}
-		if pushIndex > i {
-			// 前一段无主数据丢弃（PS 起始码对齐段）
-		}
-		// 找到下一个起始码界定本段
-		end := len(payloadBytes)
-		for currentPushValue := pushIndex + 4; currentPushValue+3 <= len(payloadBytes); currentPushValue++ {
-			if payloadBytes[currentPushValue] == 0 && payloadBytes[currentPushValue+1] == 0 && payloadBytes[currentPushValue+2] == 0 && payloadBytes[currentPushValue+3] == 1 {
-				end = currentPushValue
-				break
-			}
-		}
-		seg := payloadBytes[pushIndex:end]
-		pSDemuxer.parseSegmentLocked(seg)
-		i = end
+	buf := make([]byte, 0, len(pSDemuxer.fragBuf)+len(payloadBytes))
+	buf = append(buf, pSDemuxer.fragBuf...)
+	buf = append(buf, payloadBytes...)
+	pSDemuxer.fragBuf = nil
+	if len(buf) < 4 {
+		pSDemuxer.fragBuf = append(pSDemuxer.fragBuf, buf...)
+		return
 	}
-	if i < len(payloadBytes) {
-		// 保留尾部残缺片段
-		pSDemuxer.fragBuf = append(pSDemuxer.fragBuf, payloadBytes[i:]...)
+	first := nextPSStartCode(buf, 0)
+	if first < 0 {
+		// 无起始码：最多保留末尾 2 字节，防止跨包前缀被截断
+		if len(buf) > 2 {
+			buf = buf[len(buf)-2:]
+		}
+		pSDemuxer.fragBuf = append(pSDemuxer.fragBuf, buf...)
+		return
+	}
+	pos := first
+	for pos >= 0 && pos < len(buf) {
+		need := psSegmentNeed(buf[pos:])
+		if need > 0 {
+			if pos+need > len(buf) {
+				// 当前段不完整，等待后续字节
+				pSDemuxer.fragBuf = append(pSDemuxer.fragBuf, buf[pos:]...)
+				return
+			}
+			pSDemuxer.parseSegmentLocked(buf[pos : pos+need])
+			pos += need
+			// 跳到下一个起始码（跳过段间可选填充/空隙）
+			next := nextPSStartCode(buf, pos)
+			if next < 0 {
+				pSDemuxer.fragBuf = append(pSDemuxer.fragBuf, buf[pos:]...)
+				return
+			}
+			pos = next
+			continue
+		}
+		// 未知长度段：由下一个起始码（或流结束）界定
+		next := nextPSStartCode(buf, pos+3)
+		if next < 0 {
+			pSDemuxer.fragBuf = append(pSDemuxer.fragBuf, buf[pos:]...)
+			return
+		}
+		pSDemuxer.parseSegmentLocked(buf[pos:next])
+		pos = next
 	}
 }
 
 // parseSegmentLocked 解析单个 PS 段（pack header / system / PSM / PES）。
 func (pSDemuxer *PSDemuxer) parseSegmentLocked(seg []byte) {
-	if len(seg) < 4 {
+	if len(seg) < 4 || seg[0] != 0 || seg[1] != 0 || seg[2] != 1 {
 		return
 	}
 	switch seg[3] {
-	case 0xBA, 0xB9: // pack header / system header
+	case 0xBA, 0xB9, 0xBB: // pack header / end code / system header
 		return
-	case 0xBB: // system header：内含 PSM
+	case 0xBC: // PSM
 		if len(seg) > 6 {
-			pSDemuxer.parsePSM(seg[12:])
+			pSDemuxer.parsePSM(seg[6:])
 		}
 		return
-	case 0xBC: // PSM PES
-		pSDemuxer.parsePSM(seg[9:])
-		return
-	case 0xBD: // program stream map (旧 stream_id)
-		pSDemuxer.parsePSM(seg[9:])
-		return
 	case 0xE0: // video PES
-		pSDemuxer.handlePESLocked(0, seg, true)
-	case 0xC0, 0x10: // audio PES / 私有音频
-		pSDemuxer.handlePESLocked(0, seg, false)
+		pSDemuxer.handlePESLocked(seg[3], seg, true)
+	case 0xC0, 0xBD, 0x10: // audio PES / 私有音频
+		pSDemuxer.handlePESLocked(seg[3], seg, false)
 	}
 }
 
 // parsePSM 解析 PSM section，登记 video/audio PID 及 stream_type。
 func (pSDemuxer *PSDemuxer) parsePSM(sec []byte) {
-	if len(sec) < 7 || sec[0] != 0xE2 {
+	if len(sec) < 6 || sec[0]&0x80 == 0 {
 		return
 	}
-	secLen := int(binary.BigEndian.Uint16(sec[1:3]) & 0x3FF)
-	if len(sec) < 3+secLen {
+	progInfoLen := int(binary.BigEndian.Uint16(sec[2:4]))
+	esMapLen := int(binary.BigEndian.Uint16(sec[4:6]))
+	start := 6 + progInfoLen
+	if start < 0 || start > len(sec) {
 		return
 	}
-	// 跳过 current_next + section_length 后的节目流信息
-	number := 8
-	streamMap := sec[number:]
-	for len(streamMap) >= 4 {
-		st := streamMap[0]
-		pid := uint16(streamMap[1])<<8 | uint16(streamMap[2])
-		descLen := int(streamMap[3] & 0x0F)
-		streamMap = streamMap[4+descLen:]
+	end := start + esMapLen
+	if end > len(sec) {
+		end = len(sec)
+	}
+	pos := start
+	for pos+4 <= end {
+		st := sec[pos]
+		esID := uint16(sec[pos+1])
+		descLen := int(binary.BigEndian.Uint16(sec[pos+2:pos+4]) & 0x0FFF)
+		pos += 4 + descLen
 		switch st {
-		case 0x1B, 0x24: // H264 / H265（HEVC 常见用 0x24 私用）
-			pSDemuxer.videoPID = pid
+		case 0x1B:
+			pSDemuxer.videoPID = esID
+			pSDemuxer.videoCodec = 0x09
+			pSDemuxer.pcmReady = true
+		case 0x24: // HEVC
+			pSDemuxer.videoPID = esID
+			pSDemuxer.videoCodec = 0x0C
 			pSDemuxer.pcmReady = true
 		case 0x03, 0x04, 0x0F, 0x11: // audio
-			pSDemuxer.audioPID = pid
+			pSDemuxer.audioPID = esID
 			pSDemuxer.pcmReady = true
-		}
-		if len(streamMap) < 2 {
-			break
 		}
 	}
 }
@@ -144,10 +193,25 @@ func (pSDemuxer *PSDemuxer) handlePESLocked(streamID byte, seg []byte, isVideo b
 	if payloadStart >= len(seg) {
 		return
 	}
-	payload := seg[payloadStart:]
+	payloadEnd := len(seg)
+	if declared := int(binary.BigEndian.Uint16(seg[4:6])); declared > 0 && 6+declared < payloadEnd {
+		payloadEnd = 6 + declared
+	}
+	if payloadEnd <= payloadStart {
+		return
+	}
+	payload := seg[payloadStart:payloadEnd]
 	pts, _ := parsePTS(seg)
+	codec := byte(0x0A) // audio 默认 AAC
+	if isVideo {
+		codec = pSDemuxer.videoCodec
+		if codec == 0 {
+			codec = 0x09
+		}
+	}
 	if pSDemuxer.sink != nil {
-		pSDemuxer.sink(PSFrame{IsVideo: isVideo, Codec: 0x09, Data: payload, PTS: pts})
+		cloned := append([]byte(nil), payload...)
+		pSDemuxer.sink(PSFrame{IsVideo: isVideo, Codec: codec, Data: cloned, PTS: pts})
 		pSDemuxer.frames++
 	}
 }
@@ -157,13 +221,20 @@ func (pSDemuxer *PSDemuxer) parsePES(seg []byte) (isVideo bool, pts uint32, payl
 	if len(seg) < 9 || seg[0] != 0x00 || seg[1] != 0x00 || seg[2] != 0x01 {
 		return false, 0, nil, false
 	}
-	isVideo = seg[3] >= 0xBD && seg[3] <= 0xFF || seg[3] == 0xE0
+	isVideo = seg[3] == 0xE0
 	pts, _ = parsePTS(seg)
 	start := 9 + int(seg[8])
 	if start >= len(seg) {
 		return isVideo, pts, nil, false
 	}
-	return isVideo, pts, seg[start:], true
+	end := len(seg)
+	if declared := int(binary.BigEndian.Uint16(seg[4:6])); declared > 0 && 6+declared < end {
+		end = 6 + declared
+	}
+	if end <= start {
+		return isVideo, pts, nil, false
+	}
+	return isVideo, pts, seg[start:end], true
 }
 
 // Stats 返回已解帧数。

@@ -3,14 +3,13 @@
 package alarm
 
 import (
+	"context"
+	"log"
 	"strconv"
 	"strings"
 
+	"fcxweb/backend/internal/flow/devicewriter"
 	"fcxweb/backend/internal/models"
-	"fcxweb/backend/internal/protocol/common"
-	fcxwebfunc "fcxweb/backend/internal/task/fcxwebscript/fcxwebfunc"
-	"log"
-	"time"
 )
 
 // DealWithAlarmLink 报警联动处理入口：
@@ -25,8 +24,10 @@ func DealWithAlarmLink(dataRecord *models.DevicesAlarmList) {
 		return
 	}
 	var triggers []*models.AlarmTrigger
-	if err := db.Where("project_uuid = ? AND trigger_data_uuid = ?",
-		dataRecord.ProjectUuid, dataRecord.DataUuid).Find(&triggers).Error; err != nil {
+	linkQuery := db.Where("project_uuid = ?", dataRecord.ProjectUuid).
+		Where("trigger_data_uuid = ? OR trigger_data_uuid = ? OR trigger_model_data_uuid = ?",
+			dataRecord.DataUuid, dataRecord.ModelDataUuid, dataRecord.ModelDataUuid)
+	if err := linkQuery.Find(&triggers).Error; err != nil {
 		notifyLog(err)
 		return
 	}
@@ -54,7 +55,7 @@ func alarmRecordActive(dataRecord *models.DevicesAlarmList) bool {
 	return dataRecord != nil && dataRecord.ClearTime.IsZero()
 }
 
-// writeLinkValue 向联动设备下发写值；写入通道未实现时仅记录日志。
+// writeLinkValue 通过统一 DeviceWriter 向联动设备写值，严格返回协议写通道错误。
 func writeLinkValue(tr *models.AlarmTrigger, sourceDeviceUUID, textContent string) {
 	if tr == nil {
 		return
@@ -73,7 +74,7 @@ func writeLinkValue(tr *models.AlarmTrigger, sourceDeviceUUID, textContent strin
 	if target.ID == 0 {
 		return
 	}
-	// 写入联动点位实时值并调用设备写通道。
+	// 写入联动点位（统一走 DeviceWriter：协议写+回读+实时/历史）。
 	point := target.Uuid
 	if point == "" {
 		point = target.ModelDataUuid
@@ -81,12 +82,11 @@ func writeLinkValue(tr *models.AlarmTrigger, sourceDeviceUUID, textContent strin
 	if point == "" {
 		point = sourceDeviceUUID
 	}
-	if err := fcxwebfunc.SetDeviceData(point, textContent); err != nil {
-		log.Printf("[alarm] 联动写值失败 device=%s point=%s: %v", tr.TriggerDeviceUuid, point, err)
+	projectUUID := target.ProjectUuid
+	if projectUUID == "" {
+		projectUUID = tr.ProjectUuid
 	}
-	if number, err := strconv.ParseFloat(strings.TrimSpace(textContent), 64); err == nil {
-		common.SetRealPoint(target.DeviceUuid, point, textContent, number, common.QualityGood, time.Now(), true, time.Second)
-	} else {
-		common.SetRealPoint(target.DeviceUuid, point, textContent, 0, common.QualityGood, time.Now(), true, time.Second)
+	if _, err := devicewriter.WritePoint(context.Background(), projectUUID, target.DeviceUuid, point, textContent, "alarm-link"); err != nil {
+		log.Printf("[alarm] 联动写值失败 device=%s point=%s: %v", tr.TriggerDeviceUuid, point, err)
 	}
 }

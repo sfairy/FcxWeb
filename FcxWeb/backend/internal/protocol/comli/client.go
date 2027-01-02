@@ -84,13 +84,33 @@ var (
 	comliCloseSignal = make(chan struct{})
 )
 
+// COMLICloseChan 触发 COMLI 采集关闭并释放客户端连接（可重入）。
 func COMLICloseChan() {
 	comliCloseMu.Lock()
-	defer comliCloseMu.Unlock()
 	select {
 	case <-comliCloseSignal:
 	default:
 		close(comliCloseSignal)
+	}
+	comliCloseMu.Unlock()
+	comliClientMu.Lock()
+	clients := make([]*Client, 0, len(comliClients))
+	for key, client := range comliClients {
+		clients = append(clients, client)
+		delete(comliClients, key)
+	}
+	comliClientMu.Unlock()
+	for _, client := range clients {
+		if client != nil {
+			_ = client.Close()
+		}
+	}
+	comliGatherLifecycle.Lock()
+	running := comliGatherLifecycle.running
+	comliGatherLifecycle.running = false
+	comliGatherLifecycle.Unlock()
+	if running {
+		comliGatherLifecycle.wg.Wait()
 	}
 }
 

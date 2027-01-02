@@ -80,12 +80,29 @@ func loadRoleMenu() []roleMenuNode {
 	return readRoleMenuFile()
 }
 
-// allowRoleMenuNode 判断节点 key 是否被允许集合放行（空集合表示全部允许）
+// allowRoleMenuNode 判断节点 key 是否被允许集合放行（空集合表示全部允许）。
+// 兼容菜单配置中的叶子名（如 Application）与角色权限的菜单完整路由路径（如 /Application）。
 func allowRoleMenuNode(allowed map[string]bool, lookupKey string) bool {
 	if len(allowed) == 0 {
 		return true
 	}
-	return allowed[lookupKey]
+	if allowed["*"] {
+		return true
+	}
+	normLookup := strings.ToLower(strings.Trim(strings.TrimSpace(lookupKey), "/"))
+	for key := range allowed {
+		normKey := strings.ToLower(strings.Trim(strings.TrimSpace(key), "/"))
+		if normKey == "" {
+			continue
+		}
+		if normKey == normLookup {
+			return true
+		}
+		if strings.HasSuffix(normKey, "/"+normLookup) || strings.HasSuffix(normLookup, "/"+normKey) {
+			return true
+		}
+	}
+	return false
 }
 
 // buildRoleAuthData 由角色记录构建前端鉴权数据：菜单权限 + 功能权限 + 设备权限

@@ -43,12 +43,14 @@ func Cjt188CheckCRCSum(frame []byte) bool {
 func Cjt188CloseChan() {
 	gatherMu.Lock()
 	ch := gatherCh
-	gatherMu.Unlock()
-	select {
-	case <-ch:
-	default:
-		close(ch)
+	if ch != nil {
+		select {
+		case <-ch:
+		default:
+			close(ch)
+		}
 	}
+	gatherMu.Unlock()
 	Cjt188TcpServerStop()
 }
 

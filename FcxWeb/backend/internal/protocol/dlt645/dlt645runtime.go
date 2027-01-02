@@ -27,6 +27,7 @@ var (
 	gatherCh    = make(chan struct{}, 1)
 	chanClosed  bool
 	gatherRun   bool
+	gatherWG    sync.WaitGroup
 	histMu      sync.Mutex
 	histPending = map[string][]float64{}
 	alarmMu     sync.Mutex
@@ -41,9 +42,13 @@ func DLT645CloseChan() {
 		gatherCh = nil
 		chanClosed = true
 	}
+	hadRun := gatherRun
 	gatherRun = false
 	gatherMu.Unlock()
 	stopDlt645TcpServer()
+	if hadRun {
+		gatherWG.Wait()
+	}
 }
 
 // DLT645GatherStart 启动 DL/T645 采集运行时并唤醒一轮采集。
@@ -57,10 +62,14 @@ func DLT645GatherStart() {
 	start := !gatherRun
 	if start {
 		gatherRun = true
+		gatherWG.Add(1)
 	}
 	gatherMu.Unlock()
 	if start {
-		go dlt645GatherLoop(ch)
+		go func() {
+			defer gatherWG.Done()
+			dlt645GatherLoop(ch)
+		}()
 	}
 	select {
 	case ch <- struct{}{}:

@@ -12,8 +12,10 @@ import (
 
 	dispatch "fcxweb/backend/internal/controllers/dispatch"
 	"fcxweb/backend/internal/models"
+	"fcxweb/backend/internal/protocol"
 	"fcxweb/backend/internal/protocol/common"
 	"fcxweb/backend/internal/service"
+	"fcxweb/backend/internal/task/syncdata"
 )
 
 func handleDeviceLibrary(currentActionRequest *dispatch.Request) {
@@ -34,8 +36,10 @@ func handleDeviceLibrary(currentActionRequest *dispatch.Request) {
 		dispatch.RespondOK(currentActionRequest.Controller, buildMonitorTree(currentLibraryRows))
 	case "AddDeviceOrZone":
 		createTable(currentActionRequest, "monitor_list")
+		reloadProtocolForDeviceRequest(currentActionRequest)
 	case "EditDeviceOrZone":
 		updateTable(currentActionRequest, "monitor_list")
+		reloadProtocolForDeviceRequest(currentActionRequest)
 	case "CopyDevice":
 		_, libraryRow, operationOK := queryRow(currentActionRequest, "monitor_list")
 		if !operationOK {
@@ -60,7 +64,10 @@ func handleDeviceLibrary(currentActionRequest *dispatch.Request) {
 		dispatch.RespondOK(currentActionRequest.Controller, libraryRow)
 	case "DelDeviceOrZone":
 		deleteTable(currentActionRequest, "monitor_list")
+		reloadProtocolForDeviceRequest(currentActionRequest)
+		syncdata.Invalidate()
 	case "DelAllDevice":
+		syncdata.Invalidate()
 		currentLibraryValue := currentActionRequest.ProjectUUID()
 		previousLibraryValue := db.From("monitor_list")
 		if currentLibraryValue != "" && hasColumn(db, "monitor_list", "project_uuid") {
@@ -111,7 +118,11 @@ func handleDeviceLibrary(currentActionRequest *dispatch.Request) {
 			dispatch.RespondErr(currentActionRequest.Controller, "缺少点位标识")
 			return
 		}
-		if err := setScriptRealtimeValue(node, selectedLibraryValue); err != nil {
+		writeProject := currentActionRequest.ProjectUUID()
+		if writeProject == "" {
+			writeProject = currentActionRequest.Str("project_uuid", "projectUuid")
+		}
+		if err := setScriptRealtimeValueForProject(writeProject, node, selectedLibraryValue); err != nil {
 			dispatch.RespondErr(currentActionRequest.Controller, err.Error())
 			return
 		}
@@ -134,12 +145,23 @@ func handleDeviceLibrary(currentActionRequest *dispatch.Request) {
 				}
 			}
 		}
+		_ = protocol.ReloadProtocolForDevice(uuid)
+		syncdata.Invalidate()
 		dispatch.RespondOK(currentActionRequest.Controller, map[string]interface{}{"uuid": uuid, "enabled": enabled})
 	case "GetDataModelData", "GetDeviceModelDataList":
 		listTable(currentActionRequest, "devices_model", nil)
 	default:
 		listTable(currentActionRequest, "monitor_list", nil)
 	}
+}
+
+// reloadProtocolForDeviceRequest 设备/通道变更后按设备或通道标识触发热重载。
+func reloadProtocolForDeviceRequest(currentActionRequest *dispatch.Request) {
+	deviceUUID := currentActionRequest.Str("uuid", "device_uuid", "deviceUuid", "channel", "channel_uuid")
+	if deviceUUID != "" {
+		_ = protocol.ReloadProtocolForDevice(deviceUUID)
+	}
+	syncdata.Invalidate()
 }
 
 func buildMonitorTree(queryRows []map[string]interface{}) []map[string]interface{} {
@@ -298,7 +320,14 @@ func handleDeviceRestFul(currentActionRequest *dispatch.Request) {
 			dispatch.RespondErr(currentActionRequest.Controller, "缺少 nodeid")
 			return
 		}
-		if err := setScriptRealtimeValue(node, textContent); err != nil {
+		writeProject := fmt.Sprint(body["project_uuid"])
+		if writeProject == "<nil>" {
+			writeProject = ""
+		}
+		if writeProject == "" {
+			writeProject = currentActionRequest.Str("project_uuid", "projectUuid")
+		}
+		if err := setScriptRealtimeValueForProject(writeProject, node, textContent); err != nil {
 			dispatch.RespondErr(currentActionRequest.Controller, err.Error())
 			return
 		}

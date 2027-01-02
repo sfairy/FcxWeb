@@ -272,14 +272,21 @@ func buildAVCConfRecord(sps, pps []byte) []byte {
 	return out
 }
 
-// buildHEVCConfRecord 构造 HEVCDecoderConfigurationRecord 头部
+// buildHEVCConfRecord 构造标准 23 字节 HEVCDecoderConfigurationRecord 头部（Main Profile/Level 3.1）。
 func buildHEVCConfRecord(numArrays int) []byte {
 	out := make([]byte, 0, 23)
-	out = append(out, 1)                // configurationVersion
-	out = append(out, 0x01, 0x60, 0x00) // profile_space/tier/level 占位
-	out = append(out, 0xf0, 0x00, 0x00, 0x00)
-	out = append(out, 0x00, 0x00, 0x00)
-	out = append(out, 0x00, 0x00, 0x00) // max picture size 占位
+	out = append(out, 0x01)                               // configurationVersion
+	out = append(out, 0x01)                               // general_profile_space=0 tier=0 profile_idc=1(Main)
+	out = append(out, 0x60, 0x00, 0x00, 0x00)             // general_profile_compatibility_flags (Main)
+	out = append(out, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00) // general_constraint_indicator_flags
+	out = append(out, 93)                                 // general_level_idc = Level 3.1
+	out = append(out, 0xF0, 0x00)                         // min_spatial_segmentation_idc (reserved 1111 + 0)
+	out = append(out, 0xFC)                               // parallelismType (reserved 111111 + 0)
+	out = append(out, 0xFD)                               // chromaFormat (reserved 111111 + 1 = 4:2:0)
+	out = append(out, 0xF8)                               // bitDepthLumaMinus8 (reserved 11111 + 0 = 8bit)
+	out = append(out, 0xF8)                               // bitDepthChromaMinus8 (reserved 11111 + 0 = 8bit)
+	out = append(out, 0x00, 0x00)                         // avgFrameRate
+	out = append(out, 0x0F)                               // constantFrameRate=0 numTemporalLayers=0 temporalIdNested=0 lengthSizeMinusOne=3
 	out = append(out, byte(numArrays))
 	return out
 }

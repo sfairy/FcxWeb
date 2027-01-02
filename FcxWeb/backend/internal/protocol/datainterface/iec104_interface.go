@@ -29,9 +29,12 @@ func getIEC104InterfaceChan() chan struct{} {
 
 // IEC104InterfaceStart 读取 interface_type=4 的接口配置，装配点位并启动 IEC104 从站。
 func IEC104InterfaceStart() {
-	defer IEC104Wg.Done()
 	for {
 		ch := getIEC104InterfaceChan()
+		if isChanClose(ch) {
+			resetIEC104InterfaceChan()
+			ch = getIEC104InterfaceChan()
+		}
 		queryRows := loadInterfaceRows(4)
 		if len(queryRows) == 0 {
 			select {

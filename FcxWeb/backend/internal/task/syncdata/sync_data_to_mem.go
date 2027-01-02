@@ -11,6 +11,8 @@ package syncdata
 import (
 	"log"
 	"sync"
+	"sync/atomic"
+	"time"
 
 	"fcxweb/backend/internal/models"
 )
@@ -35,7 +37,30 @@ var (
 	}
 	// cacheMu 保护同步过程串行
 	cacheMu sync.Mutex
+	// cacheDirty 缓存失效标记：设备/点位配置变更后置位，下次读取时按需重建。
+	cacheDirty atomic.Bool
 )
+
+func init() { cacheDirty.Store(true) }
+
+// Invalidate 设备/点位配置变更后失效内存缓存（下一次读取按需同步最新数据）。
+func Invalidate() {
+	cacheMu.Lock()
+	cache.mu.Lock()
+	cache.devices = make(map[string]*models.DevicesModel)
+	cache.points = make(map[string]*models.DeviceRealData)
+	cache.loadedAt = 0
+	cache.mu.Unlock()
+	cacheDirty.Store(true)
+	cacheMu.Unlock()
+}
+
+// SyncIfDirty 当缓存已失效或从未加载时同步数据库设备/点位。
+func SyncIfDirty() {
+	if cacheDirty.Load() {
+		SyncDevicesDataToMemory()
+	}
+}
 
 // SyncDevicesDataToMemory 从数据库加载设备与点模型进内存缓存（幂等可重复调用）。
 func SyncDevicesDataToMemory() {
@@ -66,12 +91,15 @@ func SyncDevicesDataToMemory() {
 	}
 	cache.devices = devMap
 	cache.points = pointMap
+	cache.loadedAt = time.Now().Unix()
 	cache.mu.Unlock()
+	cacheDirty.Store(false)
 	log.Printf("[SyncData] 设备数据同步完成: 设备 %d 台, 实时点 %d 个", len(devices), len(points))
 }
 
-// CachedDevices 返回设备缓存副本（按 uuid 索引）。
+// CachedDevices 返回设备缓存副本（按 uuid 索引），缓存失效时按需重建。
 func CachedDevices() map[string]*models.DevicesModel {
+	SyncIfDirty()
 	cache.mu.RLock()
 	defer cache.mu.RUnlock()
 	out := make(map[string]*models.DevicesModel, len(cache.devices))
@@ -81,8 +109,9 @@ func CachedDevices() map[string]*models.DevicesModel {
 	return out
 }
 
-// CachedPoints 返回实时点缓存副本（按 uuid 索引）。
+// CachedPoints 返回实时点缓存副本（按 uuid 索引），缓存失效时按需重建。
 func CachedPoints() map[string]*models.DeviceRealData {
+	SyncIfDirty()
 	cache.mu.RLock()
 	defer cache.mu.RUnlock()
 	out := make(map[string]*models.DeviceRealData, len(cache.points))

@@ -8,83 +8,132 @@ import (
 
 // ==================== 通用聚合 ====================
 
-// aggregateHourBuckets 把原始点按粒度聚合成桶（取桶内末值作为聚合值）
+// historyRowGroupKey 设备+点位分组键（避免不同设备/点位数据混算）。
+func historyRowGroupKey(row HistoryRow) string {
+	if row.DeviceUUID != "" || row.DataUUID != "" {
+		return row.DeviceUUID + "\x00" + row.DataUUID
+	}
+	return row.DeviceName + "\x00" + row.DataName
+}
+
+// groupHistoryRows 按设备+点位分组，保留首次出现顺序。
+func groupHistoryRows(queryRows []HistoryRow) ([]string, map[string][]HistoryRow) {
+	order := make([]string, 0)
+	groups := make(map[string][]HistoryRow)
+	for _, row := range queryRows {
+		key := historyRowGroupKey(row)
+		if _, ok := groups[key]; !ok {
+			order = append(order, key)
+		}
+		groups[key] = append(groups[key], row)
+	}
+	return order, groups
+}
+
+// aggregateHourBuckets 把原始点按粒度聚合成桶（取桶内末值作为聚合值），按设备+点位分组。
 func aggregateHourBuckets(queryRows []HistoryRow, currentHistoryGranularity historyGranularity) []HourDataBucket {
 	if currentHistoryGranularity == historyGranularityRaw {
 		currentHistoryGranularity = historyGranularityHour
 	}
+	order, groups := groupHistoryRows(queryRows)
 	out := make([]HourDataBucket, 0, len(queryRows))
-	var lastKey int64
-	started := false
-	for _, bucketsValue := range queryRows {
-		currentBucketsValue, ok := parseHistoryValue(bucketsValue.Value)
-		if !ok {
-			continue
+	for _, groupKey := range order {
+		groupRows := groups[groupKey]
+		var lastKey int64
+		started := false
+		deviceName, dataName := "", ""
+		if len(groupRows) > 0 {
+			deviceName, dataName = groupRows[0].DeviceName, groupRows[0].DataName
 		}
-		bucketsKey := currentHistoryGranularity.granularityKey(bucketsValue.Timestamp)
-		if started && bucketsKey == lastKey {
-			bucketsItem := &out[len(out)-1]
-			bucketsItem.Value = currentBucketsValue
-			bucketsItem.Count++
-			bucketsItem.Sample.Last = currentBucketsValue
-			bucketsItem.Sample.HasLast = true
-			continue
+		segmentStart := len(out)
+		for _, bucketsValue := range groupRows {
+			currentBucketsValue, ok := parseHistoryValue(bucketsValue.Value)
+			if !ok {
+				continue
+			}
+			bucketsKey := currentHistoryGranularity.granularityKey(bucketsValue.Timestamp)
+			if started && bucketsKey == lastKey && len(out) > segmentStart {
+				bucketsItem := &out[len(out)-1]
+				bucketsItem.Value = currentBucketsValue
+				bucketsItem.Count++
+				bucketsItem.Sample.Last = currentBucketsValue
+				bucketsItem.Sample.HasLast = true
+				continue
+			}
+			out = append(out, HourDataBucket{
+				Timestamp:  bucketsValue.Timestamp.In(historyLoc),
+				DeviceName: deviceName,
+				DataName:   dataName,
+				Sample:     HourDataPair{Timestamp: bucketsValue.Timestamp, First: currentBucketsValue, Last: currentBucketsValue, HasFirst: true, HasLast: true},
+				Count:      1,
+				Value:      currentBucketsValue,
+			})
+			lastKey, started = bucketsKey, true
 		}
-		out = append(out, HourDataBucket{
-			Timestamp: bucketsValue.Timestamp.In(historyLoc),
-			Sample:    HourDataPair{Timestamp: bucketsValue.Timestamp, First: currentBucketsValue, Last: currentBucketsValue, HasFirst: true, HasLast: true},
-			Count:     1,
-			Value:     currentBucketsValue,
-		})
-		lastKey, started = bucketsKey, true
 	}
 	return out
 }
 
-// aggregateTrendBuckets 按粒度统计 min/max/avg/count
+// aggregateTrendBuckets 按粒度统计 min/max/avg/count，按设备+点位分组。
 func aggregateTrendBuckets(queryRows []HistoryRow, currentHistoryGranularity historyGranularity) []TrendChartPoint {
 	if currentHistoryGranularity == historyGranularityRaw {
 		currentHistoryGranularity = historyGranularityHour
 	}
 	type acc struct {
-		ts    time.Time
-		min   float64
-		max   float64
-		sum   float64
-		count int
+		ts         time.Time
+		deviceName string
+		dataName   string
+		min        float64
+		max        float64
+		sum        float64
+		count      int
 	}
-	accs := make([]acc, 0, len(queryRows))
-	keys := make([]int64, 0, len(queryRows))
-	for _, bucketsValue := range queryRows {
-		currentBucketsValue, ok := parseHistoryValue(bucketsValue.Value)
-		if !ok {
-			continue
-		}
-		previousBucketsValue := currentHistoryGranularity.granularityKey(bucketsValue.Timestamp)
-		if len(accs) > 0 && keys[len(keys)-1] == previousBucketsValue {
-			bucketsItem := &accs[len(accs)-1]
-			if currentBucketsValue < bucketsItem.min {
-				bucketsItem.min = currentBucketsValue
+	order, groups := groupHistoryRows(queryRows)
+	out := make([]TrendChartPoint, 0, len(queryRows))
+	for _, groupKey := range order {
+		groupRows := groups[groupKey]
+		accs := make([]acc, 0, len(groupRows))
+		keys := make([]int64, 0, len(groupRows))
+		for _, bucketsValue := range groupRows {
+			currentBucketsValue, ok := parseHistoryValue(bucketsValue.Value)
+			if !ok {
+				continue
 			}
-			if currentBucketsValue > bucketsItem.max {
-				bucketsItem.max = currentBucketsValue
+			previousBucketsValue := currentHistoryGranularity.granularityKey(bucketsValue.Timestamp)
+			if len(accs) > 0 && keys[len(keys)-1] == previousBucketsValue {
+				bucketsItem := &accs[len(accs)-1]
+				if currentBucketsValue < bucketsItem.min {
+					bucketsItem.min = currentBucketsValue
+				}
+				if currentBucketsValue > bucketsItem.max {
+					bucketsItem.max = currentBucketsValue
+				}
+				bucketsItem.sum += currentBucketsValue
+				bucketsItem.count++
+				continue
 			}
-			bucketsItem.sum += currentBucketsValue
-			bucketsItem.count++
-			continue
+			accs = append(accs, acc{
+				ts:         bucketsValue.Timestamp.In(historyLoc),
+				deviceName: bucketsValue.DeviceName,
+				dataName:   bucketsValue.DataName,
+				min:        currentBucketsValue,
+				max:        currentBucketsValue,
+				sum:        currentBucketsValue,
+				count:      1,
+			})
+			keys = append(keys, previousBucketsValue)
 		}
-		accs = append(accs, acc{ts: bucketsValue.Timestamp.In(historyLoc), min: currentBucketsValue, max: currentBucketsValue, sum: currentBucketsValue, count: 1})
-		keys = append(keys, previousBucketsValue)
-	}
-	out := make([]TrendChartPoint, 0, len(accs))
-	for _, nextBucketsValue := range accs {
-		out = append(out, TrendChartPoint{
-			Timestamp: nextBucketsValue.ts,
-			Min:       nextBucketsValue.min,
-			Max:       nextBucketsValue.max,
-			Avg:       nextBucketsValue.sum / float64(nextBucketsValue.count),
-			Count:     nextBucketsValue.count,
-		})
+		for _, nextBucketsValue := range accs {
+			out = append(out, TrendChartPoint{
+				Timestamp:  nextBucketsValue.ts,
+				DeviceName: nextBucketsValue.deviceName,
+				DataName:   nextBucketsValue.dataName,
+				Min:        nextBucketsValue.min,
+				Max:        nextBucketsValue.max,
+				Avg:        nextBucketsValue.sum / float64(nextBucketsValue.count),
+				Count:      nextBucketsValue.count,
+			})
+		}
 	}
 	return out
 }
@@ -206,45 +255,66 @@ func hourValue(first, last *HourDataPair, timestamp time.Time, count float64) Ho
 }
 
 // buildHistoryDifferenceData 按桶边界对原始点作差：桶内取首末有效值，
-// 无数据的桶标记 Missing，避免边界与空桶污染。
+// 无数据的桶标记 Missing；按设备+点位分组避免混算。
 func buildHistoryDifferenceData(queryRows []HistoryRow, buckets []time.Time, unit string) HistoryDifferenceResult {
 	historyDifferenceResultResult := HistoryDifferenceResult{Unit: unit}
 	if len(buckets) == 0 {
 		return historyDifferenceResultResult
 	}
-	first := make([]HourDataPair, len(buckets))
-	last := make([]HourDataPair, len(buckets))
-	counts := make([]int, len(buckets))
-	for i := range queryRows {
-		differenceValue, ok := parseHistoryValue(queryRows[i].Value)
-		if !ok {
-			continue
-		}
-		differenceIndex := bucketIndex(buckets, queryRows[i].Timestamp)
-		if differenceIndex < 0 {
-			continue
-		}
-		counts[differenceIndex]++
-		currentDifferenceValue := queryRows[i].Timestamp.In(historyLoc)
-		if counts[differenceIndex] == 1 {
-			first[differenceIndex] = HourDataPair{Timestamp: currentDifferenceValue, First: differenceValue, Last: differenceValue, HasFirst: true, HasLast: true}
-			last[differenceIndex] = first[differenceIndex]
-			continue
-		}
-		last[differenceIndex] = HourDataPair{Timestamp: currentDifferenceValue, First: first[differenceIndex].First, Last: differenceValue, HasFirst: true, HasLast: true}
+	order, groups := groupHistoryRows(queryRows)
+	if len(order) == 0 {
+		order = []string{""}
+		groups[""] = nil
 	}
-	historyDifferenceResultResult.Buckets = make([]HistoryDifferenceBucket, 0, len(buckets))
-	for i, previousDifferenceValue := range buckets {
-		dv, ok := yearlyDifferenceValue(last[i])
-		if !ok {
-			historyDifferenceResultResult.Buckets = append(historyDifferenceResultResult.Buckets, HistoryDifferenceBucket{Timestamp: previousDifferenceValue, Missing: true})
-			continue
+	for _, groupKey := range order {
+		groupRows := groups[groupKey]
+		deviceName, dataName := "", ""
+		if len(groupRows) > 0 {
+			deviceName, dataName = groupRows[0].DeviceName, groupRows[0].DataName
+			if historyDifferenceResultResult.Unit == "" && groupRows[0].Unit != "" {
+				historyDifferenceResultResult.Unit = groupRows[0].Unit
+			}
 		}
-		historyDifferenceResultResult.Buckets = append(historyDifferenceResultResult.Buckets, HistoryDifferenceBucket{
-			Timestamp: previousDifferenceValue,
-			Value:     formatDifferenceValue(dv),
-			Count:     counts[i],
-		})
+		first := make([]HourDataPair, len(buckets))
+		last := make([]HourDataPair, len(buckets))
+		counts := make([]int, len(buckets))
+		for i := range groupRows {
+			differenceValue, ok := parseHistoryValue(groupRows[i].Value)
+			if !ok {
+				continue
+			}
+			differenceIndex := bucketIndex(buckets, groupRows[i].Timestamp)
+			if differenceIndex < 0 {
+				continue
+			}
+			counts[differenceIndex]++
+			currentDifferenceValue := groupRows[i].Timestamp.In(historyLoc)
+			if counts[differenceIndex] == 1 {
+				first[differenceIndex] = HourDataPair{Timestamp: currentDifferenceValue, First: differenceValue, Last: differenceValue, HasFirst: true, HasLast: true}
+				last[differenceIndex] = first[differenceIndex]
+				continue
+			}
+			last[differenceIndex] = HourDataPair{Timestamp: currentDifferenceValue, First: first[differenceIndex].First, Last: differenceValue, HasFirst: true, HasLast: true}
+		}
+		for i, previousDifferenceValue := range buckets {
+			dv, ok := yearlyDifferenceValue(last[i])
+			if !ok {
+				historyDifferenceResultResult.Buckets = append(historyDifferenceResultResult.Buckets, HistoryDifferenceBucket{
+					Timestamp:  previousDifferenceValue,
+					DeviceName: deviceName,
+					DataName:   dataName,
+					Missing:    true,
+				})
+				continue
+			}
+			historyDifferenceResultResult.Buckets = append(historyDifferenceResultResult.Buckets, HistoryDifferenceBucket{
+				Timestamp:  previousDifferenceValue,
+				DeviceName: deviceName,
+				DataName:   dataName,
+				Value:      formatDifferenceValue(dv),
+				Count:      counts[i],
+			})
+		}
 	}
 	return historyDifferenceResultResult
 }

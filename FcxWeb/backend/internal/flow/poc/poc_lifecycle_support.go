@@ -29,7 +29,7 @@ func (engine *Engine) Reload(definition string) error {
 	return engine.ReloadDefinition(definition)
 }
 
-// ReloadDefinition 解析流程定义 JSON 并重建节点链。
+// ReloadDefinition 解析流程定义 JSON 并重建节点拓扑。
 func (engine *Engine) ReloadDefinition(definition string) error {
 	if engine == nil || strings.TrimSpace(definition) == "" {
 		return nil
@@ -38,13 +38,7 @@ func (engine *Engine) ReloadDefinition(definition string) error {
 	if err := json.Unmarshal([]byte(definition), &root); err != nil {
 		return err
 	}
-	engine.mu.Lock()
-	defer engine.mu.Unlock()
-	if engine.nodes == nil {
-		engine.nodes = map[string]Node{}
-	}
-	chainDefinition(root, engine)
-	return nil
+	return engine.CompileDefinition(definition)
 }
 
 // chainDefinition 将定义中的节点链表构建到引擎中。

@@ -55,7 +55,7 @@
                     </a-input>
                   </a-form-item>
                   <a-form-item :name="'profile'" :rules="[{required:true,message:$t('account.settings.basic.profile-message')}]" :label="$t('account.settings.basic.profile')">
-                    <a-textarea v-model:value="EditForm.model['profile']" rows="4" :placeholder="$t('account.settings.basic.profile-message')" >
+                    <a-textarea v-model:value="EditForm.model['profile']" :rows="4" :placeholder="$t('account.settings.basic.profile-message')" >
                     </a-textarea>
                   </a-form-item>
                   <a-form-item>

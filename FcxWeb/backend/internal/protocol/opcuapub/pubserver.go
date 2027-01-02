@@ -68,14 +68,21 @@ func startOpcuaServer() {
 	}
 	opcStarted = true
 	opcRuntimeMu.Unlock()
+	markStopped := func() {
+		opcRuntimeMu.Lock()
+		opcStarted = false
+		opcRuntimeMu.Unlock()
+	}
 
 	cfg, err := config.OpcuaServer()
 	if err != nil {
 		log.Printf("[opcuapub] config load failed: %v", err)
+		markStopped()
 		return
 	}
 	if !cfg.PublishEnable {
 		log.Printf("[opcuapub] publish disabled by conf/opcuaserver.conf")
+		markStopped()
 		return
 	}
 	host := strings.TrimSpace(cfg.Host)
@@ -91,6 +98,7 @@ func startOpcuaServer() {
 	certPath, keyPath, err := ensureOpcuaCert(cfg)
 	if err != nil {
 		log.Printf("[opcuapub] certificate prepare failed: %v", err)
+		markStopped()
 		return
 	}
 	productName := cfg.ProductName
@@ -145,6 +153,7 @@ func startOpcuaServer() {
 	srv, err := server.New(desc, certPath, keyPath, endpointURL, opts...)
 	if err != nil {
 		log.Printf("[opcuapub] build server failed: %v endpoint=%s", err, endpointURL)
+		markStopped()
 		return
 	}
 	if err := buildAndRegisterAddressSpace(srv); err != nil {

@@ -83,14 +83,22 @@ var (
 	finsCloseSignal = make(chan struct{})
 )
 
-// FinsCloseChan 触发 FINS 采集关闭。
+// FinsCloseChan 触发 FINS 采集关闭并关闭全部客户端连接（可重入）。
 func FinsCloseChan() {
 	finsCloseMu.Lock()
-	defer finsCloseMu.Unlock()
 	select {
 	case <-finsCloseSignal:
 	default:
 		close(finsCloseSignal)
+	}
+	finsCloseMu.Unlock()
+	closeFinsChan()
+	finsGatherLifecycle.Lock()
+	running := finsGatherLifecycle.running
+	finsGatherLifecycle.running = false
+	finsGatherLifecycle.Unlock()
+	if running {
+		finsGatherLifecycle.wg.Wait()
 	}
 }
 

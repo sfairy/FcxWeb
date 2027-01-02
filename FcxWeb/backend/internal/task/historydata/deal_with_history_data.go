@@ -27,6 +27,7 @@ import (
 	"fcxweb/backend/internal/protocol/common"
 
 	"gorm.io/gorm"
+	"gorm.io/gorm/clause"
 )
 
 // 远端历史库类型（与二进制符号 ClickHouse/TDengine/Influx 族对应）
@@ -120,14 +121,63 @@ func init() {
 	historyCfgSet = true
 }
 
-// HistoryRecordDb 返回配置的历史记录库类型（1=sqlite 2=TDengine 3=Influxdb ...）
+// HistoryRecordDb 返回当前配置的历史记录库类型（1=sqlite 2=TDengine 3=Influxdb 4=ClickHouse）。
+// 每次按当前配置文件解析，保存 historyData.conf 后无需重启即可切换路由。
 func HistoryRecordDb() int {
+	cfg, err := config.HistoryData()
 	historyCfgMu.Lock()
-	defer historyCfgMu.Unlock()
-	if !historyCfgSet {
+	if err == nil {
+		historyCfg = cfg
+		historyCfgSet = true
+		dbType := normalizeHistoryDBType(cfg.HistoryRecordDbType)
+		historyCfgMu.Unlock()
+		return dbType
+	}
+	if historyCfgSet {
+		dbType := normalizeHistoryDBType(historyCfg.HistoryRecordDbType)
+		historyCfgMu.Unlock()
+		return dbType
+	}
+	historyCfgMu.Unlock()
+	return historyDBSqlite
+}
+
+// normalizeHistoryDBType 将配置值归一化为支持的后端枚举。
+func normalizeHistoryDBType(dbType int) int {
+	switch dbType {
+	case historyDBTDengine, historyDBInflux, historyDBClickHouse:
+		return dbType
+	case 5: // mysql/clickhouse 兼容枚举
+		return historyDBClickHouse
+	default:
 		return historyDBSqlite
 	}
-	return historyCfg.HistoryRecordDbType
+}
+
+// ReloadConfig 热加载 historyData.conf：校验并更新写入/查询后端配置，
+// 写入协程在下一批即按新后端路由；配置非法时保留旧配置并返回错误。
+func ReloadConfig() error {
+	cfg, err := config.ReloadHistoryData()
+	if err != nil {
+		return err
+	}
+	switch cfg.HistoryRecordDbType {
+	case historyDBSqlite, historyDBTDengine, historyDBInflux, historyDBClickHouse:
+	default:
+		return fmt.Errorf("historydata: 不支持的 HistoryRecordDbType=%d", cfg.HistoryRecordDbType)
+	}
+	historyCfgMu.Lock()
+	historyCfg = cfg
+	historyCfgSet = true
+	historyCfgMu.Unlock()
+	// 若落库主循环已启动但写协程尚未创建，则补齐写协程以应用新配置。
+	historyQueueMu.Lock()
+	workersOn := historyWorkersOn
+	historyQueueMu.Unlock()
+	if !workersOn {
+		startHistoryWriteWorkers()
+	}
+	return nil
 }
 
 // dealWithSaveHistoryDataOnce 保证落库循环只启动一次
@@ -220,7 +270,11 @@ func collectHistoryRecords(changed map[string]common.PointValue, last map[string
 			continue
 		}
 		last[historyKey] = now
-		rec := pointRecord(historyKey, pv, now)
+		recordTime := now
+		if pv.TS > 0 {
+			recordTime = time.Unix(0, pv.TS)
+		}
+		rec := pointRecord(historyKey, pv, recordTime)
 		if rec == nil {
 			continue
 		}
@@ -232,11 +286,18 @@ func collectHistoryRecords(changed map[string]common.PointValue, last map[string
 	enqueueHistoryBatches([]*historyBatch{newHistoryWriteBatch(batch)})
 }
 
-// pointRecord 由实时点构造历史记录：补设备名/项目 uuid/单位等元信息
+// pointRecord 由实时点构造历史记录：补设备名/项目 uuid/单位等元信息。
 func pointRecord(lookupKey string, pv common.PointValue, ts time.Time) *common.HistoryDataRecord {
 	deviceUUID, pointUUID := lookupKey, ""
 	if i := strings.Index(lookupKey, "/"); i > 0 {
 		deviceUUID, pointUUID = lookupKey[:i], lookupKey[i+1:]
+	}
+	if pointUUID == "" && pv.PointUUID != "" {
+		pointUUID = pv.PointUUID
+	}
+	if strings.TrimSpace(deviceUUID) == "" || strings.TrimSpace(pointUUID) == "" {
+		log.Printf("[historydata] 历史记录缺少设备/点位 UUID，跳过: key=%q", lookupKey)
+		return nil
 	}
 	rec := &common.HistoryDataRecord{
 		DataUUID:         pointUUID,
@@ -246,25 +307,47 @@ func pointRecord(lookupKey string, pv common.PointValue, ts time.Time) *common.H
 		RecordDataTimely: "1",
 	}
 	fillPointMeta(rec, deviceUUID, pointUUID)
+	if strings.TrimSpace(rec.ProjectUUID) == "" || strings.TrimSpace(rec.ModelDataUUID) == "" {
+		log.Printf("[historydata] 历史记录元信息不完整 device=%s point=%s project=%q model=%q",
+			deviceUUID, pointUUID, rec.ProjectUUID, rec.ModelDataUUID)
+	}
+	// 采样时刻可能来自实时点 TS（pv.TS），保证重投递时 delivery_id 稳定。
+	if pv.TS > 0 {
+		rec.RecordTime = time.Unix(0, pv.TS)
+	}
 	rec.DeliveryID = historyDeliveryIDFromLevelDBKey(cloneHistoryLevelDbKey(
-		fmt.Sprintf("%s/%s/%d", deviceUUID, pointUUID, ts.UnixNano())))
+		fmt.Sprintf("%s/%s/%d", deviceUUID, pointUUID, rec.RecordTime.UnixNano())))
 	return rec
 }
 
 // pointMeta 点元信息缓存（设备 uuid → 项目 uuid / 点 uuid → 名称与单位）
 type pointMeta struct {
-	projectUUID string
-	deviceName  string
-	dataName    string
-	unit        string
+	projectUUID   string
+	deviceName    string
+	dataName      string
+	unit          string
+	modelDataUUID string
+	record        bool
+	recordType    int
+	interval      int
+	charge        string
 }
 
 var (
-	pointMetaMu    sync.RWMutex
-	pointMetaCache map[string]pointMeta
+	pointMetaMu       sync.RWMutex
+	pointMetaCache    map[string]pointMeta
+	pointMetaCacheGen uint64
 )
 
-// fillPointMeta 用实时点表/点库补齐记录元信息（查不到时留空，不阻断落库）
+// InvalidatePointMetaCache 设备/点位编辑、重命名、删除、项目迁移后清理元信息缓存。
+func InvalidatePointMetaCache() {
+	pointMetaMu.Lock()
+	pointMetaCache = make(map[string]pointMeta)
+	pointMetaCacheGen++
+	pointMetaMu.Unlock()
+}
+
+// fillPointMeta 用实时点表/点库补齐记录元信息（查不到时记录告警，不阻断落库）
 func fillPointMeta(rec *common.HistoryDataRecord, deviceUUID, pointUUID string) {
 	db := models.EnsureDB()
 	if db == nil {
@@ -276,19 +359,28 @@ func fillPointMeta(rec *common.HistoryDataRecord, deviceUUID, pointUUID string) 
 	pointMetaMu.RUnlock()
 	if !ok {
 		meta = loadPointMeta(db, deviceUUID, pointUUID)
-		pointMetaMu.Lock()
-		if pointMetaCache == nil {
-			pointMetaCache = make(map[string]pointMeta)
+		// 不缓存空的元信息，避免设备/点位稍后创建后永久命中空缓存。
+		if meta.projectUUID != "" || meta.deviceName != "" || meta.dataName != "" || meta.modelDataUUID != "" {
+			pointMetaMu.Lock()
+			if pointMetaCache == nil {
+				pointMetaCache = make(map[string]pointMeta)
+			}
+			pointMetaCache[cacheKey] = meta
+			pointMetaMu.Unlock()
 		}
-		pointMetaCache[cacheKey] = meta
-		pointMetaMu.Unlock()
 	}
 	rec.ProjectUUID = meta.projectUUID
 	rec.DeviceName = meta.deviceName
 	rec.DataName = meta.dataName
 	rec.DataUnit = meta.unit
-	if rec.ModelDataUUID == "" {
-		rec.ModelDataUUID = meta.dataName
+	// ModelDataUUID 必须取点模型的真实 model_data_uuid 字段，不能用点名称填充。
+	if meta.modelDataUUID != "" {
+		rec.ModelDataUUID = meta.modelDataUUID
+	}
+	if meta.record {
+		rec.RecordInterval = meta.interval
+		rec.RecordType = meta.recordType
+		rec.RecordDataCharge = meta.charge
 	}
 }
 
@@ -307,10 +399,26 @@ func loadPointMeta(db *gorm.DB, deviceUUID, pointUUID string) pointMeta {
 	meta.deviceName = pointItem.DeviceName
 	meta.dataName = pointItem.Name
 	meta.unit = pointItem.DataUnit
+	meta.modelDataUUID = pointItem.ModelDataUuid
+	meta.record = pointItem.IsRecord == 1
+	meta.recordType = pointItem.RecordType
+	meta.interval = pointItem.RecordInterval
+	meta.charge = pointItem.RecordDataCharge
 	if deviceUUID != "" && deviceUUID != pointItem.DeviceUuid {
 		var devices []*models.DevicesModel
 		if err := db.Where("uuid = ?", deviceUUID).Find(&devices).Error; err == nil && len(devices) > 0 {
 			meta.deviceName = devices[0].Name
+			if meta.projectUUID == "" {
+				meta.projectUUID = devices[0].ProjectUuid
+			}
+		}
+	} else if deviceUUID != "" && meta.projectUUID == "" {
+		var devices []*models.DevicesModel
+		if err := db.Where("uuid = ?", deviceUUID).Find(&devices).Error; err == nil && len(devices) > 0 {
+			if meta.deviceName == "" {
+				meta.deviceName = devices[0].Name
+			}
+			meta.projectUUID = devices[0].ProjectUuid
 		}
 	}
 	return meta
@@ -393,15 +501,51 @@ func insertHistoryData(dataRecords []*common.HistoryDataRecord) error {
 	return insertIdempotentHistoryRows(dataRecords)
 }
 
-// insertIdempotentHistoryRows 幂等落库：同 delivery_id 已存在则跳过
+// insertIdempotentHistoryRows 幂等落库：同 delivery_id 已存在则跳过（写入前预检 + 唯一索引冲突忽略）。
 func insertIdempotentHistoryRows(dataRecords []*common.HistoryDataRecord) error {
 	db := models.EnsureDB()
 	if db == nil {
 		return fmt.Errorf("historydata: 数据库未初始化")
 	}
-	historyRows := make([]models.DevicesHistoryDataList, 0, len(dataRecords))
+	seen := make(map[string]bool, len(dataRecords))
+	filtered := make([]*common.HistoryDataRecord, 0, len(dataRecords))
+	deliveryIDs := make([]string, 0, len(dataRecords))
 	for _, rec := range dataRecords {
 		if rec == nil {
+			continue
+		}
+		if rec.DeliveryID != "" {
+			if seen[rec.DeliveryID] {
+				continue
+			}
+			seen[rec.DeliveryID] = true
+			deliveryIDs = append(deliveryIDs, rec.DeliveryID)
+		}
+		filtered = append(filtered, rec)
+	}
+	if len(filtered) == 0 {
+		return nil
+	}
+	existing := make(map[string]bool)
+	if len(deliveryIDs) > 0 && db.Migrator().HasTable(historyTableName()) && db.Migrator().HasColumn(historyTableName(), "delivery_id") {
+		var found []string
+		// 分批查询避免 SQLite 变量数量上限。
+		for start := 0; start < len(deliveryIDs); start += 500 {
+			end := start + 500
+			if end > len(deliveryIDs) {
+				end = len(deliveryIDs)
+			}
+			if err := db.Table(historyTableName()).Where("delivery_id IN ?", deliveryIDs[start:end]).Pluck("delivery_id", &found).Error; err != nil {
+				return err
+			}
+		}
+		for _, id := range found {
+			existing[id] = true
+		}
+	}
+	historyRows := make([]models.DevicesHistoryDataList, 0, len(filtered))
+	for _, rec := range filtered {
+		if rec.DeliveryID != "" && existing[rec.DeliveryID] {
 			continue
 		}
 		historyRows = append(historyRows, models.DevicesHistoryDataList{
@@ -424,7 +568,12 @@ func insertIdempotentHistoryRows(dataRecords []*common.HistoryDataRecord) error 
 	if len(historyRows) == 0 {
 		return nil
 	}
-	if err := db.CreateInBatches(&historyRows, effectiveHistoryWriteBatchSize()).Error; err != nil {
+	// 静态库使用 ON CONFLICT(delivery_id) DO NOTHING；其他方言通过 GORM 适配/应用层预检兜底。
+	query := db
+	if db.Dialector != nil && strings.EqualFold(db.Dialector.Name(), "sqlite") {
+		query = db.Clauses(clause.OnConflict{Columns: []clause.Column{{Name: "delivery_id"}}, DoNothing: true})
+	}
+	if err := query.CreateInBatches(&historyRows, effectiveHistoryWriteBatchSize()).Error; err != nil {
 		return err
 	}
 	return nil
@@ -463,11 +612,30 @@ func ensureHistoryDeliverySchema() error {
 			return err
 		}
 	}
-	if !db.Migrator().HasIndex(&models.DevicesHistoryDataList{}, "DeliveryId") {
-		_ = db.Migrator().CreateIndex(&models.DevicesHistoryDataList{}, "DeliveryId")
-	}
+	ensureHistoryDeliveryUniqueIndex(db)
 	configureHistorySQLPool()
 	return nil
+}
+
+// ensureHistoryDeliveryUniqueIndex 确保 delivery_id 上存在唯一索引（老库非唯一索引会被重建）。
+func ensureHistoryDeliveryUniqueIndex(db *gorm.DB) {
+	const indexName = "idx_devices_history_data_list_delivery_id"
+	if db == nil {
+		return
+	}
+	// 已有索引若为唯一则直接返回；SQLite 下检查 sqlite_master.sql。
+	var existingSQL string
+	_ = db.Raw("SELECT sql FROM sqlite_master WHERE type='index' AND name = ?", indexName).Scan(&existingSQL).Error
+	if strings.Contains(strings.ToUpper(existingSQL), "UNIQUE") {
+		return
+	}
+	if existingSQL != "" {
+		_ = db.Exec("DROP INDEX IF EXISTS " + indexName).Error
+	}
+	if err := db.Exec("CREATE UNIQUE INDEX IF NOT EXISTS " + indexName + " ON " + historyTableName() + " (delivery_id)").Error; err != nil {
+		// 老库存在历史重复行时退化为普通索引，写入路径仍做应用层去重。
+		_ = db.Exec("CREATE INDEX IF NOT EXISTS " + indexName + " ON " + historyTableName() + " (delivery_id)").Error
+	}
 }
 
 // historySQLIdempotencySupported 当前后端是否支持幂等写入（本地 sqlite 支持 delivery_id 去重）

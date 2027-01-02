@@ -57,11 +57,6 @@ declare module "js-cookie" {
   export default cookie;
 }
 
-declare module "three" {
-  const THREE: DynamicValue;
-  export default THREE;
-}
-
 declare module "@univerjs/presets" {
   export const createUniver: DynamicValue;
 }

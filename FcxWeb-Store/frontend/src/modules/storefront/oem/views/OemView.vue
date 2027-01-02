@@ -3,7 +3,7 @@
     <div class="head">
       <div>
         <h2>OEM 配置与许可证</h2>
-        <p class="hint">配置品牌信息、授权参数与登录/系统背景图，保存后生成 license.lic 并写入 static/company/ 目录。</p>
+        <p class="hint">配置品牌信息、授权参数与登录/系统背景图，保存后生成当前账号专属的签名 license.lic，下载地址按租户隔离。</p>
       </div>
     </div>
 
@@ -14,7 +14,7 @@
       </div>
       <div class="bar-actions">
         <button type="button" :disabled="!licenseUrl" @click="copyUrl">复制地址</button>
-        <a v-if="licenseUrl" class="btn-link" :href="licenseUrl" download="license.lic">下载 license.lic</a>
+        <button v-if="licenseUrl" type="button" class="btn-link" @click="downloadLicense">下载 license.lic</button>
       </div>
     </div>
     <p v-if="message" class="ok">{{ message }}</p>
@@ -99,13 +99,35 @@ async function load() {
   }
 }
 
+
+async function downloadLicense() {
+  message.value = ''
+  error.value = ''
+  try {
+    const res = await fetch(licenseUrl.value, { credentials: 'include' })
+    if (!res.ok) throw new Error('下载 license.lic 失败')
+    const text = await res.text()
+    const blob = new Blob([text], { type: 'text/plain;charset=utf-8' })
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = 'license.lic'
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
+    URL.revokeObjectURL(url)
+  } catch (e) {
+    flashError(e, '下载失败')
+  }
+}
+
 async function save() {
   message.value = ''
   error.value = ''
   saving.value = true
   try {
     applyPayload(await storeApi.saveLicense(oem.value))
-    flashOk('OEM 配置已保存，license.lic 已更新')
+    flashOk('OEM 配置已保存，当前账号 license.lic 已更新')
   } catch (e) {
     flashError(e, '保存失败')
   } finally {

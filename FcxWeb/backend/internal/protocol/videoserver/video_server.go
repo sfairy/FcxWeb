@@ -437,6 +437,30 @@ func (videoCtl *VideoCtl) closeRecorder() error {
 	return errB
 }
 
+// IsRecording 返回当前通道是否正在录像。
+func (videoCtl *VideoCtl) IsRecording() bool {
+	if videoCtl == nil {
+		return false
+	}
+	videoCtl.mu.Lock()
+	defer videoCtl.mu.Unlock()
+	return videoCtl.recorder != nil
+}
+
+// ApplyRecording 按开关同步录像器运行状态；失败返回明确错误。
+func (videoCtl *VideoCtl) ApplyRecording(enabled bool, format string) error {
+	if videoCtl == nil {
+		return os.ErrClosed
+	}
+	if !enabled {
+		return videoCtl.EndRecord()
+	}
+	if strings.TrimSpace(format) == "" {
+		format = "mp4"
+	}
+	return videoCtl.BegenRecord(format)
+}
+
 // BegenRecord 开始录像（原二进制拼写为 BegenRecord），format 支持 mp4/fmp4/flv/hls/raw。
 func (videoCtl *VideoCtl) BegenRecord(format string) error {
 	videoCtl.mu.Lock()

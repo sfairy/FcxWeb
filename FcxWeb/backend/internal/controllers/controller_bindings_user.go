@@ -4,7 +4,6 @@ package controllers
 import (
 	"encoding/json"
 	"fcxweb/backend/internal/service"
-	"net"
 	"net/http"
 	"path/filepath"
 	"strings"
@@ -175,17 +174,7 @@ func firstString(body map[string]interface{}, keys ...string) string {
 }
 
 func clientIP(r *http.Request) string {
-	if r == nil {
-		return ""
-	}
-	if xff := strings.TrimSpace(r.Header.Get("X-Forwarded-For")); xff != "" {
-		return strings.TrimSpace(strings.Split(xff, ",")[0])
-	}
-	host, _, err := net.SplitHostPort(r.RemoteAddr)
-	if err == nil {
-		return host
-	}
-	return r.RemoteAddr
+	return middleware.ClientIP(r)
 }
 
 // buildUserAuthz 按数据库角色实时构建菜单/操作/设备权限；管理员返回全量。
@@ -194,7 +183,7 @@ func buildUserAuthz(admin bool, role *models.RolesList) ([]map[string]interface{
 	ops := []map[string]interface{}{}
 	devicePerms := []string{}
 	if admin {
-		all := []string{"view", "add", "edit", "delete", "export", "import", "execute"}
+		all := []string{"view", "add", "edit", "delete", "execute", "approve"}
 		ops = append(ops, map[string]interface{}{"id": "*", "operation": all})
 		return loginMenuCatalog(catalog), ops, devicePerms
 	}
@@ -202,21 +191,14 @@ func buildUserAuthz(admin bool, role *models.RolesList) ([]map[string]interface{
 		return []map[string]interface{}{}, ops, devicePerms
 	}
 	allowed := map[string]bool{}
-	for _, k := range maintenanceJSONList(role.MenuPermission) {
+	for _, k := range models.ParseRoleMenuPermission(role.MenuPermission) {
 		allowed[k] = true
 	}
 	catalog = filterRoleMenu(catalog, allowed)
 	devicePerms = maintenanceJSONList(role.DevicePermission)
-	var mapping map[string][]string
-	if json.Unmarshal([]byte(strings.TrimSpace(role.Permission)), &mapping) == nil {
-		for ctrl, actions := range mapping {
-			ops = append(ops, map[string]interface{}{"id": ctrl, "operation": actions})
-		}
-	} else {
-		raw := maintenanceJSONList(role.Permission)
-		if len(raw) > 0 {
-			ops = append(ops, map[string]interface{}{"id": role.RoleId, "operation": raw})
-		}
+	mapping := models.ParseRoleOperationPermission(role.Permission)
+	for permKey, actions := range mapping {
+		ops = append(ops, map[string]interface{}{"id": permKey, "operation": actions})
 	}
 	return loginMenuCatalog(catalog), ops, devicePerms
 }

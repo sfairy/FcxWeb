@@ -9,6 +9,7 @@ import (
 	"strings"
 
 	"fcxweb/backend/internal/models"
+	"fcxweb/backend/internal/task/historydata"
 	"fcxweb/backend/internal/utils/randutil"
 
 	"gorm.io/gorm"
@@ -579,7 +580,11 @@ func ProtoRowEdit[genericType any](recordID interface{}, inputValue *genericType
 			protoSetColumnString(inputValue, "muid", nextTextValue)
 		}
 	}
-	return db.Save(inputValue).Error
+	if err := db.Save(inputValue).Error; err != nil {
+		return err
+	}
+	historydata.InvalidatePointMetaCache()
+	return nil
 }
 
 // ProtoRowDel 按主键删除一行，并级联清理其 device_real_data（按 model_data_uuid）
@@ -591,14 +596,22 @@ func ProtoRowDel[genericType any](recordID interface{}) error {
 	}
 	uuid, ok := protoColumnString(&delRow, "uuid")
 	if !ok || uuid == "" {
-		return db.Delete(&delRow).Error
+		err := db.Delete(&delRow).Error
+		if err == nil {
+			historydata.InvalidatePointMetaCache()
+		}
+		return err
 	}
-	return db.Transaction(func(tx *gorm.DB) error {
+	err := db.Transaction(func(tx *gorm.DB) error {
 		if err := tx.Where("model_data_uuid = ?", uuid).Delete(&models.DeviceRealData{}).Error; err != nil {
 			return err
 		}
 		return tx.Delete(&delRow).Error
 	})
+	if err == nil {
+		historydata.InvalidatePointMetaCache()
+	}
+	return err
 }
 
 // ProtoRowsList 分页查询点表（filters 可含 muid/name 模糊匹配等）

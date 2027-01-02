@@ -13,14 +13,30 @@ var modbusGatherDoneChan = make(chan struct{}, 1)
 // modbusCloseChan 关闭信号通道。
 var modbusCloseChan = make(chan struct{}, 1)
 
-// modbusGatherOnce 保证采集循环只启动一次。
-var modbusGatherOnce sync.Once
+// modbusLifecycle 保护采集循环的可重入启停。
+var modbusLifecycle = struct {
+	sync.Mutex
+	running bool
+	wg      sync.WaitGroup
+}{}
 
-// ModbusGatherStart 启动 Modbus 采集主循环。
+// ModbusGatherStart 启动 Modbus 采集主循环（可重入幂等）。
 func ModbusGatherStart() {
-	modbusGatherOnce.Do(func() {
-		go runModbusGather()
-	})
+	modbusLifecycle.Lock()
+	if modbusLifecycle.running {
+		modbusLifecycle.Unlock()
+		return
+	}
+	// 复位上一轮关闭残留信号，确保重启后采集循环可正常运行。
+	drainChan(modbusCloseChan)
+	drainChan(modbusGatherDoneChan)
+	modbusLifecycle.running = true
+	modbusLifecycle.wg.Add(1)
+	modbusLifecycle.Unlock()
+	go func() {
+		defer modbusLifecycle.wg.Done()
+		runModbusGather()
+	}()
 }
 
 // runModbusGather 采集循环：按周期轮询设备并在通道关闭时退出。
@@ -50,12 +66,20 @@ func modbusGatherOnceDevicePass() {
 	discardDisconnectedModbusTCPClient()
 }
 
-// ModbusCloseChan 触发 Modbus 主站关闭。
+// ModbusCloseChan 触发 Modbus 主站关闭并等待采集协程退出。
 func ModbusCloseChan() {
+	modbusLifecycle.Lock()
+	if !modbusLifecycle.running {
+		modbusLifecycle.Unlock()
+		return
+	}
+	modbusLifecycle.running = false
 	select {
 	case modbusCloseChan <- struct{}{}:
 	default:
 	}
+	modbusLifecycle.Unlock()
+	modbusLifecycle.wg.Wait()
 }
 
 // ModbusDataFinishChan 触发一轮采集完成通知。
@@ -86,7 +110,6 @@ func isFinishChanClose() bool {
 
 // resetModbusChan 复位采集与关闭通道。
 func resetModbusChan() {
-	modbusGatherOnce = sync.Once{}
 	drainChan(modbusCloseChan)
 	drainChan(modbusGatherDoneChan)
 }

@@ -12,7 +12,9 @@ import (
 
 	dispatch "fcxweb/backend/internal/controllers/dispatch"
 	"fcxweb/backend/internal/models"
+	"fcxweb/backend/internal/protocol"
 	"fcxweb/backend/internal/service"
+	"fcxweb/backend/internal/task/syncdata"
 )
 
 func handleProtocolCRUD(currentActionRequest *dispatch.Request, table string) {
@@ -22,14 +24,82 @@ func handleProtocolCRUD(currentActionRequest *dispatch.Request, table string) {
 		listTable(currentActionRequest, table, nil)
 	case strings.HasPrefix(action, "Add"):
 		createTable(currentActionRequest, table)
+		reloadProtocolForTable(table)
 	case strings.HasPrefix(action, "Edit"):
 		updateTable(currentActionRequest, table)
+		reloadProtocolForTable(table)
 	case strings.HasPrefix(action, "Del"):
 		deleteTable(currentActionRequest, table)
+		reloadProtocolForTable(table)
 	case strings.HasPrefix(action, "Import"):
 		importProtocolData(currentActionRequest, table)
+		reloadProtocolForTable(table)
 	default:
 		handleGenericAction(currentActionRequest)
+	}
+}
+
+// protocolGroupForTable 将配置表名映射到协议生命周期分组（用于配置变更后热重载）。
+func protocolGroupForTable(table string) string {
+	table = strings.ToLower(strings.TrimSpace(table))
+	switch {
+	case strings.HasPrefix(table, "modbus"):
+		return "modbus"
+	case strings.HasPrefix(table, "iec61850"):
+		return "iec61850"
+	case strings.HasPrefix(table, "bacnet"):
+		return "bacnet"
+	case strings.HasPrefix(table, "opcua"):
+		if strings.Contains(table, "pub") {
+			return "opcuapub"
+		}
+		return "opcua"
+	case strings.HasPrefix(table, "mqtt_broken"), strings.HasPrefix(table, "mqttbroken"):
+		return "mqttbroken"
+	case strings.HasPrefix(table, "mqtt"):
+		return "mqtt"
+	case strings.HasPrefix(table, "websocket"):
+		return "websocket"
+	case strings.HasPrefix(table, "ethernetip"):
+		return "ethernetip"
+	case strings.HasPrefix(table, "comli"):
+		return "comli"
+	case strings.HasPrefix(table, "sl651"):
+		return "sl651"
+	case strings.HasPrefix(table, "fins"):
+		return "fins"
+	case strings.HasPrefix(table, "hj212"):
+		return "hj212"
+	case strings.HasPrefix(table, "cjt188"):
+		return "cjt188"
+	case strings.HasPrefix(table, "dlt645"):
+		return "dlt645"
+	case strings.HasPrefix(table, "snmp"):
+		return "snmp"
+	case strings.HasPrefix(table, "iec104"):
+		return "iec104"
+	case strings.HasPrefix(table, "dnp3"):
+		return "dnp3"
+	case strings.HasPrefix(table, "netnode"):
+		return "netnode"
+	case strings.HasPrefix(table, "plugs"):
+		return "plugs"
+	case strings.HasPrefix(table, "datainterface"):
+		return "datainterface"
+	}
+	return ""
+}
+
+// reloadProtocolForTable 在协议配置变更后触发热重载；未识别的表忽略。
+func reloadProtocolForTable(table string) {
+	syncdata.Invalidate()
+	group := protocolGroupForTable(table)
+	if group == "" {
+		return
+	}
+	if err := protocol.ReloadProtocol(group); err != nil {
+		// 重载失败保持实例 error 状态，可经协议状态接口查询诊断。
+		_ = err
 	}
 }
 

@@ -59,6 +59,7 @@ var (
 	mqttStartedMu    sync.Mutex
 	mqttStartedDevs  = map[string]bool{}
 	mqttSupervisorOn bool
+	mqttSupervisorWG sync.WaitGroup
 )
 
 // mqttPubDataContext MQTT 发布上下文。
@@ -242,7 +243,7 @@ func decodeMqttRemainingLength(payloadBytes []byte) (int, int, error) {
 	return 0, 0, errors.New("mqtt: truncated remaining length")
 }
 
-// MqttCloseChan 触发 MQTT 采集关闭。
+// MqttCloseChan 触发 MQTT 采集关闭并断开全部客户端连接（可重入）。
 func MqttCloseChan() {
 	mqttCloseMu.Lock()
 	select {
@@ -251,9 +252,26 @@ func MqttCloseChan() {
 		close(mqttCloseSignal)
 	}
 	mqttCloseMu.Unlock()
+	mqttClientConnMu.Lock()
+	conns := make([]net.Conn, 0, len(mqttClientConns))
+	for key, conn := range mqttClientConns {
+		if conn != nil {
+			conns = append(conns, conn)
+		}
+		delete(mqttClientConns, key)
+	}
+	mqttClientConnMu.Unlock()
+	for _, conn := range conns {
+		_ = conn.SetDeadline(time.Now().Add(100 * time.Millisecond))
+		_ = conn.Close()
+	}
 	mqttStartedMu.Lock()
+	hadSupervisor := mqttSupervisorOn
 	mqttStartedDevs = map[string]bool{}
 	mqttStartedMu.Unlock()
+	if hadSupervisor {
+		mqttSupervisorWG.Wait()
+	}
 }
 
 // isMqttChanClosed 判断 MQTT 关闭通道是否已有信号。
@@ -293,7 +311,7 @@ func MqttDisconnect(clientID string) {
 	_ = conn.Close()
 }
 
-// MqttGatherStart 启动 MQTT 采集：拉起订阅消息处理线程。
+// MqttGatherStart 启动 MQTT 采集：拉起订阅消息处理线程（可重入）。
 func MqttGatherStart() {
 	mqttCloseMu.Lock()
 	select {
@@ -301,6 +319,7 @@ func MqttGatherStart() {
 		mqttCloseSignal = make(chan struct{})
 	default:
 	}
+	signal := mqttCloseSignal
 	mqttCloseMu.Unlock()
 
 	mqttStartedMu.Lock()
@@ -310,13 +329,17 @@ func MqttGatherStart() {
 	}
 	mqttSupervisorOn = true
 	mqttStartedDevs = map[string]bool{}
+	mqttSupervisorWG.Add(1)
 	mqttStartedMu.Unlock()
 
-	go mqttGatherSupervisor()
+	go func() {
+		defer mqttSupervisorWG.Done()
+		mqttGatherSupervisor(signal)
+	}()
 }
 
 // mqttGatherSupervisor 周期扫描 mqtt_devices_data_model，按设备启动订阅线程。
-func mqttGatherSupervisor() {
+func mqttGatherSupervisor(signal <-chan struct{}) {
 	defer func() {
 		mqttStartedMu.Lock()
 		mqttSupervisorOn = false
@@ -327,7 +350,7 @@ func mqttGatherSupervisor() {
 	defer ticker.Stop()
 	for {
 		select {
-		case <-mqttCloseSignal:
+		case <-signal:
 			return
 		case <-ticker.C:
 			mqttScanDevices()

@@ -63,6 +63,27 @@ func (c *StoreLicenseController) Get() {
 	c.respondOK(payload)
 }
 
+
+// Download GET /store/v1/license/download 与 /store/v1/company-license/download
+// 仅返回当前登录用户自己的、由当前签名私钥签名的 license.lic，按租户隔离。
+func (c *StoreLicenseController) Download() {
+	user, _, ok := c.currentUser()
+	if !ok {
+		return
+	}
+	data, _, err := Svc.LicenseFileForUser(user.Uuid)
+	if err != nil {
+		c.respondServiceError(err)
+		return
+	}
+	c.Ctx.Output.SetStatus(http.StatusOK)
+	c.Ctx.Output.Header("Content-Type", "text/plain; charset=utf-8")
+	c.Ctx.Output.Header("Content-Disposition", `attachment; filename="license.lic"`)
+	c.Ctx.Output.Header("Cache-Control", "no-store")
+	c.Ctx.Output.Header("X-Content-Type-Options", "nosniff")
+	_ = c.Ctx.Output.Body(data)
+}
+
 // Save PUT /store/v1/license
 func (c *StoreLicenseController) Save() {
 	user, _, ok := c.currentUser()

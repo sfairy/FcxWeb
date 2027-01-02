@@ -196,19 +196,57 @@ var cronFields = []cronField{
 	{fieldName: "weekday", min: 0, max: 6},
 }
 
-// ParseCron 解析五段 cron 表达式（支持 * 、a-b 、*/n 、a,b,c 列表），
+// ParseCron 解析五段 cron 表达式（支持 * 、a-b 、*/n 、a,b,c 列表）或 @every 间隔，
 // 返回下次触发时间。解析失败返回错误。
 func ParseCron(expr string) (time.Time, error) {
-	parts := strings.Fields(strings.TrimSpace(expr))
-	if len(parts) != 5 {
+	return NextCronAfter(expr, time.Now())
+}
+
+// NextCronAfter 从 from 起计算表达式下一次触发时间，支持五段 cron 与 @every。
+func NextCronAfter(expr string, from time.Time) (time.Time, error) {
+	expr = strings.TrimSpace(expr)
+	if strings.HasPrefix(expr, "@every") {
+		durationText := strings.TrimSpace(strings.TrimPrefix(expr, "@every"))
+		interval, err := time.ParseDuration(durationText)
+		if err != nil || interval <= 0 {
+			return time.Time{}, fmt.Errorf("recipe: @every 间隔非法: %q", expr)
+		}
+		return from.Add(interval), nil
+	}
+	parts := strings.Fields(expr)
+	if len(parts) != 5 && len(parts) != 6 {
 		return time.Time{}, fmt.Errorf("recipe: cron 表达式需 5 段: %q", expr)
 	}
+	fields := cronFields
+	if len(parts) == 6 {
+		fields = append([]cronField{{fieldName: "second", min: 0, max: 59}}, cronFields...)
+	}
 	for i, cronValue := range parts {
-		if err := validateCronField(cronValue, cronFields[i]); err != nil {
+		if err := validateCronField(cronValue, fields[i]); err != nil {
 			return time.Time{}, err
 		}
 	}
-	return nextCronAfter(parts, time.Now()), nil
+	if len(parts) == 6 {
+		return nextCronAfterWithSeconds(parts, from), nil
+	}
+	return nextCronAfter(parts, from), nil
+}
+
+func nextCronAfterWithSeconds(parts []string, from time.Time) time.Time {
+	cursor := from.Truncate(time.Second).Add(time.Second)
+	limit := cursor.AddDate(1, 0, 0)
+	for cursor.Before(limit) {
+		if matchCronField(parts[0], cursor.Second(), 0, 59) &&
+			matchCronField(parts[1], cursor.Minute(), 0, 59) &&
+			matchCronField(parts[2], cursor.Hour(), 0, 23) &&
+			matchCronField(parts[3], cursor.Day(), 1, 31) &&
+			matchCronField(parts[4], int(cursor.Month()), 1, 12) &&
+			matchCronField(parts[5], int(cursor.Weekday()), 0, 6) {
+			return cursor
+		}
+		cursor = cursor.Add(time.Second)
+	}
+	return time.Time{}
 }
 
 // validateCronField 校验单个 cron 字段。

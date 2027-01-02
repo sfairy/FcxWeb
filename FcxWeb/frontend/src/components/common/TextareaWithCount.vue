@@ -3,7 +3,7 @@
     <a-textarea
       class="m-textarea"
       :value="modelValue"
-      v-bind="$attrs"
+      v-bind="normalizedAttrs"
       @update:value="onUpdate"
       @change="onChange"
     />
@@ -35,6 +35,16 @@ const emit = defineEmits<{
 }>();
 
 const attrs = useAttrs();
+
+// 透传 attrs 时把 rows 规范成 Number，避免静态写法 rows="4" 触发 a-textarea 的 prop 类型告警。
+const normalizedAttrs = computed(() => {
+  const merged: Record<string, unknown> = { ...attrs };
+  if (merged.rows !== undefined && merged.rows !== null && merged.rows !== "") {
+    const parsed = Number(merged.rows);
+    if (Number.isFinite(parsed)) merged.rows = parsed;
+  }
+  return merged;
+});
 
 const textLength = computed(() => String(props.modelValue || "").length);
 const maxLengthValue = computed(() => {

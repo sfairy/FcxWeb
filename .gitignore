@@ -28,6 +28,8 @@ FcxWeb/backend/data/auth/machine-id
 FcxWeb/frontend/public/static/company/license.lic
 FcxWeb/backend/data/db/fcxweb.db
 FcxWeb/backend/data/historyData.db
+# 脚本执行模块运行期 SQLite 数据（本地运行/测试自动生成，不入库）
+FcxWeb/backend/internal/task/fcxwebscript/data/
 /FcxWeb/backend/vendorBin/*
 !/FcxWeb/backend/vendorBin/.gitkeep
 !/FcxWeb/backend/vendorBin/.m7s

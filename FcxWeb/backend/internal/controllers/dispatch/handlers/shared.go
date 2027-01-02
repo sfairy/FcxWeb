@@ -311,12 +311,60 @@ func getTable(currentActionRequest *dispatch.Request, table string) {
 	dispatch.RespondOK(currentActionRequest.Controller, sanitizeOutputRow(tableRow))
 }
 
+// resolveWriteProject 校验并解析写入项目：显式传入项目必须属于当前用户；禁止缺失或跨项目写入。
+func resolveWriteProject(currentActionRequest *dispatch.Request, table string) (string, bool) {
+	cols := tableColumns(currentActionRequest.DB(), table)
+	if _, hasProject := cols["project_uuid"]; !hasProject {
+		return "", true
+	}
+	cl := currentClaims(currentActionRequest)
+	if cl == nil {
+		dispatch.RespondJSON(currentActionRequest.Controller, http.StatusUnauthorized, map[string]interface{}{"status": 401, "code": 401, "msg": "未登录或会话已失效"})
+		return "", false
+	}
+	explicit := currentActionRequest.Str("project_uuid", "projectUuid", "ProjectUUID", "projectid", "project_id")
+	reqProject := strings.TrimSpace(currentActionRequest.ProjectUUID())
+	target := reqProject
+	if explicit != "" {
+		if reqProject != "" && explicit != reqProject && !cl.Admin {
+			dispatch.RespondJSON(currentActionRequest.Controller, http.StatusForbidden, map[string]interface{}{"status": 403, "code": 403, "msg": "请求项目与当前项目不一致"})
+			return "", false
+		}
+		if cl.ProjectUUID != "" && explicit != cl.ProjectUUID && !cl.Admin {
+			dispatch.RespondJSON(currentActionRequest.Controller, http.StatusForbidden, map[string]interface{}{"status": 403, "code": 403, "msg": "无权写入其他项目数据"})
+			return "", false
+		}
+		if !service.UserCanAccessProject(cl.UUID, explicit, cl.Admin) {
+			dispatch.RespondJSON(currentActionRequest.Controller, http.StatusForbidden, map[string]interface{}{"status": 403, "code": 403, "msg": "无权写入其他项目数据"})
+			return "", false
+		}
+		target = explicit
+	}
+	if target == "" {
+		dispatch.RespondJSON(currentActionRequest.Controller, http.StatusBadRequest, map[string]interface{}{"status": 400, "code": 400, "msg": "缺少项目ID"})
+		return "", false
+	}
+	if cl.ProjectUUID != "" && target != cl.ProjectUUID && !cl.Admin {
+		dispatch.RespondJSON(currentActionRequest.Controller, http.StatusForbidden, map[string]interface{}{"status": 403, "code": 403, "msg": "无权写入其他项目数据"})
+		return "", false
+	}
+	if !cl.Admin && !service.UserCanAccessProject(cl.UUID, target, false) {
+		dispatch.RespondJSON(currentActionRequest.Controller, http.StatusForbidden, map[string]interface{}{"status": 403, "code": 403, "msg": "无权写入该项目数据"})
+		return "", false
+	}
+	currentActionRequest.Params["project_uuid"] = target
+	return target, true
+}
+
 func createTable(currentActionRequest *dispatch.Request, table string) {
 	if rejectProtectedTable(currentActionRequest, table) {
 		return
 	}
 	if currentActionRequest.DB() == nil {
 		dispatch.RespondErr(currentActionRequest.Controller, "数据库未初始化")
+		return
+	}
+	if _, ok := resolveWriteProject(currentActionRequest, table); !ok {
 		return
 	}
 	tableRow := sanitizeRow(currentActionRequest, table, currentActionRequest.Params, true)
@@ -434,6 +482,9 @@ func replaceOrCreateByUUID(currentActionRequest *dispatch.Request, table string,
 		return nil
 	}
 	db := currentActionRequest.DB()
+	if _, ok := resolveWriteProject(currentActionRequest, table); !ok {
+		return nil
+	}
 	uuidRow := sanitizeRow(currentActionRequest, table, currentActionRequest.Params, false)
 	uuidCol := "uuid"
 	if len(uuidCols) > 0 {
@@ -463,8 +514,12 @@ func replaceOrCreateByUUID(currentActionRequest *dispatch.Request, table string,
 			uuidRow[uuidCol] = newUUID()
 		}
 	}
-	if hasColumn(db, table, "project_uuid") && currentActionRequest.ProjectUUID() != "" {
-		uuidRow["project_uuid"] = currentActionRequest.ProjectUUID()
+	if hasColumn(db, table, "project_uuid") {
+		if resolved, ok := resolveWriteProject(currentActionRequest, table); ok {
+			uuidRow["project_uuid"] = resolved
+		} else {
+			return nil
+		}
 	}
 	if hasColumn(db, table, "created_at") {
 		uuidRow["created_at"] = time.Now()
@@ -604,3 +659,56 @@ var (
 		return nil, errors.New("AI 服务未初始化")
 	}
 )
+
+// uploadFileToDir 处理通用文件上传：接受 file/upload 字段，落盘到 upload/<sub>/ 并返回可访问 URL。
+func uploadFileToDir(currentActionRequest *dispatch.Request, sub string) {
+	file, header, err := currentActionRequest.Controller.GetFile("file")
+	if err != nil {
+		if currentFile, currentHeader, uploadErr := currentActionRequest.Controller.GetFile("upload"); uploadErr == nil {
+			file, header, err = currentFile, currentHeader, nil
+		}
+	}
+	if err != nil || file == nil || header == nil {
+		dispatch.RespondErr(currentActionRequest.Controller, "缺少上传文件字段 file")
+		return
+	}
+	defer file.Close()
+	cleanSub := strings.Trim(strings.ReplaceAll(filepath.Clean(sub), "\\", "/"), "/")
+	if cleanSub == "" || cleanSub == "." || strings.HasPrefix(cleanSub, "..") {
+		cleanSub = "misc"
+	}
+	dir := filepath.Join("upload", cleanSub)
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		dispatch.RespondErr(currentActionRequest.Controller, "创建上传目录失败: "+err.Error())
+		return
+	}
+	fileName := filepath.Base(strings.ReplaceAll(header.Filename, "\\", "/"))
+	if fileName == "" || fileName == "." || fileName == "/" {
+		fileName = "file"
+	}
+	dst := filepath.Join(dir, fmt.Sprintf("%d_%s", time.Now().UnixNano(), fileName))
+	if err := saveUploadedFile(file, dst); err != nil {
+		dispatch.RespondErr(currentActionRequest.Controller, err.Error())
+		return
+	}
+	dispatch.RespondOK(currentActionRequest.Controller, map[string]interface{}{
+		"name": header.Filename,
+		"path": filepath.ToSlash(dst),
+		"url":  "/" + filepath.ToSlash(dst),
+	})
+}
+
+func saveUploadedFile(src interface{ Read([]byte) (int, error) }, dst string) error {
+	payloadBytes := make([]byte, 0, 4096)
+	scratchValue := make([]byte, 32*1024)
+	for {
+		fileValue, err := src.Read(scratchValue)
+		if fileValue > 0 {
+			payloadBytes = append(payloadBytes, scratchValue[:fileValue]...)
+		}
+		if err != nil {
+			break
+		}
+	}
+	return os.WriteFile(dst, payloadBytes, 0o644)
+}

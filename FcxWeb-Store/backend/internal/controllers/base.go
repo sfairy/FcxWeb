@@ -5,7 +5,6 @@ import (
 	"encoding/json"
 	"errors"
 	"io"
-	"net"
 	"net/http"
 	"strconv"
 	"strings"
@@ -115,22 +114,22 @@ func (c *baseController) bodyMap() (map[string]interface{}, error) {
 }
 
 func (c *baseController) clientIP() string {
-	if c.Ctx != nil && c.Ctx.Request != nil {
-		if forwarded := strings.TrimSpace(c.Ctx.Request.Header.Get("X-Forwarded-For")); forwarded != "" {
-			if idx := strings.IndexByte(forwarded, ','); idx >= 0 {
-				forwarded = forwarded[:idx]
-			}
-			if forwarded = strings.TrimSpace(forwarded); forwarded != "" {
-				return forwarded
-			}
-		}
-		host, _, err := net.SplitHostPort(strings.TrimSpace(c.Ctx.Request.RemoteAddr))
-		if err == nil && host != "" {
-			return host
-		}
-		return strings.TrimSpace(c.Ctx.Request.RemoteAddr)
+	if c.Ctx == nil || c.Ctx.Request == nil {
+		return ""
 	}
-	return ""
+	trusted := ""
+	if Svc != nil {
+		trusted = Svc.Config.TrustedProxies
+	}
+	return middleware.ClientIP(c.Ctx.Request, trusted)
+}
+
+// directClientIP 仅返回 TCP 直连对端地址，用于本地初始化等安全敏感判定。
+func (c *baseController) directClientIP() string {
+	if c.Ctx == nil || c.Ctx.Request == nil {
+		return ""
+	}
+	return middleware.DirectIP(c.Ctx.Request)
 }
 
 func (c *baseController) userAgent() string {

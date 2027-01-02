@@ -71,7 +71,6 @@ func (iEC61850Ctl *IEC61850Ctl) IEC61850DeviceConnect(deviceAddr string) error {
 		return ErrIEC61850NotConnected
 	}
 	iEC61850Ctl.mu.Lock()
-	iEC61850Ctl.closed = false
 	iEC61850Ctl.DeviceAddress = deviceAddr
 	iEC61850Ctl.mu.Unlock()
 

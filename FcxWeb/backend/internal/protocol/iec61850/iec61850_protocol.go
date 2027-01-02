@@ -40,8 +40,11 @@ func newIEC61850Ctl() *IEC61850Ctl {
 
 // 包级单例：采集入口与控制器方法共享同一会话。
 var (
-	iec61850Once   sync.Once
-	iec61850CtlIns *IEC61850Ctl
+	iec61850Once    sync.Once
+	iec61850CtlIns  *IEC61850Ctl
+	iec61850Running bool
+	iec61850WG      sync.WaitGroup
+	iec61850RunMu   sync.Mutex
 )
 
 func ctl() *IEC61850Ctl {
@@ -49,11 +52,14 @@ func ctl() *IEC61850Ctl {
 	return iec61850CtlIns
 }
 
-// IEC61850CloseChan 关闭采集通道（停止采集循环的唤醒源）。
+// IEC61850CloseChan 关闭采集通道并等待采集协程退出（可重入）。
 func IEC61850CloseChan() {
+	iec61850RunMu.Lock()
+	running := iec61850Running
+	iec61850Running = false
+	iec61850RunMu.Unlock()
 	chanValue := ctl()
 	chanValue.mu.Lock()
-	defer chanValue.mu.Unlock()
 	if chanValue.gatherCh != nil {
 		close(chanValue.gatherCh)
 		chanValue.gatherCh = nil
@@ -63,25 +69,48 @@ func IEC61850CloseChan() {
 		_ = chanValue.conn.Conn.Close()
 		chanValue.conn = nil
 	}
+	chanValue.mu.Unlock()
+	if running {
+		iec61850WG.Wait()
+	}
 }
 
-// Iec61850GatherStart 启动 IEC 61850 采集服务（幂等）：
+// Iec61850GatherStart 启动 IEC 61850 采集服务（可重入幂等）：
 // 装载点表 → 连接设备 → 周期读取点位写入实时总线。
 // 连接失败按 ReconnectBackoff 退避重试，通道关闭后退出。
 func Iec61850GatherStart() {
+	iec61850RunMu.Lock()
+	if iec61850Running {
+		iec61850RunMu.Unlock()
+		return
+	}
 	gatherValue := ctl()
 	gatherValue.mu.Lock()
 	if gatherValue.gatherCh == nil {
 		gatherValue.gatherCh = make(chan struct{}, 1)
 	}
+	gatherValue.closed = false
 	ch := gatherValue.gatherCh
 	gatherValue.mu.Unlock()
+	iec61850Running = true
+	iec61850WG.Add(1)
+	iec61850RunMu.Unlock()
 
 	if err := gatherValue.InitDeviceInfo(); err != nil {
+		iec61850RunMu.Lock()
+		iec61850Running = false
+		iec61850RunMu.Unlock()
+		iec61850WG.Done()
 		return
 	}
 	go func() {
+		defer iec61850WG.Done()
 		defer func() { _ = recover() }()
+		defer func() {
+			iec61850RunMu.Lock()
+			iec61850Running = false
+			iec61850RunMu.Unlock()
+		}()
 		for {
 			gatherValue.mu.Lock()
 			closed := gatherValue.closed
@@ -127,8 +156,14 @@ func gatherLoop(iEC61850Ctl *IEC61850Ctl, ch chan struct{}) {
 		}
 		select {
 		case <-ch:
+			if isChanClose() {
+				return
+			}
 			continue
 		case <-ticker.C:
+			if isChanClose() {
+				return
+			}
 			continue
 		case <-time.After(30 * time.Second):
 			return

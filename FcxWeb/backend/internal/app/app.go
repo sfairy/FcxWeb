@@ -265,6 +265,12 @@ func setupBeego() {
 			}
 		}()
 	}
+	// 应用封面/资源上传目录：与前端 /upload/** 图片地址一一对应。
+	uploadDir := filepath.Join("upload")
+	if absUploadDir, err := filepath.Abs(uploadDir); err == nil {
+		_ = os.MkdirAll(absUploadDir, 0o755)
+		web.SetStaticPath("/upload", absUploadDir)
+	}
 	frontendIndex := resolveFrontendIndex(staticDir)
 	if frontendIndex != "" || staticDir != "" {
 		web.InsertFilter("*", web.BeforeRouter, func(ctx *bctx.Context) {
@@ -391,5 +397,6 @@ func Main() {
 
 	// 主监听：beego 自管（graceful/端口来自 app.conf httpport）
 	log.Printf("HTTP 监听 :%d（beego）", config.AppData().HttpPort)
+	defer task.Shutdown()
 	web.Run()
 }

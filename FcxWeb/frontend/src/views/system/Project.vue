@@ -1,185 +1,174 @@
 <template>
+  <project-layout class="view-project">
+    <a-card class="project-list" :loading="loading" :bordered="false">
+      <template #title>
+        <div class="project-list-title">
+          <span class="project-list-title-text">{{ $t('project.MyProject') }}</span>
+          <span v-if="projects && projects.length" class="project-count">{{ projects.length }}</span>
+        </div>
+      </template>
+      <template #extra>
+        <div class="project-toolbar">
+          <a-button type="primary" class="project-toolbar-btn" @click="openAddProject">
+            <AppIcon name="plus" />
+            <span>{{ $t('project.AddProject') }}</span>
+          </a-button>
+          <a-button class="project-toolbar-btn project-toolbar-btn-secondary" :loading="importingProject" @click="selectImportProject">
+            <AppIcon name="import" />
+            <span>{{ $t('project.ImportProject') }}</span>
+          </a-button>
+          <input class="u-display-none" type="file" accept=".proj" ref="__ref_projectImportInput" @change="ImportProject"/>
+        </div>
+      </template>
 
-<project-layout class="view-project">
-  <a-row>
-    <a-col class="u-padding-0px" :xl="24" :lg="24" :md="24" :sm="24" :xs="24">
-      <a-card class="project-list u-padding-0px-min-height-400px" :loading="loading" :bordered="false" :title="$t('project.MyProject')">
-        <template #extra><a >
-          <a-button class="u-width-132px-height-30px-font-size-15px-font-weight-500" type="primary" @click="openAddProject">
-            {{ $t('project.AddProject') }}</a-button>
-            <a-button class="u-width-132px-height-30px-font-size-15px-margin-left-20px-font-weight-500" type="primary" :loading="importingProject" @click="selectImportProject">
-              {{ $t('project.ImportProject') }}</a-button>
-              <input class="u-display-none" type="file" accept=".proj" ref="__ref_projectImportInput" @change="ImportProject"/>
-            </a></template>
-            <a-row>
-              <template v-if="projects.length>0">
-                <div>
-                  <template :key="index" v-for="(item, index) in projects">
-                    <a-col class="u-padding-left-10px-padding-right-10px" :xl="12" >
-                      <a-card class="project-card" :hoverable="true" :bordered="true" @click="GoProject(item.ProjectInfo.uuid)">
-                        <a-card-meta>
-                          <template #title><div class="projectTitle" >
-                            <p>
-                              {{ item.ProjectInfo.name }}</p>
-                            </div></template>
-                            <template #description><div class="description" >
-                              <p>
-                                {{ item.ProjectInfo.description }}</p>
-                              </div></template>
-                            </a-card-meta>
-                            <div class="nav-box">
-                              <div class="nav-item">
-                                <div class="top">
-                                  {{ $t('project.ProjectDeviceCount') }}</div>
-                                  <div class="bottom">
-                                    {{ item.DeviceCount }}</div>
-                                  </div>
-                                  <div class="nav-item">
-                                    <div class="top">
-                                      {{ $t('project.ProjectAppCount') }}</div>
-                                      <div class="bottom">
-                                        {{ item.AppCount }}</div>
-                                      </div>
-                                      <div class="nav-item">
-                                        <div class="top">
-                                          {{ $t('project.ProjectDeviceOfflineCount') }}</div>
-                                          <div class="bottom">
-                                            {{ item.DeviceOffCount }}</div>
-                                          </div>
-                                        </div>
-                                        <div class="operate-box">
-                                          <div class="create-time">
-                                            <label for="create-time-label">
-                                              {{ $t('project.ProjectCreateTime') }}:</label>
-                                              <span id="create-time-label">
-                                                {{formatDate(item.ProjectInfo.CreatedAt)}}</span>
-                                              </div>
-                                              <div class="create-time">
-                                                <label for="create-time-label">
-                                                  {{ $t('project.ProjectCreator') }}:</label>
-                                                  <span id="creator-label">
-                                                    {{ getI18nUserName(item.ProjectInfo.creator) }}</span>
-                                                  </div>
-                                                  <div class="operate-btn">
-                                                    <a-tooltip>
-                                                      <template #title>
-                                                        {{ $t('project.ExportProject') }}</template>
-                                                        <button type="default" @click.stop="openExportProject($event,item.ProjectInfo)">
-                                                          <AppIcon name="export">
-                                                          </AppIcon>
-                                                        </button>
-                                                      </a-tooltip>
-                                                      <a-tooltip>
-                                                        <template #title>
-                                                          {{ $t('project.EditProject') }}</template>
-                                                          <button type="primary" @click.stop="editProject($event,item.ProjectInfo)">
-                                                            <AppIcon name="edit">
-                                                            </AppIcon>
-                                                          </button>
-                                                        </a-tooltip>
-                                                        <a-tooltip>
-                                                          <template #title>
-                                                            {{ $t('project.DelProject') }}</template>
-                                                            <button type="danger" @click.stop="delProject($event,item.ProjectInfo)">
-                                                              <AppIcon class="u-color-ff4d4f" name="delete">
-                                                              </AppIcon>
-                                                            </button>
-                                                          </a-tooltip>
-                                                        </div>
-                                                      </div>
-                                                    </a-card>
-                                                  </a-col>
-                                                </template>
-                                              </div>
-                                            </template>
-                                            <template v-else>
-                                              <div>
-                                                <a-empty>
-                                                  <template #description><span >
-                                                    {{ $t('project.ProjectEmpty') }}</span></template>
-                                                  </a-empty>
-                                                </div>
-                                              </template>
-                                            </a-row>
-                                          </a-card>
-                                          <a-card class="u-margin-top-20px" :bordered="true" :title="$t('project.ProjectHelp')">
-                                            <a-steps type="navigation" :current="4" direction="horizontal">
-                                              <a-step status="finish">
-                                                <template #title>
-                                                  {{ $t('project.ProjectHelpStep1') }}</template>
-                                                  <template #description><span >
-                                                    {{ $t('project.ProjectHelpStep1Description') }}</span></template>
-                                                  </a-step>
-                                                  <a-step>
-                                                    <template #title>
-                                                      {{ $t('project.ProjectHelpStep2') }}</template>
-                                                      <template #description><span >
-                                                        {{ $t('project.ProjectHelpStep2Description') }}</span></template>
-                                                      </a-step>
-                                                      <a-step>
-                                                        <template #title>
-                                                          {{ $t('project.ProjectHelpStep3') }}</template>
-                                                          <template #description><span >
-                                                            {{ $t('project.ProjectHelpStep3Description') }}</span></template>
-                                                          </a-step>
-                                                          <a-step>
-                                                            <template #title>
-                                                              {{ $t('project.ProjectHelpStep4') }}</template>
-                                                              <template #description><span >
-                                                                {{ $t('project.ProjectHelpStep4Description') }}</span></template>
-                                                              </a-step>
-                                                              <a-step status="finish">
-                                                                <template #title>
-                                                                  {{ $t('project.ProjectHelpStep5') }}</template>
-                                                                  <template #description><span >
-                                                                    {{ $t('project.ProjectHelpStep5Description') }}</span></template>
-                                                                  </a-step>
-                                                                </a-steps>
-                                                              </a-card>
-                                                            </a-col>
-                                                          </a-row>
-                                                          <a-modal lg="" :title="isEditStatus?$t('project.EditProject'):$t('project.AddProject')" v-model:open="projectVisible">
-                                                            <template #footer>
-                                                              <a-button type="primary" @click="doAddProject">
-                                                                {{ $t('displayModel.ModelSure') }}</a-button>
-                                                                <a-button @click="(event) => { projectVisible=false; }">
-                                                                  {{ $t('displayModel.ModelCancel') }}</a-button>
-                                                                </template>
-                                                                <a-form ref="__form_ref_AddModelForm" :model="AddModelForm.model"  :label-col="{span:5}" :wrapper-col="{span:16}">
-                                                                  <a-form-item :name="'ProjectName'" :rules="[{required:true,message:$t('project.ProjectName')}]" :label="$t('project.ProjectName')">
-                                                                    <a-input v-model:value="AddModelForm.model['ProjectName']" >
-                                                                    </a-input>
-                                                                  </a-form-item>
-                                                                  <a-form-item :name="'ProjectIndustry'" :rules="[{required:true,message:$t('project.ProjectIndustry')}]" :label="$t('project.ProjectIndustry')">
-                                                                    <a-select class="u-width-100pct-height-100pct" v-model:value="AddModelForm.model['ProjectIndustry']" :getPopupContainer="function(value){return value.parentNode||document.body;}" :allowClear="true" :dropdownStyle="{maxHeight:'500px',overflow:'auto'}" :dropdownMenuStyle="{height:'100%',maxHeight:'500px',overflow:'auto'}" >
-                                                                      <template :key="item.value" v-for="item in Industry">
-                                                                        <a-select-option :value="item.value" >
-                                                                          {{ $t(item.label) }}</a-select-option>
-                                                                        </template>
-                                                                      </a-select>
-                                                                    </a-form-item>
-                                                                    <a-form-item :name="'description'" :rules="[{required:true,message:$t('project.ProjectDescription')}]" :label="$t('project.ProjectDescription')">
-                                                                      <Mtextarea v-model="AddModelForm.model['description']" rows="4" :showWordLimit="true" :maxLength="100" :autoSize="false"  >
-                                                                      </Mtextarea>
-                                                                    </a-form-item>
-                                                                  </a-form>
-                                                                </a-modal>
-                                                                <a-modal :title="$t('project.ExportProjectTitle')" :confirmLoading="exportingProject" v-model:open="exportVisible" @ok="ExportProject" @cancel="closeExportProject">
-                                                                  <div class="export-password-row">
-                                                                    <span class="export-password-label">
-                                                                      {{ $t('project.ExportPassword') }}</span>
-                                                                      <a-input-password class="export-password-input" :placeholder="$t('project.ExportPasswordPlaceholder')" v-model:value="exportOptions.password">
-                                                                      </a-input-password>
-                                                                    </div>
-                                                                    <a-checkbox v-model:checked="exportOptions.includeHistory">
-                                                                      {{ $t('project.ExportIncludeHistory') }}</a-checkbox>
-                                                                      <a-checkbox class="u-display-block-margin-top-12px-margin-left-0" v-model:checked="exportOptions.includeAlarms">
-                                                                        {{ $t('project.ExportIncludeAlarms') }}</a-checkbox>
-                                                                        <a-checkbox class="u-display-block-margin-top-12px-margin-left-0" v-model:checked="exportOptions.includeJournals">
-                                                                          {{ $t('project.ExportIncludeJournals') }}</a-checkbox>
-                                                                        </a-modal>
-                                                                      </project-layout>
+      <div v-if="projects && projects.length > 0" class="project-grid">
+        <div v-for="(item, index) in projects" :key="item?.ProjectInfo?.uuid || index" class="project-grid-item">
+          <div
+            class="project-card"
+            role="button"
+            tabindex="0"
+            @click="GoProject(item.ProjectInfo.uuid)"
+            @keydown.enter="GoProject(item.ProjectInfo.uuid)"
+          >
+            <div class="project-card-head">
+              <div class="project-card-main">
+                <h3 class="projectTitle" :title="item.ProjectInfo.name">{{ item.ProjectInfo.name }}</h3>
+                <p class="description" :title="item.ProjectInfo.description">{{ item.ProjectInfo.description || '-' }}</p>
+              </div>
+              <div class="operate-btn">
+                <a-tooltip :title="$t('project.ExportProject')">
+                  <button type="button" class="operate-icon-btn" @click.stop="openExportProject($event, item.ProjectInfo)">
+                    <AppIcon name="export" />
+                  </button>
+                </a-tooltip>
+                <a-tooltip :title="$t('project.EditProject')">
+                  <button type="button" class="operate-icon-btn" @click.stop="editProject($event, item.ProjectInfo)">
+                    <AppIcon name="edit" />
+                  </button>
+                </a-tooltip>
+                <a-tooltip :title="$t('project.DelProject')">
+                  <button type="button" class="operate-icon-btn operate-icon-btn-danger" @click.stop="delProject($event, item.ProjectInfo)">
+                    <AppIcon name="delete" />
+                  </button>
+                </a-tooltip>
+              </div>
+            </div>
 
+            <div class="nav-box">
+              <div class="nav-item">
+                <div class="top">{{ $t('project.ProjectDeviceCount') }}</div>
+                <div class="bottom">{{ item.DeviceCount ?? 0 }}</div>
+              </div>
+              <div class="nav-item">
+                <div class="top">{{ $t('project.ProjectAppCount') }}</div>
+                <div class="bottom">{{ item.AppCount ?? 0 }}</div>
+              </div>
+              <div class="nav-item">
+                <div class="top">{{ $t('project.ProjectDeviceOfflineCount') }}</div>
+                <div class="bottom">{{ item.DeviceOffCount ?? 0 }}</div>
+              </div>
+            </div>
+
+            <div class="operate-box">
+              <div class="project-meta-item">
+                <span class="meta-label">{{ $t('project.ProjectCreateTime') }}</span>
+                <span class="meta-value" :title="formatDate(item.ProjectInfo.CreatedAt)">{{ formatDate(item.ProjectInfo.CreatedAt) }}</span>
+              </div>
+              <div class="project-meta-item">
+                <span class="meta-label">{{ $t('project.ProjectCreator') }}</span>
+                <span class="meta-value" :title="getI18nUserName(item.ProjectInfo.creator)">{{ getI18nUserName(item.ProjectInfo.creator) }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div v-else class="project-empty">
+        <a-empty :description="$t('project.ProjectEmpty')" />
+        <a-button type="primary" class="project-empty-btn" @click="openAddProject">
+          <AppIcon name="plus" />
+          <span>{{ $t('project.AddProject') }}</span>
+        </a-button>
+      </div>
+    </a-card>
+
+    <a-card class="project-flow-card" :bordered="false">
+      <template #title>{{ $t('project.ProjectHelp') }}</template>
+      <div class="project-flow">
+        <div v-for="(step, index) in flowSteps" :key="step.title" class="project-flow-step">
+          <div class="project-flow-step-head">
+            <span class="project-flow-index">{{ index + 1 }}</span>
+            <span class="project-flow-title">{{ $t(step.title) }}</span>
+          </div>
+          <div class="project-flow-desc">{{ $t(step.desc) }}</div>
+        </div>
+      </div>
+    </a-card>
+
+    <a-modal
+      :title="isEditStatus ? $t('project.EditProject') : $t('project.AddProject')"
+      v-model:open="projectVisible"
+      wrap-class-name="project-modal"
+      :width="560"
+      :maskClosable="false"
+      :keyboard="!OptLoading"
+      @cancel="closeProjectModal"
+    >
+      <template #footer>
+        <a-button :disabled="OptLoading" @click="closeProjectModal">
+          {{ $t('displayModel.ModelCancel') }}
+        </a-button>
+        <a-button type="primary" :loading="OptLoading" :disabled="OptLoading" @click="doAddProject">
+          {{ $t('displayModel.ModelSure') }}
+        </a-button>
+      </template>
+      <a-form
+        ref="__form_ref_AddModelForm"
+        :model="AddModelForm.model"
+        :label-col="{ xs: 24, sm: 6 }"
+        :wrapper-col="{ xs: 24, sm: 18 }"
+      >
+        <a-form-item :name="'ProjectName'" :rules="[{ required: true, message: $t('project.ProjectName') }]" :label="$t('project.ProjectName')">
+          <a-input v-model:value="AddModelForm.model['ProjectName']" :placeholder="$t('project.ProjectName')" :maxlength="100" allow-clear />
+        </a-form-item>
+        <a-form-item :name="'ProjectIndustry'" :rules="[{ required: true, message: $t('project.ProjectIndustry') }]" :label="$t('project.ProjectIndustry')">
+          <a-select v-model:value="AddModelForm.model['ProjectIndustry']" :allowClear="true" :placeholder="$t('project.ProjectIndustry')">
+            <a-select-option v-for="item in Industry" :key="item.value" :value="item.value">
+              {{ $t(item.label) }}
+            </a-select-option>
+          </a-select>
+        </a-form-item>
+        <a-form-item :name="'description'" :rules="[{ required: true, message: $t('project.ProjectDescription') }]" :label="$t('project.ProjectDescription')">
+          <Mtextarea v-model="AddModelForm.model['description']" :rows="4" :showWordLimit="true" :maxLength="100" :autoSize="false" />
+        </a-form-item>
+      </a-form>
+    </a-modal>
+
+    <a-modal
+      :title="$t('project.ExportProjectTitle')"
+      :confirmLoading="exportingProject"
+      v-model:open="exportVisible"
+      :width="460"
+      @ok="ExportProject"
+      @cancel="closeExportProject"
+    >
+      <div class="export-password-row">
+        <span class="export-password-label">{{ $t('project.ExportPassword') }}</span>
+        <a-input-password class="export-password-input" :placeholder="$t('project.ExportPasswordPlaceholder')" v-model:value="exportOptions.password" />
+      </div>
+      <div class="export-options">
+        <a-checkbox v-model:checked="exportOptions.includeHistory">
+          {{ $t('project.ExportIncludeHistory') }}
+        </a-checkbox>
+        <a-checkbox v-model:checked="exportOptions.includeAlarms">
+          {{ $t('project.ExportIncludeAlarms') }}
+        </a-checkbox>
+        <a-checkbox v-model:checked="exportOptions.includeJournals">
+          {{ $t('project.ExportIncludeJournals') }}
+        </a-checkbox>
+      </div>
+    </a-modal>
+  </project-layout>
 </template>
 
 <script setup lang="ts">
@@ -222,6 +211,13 @@ const exportOptions = __ref(undefined);
 const textAreValue = __ref(undefined);
 const OptLoading = __ref(undefined);
 const isEditStatus = __ref(undefined);
+const flowSteps = [
+  { title: "project.ProjectHelpStep1", desc: "project.ProjectHelpStep1Description" },
+  { title: "project.ProjectHelpStep2", desc: "project.ProjectHelpStep2Description" },
+  { title: "project.ProjectHelpStep3", desc: "project.ProjectHelpStep3Description" },
+  { title: "project.ProjectHelpStep4", desc: "project.ProjectHelpStep4Description" },
+  { title: "project.ProjectHelpStep5", desc: "project.ProjectHelpStep5Description" }
+];
 const editProjectUUid = __ref(undefined);
 const Industry = __ref(undefined);
 const projectVisible = __ref(undefined);
@@ -240,6 +236,7 @@ function getI18nUserName(fieldValue) {
 }
 function openAddProject() {
   var componentInstance = __state;
+  __state.OptLoading = false;
   __state.projectVisible = true;
   __state.isEditStatus = 0;
   __state.editProjectUUid = "";
@@ -276,6 +273,7 @@ function GoProject(fieldValue) {
   __state.$router.push("/dashboard");
 }
 function editProject(entryValue, recordItem) {
+  __state.OptLoading = false;
   __state.projectVisible = true;
   __state.isEditStatus = 1;
   var componentInstance = __state;
@@ -424,47 +422,95 @@ function delProject(resultValue, recordData) {
   });
 }
 function doAddProject(cellValue) {
+  if (__state.OptLoading) return;
   __state.isEditStatus == 0 ? __state.addProjectModel(cellValue) : __state.editProjectModel(cellValue);
+}
+function closeProjectModal() {
+  if (__state.OptLoading) return;
+  __state.projectVisible = false;
+}
+function resolveApiErrorMessage(errorValue: DynamicValue, fallback: string) {
+  var responseData: DynamicValue = errorValue && errorValue.response ? errorValue.response.data : null;
+  if (responseData && typeof responseData === "object") {
+    return responseData.msg || responseData.message || fallback;
+  }
+  if (typeof responseData === "string" && responseData.trim()) return responseData;
+  return fallback;
+}
+function projectSubmitFailed(messageText: string) {
+  __message.error({
+    content: messageText,
+    key: textPayload,
+    duration: 3
+  });
 }
 function editProjectModel(eventInfo) {
   var componentInstance = __state,
     componentInstance2 = __state;
-  eventInfo.preventDefault();
+  if (componentInstance2.OptLoading) return;
+  eventInfo && eventInfo.preventDefault && eventInfo.preventDefault();
   __state.AddModelForm.validateFields(function (rowValue?: DynamicValue) {
-    if (!rowValue) {
-      componentInstance2.OptLoading = true;
-      var uuidRecord = {
-        uuid: componentInstance2.editProjectUUid,
-        data: {
-          name: componentInstance.AddModelForm.getFieldValue("ProjectName"),
-          industry: parseInt(componentInstance.AddModelForm.getFieldValue("ProjectIndustry")),
-          description: componentInstance.AddModelForm.getFieldValue("description")
-        }
-      };
-      projectApi.editProject(uuidRecord).then(function (response) {
-        componentInstance2.OptLoading = false;
-        response.data.code == 200 ? (componentInstance2.GetProjectList(), componentInstance2.projectVisible = false, __message.success(componentInstance2.$t("project.ProjectEditSuccess"), 3)) : __message.error(componentInstance2.$t("project.ProjectEditFailed"), 3);
-      });
-    }
+    if (rowValue) return;
+    componentInstance2.OptLoading = true;
+    var uuidRecord = {
+      uuid: componentInstance2.editProjectUUid,
+      data: {
+        name: componentInstance.AddModelForm.getFieldValue("ProjectName"),
+        industry: parseInt(componentInstance.AddModelForm.getFieldValue("ProjectIndustry")),
+        description: componentInstance.AddModelForm.getFieldValue("description")
+      }
+    };
+    projectApi.editProject(uuidRecord).then(function (response) {
+      var responseBody: DynamicValue = response && response.data ? response.data : {};
+      if (responseBody.code == 200 || responseBody.code == 0) {
+        componentInstance2.GetProjectList();
+        componentInstance2.projectVisible = false;
+        __message.success({
+          content: componentInstance2.$t("project.ProjectEditSuccess"),
+          key: textPayload,
+          duration: 3
+        });
+      } else {
+        projectSubmitFailed(responseBody.msg || componentInstance2.$t("project.ProjectEditFailed"));
+      }
+    }).catch(function (errorValue) {
+      projectSubmitFailed(resolveApiErrorMessage(errorValue, componentInstance2.$t("project.ProjectEditFailed")));
+    }).finally(function () {
+      componentInstance2.OptLoading = false;
+    });
   });
 }
 function addProjectModel(eventPayload) {
   var componentInstance = __state,
     componentInstance2 = __state;
-  eventPayload.preventDefault();
+  if (componentInstance2.OptLoading) return;
+  eventPayload && eventPayload.preventDefault && eventPayload.preventDefault();
   __state.AddModelForm.validateFields(function (payloadValue?: DynamicValue) {
-    if (!payloadValue) {
-      componentInstance2.OptLoading = true;
-      var entityRecord: Record<string, DynamicValue> = {
-        name: componentInstance.AddModelForm.getFieldValue("ProjectName"),
-        industry: parseInt(componentInstance.AddModelForm.getFieldValue("ProjectIndustry")),
-        description: componentInstance.AddModelForm.getFieldValue("description")
-      };
-      projectApi.addProject(entityRecord).then(function (response) {
-        componentInstance2.OptLoading = false;
-        response.data.code == 4002 ? (componentInstance2.GetProjectList(), componentInstance2.projectVisible = false, __message.success(componentInstance2.$t("project.ProjectAddSuccess"), 3)) : __message.error(componentInstance2.$t("project.ProjectAddFailed"), 3);
-      });
-    }
+    if (payloadValue) return;
+    componentInstance2.OptLoading = true;
+    var entityRecord: Record<string, DynamicValue> = {
+      name: componentInstance.AddModelForm.getFieldValue("ProjectName"),
+      industry: parseInt(componentInstance.AddModelForm.getFieldValue("ProjectIndustry")),
+      description: componentInstance.AddModelForm.getFieldValue("description")
+    };
+    projectApi.addProject(entityRecord).then(function (response) {
+      var responseBody: DynamicValue = response && response.data ? response.data : {};
+      if (responseBody.code == 4002 || responseBody.code == 0) {
+        componentInstance2.GetProjectList();
+        componentInstance2.projectVisible = false;
+        __message.success({
+          content: componentInstance2.$t("project.ProjectAddSuccess"),
+          key: textPayload,
+          duration: 3
+        });
+      } else {
+        projectSubmitFailed(responseBody.msg || componentInstance2.$t("project.ProjectAddFailed"));
+      }
+    }).catch(function (errorValue) {
+      projectSubmitFailed(resolveApiErrorMessage(errorValue, componentInstance2.$t("project.ProjectAddFailed")));
+    }).finally(function () {
+      componentInstance2.OptLoading = false;
+    });
   });
 }
 function GetProjectList() {
@@ -513,6 +559,9 @@ const __state: Record<string, DynamicValue> = { get $route() { return __route; }
   get SystemDynamicUrl() {return SystemDynamicUrl.value;},
   getI18nUserName: getI18nUserName,
   openAddProject: openAddProject,
+  closeProjectModal: closeProjectModal,
+  projectSubmitFailed: projectSubmitFailed,
+  resolveApiErrorMessage: resolveApiErrorMessage,
   selectImportProject: selectImportProject,
   ImportProject: ImportProject,
   GoProject: GoProject,

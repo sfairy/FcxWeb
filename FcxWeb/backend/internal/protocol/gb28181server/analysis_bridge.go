@@ -19,7 +19,8 @@ import (
 
 // 包级单例：server 实例 + 分析管理器 + 启动错误。
 var (
-	gbOnce      sync.Once
+	gbMu        sync.Mutex
+	gbRunning   bool
 	gbServer    *server.Server
 	gbMgr       *analysis.Manager
 	gbStartErr  error
@@ -68,49 +69,80 @@ func reload() {
 	startAnalysisForServer()
 }
 
-// start 启动 GB28181 服务端（幂等）：装配 server + hooks + 分析管理器。
+// start 启动 GB28181 服务端（可重入幂等）：装配 server + hooks + 分析管理器。
 func start() error {
-	gbOnce.Do(func() {
-		cfg := loadConfig()
-		if err := cfg.Validate(); err != nil {
-			gbStartErr = err
-			return
-		}
-		srvCfg := server.ServerConfig{
-			SIPPort:      cfg.SipPort,
-			SIPID:        cfg.ServerId,
-			SIPDomain:    cfg.Realm,
-			Password:     cfg.Password,
-			MediaPortMin: cfg.MediaPortStart,
-			MediaPortMax: cfg.MediaPortEnd,
-			PersistPath:  cfg.RecordPath,
-			AutoPull:     true,
-		}
-		gbServer = server.New(srvCfg)
-		attachBusinessHooks()
-		analysis.SetPacketSource(&mediaPacketSource{})
-		if err := gbServer.Start(); err != nil {
-			gbStartErr = err
-			return
-		}
-		gbStartedAt = time.Now()
-		startGB28181RTMP(cfg)
-		startGB28181Cascade(cfg)
-		startAnalysisForServer()
-		reconcileGB28181AlarmStateOnStart()
-	})
-	return gbStartErr
+	gbMu.Lock()
+	if gbRunning && gbServer != nil {
+		err := gbStartErr
+		gbMu.Unlock()
+		return err
+	}
+	gbStartErr = nil
+	gbRunning = true
+	gbMu.Unlock()
+
+	cfg := loadConfig()
+	if err := cfg.Validate(); err != nil {
+		gbMu.Lock()
+		gbStartErr = err
+		gbRunning = false
+		gbMu.Unlock()
+		return err
+	}
+	srvCfg := server.ServerConfig{
+		SIPPort:      cfg.SipPort,
+		SIPID:        cfg.ServerId,
+		SIPDomain:    cfg.Realm,
+		Password:     cfg.Password,
+		MediaPortMin: cfg.MediaPortStart,
+		MediaPortMax: cfg.MediaPortEnd,
+		PersistPath:  cfg.RecordPath,
+		AutoPull:     true,
+	}
+	srv := server.New(srvCfg)
+	gbMu.Lock()
+	gbServer = srv
+	gbMu.Unlock()
+	attachBusinessHooks()
+	analysis.SetPacketSource(&mediaPacketSource{})
+	if err := srv.Start(); err != nil {
+		gbMu.Lock()
+		gbStartErr = err
+		gbRunning = false
+		gbServer = nil
+		gbMu.Unlock()
+		analysis.SetPacketSource(nil)
+		return err
+	}
+	gbMu.Lock()
+	gbStartedAt = time.Now()
+	gbMu.Unlock()
+	startGB28181RTMP(cfg)
+	startGB28181Cascade(cfg)
+	startAnalysisForServer()
+	reconcileGB28181AlarmStateOnStart()
+	return nil
 }
 
-// stop 停止服务端与分析管理器（幂等）。
+// stop 停止服务端与分析管理器（可重入，供协议热重启）。
 func stop() {
 	stopGB28181RTMP()
 	analysis.SetPacketSource(nil)
-	if gbServer != nil {
-		gbServer.Stop()
+	gbMu.Lock()
+	srv := gbServer
+	gbServer = nil
+	gbRunning = false
+	gbStartErr = nil
+	gbMu.Unlock()
+	if srv != nil {
+		srv.Stop()
 	}
-	if gbMgr != nil {
-		gbMgr.Stop()
+	gbMu.Lock()
+	mgr := gbMgr
+	gbMgr = nil
+	gbMu.Unlock()
+	if mgr != nil {
+		mgr.Stop()
 	}
 }
 

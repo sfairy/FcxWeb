@@ -1,22 +1,80 @@
 package handlers
 
 import (
-	"archive/zip"
-	"bytes"
-	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
-	"os"
 	"path/filepath"
 	"strings"
+	"time"
 
 	dispatch "fcxweb/backend/internal/controllers/dispatch"
+	"fcxweb/backend/internal/projectpackage"
+	"fcxweb/backend/internal/service"
 )
+
+// projectParams 合并请求顶层参数与嵌套 data 对象（前端编辑项目提交 {uuid, data:{...}}）。
+func projectParams(currentActionRequest *dispatch.Request) map[string]interface{} {
+	params := make(map[string]interface{}, len(currentActionRequest.Params))
+	for k, v := range currentActionRequest.Params {
+		params[k] = v
+	}
+	if nested, ok := params["data"].(map[string]interface{}); ok {
+		for k, v := range nested {
+			if _, exists := params[k]; !exists {
+				params[k] = v
+			}
+		}
+		delete(params, "data")
+	}
+	return params
+}
+
+func respondProjectOK(currentActionRequest *dispatch.Request, code int, data interface{}, msg string) {
+	if msg == "" {
+		msg = "ok"
+	}
+	payload := map[string]interface{}{"code": code, "msg": msg}
+	if data != nil {
+		payload["data"] = data
+	}
+	dispatch.RespondJSON(currentActionRequest.Controller, http.StatusOK, payload)
+}
+
+func projectActor(currentActionRequest *dispatch.Request) (string, string, bool) {
+	claims := currentClaims(currentActionRequest)
+	if claims == nil {
+		dispatch.RespondJSON(currentActionRequest.Controller, http.StatusUnauthorized, map[string]interface{}{"status": 401, "code": 401, "msg": "未登录或会话已失效"})
+		return "", "", false
+	}
+	return claims.Username, claims.UUID, true
+}
+
+func requireProjectAccess(currentActionRequest *dispatch.Request, projectUUID string) bool {
+	claims := currentClaims(currentActionRequest)
+	if claims == nil {
+		dispatch.RespondJSON(currentActionRequest.Controller, http.StatusUnauthorized, map[string]interface{}{"status": 401, "code": 401, "msg": "未登录或会话已失效"})
+		return false
+	}
+	if !service.UserCanAccessProject(claims.UUID, projectUUID, claims.Admin) {
+		dispatch.RespondJSON(currentActionRequest.Controller, http.StatusForbidden, map[string]interface{}{"status": 403, "code": 403, "msg": "无权访问该项目"})
+		return false
+	}
+	return true
+}
+
+func init() {
+	dispatch.RegisterHandler("Project", handleProject)
+}
 
 func handleProject(currentActionRequest *dispatch.Request) {
 	switch currentActionRequest.Action {
 	case "ProjectList":
+		claims := currentClaims(currentActionRequest)
+		if claims == nil {
+			dispatch.RespondJSON(currentActionRequest.Controller, http.StatusUnauthorized, map[string]interface{}{"status": 401, "code": 401, "msg": "未登录或会话已失效"})
+			return
+		}
 		projectRows := make([]map[string]interface{}, 0)
 		projectValue := currentActionRequest.DB().From("project_lists")
 		if hasColumn(currentActionRequest.DB(), "project_lists", "deleted_at") {
@@ -26,6 +84,9 @@ func handleProject(currentActionRequest *dispatch.Request) {
 		out := make([]map[string]interface{}, 0, len(projectRows))
 		for _, projectRow := range projectRows {
 			uuid := fmt.Sprint(projectRow["uuid"])
+			if !claims.Admin && !service.UserCanAccessProject(claims.UUID, uuid, false) {
+				continue
+			}
 			devCount := int64(0)
 			appCount := int64(0)
 			if hasColumn(currentActionRequest.DB(), "monitor_list", "project_uuid") {
@@ -34,59 +95,180 @@ func handleProject(currentActionRequest *dispatch.Request) {
 			if hasColumn(currentActionRequest.DB(), "display_models", "project_uuid") {
 				currentActionRequest.DB().From("display_models").Filter("project_uuid = ? AND deleted_at IS NULL", uuid).Total(&appCount)
 			}
-			out = append(out, map[string]interface{}{"ProjectInfo": projectRow, "DeviceCount": devCount, "DeviceOffCount": 0, "AppCount": appCount})
+			out = append(out, map[string]interface{}{
+				"ProjectInfo":     projectInfoForAPI(projectRow),
+				"DeviceCount":     devCount,
+				"DeviceOffCount":  0,
+				"AppCount":        appCount,
+			})
 		}
 		dispatch.RespondJSON(currentActionRequest.Controller, http.StatusOK, map[string]interface{}{"code": 0, "list": out, "msg": "成功"})
 	case "ProjectAdd":
-		createTable(currentActionRequest, "project_lists")
+		actor, actorUUID, ok := projectActor(currentActionRequest)
+		if !ok {
+			return
+		}
+		db := currentActionRequest.DB()
+		if db == nil {
+			dispatch.RespondErr(currentActionRequest.Controller, "数据库未初始化")
+			return
+		}
+		params := projectParams(currentActionRequest)
+		if hasColumn(db, "project_lists", "creator") {
+			params["creator"] = actor
+		}
+		if hasColumn(db, "project_lists", "creator_uuid") {
+			params["creator_uuid"] = actorUUID
+		}
+		if hasColumn(db, "project_lists", "uuid") && strings.TrimSpace(fmt.Sprint(params["uuid"])) == "" {
+			params["uuid"] = newUUID()
+		}
+		rowRequest := &dispatch.Request{
+			Controller:     currentActionRequest.Controller,
+			ControllerName: currentActionRequest.ControllerName,
+			Action:         currentActionRequest.Action,
+			Params:         params,
+		}
+		if _, ok := resolveWriteProject(rowRequest, "project_lists"); !ok {
+			return
+		}
+		row := sanitizeRow(rowRequest, "project_lists", params, true)
+		if err := db.From("project_lists").Insert(row).Error; err != nil {
+			dispatch.RespondErr(currentActionRequest.Controller, "创建失败: "+err.Error())
+			return
+		}
+		// 前端 Project.vue 按业务码 4002 判定创建成功（与原版一致）。
+		respondProjectOK(currentActionRequest, 4002, row, "")
 	case "ProjectEdit":
-		updateTable(currentActionRequest, "project_lists")
+		target := currentActionRequest.Str("uuid", "project_uuid", "projectUuid", "id")
+		if target == "" {
+			dispatch.RespondErr(currentActionRequest.Controller, "缺少项目标识")
+			return
+		}
+		if !requireProjectAccess(currentActionRequest, target) {
+			return
+		}
+		db := currentActionRequest.DB()
+		if db == nil {
+			dispatch.RespondErr(currentActionRequest.Controller, "数据库未初始化")
+			return
+		}
+		params := projectParams(currentActionRequest)
+		rowRequest := &dispatch.Request{
+			Controller:     currentActionRequest.Controller,
+			ControllerName: currentActionRequest.ControllerName,
+			Action:         currentActionRequest.Action,
+			Params:         params,
+		}
+		_, existing, operationOK := queryRow(rowRequest, "project_lists")
+		if !operationOK {
+			dispatch.RespondErr(currentActionRequest.Controller, "记录不存在")
+			return
+		}
+		row := sanitizeRow(rowRequest, "project_lists", params, false)
+		delete(row, "uuid")
+		if len(row) == 0 {
+			dispatch.RespondErr(currentActionRequest.Controller, "无有效更新字段")
+			return
+		}
+		if err := db.From("project_lists").Filter("uuid = ?", existing["uuid"]).Modify(row).Error; err != nil {
+			dispatch.RespondErr(currentActionRequest.Controller, "更新失败: "+err.Error())
+			return
+		}
+		_, updated, _ := queryRow(rowRequest, "project_lists")
+		// 前端 Project.vue 按业务码 200 判定编辑成功（与原版一致）。
+		respondProjectOK(currentActionRequest, 200, sanitizeOutputRow(updated), "")
 	case "ProjectDel":
-		deleteTable(currentActionRequest, "project_lists")
+		target := currentActionRequest.Str("uuid", "project_uuid", "projectUuid", "id")
+		if target == "" {
+			dispatch.RespondErr(currentActionRequest.Controller, "缺少项目标识")
+			return
+		}
+		if !requireProjectAccess(currentActionRequest, target) {
+			return
+		}
+		db := currentActionRequest.DB()
+		if db == nil {
+			dispatch.RespondErr(currentActionRequest.Controller, "数据库未初始化")
+			return
+		}
+		projectValue := db.From("project_lists").Filter("uuid = ?", target)
+		var affected int64
+		if hasColumn(db, "project_lists", "deleted_at") {
+			affected = projectValue.Change("deleted_at", time.Now()).RowsAffected
+		} else {
+			affected = projectValue.Remove(map[string]interface{}{}).RowsAffected
+		}
+		// 前端 Project.vue 按业务码 200 判定删除成功（与原版一致）。
+		respondProjectOK(currentActionRequest, 200, map[string]interface{}{"deleted": affected}, "")
 	case "ExportProject":
-		exportProjectZip(currentActionRequest)
+		target := currentActionRequest.Str("uuid", "project_uuid", "projectUuid", "id")
+		if target == "" {
+			dispatch.RespondErr(currentActionRequest.Controller, "缺少项目标识")
+			return
+		}
+		if !requireProjectAccess(currentActionRequest, target) {
+			return
+		}
+		exportProjectZip(currentActionRequest, target)
 	case "ImportProject":
+		if _, _, ok := projectActor(currentActionRequest); !ok {
+			return
+		}
 		importProjectZip(currentActionRequest)
 	default:
 		handleGenericAction(currentActionRequest)
 	}
 }
 
-func exportProjectZip(currentActionRequest *dispatch.Request) {
-	db := currentActionRequest.DB()
-	puid := currentActionRequest.Str("uuid", "project_uuid", "projectUuid", "id")
-	if db == nil || puid == "" {
-		dispatch.RespondErr(currentActionRequest.Controller, "缺少项目标识")
+func projectInfoForAPI(row map[string]interface{}) map[string]interface{} {
+	get := func(keys ...string) interface{} {
+		for _, k := range keys {
+			if v, ok := row[k]; ok {
+				return v
+			}
+		}
+		return nil
+	}
+	var createdAt, updatedAt interface{}
+	if t, ok := row["created_at"]; ok {
+		createdAt = t
+	}
+	if t, ok := row["updated_at"]; ok {
+		updatedAt = t
+	}
+	var deletedAt interface{}
+	if v, ok := row["deleted_at"]; ok && v != nil && fmt.Sprint(v) != "" {
+		deletedAt = v
+	}
+	return map[string]interface{}{
+		"ID":           get("id"),
+		"CreatedAt":    createdAt,
+		"UpdatedAt":    updatedAt,
+		"DeletedAt":    deletedAt,
+		"name":         get("name"),
+		"description":  get("description"),
+		"industry":     get("industry"),
+		"uuid":         get("uuid"),
+		"creator":      get("creator"),
+		"creator_uuid": get("creator_uuid"),
+		"source_uuid":  get("source_uuid"),
+	}
+}
+
+func exportProjectZip(currentActionRequest *dispatch.Request, projectUUID string) {
+	result, err := projectpackage.Export(projectUUID)
+	if err != nil {
+		if strings.Contains(err.Error(), "不存在") {
+			dispatch.RespondJSON(currentActionRequest.Controller, http.StatusNotFound, map[string]interface{}{"status": 404, "code": 404, "msg": err.Error()})
+			return
+		}
+		dispatch.RespondErr(currentActionRequest.Controller, err.Error())
 		return
 	}
-	var payloadBytes bytes.Buffer
-	zw := zip.NewWriter(&payloadBytes)
-	tables := []string{"project_lists", "project_menu_config", "project_user", "project_video_list", "monitor_list", "devices_model", "devices_support_list", "custom_data", "alarm_trigger", "alarm_notice", "report_query_scheme", "report_templete", "sql_report_templete", "task_plan_list", "fcxweb_script", "data_recipe", "flow_definition", "display_models", "system_data_templete", "system_data_interface"}
-	for _, zipValue := range tables {
-		if !hasColumn(db, zipValue, "id") {
-			continue
-		}
-		zipRows := make([]map[string]interface{}, 0)
-		currentZipValue := db.From(zipValue)
-		if hasColumn(db, zipValue, "project_uuid") {
-			currentZipValue = currentZipValue.Filter("project_uuid = ?", puid)
-		} else if zipValue == "project_lists" {
-			currentZipValue = currentZipValue.Filter("uuid = ?", puid)
-		} else {
-			continue
-		}
-		if hasColumn(db, zipValue, "deleted_at") {
-			currentZipValue = currentZipValue.Filter("deleted_at IS NULL")
-		}
-		_ = currentZipValue.All(&zipRows).Error
-		previousZipValue, _ := zw.Create(zipValue + ".json")
-		payload, _ := json.MarshalIndent(zipRows, "", "  ")
-		_, _ = previousZipValue.Write(payload)
-	}
-	_ = zw.Close()
 	currentActionRequest.Controller.Ctx.Output.Header("Content-Type", "application/zip")
-	currentActionRequest.Controller.Ctx.Output.Header("Content-Disposition", `attachment; filename="project_`+puid+`.zip"`)
-	_, _ = currentActionRequest.Controller.Ctx.ResponseWriter.Write(payloadBytes.Bytes())
+	currentActionRequest.Controller.Ctx.Output.Header("Content-Disposition", `attachment; filename="project_`+projectUUID+`.zip"`)
+	_, _ = currentActionRequest.Controller.Ctx.ResponseWriter.Write(result.Zip)
 	currentActionRequest.Controller.Ctx.ResponseWriter.Started = true
 }
 
@@ -97,55 +279,36 @@ func importProjectZip(currentActionRequest *dispatch.Request) {
 		return
 	}
 	defer file.Close()
-	scratchValue, err := os.CreateTemp("", "fcxweb-project-*.zip")
+	data, err := io.ReadAll(io.LimitReader(file, projectpackage.MaxZipBytes+1))
+	if err != nil {
+		dispatch.RespondErr(currentActionRequest.Controller, "读取项目包失败")
+		return
+	}
+	if len(data) > projectpackage.MaxZipBytes {
+		dispatch.RespondJSON(currentActionRequest.Controller, http.StatusRequestEntityTooLarge, map[string]interface{}{"status": 413, "code": 413, "msg": "项目包超过大小限制"})
+		return
+	}
+	actorName, actorUUID, ok := projectActor(currentActionRequest)
+	if !ok {
+		return
+	}
+	result, err := projectpackage.Import(data, actorName, actorUUID)
 	if err != nil {
 		dispatch.RespondErr(currentActionRequest.Controller, err.Error())
 		return
 	}
-	defer os.Remove(scratchValue.Name())
-	_, _ = io.Copy(scratchValue, file)
-	zipInfo, _ := scratchValue.Stat()
-	_, _ = scratchValue.Seek(0, io.SeekStart)
-	zr, err := zip.NewReader(scratchValue, zipInfo.Size())
-	if err != nil {
-		dispatch.RespondErr(currentActionRequest.Controller, "项目包格式非法: "+err.Error())
-		return
-	}
-	db := currentActionRequest.DB()
-	imported := 0
-	for _, zipValue := range zr.File {
-		if !strings.HasSuffix(zipValue.Name, ".json") {
-			continue
-		}
-		table := strings.TrimSuffix(filepath.Base(zipValue.Name), ".json")
-		if !hasColumn(db, table, "id") {
-			continue
-		}
-		rc, err := zipValue.Open()
-		if err != nil {
-			continue
-		}
-		var zipRows []map[string]interface{}
-		err = json.NewDecoder(rc).Decode(&zipRows)
-		rc.Close()
-		if err != nil {
-			continue
-		}
-		for _, zipRow := range zipRows {
-			delete(zipRow, "id")
-			if hasColumn(db, table, "uuid") {
-				zipRow["uuid"] = newUUID()
-			}
-			if hasColumn(db, table, "deleted_at") {
-				zipRow["deleted_at"] = nil
-			}
-			_ = db.From(table).Insert(zipRow).Error
-			imported++
-		}
-	}
-	dispatch.RespondOK(currentActionRequest.Controller, map[string]interface{}{"imported": imported, "file": header.Filename})
+	dispatch.RespondOK(currentActionRequest.Controller, map[string]interface{}{
+		"imported": result.Imported,
+		"tables":   result.Tables,
+		"assets":   result.Assets,
+		"warnings": result.Warnings,
+		"projectUuid": result.ProjectUUID,
+		"uuid": result.ProjectUUID,
+		"file":     filepath.Base(header.Filename),
+	})
 }
 
-func init() {
-	dispatch.RegisterHandler("Project", handleProject)
-}
+// projectPackageWarnings 保持告警信息稳定输出。
+var _ = projectPackageWarningsUnused
+
+func projectPackageWarningsUnused() {}

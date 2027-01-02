@@ -724,6 +724,16 @@ async function main() {
       // 商店保存 OEM 配置后主项目登录页/授权页自动生效；如需指向其它商店可用环境变量覆盖。
       FCXWEB_LICENSE_SERVER_URL: process.env.FCXWEB_LICENSE_SERVER_URL || storeInternalUrl,
       FCXWEB_STORE_URL: storeBrowserUrl,
+      // 开发模式默认信任本地授权商店的 Ed25519 签名公钥（与 store-data/keys 下的私钥配对），
+      // 否则主项目会因“授权签名密钥不受信任”拒绝商店签发的授权码 / license.lic。
+      ...(process.env.FCXWEB_LICENSE_PUBLIC_KEY ||
+      process.env.FCXWEB_LICENSE_PUBLIC_KEYS ||
+      process.env.FCXWEB_LICENSE_PUBLIC_KEY_PATH ||
+      process.env.FCXWEB_LICENSE_PUBLIC_KEYS_PATH
+        ? {}
+        : {
+            FCXWEB_LICENSE_PUBLIC_KEY_PATH: path.join(STORE_DATA_DIR, "keys", "license-private.pub.pem"),
+          }),
     },
   });
   const storeService = createBackendService({

@@ -1,18 +1,20 @@
-/* 全局浮层选择器（挂载到 body 或独立 popup 容器）：按约束保留全局作用域，纳入视觉回归验证 */
-/* 页面样式：frontend/src/views/system/Project.vue（从 SFC 内联 \3c style> 分离） */
+/* 页面样式：frontend/src/views/system/Project.vue（从 SFC 内联 style 分离） */
 .disabled {
   cursor: not-allowed;
   color: rgba(0, 0, 0, 0.25);
   pointer-events: none;
 }
+
 .textarea-wrapper {
   position: relative;
   display: block;
 }
+
 .textarea-wrapper .m-textarea {
   padding: 8px 12px;
   height: 100%;
 }
+
 .textarea-wrapper .m-count {
   color: #808080;
   background: #fff;
@@ -21,212 +23,694 @@
   bottom: 8px;
   right: 12px;
 }
-.disabled {
-  cursor: not-allowed;
-  color: rgba(0, 0, 0, 0.25);
-  pointer-events: none;
-}
+
 .right-guide-item {
   margin-left: 20px;
   height: auto;
 }
+
 .right-guide-dt {
   margin-left: 20px;
   height: 500px;
 }
+
 .right-guide-item p {
   display: block;
-  -webkit-margin-before: 1em;
   margin-block-start: 1em;
-  -webkit-margin-after: 1em;
   margin-block-end: 1em;
-  -webkit-margin-start: 0;
   margin-inline-start: 0;
-  -webkit-margin-end: 0;
   margin-inline-end: 0;
   font-size: 14px;
   font-weight: 400;
   color: #333;
   line-height: 20px;
-  -webkit-font-feature-settings: "kern";
-  font-feature-settings: "kern";
   cursor: pointer;
 }
- .ant-modal-header {
-  padding: 16px 24px 5px;
-  border-bottom: 0 solid #f0f0f0;
+
+/* 项目列表卡片 */
+.view-project .project-list.ant-card {
+  min-height: 360px;
+  border: 1px solid #e6ebf1;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 2px 12px rgba(20, 35, 50, 0.04);
+  overflow: hidden;
 }
- .view-project .ant-form-item {
-  margin-bottom: 15px;
+
+.view-project .project-list .ant-card-head {
+  min-height: 64px;
+  padding: 0 24px;
+  border-bottom: 1px solid #eef2f6;
+  background: #ffffff !important;
 }
- .ant-modal-body {
-  padding: 20px 30px;
-  max-height: 60vh;
+
+.view-project .project-list .ant-card-head-wrapper {
+  gap: 16px;
+}
+
+.view-project .project-list .ant-card-head-title {
+  padding: 18px 0;
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.5;
+  color: #1f2933;
+}
+
+.view-project .project-list .ant-card-extra {
+  padding: 14px 0;
+}
+
+.view-project .project-list .ant-card-body {
+  padding: 20px 24px 24px;
+}
+
+.project-list-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.project-list-title-text {
+  font-size: 16px;
+  font-weight: 650;
+  color: #1f2933;
+}
+
+.project-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 10px;
+  background: #e6fffb;
+  color: #0e9c9c;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* 顶部操作区 */
+.project-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.project-toolbar-btn.ant-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  box-shadow: none;
+}
+
+.project-toolbar-btn.ant-btn .anticon {
+  font-size: 14px;
+}
+
+.project-toolbar-btn.ant-btn-primary {
+  border-color: transparent;
+  background: linear-gradient(135deg, #1fc6c6, #12a6a6);
+  box-shadow: 0 4px 10px rgba(19, 194, 194, 0.22);
+}
+
+.project-toolbar-btn.ant-btn-primary:hover,
+.project-toolbar-btn.ant-btn-primary:focus {
+  border-color: transparent;
+  background: linear-gradient(135deg, #25d4d4, #13b0b0);
+  box-shadow: 0 6px 14px rgba(19, 194, 194, 0.28);
+}
+
+.project-toolbar-btn-secondary.ant-btn {
+  border: 1px solid #d7e0e8;
+  background: #ffffff;
+  color: #3a4757;
+}
+
+.project-toolbar-btn-secondary.ant-btn:hover,
+.project-toolbar-btn-secondary.ant-btn:focus {
+  border-color: #13c2c2;
+  background: #f5fbfb;
+  color: #0e9c9c;
+}
+
+/* 项目卡片网格 */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+.project-grid-item {
+  min-width: 0;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 100%;
+  padding: 18px 18px 16px;
+  border: 1px solid #e6ebf1;
+  border-radius: 12px;
+  background: #ffffff;
+  cursor: pointer;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.project-card:hover,
+.project-card:focus-visible {
+  border-color: #13c2c2;
+  box-shadow: 0 10px 26px rgba(19, 194, 194, 0.14);
+  transform: translateY(-2px);
+}
+
+.project-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.project-card-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.project-card .projectTitle {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #1f2933;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.project-card .description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  margin: 6px 0 0;
+  min-height: 42px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #7b8794;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+.project-card .operate-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+
+.project-card .operate-btn .operate-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #8a97a8;
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.project-card .operate-btn .operate-icon-btn:hover {
+  background: #e6fffb;
+  color: #0e9c9c;
+}
+
+.project-card .operate-btn .operate-icon-btn-danger:hover {
+  background: #fff1f0;
+  color: #ff4d4f;
+}
+
+/* 卡片统计区 */
+.project-card .nav-box {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 12px 4px;
+  border: 1px solid #eef3f5;
+  border-radius: 10px;
+  background: #f7fafb;
+}
+
+.project-card .nav-box .nav-item {
+  min-width: 0;
+  padding: 0 8px;
+  text-align: center;
+}
+
+.project-card .nav-box .nav-item + .nav-item {
+  border-left: 1px solid #e4ecf0;
+}
+
+.project-card .nav-box .nav-item .top {
+  font-size: 12px;
+  line-height: 1.4;
+  color: #8a97a8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.project-card .nav-box .nav-item .bottom {
+  margin-top: 4px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #1f2933;
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 卡片底部信息 */
+.project-card .operate-box {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding-top: 12px;
+  border-top: 1px dashed #e9eef3;
+}
+
+.project-card .project-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.project-card .meta-label {
+  color: #9aa7b8;
+  white-space: nowrap;
+}
+
+.project-card .meta-value {
+  max-width: 170px;
+  color: #5c6b7a;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 空状态 */
+.project-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 280px;
+  padding: 28px 16px;
+  text-align: center;
+}
+
+.project-empty .ant-empty {
+  margin: 0;
+}
+
+.project-empty .ant-empty-image {
+  height: 92px;
+}
+
+.project-empty .ant-empty-description {
+  font-size: 14px;
+  color: #8a97a8;
+}
+
+.project-empty-btn.ant-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 20px;
+  border-color: transparent;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  background: linear-gradient(135deg, #1fc6c6, #12a6a6);
+  box-shadow: 0 4px 12px rgba(19, 194, 194, 0.22);
+}
+
+.project-empty-btn.ant-btn:hover,
+.project-empty-btn.ant-btn:focus {
+  border-color: transparent;
+  background: linear-gradient(135deg, #25d4d4, #13b0b0);
+}
+
+/* 项目流程 */
+.project-flow-card.ant-card {
+  margin-top: 20px;
+  border: 1px solid #e6ebf1;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 2px 12px rgba(20, 35, 50, 0.04);
+}
+
+.project-flow-card .ant-card-head {
+  min-height: 52px;
+  padding: 0 24px;
+  border-bottom: 1px solid #eef2f6;
+  background: #ffffff !important;
+}
+
+.project-flow-card .ant-card-head-title {
+  padding: 14px 0;
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.5;
+  color: #1f2933;
+}
+
+.project-flow-card .ant-card-body {
+  padding: 20px 24px 24px;
+}
+
+.project-flow {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.project-flow-step {
+  position: relative;
+  min-width: 0;
+  padding: 14px 14px 12px;
+  border: 1px solid #eef2f6;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #fbfdfe, #f7fafb);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.project-flow-step:hover {
+  border-color: #bfe9e9;
+  box-shadow: 0 6px 16px rgba(19, 194, 194, 0.1);
+}
+
+.project-flow-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -10px;
+  z-index: 1;
+  width: 7px;
+  height: 7px;
+  border-top: 1.5px solid #c3ced8;
+  border-right: 1.5px solid #c3ced8;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.project-flow-step-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.project-flow-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #e6fffb;
+  border: 1px solid #b5f0ed;
+  color: #0e9c9c;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.project-flow-title {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #1f2933;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.project-flow-desc {
+  margin-top: 8px;
+  min-height: 40px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #7b8794;
+}
+
+/* 项目弹窗（仅作用于 wrap-class-name="project-modal" 的弹窗） */
+.project-modal .ant-modal {
+  max-width: calc(100vw - 32px);
+  padding-bottom: 0;
+}
+
+.project-modal .ant-modal-content {
+  padding: 0 !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(15, 35, 55, 0.18);
+}
+
+.project-modal .ant-modal-header {
+  margin: 0;
+  padding: 18px 56px 18px 24px;
+  border-bottom: 1px solid #eef2f6 !important;
+  border-radius: 0;
+  background: #ffffff !important;
+}
+
+.project-modal .ant-modal-title {
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.5;
+  color: #1f2933;
+}
+
+.project-modal .ant-modal-close {
+  top: 15px;
+  inset-inline-end: 16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  color: #7b8794;
+}
+
+.project-modal .ant-modal-close:hover {
+  background: #f2f5f8;
+  color: #1f2933;
+}
+
+.project-modal .ant-modal-body {
+  padding: 20px 24px 6px;
+  max-height: 62vh;
+  overflow-y: auto;
   font-size: 14px;
   line-height: 1.5;
   word-wrap: break-word;
 }
- .ant-modal .ant-modal-content {
-  width: 640px;
+
+.project-modal .ant-modal-footer {
+  padding: 8px 24px 20px;
+  border-top: 0;
 }
- .ant-modal-footer {
-  padding: 1px 16px 20px;
-  border-top: 0 solid #f0f0f0;
-}
-.project-card .operate-box .operate-btn button i {
-  width: 22px;
-  height: 22px;
-  font-size: 22px;
-  color: #13c2c2;
-}
-.project-card .operate-box .operate-btn button {
-  width: 25px;
-  height: 24px;
-  border: 0;
-  background: transparent;
-  text-align: center;
-  line-height: 24px;
-  float: left;
-  margin: 0 5px;
-  cursor: pointer;
-  -webkit-box-sizing: border-box;
-  box-sizing: border-box;
-  padding-top: 2px;
-}
- .view-project .ant-card-head-title {
-  font-size: 16px;
-  font-weight: 650;
-  color: #333;
-  line-height: 21px;
-  -webkit-font-feature-settings: "kern";
-  font-feature-settings: "kern";
-}
-.project-card .operate-box .create-time span {
-  font-size: 14px;
-  font-weight: 400;
-  color: #333;
-  line-height: normal;
-  -webkit-font-feature-settings: "kern";
-  font-feature-settings: "kern";
-}
- .view-project .ant-card-hoverable:hover {
-  border: 1px solid #13c2c2;
-  -webkit-box-shadow: 10px 5px 5px rgba(0, 0, 0, 0.09);
-  box-shadow: 10px 5px 5px rgba(0, 0, 0, 0.09);
-}
- .view-project .ant-card-body {
-  padding: 10px;
-  zoom: 1;
-}
- .view-project .ant-card-head {
-  border-bottom: 0 solid #f0f0f0;
-}
-.project-card {
-  background-color: #fff;
-  border: 1px solid #e6e6e6;
-  border-radius: 0;
-  -webkit-box-sizing: border-box;
-  box-sizing: border-box;
-  padding: 10px;
-  height: 100%;
-  cursor: pointer;
-  margin-bottom: 10px;
-}
-.project-card .projectTitle {
-  font-weight: 550;
-}
-.project-card .projectTitle,
-.project-card .description {
-  font-size: 20px;
-  width: 100%;
-  color: #333;
-  height: 30px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  word-break: break-all;
-  z-index: 2;
-}
-.project-card .description {
-  font-weight: 200;
-}
-.project-card .nav-box {
-  margin-top: 20px;
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-pack: justify;
-  -ms-flex-pack: justify;
-  justify-content: space-between;
-}
-.project-card h2 {
-  font-size: 20px;
-  font-weight: 400;
-  color: #333;
-  -webkit-font-feature-settings: "kern";
-  font-feature-settings: "kern";
-  line-height: 30px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.project-card .nav-box .nav-item {
-  -webkit-box-flex: 1;
-  -ms-flex: 1;
-  flex: 1;
-}
-.project-card .nav-box .nav-item .top {
-  font-size: 14px;
-  font-weight: 400;
-  color: #999;
-  line-height: normal;
-  -webkit-font-feature-settings: "kern";
-  font-feature-settings: "kern";
-}
-.project-card .nav-box .nav-item .bottom {
-  font-size: 18px;
+
+.project-modal .ant-modal-footer .ant-btn {
+  height: 36px;
+  min-width: 84px;
+  border-radius: 8px;
   font-weight: 500;
-  color: #333;
-  line-height: normal;
-  -webkit-font-feature-settings: "kern";
-  font-feature-settings: "kern";
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
-.project-card .operate-box {
-  margin-top: 20px;
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-pack: justify;
-  -ms-flex-pack: justify;
-  justify-content: space-between;
+
+.project-modal .ant-modal-footer .ant-btn-primary {
+  border-color: transparent;
+  background: linear-gradient(135deg, #1fc6c6, #12a6a6);
+  box-shadow: 0 4px 10px rgba(19, 194, 194, 0.22);
 }
-.project-card .operate-box .create-time label {
-  font-size: 14px;
-  font-weight: 400;
-  color: #999;
-  line-height: normal;
-  -webkit-font-feature-settings: "kern";
-  font-feature-settings: "kern";
-  margin-right: 5px;
+
+.project-modal .ant-modal-footer .ant-btn-primary:hover,
+.project-modal .ant-modal-footer .ant-btn-primary:focus {
+  border-color: transparent;
+  background: linear-gradient(135deg, #25d4d4, #13b0b0);
 }
+
+.project-modal .ant-form-item {
+  margin-bottom: 16px;
+}
+
+.project-modal .ant-form-item-label > label {
+  color: #3a4757;
+  font-weight: 500;
+}
+
+.project-modal .ant-input,
+.project-modal .ant-input-affix-wrapper,
+.project-modal .ant-select-selector {
+  border-radius: 8px !important;
+}
+
+.project-modal .textarea-wrapper .m-textarea {
+  padding: 8px 12px 26px;
+  height: 100%;
+  resize: none;
+}
+
+.project-modal .textarea-wrapper .m-count {
+  bottom: 8px;
+  right: 12px;
+  padding: 0 2px;
+  background: transparent;
+  color: #9aa7b8;
+  pointer-events: none;
+}
+
 .export-password-row {
-  display: -webkit-box;
-  display: -ms-flexbox;
   display: flex;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
   align-items: center;
-  margin-bottom: 12px;
+  gap: 10px;
+  margin-bottom: 14px;
 }
+
 .export-password-label {
-  -webkit-box-flex: 0;
-  -ms-flex: 0 0 76px;
   flex: 0 0 76px;
-  color: #333;
+  color: #4a5568;
+  font-size: 14px;
   text-align: right;
 }
+
 .export-password-input {
-  width: 240px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.export-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  padding-left: 86px;
+}
+
+.export-options .ant-checkbox-wrapper {
+  margin-inline-start: 0 !important;
+}
+
+/* 响应式 */
+@media (max-width: 1200px) {
+  .project-flow {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .project-flow-step:not(:last-child)::after {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-flow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .view-project .project-list .ant-card-head,
+  .project-flow-card .ant-card-head {
+    padding: 0 16px;
+  }
+
+  .view-project .project-list .ant-card-body,
+  .project-flow-card .ant-card-body {
+    padding: 16px;
+  }
+
+  .project-toolbar {
+    justify-content: flex-start;
+  }
+
+  .export-options {
+    padding-left: 0;
+  }
+
+  .project-modal .ant-modal-body {
+    padding: 16px 16px 4px;
+  }
+
+  .project-modal .ant-modal-header {
+    padding: 16px 48px 14px 16px;
+  }
+
+  .project-modal .ant-modal-footer {
+    padding: 8px 16px 16px;
+  }
+
+  .project-modal .ant-form-item-label {
+    text-align: left;
+  }
+}
+
+@media (max-width: 560px) {
+  .project-flow {
+    grid-template-columns: 1fr;
+  }
+
+  .view-project .project-list .ant-card-head-wrapper {
+    flex-wrap: wrap;
+    padding-bottom: 12px;
+  }
+
+  .view-project .project-list .ant-card-head-title {
+    padding: 14px 0 6px;
+  }
+
+  .view-project .project-list .ant-card-extra {
+    width: 100%;
+    padding: 0 0 6px;
+  }
+
+  .project-toolbar {
+    width: 100%;
+  }
+
+  .project-toolbar-btn.ant-btn {
+    flex: 1 1 auto;
+  }
+
+  .project-card .meta-value {
+    max-width: 130px;
+  }
 }

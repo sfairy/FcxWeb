@@ -5,6 +5,7 @@ import (
 	"strings"
 	"time"
 
+	"fcxweb/backend/internal/config"
 	"fcxweb/backend/internal/models"
 
 	"gorm.io/gorm"
@@ -54,11 +55,15 @@ func historyDB() (*gorm.DB, error) {
 
 // historySeriesRow 原始点扫描目标
 type historySeriesRow struct {
-	RecordTime time.Time
-	DataValue  string
-	DeviceName string
-	DataName   string
-	DataUnit   string
+	RecordTime    time.Time
+	RecordTimeRaw string `gorm:"column:record_time"`
+	DataValue     string
+	DeviceUUID    string
+	DataUUID      string
+	ProjectUUID   string
+	DeviceName    string
+	DataName      string
+	DataUnit      string
 }
 
 // querySeries 通用原始点查询
@@ -71,21 +76,23 @@ func (currentHistoryLocalStore *historyLocalStore) querySeries(currentHistoryQue
 	where, args := historyFilterClause(currentHistoryQuery, nil)
 	var historyRows []historySeriesRow
 	tx := db.Table("devices_history_data_list").
-		Select("record_time, data_value, device_name, data_name, data_unit").
 		Where(where, args...).
 		Order("record_time ASC").
 		Limit(currentHistoryQuery.Limit)
-	if err := tx.Scan(&historyRows).Error; err != nil {
+	if err := tx.Find(&historyRows).Error; err != nil {
 		return nil, err
 	}
 	out := make([]HistoryRow, 0, len(historyRows))
 	for _, seriesValue := range historyRows {
 		out = append(out, HistoryRow{
-			DeviceName: seriesValue.DeviceName,
-			DataName:   seriesValue.DataName,
-			Unit:       seriesValue.DataUnit,
-			Timestamp:  seriesValue.RecordTime,
-			Value:      seriesValue.DataValue,
+			DeviceUUID:  seriesValue.DeviceUUID,
+			DataUUID:    seriesValue.DataUUID,
+			ProjectUUID: seriesValue.ProjectUUID,
+			DeviceName:  seriesValue.DeviceName,
+			DataName:    seriesValue.DataName,
+			Unit:        seriesValue.DataUnit,
+			Timestamp:   seriesValue.RecordTime,
+			Value:       seriesValue.DataValue,
 		})
 	}
 	return out, nil
@@ -240,16 +247,53 @@ func newHistoryStore(dataSource string) historyStore {
 		return newClickHouseHistoryStore()
 	case "mysql", "mysqldb":
 		return newMysqlHistoryStore()
+	case "tdengine", "td":
+		return newTDengineHistoryStore()
 	default:
 		return &historyLocalStore{backend: "ts", dialect: "ts"}
 	}
 }
 
-// historyStoreFor 按 dataUuid 定位所属设备的数据源，再构造后端。
-// dataUuid 为空时回退到内置 TS。
-func historyStoreFor(projectUuid, dataUuid, dataSource string) historyStore {
-	if dataSource != "" {
+// configuredHistoryDataSource 读取当前 historyData.conf 配置的后端名；
+// 1=sqlite/ts（返回空串表示本地默认），2=tdengine，3=influx，4=clickhouse。
+func configuredHistoryDataSource() string {
+	cfg, err := config.HistoryData()
+	if err != nil {
+		return ""
+	}
+	switch cfg.HistoryRecordDbType {
+	case 2:
+		return "tdengine"
+	case 3:
+		return "influx"
+	case 4:
+		return "clickhouse"
+	default:
+		return ""
+	}
+}
+
+// defaultHistoryStore 返回当前配置启用的历史查询后端（默认内置 sqlite）。
+func defaultHistoryStore() historyStore {
+	return newHistoryStore(configuredHistoryDataSource())
+}
+
+// historyStoreOrDefault 未显式指定 dataSource 时使用当前配置后端。
+func historyStoreOrDefault(dataSource string) historyStore {
+	if strings.TrimSpace(dataSource) != "" {
 		return newHistoryStore(dataSource)
+	}
+	return defaultHistoryStore()
+}
+
+// historyStoreFor 按 dataUuid 定位所属设备的数据源，再构造后端。
+// 未显式指定数据源时统一走当前配置的历史后端（Influx/TDengine/ClickHouse/SQLite）。
+func historyStoreFor(projectUuid, dataUuid, dataSource string) historyStore {
+	if strings.TrimSpace(dataSource) != "" {
+		return newHistoryStore(dataSource)
+	}
+	if configured := configuredHistoryDataSource(); configured != "" {
+		return newHistoryStore(configured)
 	}
 	if dataUuid != "" {
 		if ds, ok := historySourceOfData(projectUuid, dataUuid); ok {
@@ -257,6 +301,47 @@ func historyStoreFor(projectUuid, dataUuid, dataSource string) historyStore {
 		}
 	}
 	return newHistoryStore("")
+}
+
+// ReportHistoryQuery 报表/查询统一条件（通过当前配置后端执行）。
+type ReportHistoryQuery struct {
+	ProjectUUID string
+	DeviceUUID  string
+	DataUUID    string
+	Start       time.Time
+	End         time.Time
+	Limit       int
+	DataSource  string
+}
+
+// QueryReportHistoryRows 统一历史查询入口：按当前配置后端查询原始历史行。
+func QueryReportHistoryRows(filter ReportHistoryQuery) ([]HistoryRow, error) {
+	q := &historyQuery{
+		ProjectUuid: filter.ProjectUUID,
+		DeviceUuid:  filter.DeviceUUID,
+		DataUuid:    filter.DataUUID,
+		DataSource:  filter.DataSource,
+		Start:       filter.Start,
+		End:         filter.End,
+		Limit:       filter.Limit,
+	}
+	store := historyStoreFor(filter.ProjectUUID, filter.DataUUID, filter.DataSource)
+	if strings.TrimSpace(filter.DataSource) == "" && configuredHistoryDataSource() != "" {
+		store = defaultHistoryStore()
+	}
+	return historyRowsOf(store, q)
+}
+
+// QueryHistoryRows 兼容便捷入口（当前配置后端）。
+func QueryHistoryRows(projectUUID, deviceUUID, dataUUID string, start, end time.Time, limit int) ([]HistoryRow, error) {
+	return QueryReportHistoryRows(ReportHistoryQuery{
+		ProjectUUID: projectUUID,
+		DeviceUUID:  deviceUUID,
+		DataUUID:    dataUUID,
+		Start:       start,
+		End:         end,
+		Limit:       limit,
+	})
 }
 
 // historySourceOfData 查点所属数据源：先查自定义点（custom_data.data_from_name），
