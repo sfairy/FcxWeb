@@ -166,7 +166,7 @@ export const children: RouteRecordRaw[] = [
       "name": "Real-timeAlarm",
       "title": "实时告警",
       "parent": "root",
-      "hidden": true,
+      "hidden": false,
       "icon": "bell",
       "chunks": [
         "chunk-3e1a3405",

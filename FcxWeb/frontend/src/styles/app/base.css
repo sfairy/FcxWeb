@@ -90,7 +90,7 @@
 .drawer.right .content{float:right}
 .drawer.right.open .content{-webkit-box-shadow:-2px 0 8px rgba(0,0,0,.15);box-shadow:-2px 0 8px rgba(0,0,0,.15)}
 .drawer.right.close{-webkit-transform:translateX(100%);transform:translateX(100%)}
-.content{display:inline-block;height:100vh;overflow-y:auto}
+.drawer .content{display:inline-block;height:100vh;overflow-y:auto}
 .handler-container{position:absolute;display:inline-block;text-align:center;-webkit-transition:all .5s;transition:all .5s;cursor:pointer;top:200px;z-index:100}
 .handler-container .handler{height:40px;width:40px;background-color:#fff;font-size:26px;-webkit-box-shadow:0 2px 8px rgba(0,0,0,.15);box-shadow:0 2px 8px rgba(0,0,0,.15);line-height:40px}
 .handler-container.left{right:-40px}
@@ -211,6 +211,7 @@
 .tabs-view{margin:-16px auto 8px}
 .tabs-view.head.fixed{max-width:1400px}
 .tabs-view-content{position:relative}
+.tabs-view-content.side.fixed{margin-top:-24px}
 .tabs-view-content.head.fixed{width:1400px;margin:0 auto}
 .fcxweb-realtime-quality{position:absolute;top:8px;right:8px;z-index:20;padding:3px 8px;border-radius:3px;background:#fffbe6;color:#874d00;pointer-events:none}
 button.fcxweb-realtime-quality{border:1px solid #ffd591;cursor:pointer;pointer-events:auto}
@@ -369,7 +370,7 @@ form input[type=checkbox],form input[type=radio]{width:14px;height:14px}
 body{color:#1f2933}
 #app{background:#f5f7fa}
 .admin-layout .admin-layout-content{padding:14px 12px 0!important;background:#f5f7fa!important}
-.admin-header{height:50px!important;line-height:50px!important;background:rgba(255,255,255,.98)!important;border-bottom:0!important}
+.admin-header{height:50px!important;line-height:50px!important;background:rgba(255,255,255,.98)!important;border-bottom:1px solid #e5eaf0!important}
 .admin-header,.admin-header.dark{-webkit-box-shadow:0 1px 8px rgba(20,35,50,.05)!important;box-shadow:0 1px 8px rgba(20,35,50,.05)!important}
 .admin-header.dark{background:#ffffff!important;border-bottom-color:#e5eaf0!important}
 .admin-header.dark,.admin-header.dark .header-item,.admin-header.dark .trigger,.admin-header.dark h1{color:#1f2933!important}
@@ -458,3 +459,11 @@ body{color:#1f2933}
 .el-icon-redo:before{content:"\e608"}
 /* Login / auth primary action and inputs (baseline token parity) */
 /* Antd v4 switch only renders the active state label visually */
+/* Original shared toolbar spacing: .operator{margin-bottom:18px} (per-page scoped rules may override) */
+.operator {
+  margin-bottom: 18px;
+}
+/* Antd v4 .ant-layout resets font-family without PingFang SC; restore original body stack so CJK metrics match */
+.ant-layout {
+  font-family: -apple-system, "system-ui", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+}

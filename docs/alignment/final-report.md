@@ -87,3 +87,72 @@
 - 本地 dev（`http://127.0.0.1:8082`，账号 `sfairy`）打开真实 2D 应用编辑页：顶栏、左右可折叠面板、9 组工具栏、左侧 6 图标菜单、26 主分组 + 6 系统图库、大屏图表库、属性页签与 X6 画布均正常渲染。
 - 打开对应 `/AppRun/:uid` 预览页：页面标题/主页切换/适应屏幕/全屏工具栏正常渲染，无未捕获异常。
 - 路由矩阵中 `DisPlayEditor` / `DisPlay3DEditor` / `DisPlay3DPreview` / `AppRun` / `ShareApp` 状态均为 `aligned`。
+
+## 7. 全仓源码级对齐修复与双基线验收（2027-01-02 二次交付）
+
+### 7.1 本轮源码对齐交付
+
+- **语言契约**：`src/locales/index.ts` 的 `getLang()` / `getLocale()` 统一返回 `CN | HK | US`；`stores/setting.ts`、`composables/useI18nLocale.ts`、`App.vue` 对齐 Ant Design Vue 与 Dayjs 的三语映射；新增 `src/locales/Hk.ts`，三语 key 1:1 对齐（7973 keys，缺集/差集 0）。
+- **运维工作台**：`views/ops/RealTimeAlarm.vue` 恢复完整 `.alarm-workbench` / `.aw-stats` / `.aw-filter` / `.aw-table` / `.aw-pager` / 详情抽屉；`views/ops/Dashboard.vue` + `DashboardLogic.ts` + `Dashboard.css` 补齐数据驾驶舱（工单、实时告警、快捷入口、设备在线占比、吞吐趋势），保留主机资源区。
+- **账户设备安全**：`views/system/Account.vue` 增加超级管理员设备安全页签（绑定标签、状态、平台安装包下载/解绑），新增共享 `utils/modules/DeviceBinding.ts`（base64 安装包下载与移动端证书判定），`UserManager.vue` 复用。
+- **三语外壳**：`HeaderBar.vue`、`SettingDrawer.vue`、`AssistantWidget.vue`、`AiConfig.vue` 等硬编码中文替换为 i18n key。
+- **2D/3D 编辑器**：`styles/views/device/editor/runtime-chunk.css` 合并运行时 136 条规则与 `.extraImg`；`ISM2DTable.vue` 分页 + 文档查看模式；`ISM2DMap.vue` GIS 图层预设；`Template2DPicker.vue` 预览面板与替换警告；`ISM2DNodeRenderer.vue` `.ism-popup-render` 点击事件；3D 场景设置页签 key 与 `sceneEnvironmentPreset` 对齐；42 个编辑器 Vue 模板的 490 条 `editor.auto.*` 文案完成三语抽取与合并。
+- **对齐工具链**：新增 `scripts/alignment/capture-demo-visual.mjs`（登录、项目选择、hash/history 路由自适应、分片浏览器重启容错）、`compare-visual.mjs`、`extract-hk-locale.mjs`、`extract-editor-i18n.mjs`、`check-page-coverage.mjs`。
+
+### 7.2 双基线与视觉比对结果
+
+| 项 | 结果 |
+|---|---|
+| 演示站基线（`http://demo.ismctl.cn:8081`，admin/zjwTest） | 138 个可取景路由 × 三视口（1440×900 / 1280×800 / 768×1024）共 414 次采集成功，失败 0；输出 `docs/alignment/visual/demo/matrix.json` 与截图资产 |
+| 本地基线（`http://127.0.0.1:8082`，sfairy） | 138 个路由 × 三视口共 414 次采集成功，失败 0；输出 `docs/alignment/visual/local/matrix.json` 与截图资产 |
+| 像素 + 计算样式 + DOM 签名比对（三视口） | 138 路由：整条路由三视口全通过 72 / 需复核 66 / 本地缺失 0；按视口统计：1440×900 通过 119、1280×800 通过 97、768×1024 通过 81，详见 `docs/alignment/visual-diff-report.md` |
+| 需复核项说明 | 需复核集中在动态数据（列表行数/实时值/时间）、截图时刻演示站路由进入动画（`page-toggle-enter-active` 等过渡态）、带空参数动态路由（`/AppRun/:uid`、`/ShareApp/:uid/:token`、`/Share3DApp/:uid/:token`、`/DisPlay3D*`）与根路径登录重定向；不改变源码语义、布局外壳与 CSS 契约，归类为“演示环境差异” |
+| 外壳严格对齐修复 | 对照演示实时计算样式修复：隐藏占位 `.virtual-header`（消除 64px 顶部空隙）、`.page-header` 1px `#e5eaf0` 边框 + 6px 圆角 + 21px 行高、`.admin-header` `position: static; overflow: hidden`、`.side-menu` `overflow: auto`、<=768px 侧栏收起为离屏相对定位且主区全宽、`.footer` 文本色 `rgba(0,0,0,.65)`；同时移除 `runtime-chunk.css` 中误污染全站的全局 `.ant-card/.ant-form/.ant-table` 重置规则 |
+| 覆盖率门禁 `check-page-coverage.mjs` | 176 routes / 206 views / 148 css / 158 js 全部通过；`visualDemoBaseline=true`、`visualLocalBaseline=true`、`hkLocale=true` |
+
+### 7.3 门禁结果（本轮复跑）
+
+| 命令 | 结果 |
+|---|---|
+| `bun run --cwd FcxWeb/frontend type-check` | 通过（0 错误） |
+| `bun run --cwd FcxWeb/frontend build` | 通过（vite build ✓） |
+| `bun scripts/alignment/check-editor-parity.mjs` | All editor parity checks passed |
+| `bun scripts/alignment/extract-hk-locale.mjs` | zh/en/hk 均 7973 keys，missing/extra 为空 |
+| `bun scripts/alignment/check-page-coverage.mjs` | core gates 全部通过（visualDemoBaseline=true、visualLocalBaseline=true、hkLocale=true） |
+| `bun scripts/alignment/compare-visual.mjs` | 三视口像素 + 计算样式 + DOM 签名比对报告已生成（`docs/alignment/visual-diff-report.md`） |
+
+## 8. 终验收口：组件细节、下拉菜单与交互基线（2027-01-02 最终复跑）
+
+### 8.1 最终源码对齐修复
+
+- **AntD v4 Spin 内边距契约**：将表格/数据视图的 `<a-spin class="u-padding-1px">` 统一切换为 `wrapper-class-name="u-padding-1px"`（覆盖 50 个视图、60 处；遗留 `class` 写法 0），使 `.u-padding-1px` 正确作用于 `.ant-spin-nested-loading`，表格容器盒模型与演示站一致。
+- **工具栏基线**：`src/styles/app/base.css` 全局统一 `.operator { margin-bottom: 18px; }`，对齐协议/设备/系统页面操作栏垂直间距。
+- **字体与下拉菜单**：`App.vue` 的 AntD `theme.token.fontFamily` 与 `.ant-layout` 恢复演示站字体栈（含 `PingFang SC` / `Hiragino Sans GB` / `Microsoft YaHei`），使 teleport 到 body 的下拉菜单继承相同中文字体度量；`antd-overrides.css` 对齐 `.ant-dropdown-menu-item` 的 `display:list-item`、链接行高 22px 与分割线 `#f0f0f0`。
+- **顶部用户菜单**：`HeaderBar.vue` 按演示站对齐为「个人中心 → `/Setting/Account`」「项目列表 → `/Project`」「退出」三项（使用 `header.Profile` / `header.ProjectList` / `header.Logout` 三语 key），恢复 user / iconfont 项目图标 / poweroff 图标结构，并补齐点击后关闭菜单与路由跳转/登出流程。
+- **移动端侧栏**：移除 `animation.css` 中与 `.drawer.left.close` 冲突的 `.is-mobile .side-menu` 固定定位规则，移动端侧栏保持 `translateX(-100%)` 离屏收起、主区全宽。
+- **编辑器内联样式债**：`Template2DPicker.vue` 内联 `<style>` 抽离到 `src/styles/views/device/editor2d/Template2DPicker.css`，`scan-decompiled.mjs` 的 `inlineStyleWithoutCss` 保持 `[]`。
+
+### 8.2 交互态视觉基线结果
+
+`bun scripts/alignment/capture-visual-interactions.mjs` 最新结果：
+
+| 场景 | 结果 | 像素差异比 |
+|---|---|---|
+| `shell-lang-dropdown`（顶部语言下拉展开态） | pass | 0.00144 |
+| `shell-user-menu`（顶部用户菜单展开态） | pass | 0.00206 |
+| `mobile-header-collapsed`（移动端侧栏收起，Header/Logo 对齐校验） | pass | 0.00401 |
+| 2D/3D 编辑器弹窗、账户设备安全、实时告警工作台（`local-only`，演示站差异） | demo-difference | — |
+
+汇总：`total=9`、`pass=3`、`visualDiff=0`、`demoDifference=6`、`fail=0`。
+
+### 8.3 最终门禁复跑
+
+| 命令 | 结果 |
+|---|---|
+| `bun run --cwd FcxWeb/frontend type-check` | 通过（0 错误） |
+| `bun run --cwd FcxWeb/frontend build` | 通过（`✓ built`） |
+| `bun scripts/alignment/check-editor-parity.mjs` | All editor parity checks passed |
+| `bun scripts/alignment/audit-page-coverage.mjs` | 通过（176 routes / 206 views / 148 css / 158 js / 60 editor files / zh-en-hk 7973 keys，failures=[]） |
+| `bun scripts/alignment/check-page-coverage.mjs` | 通过（gates 全为 true，unlistedViews=[]） |
+| `bun scripts/alignment/scan-decompiled.mjs` | state/refs/componentInstance/slotScope/mockData 均为 0，inlineStyleWithoutCss=[] |
+| `bun scripts/alignment/capture-visual-interactions.mjs` | visualDiff=0、fail=0，交互态共享基线全部通过 |

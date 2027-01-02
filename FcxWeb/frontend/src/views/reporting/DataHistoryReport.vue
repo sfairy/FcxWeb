@@ -89,7 +89,7 @@
                       </div>
                     </a-form>
                   </div>
-                  <a-spin class="u-padding-1px" :spinning="messageShowLoad" :tip="$t('diyReport.QueryLoading')">
+                  <a-spin wrapper-class-name="u-padding-1px" :spinning="messageShowLoad" :tip="$t('diyReport.QueryLoading')">
                     <template v-if="dataSource.length||messageShowLoad">
                       <a-table :pagination="tablePagination" :columns="columns" :data-source="dataSource" :rowKey="function(value){return value.key;}" :scroll="tableScroll" bo="">
                         <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>

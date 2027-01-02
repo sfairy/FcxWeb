@@ -100,7 +100,7 @@ router.beforeEach(async (to?: DynamicValue, _from?: DynamicValue, next?: Dynamic
   if (meta.public) {
     if (path === "/login" || path === "/loginPhone") {
       await restoreSession();
-      if (request.hasAuthToken(request.authModes.BEARER)) {
+      if (request.hasAuthToken(request.authModes.BEARER) && to.query && to.query.redirect) {
         return next(resolveSafeRedirect(to) || "/project");
       }
     }
@@ -115,9 +115,6 @@ router.beforeEach(async (to?: DynamicValue, _from?: DynamicValue, next?: Dynamic
         redirect: to.fullPath
       }
     });
-  }
-  if (request.hasAuthToken(request.authModes.BEARER) && (path === "/login" || path === "/loginPhone")) {
-    return next(resolveSafeRedirect(to) || "/project");
   }
   if (request.hasAuthToken(request.authModes.BEARER) && path !== "/login" && path !== "/loginPhone" && path !== "/Setting/Account") {
     const accountState = useAccountStore();

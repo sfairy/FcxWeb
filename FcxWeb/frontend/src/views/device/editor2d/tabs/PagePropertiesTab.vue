@@ -1,8 +1,8 @@
 <template>
   <div v-if="page" class="ism-properties-section page-attr-tab">
-    <div class="prop-group-title">页面属性</div>
+    <div class="prop-group-title">{{ $t('editor.auto.489f4524c8') }}</div>
     <div class="prop-row">
-      <label>页面名称</label>
+      <label>{{ $t('editor.auto.4a2d79ff79') }}</label>
       <a-input :value="page.name" size="small" @change="(e: any) => setPageName(e.target.value)" />
     </div>
     <div class="prop-row">
@@ -14,31 +14,31 @@
     </div>
     <div class="prop-row">
       <label>PageBackImage</label>
-      <a-input v-model:value="layer.backgroundImage" size="small" placeholder="背景图片 URL" @change="emit('change')" />
-      <a-button size="small" style="margin-top: 4px" @click="emit('open-gallery', 'page')">从系统图库选择</a-button>
+      <a-input v-model:value="layer.backgroundImage" size="small" :placeholder="$t('editor.auto.18fd7ba8eb')" @change="emit('change')" />
+      <a-button size="small" style="margin-top: 4px" @click="emit('open-gallery', 'page')">{{ $t('editor.auto.aefe803853') }}</a-button>
     </div>
     <div class="prop-row">
       <label>PageResolution</label>
       <a-select :value="resolutionValue" size="small" @change="onResolutionChange">
         <a-select-option v-for="r in resolutions" :key="r" :value="r">{{ r }}</a-select-option>
-        <a-select-option value="Custom">自定义 Custom</a-select-option>
+        <a-select-option value="Custom">{{ $t('editor.auto.2914cfe4fa') }}</a-select-option>
       </a-select>
     </div>
     <div class="prop-grid-2">
-      <div class="prop-row"><label>页面宽度</label><a-input-number v-model:value="layer.width" size="small" :min="300" :max="7680" @change="emit('change')" /></div>
-      <div class="prop-row"><label>页面高度</label><a-input-number v-model:value="layer.height" size="small" :min="300" :max="4320" @change="emit('change')" /></div>
+      <div class="prop-row"><label>{{ $t('editor.auto.519d512875') }}</label><a-input-number v-model:value="layer.width" size="small" :min="300" :max="7680" @change="emit('change')" /></div>
+      <div class="prop-row"><label>{{ $t('editor.auto.1143f491fa') }}</label><a-input-number v-model:value="layer.height" size="small" :min="300" :max="4320" @change="emit('change')" /></div>
     </div>
     <div class="prop-row prop-row-inline"><label>AutoSize</label><a-switch v-model:checked="layer.autoSize" size="small" @change="emit('change')" /></div>
     <div class="prop-row prop-row-inline"><label>Padding</label><a-switch v-model:checked="layer.Padding" size="small" @change="emit('change')" /></div>
     <div class="prop-row prop-row-inline"><label>ComponentAnimate</label><a-switch v-model:checked="layer.ComponentAnimate" size="small" @change="emit('change')" /></div>
     <div class="prop-row prop-row-inline"><label>virtuallyKey</label><a-switch v-model:checked="layer.virtuallyKey" size="small" @change="emit('change')" /></div>
-    <div class="prop-group-title">页面信息</div>
+    <div class="prop-group-title">{{ $t('editor.auto.98817f238e') }}</div>
     <div class="prop-info-box">
       <div>PageId：{{ page.id }}</div>
       <div>PageType：{{ page.pageType ?? layer.PageType ?? 1 }}</div>
       <div>IsLogin：{{ page.isLogin ? 1 : 0 }}</div>
       <div>isHome：{{ page.isHome ? 1 : 0 }}</div>
-      <div>组件数：{{ (page.cells || []).length }}</div>
+      <div>{{ $t('editor.auto.8b9e49e836') }}{{ (page.cells || []).length }}</div>
     </div>
   </div>
 </template>

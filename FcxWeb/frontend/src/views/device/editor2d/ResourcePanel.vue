@@ -65,22 +65,22 @@
                         <button
                           type="button"
                           class="icon-wrap"
-                          title="设为首页"
+                          :title="$t('editor.auto.d07d9fc24c')"
                           :disabled="page.isHome"
                           @click="emit('set-home', page)"
                         >
                           <HomeOutlined />
                         </button>
-                        <button type="button" class="icon-wrap" title="重命名" @click="emit('rename-page', page)">
+                        <button type="button" class="icon-wrap" :title="$t('editor.auto.1cd80fd7a8')" @click="emit('rename-page', page)">
                           <FormOutlined />
                         </button>
-                        <button type="button" class="icon-wrap" title="复制" @click="emit('copy-page', page)">
+                        <button type="button" class="icon-wrap" :title="$t('editor.auto.4edd1d0087')" @click="emit('copy-page', page)">
                           <CopyOutlined />
                         </button>
                         <button
                           type="button"
                           class="icon-wrap is-danger"
-                          title="删除"
+                          :title="$t('editor.auto.3755f56f2f')"
                           :disabled="platform.pages.length <= 1"
                           @click="emit('delete-page', page)"
                         >
@@ -103,14 +103,14 @@
           <AppstoreOutlined />
         </span>
         <div class="resource-component-heading">
-          <span class="resource-component-title">组件</span>
+          <span class="resource-component-title">{{ $t('editor.auto.7359f06cca') }}</span>
           <span class="resource-component-page">{{ currentPageName }}</span>
         </div>
         <span class="resource-component-count">{{ filteredCells.length }}</span>
       </div>
       <div class="resource-component-search">
         <SearchOutlined />
-        <input v-model="keyword" type="search" placeholder="搜索" aria-label="搜索" />
+        <input v-model="keyword" type="search" :placeholder="$t('editor.auto.f04090805c')" aria-label="搜索" />
       </div>
       <div class="resource-component-list">
         <button
@@ -126,7 +126,7 @@
           </span>
           <span class="resource-component-item-name" :title="cellName(cell)">{{ cellName(cell) }}</span>
         </button>
-        <div v-if="!filteredCells.length" class="resource-component-empty">暂无可定位组件</div>
+        <div v-if="!filteredCells.length" class="resource-component-empty">{{ $t('editor.auto.f3d200f136') }}</div>
       </div>
     </section>
   </div>

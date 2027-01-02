@@ -279,13 +279,13 @@
     </div>
 
     <div v-else-if="renderMode === 'sql'" class="ism-2d-node__sql" :style="{ color: textColor }">
-      <div class="ism-2d-node__sql-head">SQL 查询结果</div>
+      <div class="ism-2d-node__sql-head">{{ $t('editor.auto.bfb61959ed') }}</div>
       <div v-if="sqlRows.length" class="ism-2d-node__sql-body">
         <div v-for="(row, index) in sqlRows" :key="index" class="ism-2d-node__sql-row">
           <span v-for="(value, key) in row" :key="key">{{ key }}: {{ value }}</span>
         </div>
       </div>
-      <div v-else class="ism-2d-node__placeholder-label">暂无查询数据</div>
+      <div v-else class="ism-2d-node__placeholder-label">{{ $t('editor.auto.aa5d8a2ba2') }}</div>
     </div>
 
     <!-- 文本 / 文本状态 -->

@@ -1,0 +1,374 @@
+{
+  "generatedAt": "2027-01-02T12:38:07.323Z",
+  "total": 60,
+  "editorVue": 49,
+  "topLevelViews": 9,
+  "runtimeTs": 2,
+  "i18nScanDirs": [
+    "FcxWeb/frontend/src/views/device/editor",
+    "FcxWeb/frontend/src/views/device/editor2d",
+    "FcxWeb/frontend/src/views/device/editor3d"
+  ],
+  "files": [
+    {
+      "file": "FcxWeb/frontend/src/views/device/editor/shared/components/LivePlayer.vue",
+      "category": "shared",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/editor/shared/components/ISMChartRenderer.vue",
+      "category": "shared",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/editor/shared/components/VideoDetectionOverlay.vue",
+      "category": "shared",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/editor/shared/components/ISMDataHistoryReport.vue",
+      "category": "shared",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/editor/shared/components/RemoteComponentFrame.vue",
+      "category": "shared",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/editor/shared/components/ISM2DTable.vue",
+      "category": "shared",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/editor/shared/components/ISM2DNode.vue",
+      "category": "shared",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/editor/shared/components/ISM2DMap.vue",
+      "category": "shared",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/editor/shared/components/ISMSvgGraphic.vue",
+      "category": "shared",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/editor2d/tabs/PagePropertiesTab.vue",
+      "category": "editor2d",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/editor2d/tabs/DataPropertiesTab.vue",
+      "category": "editor2d",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/editor2d/tabs/BehaviorPropertiesTab.vue",
+      "category": "editor2d",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/editor2d/tabs/AnimatePropertiesTab.vue",
+      "category": "editor2d",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/editor2d/tabs/ActivePropertiesTab.vue",
+      "category": "editor2d",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/editor2d/tabs/StylePropertiesTab.vue",
+      "category": "editor2d",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/editor2d/PropertiesPanel.vue",
+      "category": "editor2d",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/editor2d/ResourcePanel.vue",
+      "category": "editor2d",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/editor2d/EditorToolbar.vue",
+      "category": "editor2d",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/editor2d/EditorCanvas.vue",
+      "category": "editor2d",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/editor2d/dialogs/AiSceneDialog.vue",
+      "category": "editor2d",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/editor2d/dialogs/DeviceDataModelDialog.vue",
+      "category": "editor2d",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/editor2d/dialogs/LinkDialog.vue",
+      "category": "editor2d",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/editor2d/dialogs/SystemImageDialog.vue",
+      "category": "editor2d",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/editor2d/dialogs/Template2DPicker.vue",
+      "category": "editor2d",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/editor2d/dialogs/RuntimeDownloadModal.vue",
+      "category": "editor2d",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/editor2d/dialogs/CodeEditorDialog.vue",
+      "category": "editor2d",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/editor2d/dialogs/SystemVideoDialog.vue",
+      "category": "editor2d",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/editor2d/ToolboxPanel.vue",
+      "category": "editor2d",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/editor3d/tabs/ModelAnimationPropertiesTab.vue",
+      "category": "editor3d",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/editor3d/tabs/DataPropertiesTab.vue",
+      "category": "editor3d",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/editor3d/tabs/BehaviorPropertiesTab.vue",
+      "category": "editor3d",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/editor3d/tabs/AnimatePropertiesTab.vue",
+      "category": "editor3d",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/editor3d/tabs/MaterialPropertiesTab.vue",
+      "category": "editor3d",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/editor3d/tabs/StylePropertiesTab.vue",
+      "category": "editor3d",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/editor3d/PropertiesPanel.vue",
+      "category": "editor3d",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/editor3d/InspectPanel.vue",
+      "category": "editor3d",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/editor3d/HelpDialog.vue",
+      "category": "editor3d",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/editor3d/ISM2DPropertiesBridge.vue",
+      "category": "editor3d",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/editor3d/SceneTree.vue",
+      "category": "editor3d",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/editor3d/EditorToolbar.vue",
+      "category": "editor3d",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/editor3d/LightSettingsPanel.vue",
+      "category": "editor3d",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/editor3d/AdvancedWorkbench.vue",
+      "category": "editor3d",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/editor3d/SceneSettingsPanel.vue",
+      "category": "editor3d",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/editor3d/ToolboxPanel.vue",
+      "category": "editor3d",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/editor3d/scene/ISM2DNodeRenderer.vue",
+      "category": "editor3d",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/editor3d/scene/SceneCanvas.vue",
+      "category": "editor3d",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/editor3d/SceneTemplatePicker.vue",
+      "category": "editor3d",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/editor3d/PolyHavenPanel.vue",
+      "category": "editor3d",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/editor3d/PageBar.vue",
+      "category": "editor3d",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/DisplayEditor.vue",
+      "category": "preview",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/Display3DEditor.vue",
+      "category": "preview",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/Display3DPreview.vue",
+      "category": "preview",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/Display2DPreview.vue",
+      "category": "preview",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/Display2DScene.vue",
+      "category": "preview",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/Display2DCellView.vue",
+      "category": "preview",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/DisplayModelList.vue",
+      "category": "preview",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/UserDisplayModelList.vue",
+      "category": "preview",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/ShareApp.vue",
+      "category": "preview",
+      "exists": true,
+      "i18nScanned": true
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/editor/shared/displayPayload.ts",
+      "category": "shared",
+      "exists": true,
+      "i18nScanned": false
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/editor/shared/componentRegistry.ts",
+      "category": "shared",
+      "exists": true,
+      "i18nScanned": false
+    }
+  ]
+}

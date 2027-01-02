@@ -7,7 +7,7 @@
       <a-button type="default" icon="sync" :loading="refIconLoading" @click="refresh()">
         {{ $t('dataModel.refModel') }}</a-button>
       </a-space>
-      <a-spin class="u-padding-1px" :spinning="messageShowLoad" :tip="$t('account.settings.basic.loading')">
+      <a-spin wrapper-class-name="u-padding-1px" :spinning="messageShowLoad" :tip="$t('account.settings.basic.loading')">
         <a-table rowKey="ID" :pagination="pagination" :columns="columns" :data-source="TokenList">
           <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
             <template #bodyCell="{ column, record, index, text }">

@@ -2,17 +2,15 @@
   <div class="light-settings-card">
     <div class="light-settings-header">
       <span class="light-settings-title">
-        <i class="fas fa-lightbulb" style="margin-right: 6px; color: rgb(19, 194, 194)"></i>灯光设置
-      </span>
-      <i title="调整场景光照效果" class="far fa-question-circle" style="color: #999; cursor: pointer; font-size: 13px"></i>
+        <i class="fas fa-lightbulb" style="margin-right: 6px; color: rgb(19, 194, 194)"></i>{{ $t('editor.auto.ec29b67f67') }}</span>
+      <i :title="$t('editor.auto.0db1a65de5')" class="far fa-question-circle" style="color: #999; cursor: pointer; font-size: 13px"></i>
     </div>
     <div class="light-settings-body">
       <div class="light-section">
         <div class="light-section-title">
-          <i class="fas fa-globe" style="margin-right: 6px; color: #666"></i>HDRI 环境
-        </div>
+          <i class="fas fa-globe" style="margin-right: 6px; color: #666"></i>{{ $t('editor.auto.ed982b908e') }}</div>
         <div class="light-row">
-          <span class="light-label">强度</span>
+          <span class="light-label">{{ $t('editor.auto.2fa4c75189') }}</span>
           <div class="light-slider-wrap">
             <input
               type="range"
@@ -29,10 +27,9 @@
       </div>
       <div class="light-section">
         <div class="light-section-title">
-          <i class="far fa-lightbulb" style="margin-right: 6px; color: #666"></i>环境光
-        </div>
+          <i class="far fa-lightbulb" style="margin-right: 6px; color: #666"></i>{{ $t('editor.auto.97bc3809eb') }}</div>
         <div class="light-row">
-          <span class="light-label">颜色</span>
+          <span class="light-label">{{ $t('editor.auto.8ef4886033') }}</span>
           <div class="light-color-wrap">
             <input
               type="color"
@@ -40,13 +37,13 @@
               :value="safeColor(light.ambientColor, '#ffffff')"
               @input="(e: any) => patchLight({ ambientColor: e.target.value })"
             />
-            <button type="button" title="清除颜色" class="light-clear-btn" @click="patchLight({ ambientColor: '' })">
+            <button type="button" :title="$t('editor.auto.7a4defe30a')" class="light-clear-btn" @click="patchLight({ ambientColor: '' })">
               <i class="fas fa-times"></i>
             </button>
           </div>
         </div>
         <div class="light-row">
-          <span class="light-label">强度</span>
+          <span class="light-label">{{ $t('editor.auto.2fa4c75189') }}</span>
           <div class="light-slider-wrap">
             <input
               type="range"
@@ -63,10 +60,9 @@
       </div>
       <div class="light-section">
         <div class="light-section-title">
-          <i class="fas fa-sun" style="margin-right: 6px; color: #666"></i>方向光
-        </div>
+          <i class="fas fa-sun" style="margin-right: 6px; color: #666"></i>{{ $t('editor.auto.6c44633568') }}</div>
         <div class="light-row">
-          <span class="light-label">颜色</span>
+          <span class="light-label">{{ $t('editor.auto.8ef4886033') }}</span>
           <div class="light-color-wrap">
             <input
               type="color"
@@ -74,13 +70,13 @@
               :value="safeColor(light.directionalColor, '#ffffff')"
               @input="(e: any) => patchLight({ directionalColor: e.target.value })"
             />
-            <button type="button" title="清除颜色" class="light-clear-btn" @click="patchLight({ directionalColor: '' })">
+            <button type="button" :title="$t('editor.auto.7a4defe30a')" class="light-clear-btn" @click="patchLight({ directionalColor: '' })">
               <i class="fas fa-times"></i>
             </button>
           </div>
         </div>
         <div class="light-row">
-          <span class="light-label">强度</span>
+          <span class="light-label">{{ $t('editor.auto.2fa4c75189') }}</span>
           <div class="light-slider-wrap">
             <input
               type="range"
@@ -96,8 +92,7 @@
         </div>
       </div>
       <div class="light-hint">
-        <i class="fas fa-info-circle" style="margin-right: 4px; color: rgb(19, 194, 194)"></i> 拖拽场景中的太阳图标调整方向光位置
-      </div>
+        <i class="fas fa-info-circle" style="margin-right: 4px; color: rgb(19, 194, 194)"></i>{{ $t('editor.auto.d842db7f45') }}</div>
     </div>
   </div>
 </template>

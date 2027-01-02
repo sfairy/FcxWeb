@@ -1,7 +1,7 @@
 <template>
   <a-drawer
     class="setting-drawer"
-    title="系统设置"
+    :title="$t('settingDrawer.title')"
     placement="right"
     :width="320"
     :open="open"
@@ -9,7 +9,7 @@
     @close="$emit('update:open', false)"
   >
     <div class="setting-block">
-      <h3>整体风格设置</h3>
+      <h3>{{ $t('settingDrawer.style') }}</h3>
       <div class="setting-colors">
         <span
           v-for="color in themeColors"
@@ -23,9 +23,9 @@
     </div>
 
     <div class="setting-block">
-      <h3>其他设置</h3>
+      <h3>{{ $t('settingDrawer.other') }}</h3>
       <div class="setting-row">
-        <span>色弱模式</span>
+        <span>{{ $t('settingDrawer.colorWeak') }}</span>
         <a-switch
           :checked="theme.colorWeak"
           size="small"
@@ -35,9 +35,9 @@
     </div>
 
     <div class="setting-block">
-      <h3>页面切换动画</h3>
+      <h3>{{ $t('settingDrawer.animation') }}</h3>
       <div class="setting-row">
-        <span>禁用动画</span>
+        <span>{{ $t('settingDrawer.disableAnimation') }}</span>
         <a-switch
           :checked="animation === 'disabled'"
           size="small"
@@ -45,26 +45,26 @@
         />
       </div>
       <div class="setting-row">
-        <span>动画效果</span>
+        <span>{{ $t('settingDrawer.animationEffect') }}</span>
         <a-select class="u-width-130px" :value="animation" size="small" @change="(value: string) => $emit('update:animation', value)">
-          <a-select-option value="fade">渐隐渐现</a-select-option>
-          <a-select-option value="slide-left">向左滑入</a-select-option>
-          <a-select-option value="slide-right">向右滑入</a-select-option>
-          <a-select-option value="zoom">缩放</a-select-option>
+          <a-select-option value="fade">{{ $t('settingDrawer.fade') }}</a-select-option>
+          <a-select-option value="slide-left">{{ $t('settingDrawer.slideLeft') }}</a-select-option>
+          <a-select-option value="slide-right">{{ $t('settingDrawer.slideRight') }}</a-select-option>
+          <a-select-option value="zoom">{{ $t('settingDrawer.zoom') }}</a-select-option>
         </a-select>
       </div>
       <div class="setting-row">
-        <span>动画方向</span>
+        <span>{{ $t('settingDrawer.direction') }}</span>
         <a-select class="u-width-130px" :value="direction" size="small" @change="(value: string) => $emit('update:direction', value)">
-          <a-select-option value="ltr">从左到右</a-select-option>
-          <a-select-option value="rtl">从右到左</a-select-option>
+          <a-select-option value="ltr">{{ $t('settingDrawer.ltr') }}</a-select-option>
+          <a-select-option value="rtl">{{ $t('settingDrawer.rtl') }}</a-select-option>
         </a-select>
       </div>
     </div>
 
     <div class="setting-actions">
-      <a-button type="primary" block @click="$emit('save')">保存配置</a-button>
-      <a-button block @click="$emit('reset')">重置配置</a-button>
+      <a-button type="primary" block @click="$emit('save')">{{ $t('settingDrawer.save') }}</a-button>
+      <a-button block @click="$emit('reset')">{{ $t('settingDrawer.reset') }}</a-button>
     </div>
   </a-drawer>
 </template>
@@ -146,3 +146,4 @@ const themeColors = ["#1890ff", "#f5222d", "#52c41a", "#fa8c16", "#722ed1", "#13
   }
 }
 </style>
+

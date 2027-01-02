@@ -1,52 +1,52 @@
 <template>
   <div v-if="detail" class="ism-properties-section style-tab">
-    <div class="prop-group-title">基础信息</div>
+    <div class="prop-group-title">{{ $t('editor.auto.41654e0268') }}</div>
     <div class="prop-row">
-      <label>元素名称</label>
+      <label>{{ $t('editor.auto.10d7307858') }}</label>
       <a-input v-model:value="detail.name" size="small" @change="emit('change')" />
     </div>
     <div class="prop-row prop-row-inline">
-      <label>可见</label>
+      <label>{{ $t('editor.auto.fcafc66aea') }}</label>
       <a-switch :checked="Number(style.visible) !== 0" size="small" @change="(v: any) => setVisible(v)" />
-      <label class="prop-inline-label">锁定</label>
+      <label class="prop-inline-label">{{ $t('editor.auto.0b707d6dcc') }}</label>
       <a-switch :checked="!!cell?.data?.locked" size="small" @change="(v: any) => setLocked(v)" />
     </div>
     <div class="prop-grid-2">
       <div class="prop-row"><label>X</label><a-input-number v-model:value="style.position.x" size="small" @change="emit('change')" /></div>
       <div class="prop-row"><label>Y</label><a-input-number v-model:value="style.position.y" size="small" @change="emit('change')" /></div>
-      <div class="prop-row"><label>宽</label><a-input-number v-model:value="style.position.w" :min="1" size="small" @change="emit('change')" /></div>
-      <div class="prop-row"><label>高</label><a-input-number v-model:value="style.position.h" :min="1" size="small" @change="emit('change')" /></div>
+      <div class="prop-row"><label>{{ $t('editor.auto.6395f44b73') }}</label><a-input-number v-model:value="style.position.w" :min="1" size="small" @change="emit('change')" /></div>
+      <div class="prop-row"><label>{{ $t('editor.auto.b096b3f5ac') }}</label><a-input-number v-model:value="style.position.h" :min="1" size="small" @change="emit('change')" /></div>
     </div>
 
-    <div class="prop-group-title">样式与边框</div>
-    <div class="prop-row"><label>不透明度</label><a-slider :value="Number(style.opacity ?? 1)" :min="0" :max="1" :step="0.05" @change="(v: any) => { style.opacity = Number(v); emit('change'); }" /></div>
+    <div class="prop-group-title">{{ $t('editor.auto.82e9781396') }}</div>
+    <div class="prop-row"><label>{{ $t('editor.auto.b4efb6cdcf') }}</label><a-slider :value="Number(style.opacity ?? 1)" :min="0" :max="1" :step="0.05" @change="(v: any) => { style.opacity = Number(v); emit('change'); }" /></div>
     <div class="prop-grid-2">
-      <div class="prop-row"><label>层级 zIndex</label><a-input-number v-model:value="style.zIndex" size="small" @change="emit('change')" /></div>
-      <div class="prop-row"><label>旋转角度</label><a-input-number v-model:value="style.transform" size="small" :step="1" @change="emit('change')" /></div>
+      <div class="prop-row"><label>{{ $t('editor.auto.0154fbf6cf') }}</label><a-input-number v-model:value="style.zIndex" size="small" @change="emit('change')" /></div>
+      <div class="prop-row"><label>{{ $t('editor.auto.cb165f5ca1') }}</label><a-input-number v-model:value="style.transform" size="small" :step="1" @change="emit('change')" /></div>
     </div>
     <div class="prop-row">
-      <label>背景色</label>
+      <label>{{ $t('editor.auto.498e30003d') }}</label>
       <div class="prop-color-row">
         <input type="color" :value="validColor(style.backColor)" @input="(e: any) => { style.backColor = e.target.value; emit('change'); }" />
         <a-input v-model:value="style.backColor" size="small" @change="emit('change')" />
-        <a-button size="small" @click="style.backColor = 'transparent'; emit('change')">透明</a-button>
+        <a-button size="small" @click="style.backColor = 'transparent'; emit('change')">{{ $t('editor.auto.b1a302e2c2') }}</a-button>
       </div>
     </div>
     <div class="prop-row">
-      <label>前景色</label>
+      <label>{{ $t('editor.auto.fabf2342e4') }}</label>
       <div class="prop-color-row">
         <input type="color" :value="validColor(style.foreColor)" @input="(e: any) => { style.foreColor = e.target.value; emit('change'); }" />
         <a-input v-model:value="style.foreColor" size="small" @change="emit('change')" />
       </div>
     </div>
     <div class="prop-row">
-      <label>边框</label>
+      <label>{{ $t('editor.auto.26f728406a') }}</label>
       <div class="prop-border-grid">
         <a-input-number v-model:value="style.borderWidth" size="small" :min="0" :max="30" @change="emit('change')" />
         <a-select v-model:value="style.borderStyle" size="small" @change="emit('change')">
-          <a-select-option value="solid">实线 solid</a-select-option>
-          <a-select-option value="dashed">虚线 dashed</a-select-option>
-          <a-select-option value="dotted">点线 dotted</a-select-option>
+          <a-select-option value="solid">{{ $t('editor.auto.16e1976944') }}</a-select-option>
+          <a-select-option value="dashed">{{ $t('editor.auto.60576def5e') }}</a-select-option>
+          <a-select-option value="dotted">{{ $t('editor.auto.e97b28b9c4') }}</a-select-option>
         </a-select>
         <a-input v-model:value="style.borderColor" size="small" @change="emit('change')" />
       </div>
@@ -63,46 +63,46 @@
       </div>
     </div>
     <div class="prop-grid-2">
-      <div class="prop-row"><label>圆角</label><a-input-number v-model:value="style.radius" size="small" :min="0" @change="emit('change')" /></div>
-      <div class="prop-row"><label>线宽</label><a-input-number v-model:value="style.lineWidth" size="small" :min="0" @change="emit('change')" /></div>
-      <div class="prop-row"><label>虚线间隔</label><a-input-number v-model:value="style.setLineDash" size="small" :min="0" @change="emit('change')" /></div>
+      <div class="prop-row"><label>{{ $t('editor.auto.9978b8a700') }}</label><a-input-number v-model:value="style.radius" size="small" :min="0" @change="emit('change')" /></div>
+      <div class="prop-row"><label>{{ $t('editor.auto.2db492304a') }}</label><a-input-number v-model:value="style.lineWidth" size="small" :min="0" @change="emit('change')" /></div>
+      <div class="prop-row"><label>{{ $t('editor.auto.8f7c4fca59') }}</label><a-input-number v-model:value="style.setLineDash" size="small" :min="0" @change="emit('change')" /></div>
     </div>
 
-    <div class="prop-group-title">文本</div>
+    <div class="prop-group-title">{{ $t('editor.auto.f1926e9b33') }}</div>
     <div class="prop-row">
-      <label>文本内容</label>
+      <label>{{ $t('editor.auto.1ed3344f35') }}</label>
       <a-textarea v-model:value="style.text" size="small" :rows="2" @change="emit('change')" />
     </div>
     <div class="prop-row">
-      <label>图片地址</label>
-      <a-input v-model:value="style.imageURL" size="small" placeholder="URL / 系统图库" @change="emit('change')" />
+      <label>{{ $t('editor.auto.72582dc34e') }}</label>
+      <a-input v-model:value="style.imageURL" size="small" :placeholder="$t('editor.auto.0db3019573')" @change="emit('change')" />
     </div>
     <div class="prop-grid-2">
       <div class="prop-row">
-        <label>对齐</label>
+        <label>{{ $t('editor.auto.6ff4e8934c') }}</label>
         <a-select v-model:value="style.textAlign" size="small" @change="emit('change')">
-          <a-select-option value="left">左对齐</a-select-option>
-          <a-select-option value="center">居中</a-select-option>
-          <a-select-option value="right">右对齐</a-select-option>
+          <a-select-option value="left">{{ $t('editor.auto.413f8db65f') }}</a-select-option>
+          <a-select-option value="center">{{ $t('editor.auto.5009324782') }}</a-select-option>
+          <a-select-option value="right">{{ $t('editor.auto.70fe40dec2') }}</a-select-option>
         </a-select>
       </div>
       <div class="prop-row">
-        <label>字体</label>
+        <label>{{ $t('editor.auto.b50d4d8352') }}</label>
         <a-select v-model:value="style.fontFamily" size="small" show-search @change="emit('change')">
           <a-select-option v-for="f in fonts" :key="f" :value="f">{{ f }}</a-select-option>
         </a-select>
       </div>
-      <div class="prop-row"><label>字号</label><a-input-number v-model:value="style.fontSize" size="small" :min="8" @change="emit('change')" /></div>
-      <div class="prop-row"><label>字重</label><a-input-number v-model:value="style.fontWeight" size="small" :min="100" :max="900" :step="100" @change="emit('change')" /></div>
-      <div class="prop-row"><label>字距</label><a-input-number v-model:value="style.letterSpacing" size="small" @change="emit('change')" /></div>
+      <div class="prop-row"><label>{{ $t('editor.auto.576ccdb1f1') }}</label><a-input-number v-model:value="style.fontSize" size="small" :min="8" @change="emit('change')" /></div>
+      <div class="prop-row"><label>{{ $t('editor.auto.b361526fa3') }}</label><a-input-number v-model:value="style.fontWeight" size="small" :min="100" :max="900" :step="100" @change="emit('change')" /></div>
+      <div class="prop-row"><label>{{ $t('editor.auto.c86f1b361f') }}</label><a-input-number v-model:value="style.letterSpacing" size="small" @change="emit('change')" /></div>
       <div class="prop-row prop-row-inline">
-        <label>斜体</label>
+        <label>{{ $t('editor.auto.af5a2c8bff') }}</label>
         <a-switch :checked="!!style.italic" size="small" @change="(v: any) => { style.italic = v ? 1 : 0; emit('change'); }" />
       </div>
     </div>
 
     <template v-if="diyFields.length">
-      <div class="prop-group-title">组件专属配置</div>
+      <div class="prop-group-title">{{ $t('editor.auto.f31c2795a3') }}</div>
       <template v-for="(field, idx) in diyFields" :key="`${field.key}-${idx}`">
         <template v-if="showField(field)">
           <div v-if="Number(field.type) === 15" class="diy-section-title">{{ field.key || field.name }}</div>
@@ -134,7 +134,7 @@
             </template>
             <template v-else-if="Number(field.type) === 13">
               <a-select v-model:value="field.value" size="small" @change="emit('change')">
-                <a-select-option value="">请选择页面</a-select-option>
+                <a-select-option value="">{{ $t('editor.auto.0e1bd26baf') }}</a-select-option>
                 <a-select-option v-for="p in pages" :key="p.id" :value="p.id">{{ p.name }}</a-select-option>
               </a-select>
             </template>
@@ -143,7 +143,7 @@
             </template>
             <template v-else-if="[31, 32].includes(Number(field.type))">
               <a-select v-model:value="field.value" size="small" show-search @change="emit('change')">
-                <a-select-option value="">请选择</a-select-option>
+                <a-select-option value="">{{ $t('editor.auto.382f4b5559') }}</a-select-option>
                 <a-select-option v-for="item in fieldOptions(field)" :key="item.value" :value="item.value">{{ item.label }}</a-select-option>
               </a-select>
             </template>

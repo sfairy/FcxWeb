@@ -62,3 +62,12 @@
 
 - `DynamicValue` / `DynamicRecord` 类型收窄为渐进项，不影响行为与构建。
 - 旧 `static/css` 与原 webpack `static/js` 编译产物按计划不恢复（`asset-map.json` 中 css/js 缺失为预期项）。
+
+## 终验收口（2027-01-02 最终复跑）
+
+- **Spin 容器盒模型**：表格/数据视图 `a-spin` 的 `u-padding-1px` 改为 `wrapper-class-name`（50 个视图、60 处，旧写法 0），`.ant-spin-nested-loading` padding 与演示站一致。
+- **工具栏与字体**：全局 `.operator { margin-bottom:18px; }`；AntD `theme.token.fontFamily`、`.ant-layout` 与 body 恢复 `PingFang SC` 字体栈，下拉菜单 portal 字体度量对齐演示站。
+- **顶部下拉菜单**：语言下拉选中/悬停配色与宽度对齐；用户菜单对齐为「个人中心 / 项目列表 / 退出」，补齐 `/Setting/Account`、`/Project` 锚点与登出流程，分割线 `#f0f0f0`、菜单项 `list-item` 与链接行高 22px。
+- **移动端与编辑器细节**：移除 `.is-mobile .side-menu` 固定定位冲突，侧栏离屏收起保持；`Template2DPicker` 内联样式抽离到 `src/styles/views/device/editor2d/Template2DPicker.css`，内联样式债 0。
+- **交互态基线**：`visual-interactions.json` 最新汇总 `total=9 / pass=3 / visualDiff=0 / demoDifference=6 / fail=0`；语言下拉 `0.00144`、用户菜单 `0.00206`、移动端 Header `0.00401` 均通过。
+- **最终门禁**：`type-check`、`vite build`、`check-editor-parity`、`audit-page-coverage`、`check-page-coverage`、`scan-decompiled` 全部通过；`scan-decompiled` 中 `state/refs/componentInstance/slotScope/mockData` 为 0、`inlineStyleWithoutCss=[]`。

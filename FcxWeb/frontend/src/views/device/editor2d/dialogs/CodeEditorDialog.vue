@@ -11,16 +11,16 @@
       <div class="code-editor-toolbar">
         <span class="code-editor-mode">{{ mode }}</span>
         <div class="code-editor-toolbar-actions">
-          <a-button size="small" @click="validate">校验语法</a-button>
+          <a-button size="small" @click="validate">{{ $t('editor.auto.def0ce49f1') }}</a-button>
           <a-button size="small" @click="fullscreen = !fullscreen">{{ fullscreen ? "退出全屏" : "全屏" }}</a-button>
         </div>
       </div>
       <div ref="hostRef" class="code-editor-host"></div>
       <div class="dialog-footer">
         <span v-if="errorText" class="code-editor-error">{{ errorText }}</span>
-        <span v-else class="code-editor-hint">Ctrl+S 保存 · Esc 取消</span>
-        <a-button @click="close">取消</a-button>
-        <a-button type="primary" @click="confirm">确定</a-button>
+        <span v-else class="code-editor-hint">{{ $t('editor.auto.8d77972c50') }}</span>
+        <a-button @click="close">{{ $t('editor.auto.4d0b4688c7') }}</a-button>
+        <a-button type="primary" @click="confirm">{{ $t('editor.auto.f526c89937') }}</a-button>
       </div>
     </div>
   </a-modal>

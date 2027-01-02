@@ -4,14 +4,14 @@
       <form class="material-form ant-form ant-form-horizontal" size="small">
         <div class="ant-row ant-form-item">
           <div class="ant-col ant-col-5 ant-form-item-label">
-            <label title="材质库">材质库</label>
+            <label :title="$t('editor.auto.c91b2edecd')">{{ $t('editor.auto.c91b2edecd') }}</label>
           </div>
           <div class="ant-col ant-col-18 ant-form-item-control-wrapper">
             <div class="ant-form-item-control">
               <span class="ant-form-item-children">
                 <div class="material-library-entry">
-                  <a-button type="primary" size="small" ghost @click="showLibrary = true">打开材质库</a-button>
-                  <a-button size="small" @click="restoreMaterial">恢复原始</a-button>
+                  <a-button type="primary" size="small" ghost @click="showLibrary = true">{{ $t('editor.auto.f121f63d0b') }}</a-button>
+                  <a-button size="small" @click="restoreMaterial">{{ $t('editor.auto.fec86dc391') }}</a-button>
                 </div>
               </span>
             </div>
@@ -20,7 +20,7 @@
 
         <div class="ant-row ant-form-item">
           <div class="ant-col ant-col-5 ant-form-item-label">
-            <label title="颜色">颜色</label>
+            <label :title="$t('editor.auto.8ef4886033')">{{ $t('editor.auto.8ef4886033') }}</label>
           </div>
           <div class="ant-col ant-col-18 ant-form-item-control-wrapper">
             <div class="ant-form-item-control">
@@ -29,7 +29,7 @@
                   <input type="color" class="cip" :value="safeColor(item.color)" @input="(e: any) => onColorChange(e.target.value)" />
                   <div class="color-input-wrap">
                     <input type="text" class="ant-input" :value="item.color || ''" @input="(e: any) => onColorChange(e.target.value)" />
-                    <button type="button" title="清除" class="clear-btn" @click="onColorChange('#4a90d9')"><i class="fas fa-times"></i></button>
+                    <button type="button" :title="$t('editor.auto.7b15e5e8e7')" class="clear-btn" @click="onColorChange('#4a90d9')"><i class="fas fa-times"></i></button>
                   </div>
                 </div>
               </span>
@@ -39,7 +39,7 @@
 
         <div class="ant-row ant-form-item">
           <div class="ant-col ant-col-5 ant-form-item-label">
-            <label title="透明度">透明度</label>
+            <label :title="$t('editor.auto.61b101b501')">{{ $t('editor.auto.61b101b501') }}</label>
           </div>
           <div class="ant-col ant-col-18 ant-form-item-control-wrapper">
             <div class="ant-form-item-control">
@@ -52,7 +52,7 @@
 
         <div class="ant-row ant-form-item">
           <div class="ant-col ant-col-5 ant-form-item-label">
-            <label title="金属度">金属度</label>
+            <label :title="$t('editor.auto.62718d1bb6')">{{ $t('editor.auto.62718d1bb6') }}</label>
           </div>
           <div class="ant-col ant-col-18 ant-form-item-control-wrapper">
             <div class="ant-form-item-control">
@@ -65,7 +65,7 @@
 
         <div class="ant-row ant-form-item">
           <div class="ant-col ant-col-5 ant-form-item-label">
-            <label title="粗糙度">粗糙度</label>
+            <label :title="$t('editor.auto.5c902086ca')">{{ $t('editor.auto.5c902086ca') }}</label>
           </div>
           <div class="ant-col ant-col-18 ant-form-item-control-wrapper">
             <div class="ant-form-item-control">
@@ -78,7 +78,7 @@
 
         <div class="ant-row ant-form-item">
           <div class="ant-col ant-col-5 ant-form-item-label">
-            <label title="自发光">自发光</label>
+            <label :title="$t('editor.auto.aac6233507')">{{ $t('editor.auto.aac6233507') }}</label>
           </div>
           <div class="ant-col ant-col-18 ant-form-item-control-wrapper">
             <div class="ant-form-item-control">
@@ -87,7 +87,7 @@
                   <input type="color" class="cip" :value="safeColor(item.emissive, '#000000')" @input="(e: any) => emit('update', { emissive: e.target.value, materialOverridden: true })" />
                   <div class="color-input-wrap">
                     <input type="text" class="ant-input" :value="item.emissive || '#000000'" @input="(e: any) => emit('update', { emissive: e.target.value, materialOverridden: true })" />
-                    <button type="button" title="清除" class="clear-btn" @click="emit('update', { emissive: '#000000', materialOverridden: true })"><i class="fas fa-times"></i></button>
+                    <button type="button" :title="$t('editor.auto.7b15e5e8e7')" class="clear-btn" @click="emit('update', { emissive: '#000000', materialOverridden: true })"><i class="fas fa-times"></i></button>
                   </div>
                 </div>
               </span>
@@ -97,7 +97,7 @@
 
         <div class="ant-row ant-form-item">
           <div class="ant-col ant-col-5 ant-form-item-label">
-            <label title="线框">线框</label>
+            <label :title="$t('editor.auto.143fd5e9b8')">{{ $t('editor.auto.143fd5e9b8') }}</label>
           </div>
           <div class="ant-col ant-col-18 ant-form-item-control-wrapper">
             <div class="ant-form-item-control">
@@ -110,7 +110,7 @@
 
         <div class="ant-row ant-form-item">
           <div class="ant-col ant-col-5 ant-form-item-label">
-            <label title="显示阴影">显示阴影</label>
+            <label :title="$t('editor.auto.43e83e83ac')">{{ $t('editor.auto.43e83e83ac') }}</label>
           </div>
           <div class="ant-col ant-col-18 ant-form-item-control-wrapper">
             <div class="ant-form-item-control">
@@ -125,22 +125,22 @@
 
         <div class="ant-row ant-form-item">
           <div class="ant-col ant-col-5 ant-form-item-label">
-            <label title="贴图">贴图</label>
+            <label :title="$t('editor.auto.0e11b3c084')">{{ $t('editor.auto.0e11b3c084') }}</label>
           </div>
           <div class="ant-col ant-col-18 ant-form-item-control-wrapper">
             <div class="ant-form-item-control">
               <span class="ant-form-item-children">
                 <div class="texture-row">
-                  <div class="texture-preview" title="点击选择贴图" @click="openTexturePicker">
+                  <div class="texture-preview" :title="$t('editor.auto.54a9f69c1e')" @click="openTexturePicker">
                     <img v-if="item.textureData" :src="item.textureData" alt="texture" />
                     <i v-else class="fas fa-image" style="font-size: 24px; color: #ccc"></i>
                   </div>
                   <div class="texture-actions">
                     <a-button size="small" @click="openTexturePicker">
                       <i class="anticon anticon-picture"><PictureOutlined /></i>
-                      <span>选择图片</span>
+                      <span>{{ $t('editor.auto.18104edf89') }}</span>
                     </a-button>
-                    <a-button v-if="item.textureData" size="small" danger type="text" @click="emit('update', { textureData: '' })">清除</a-button>
+                    <a-button v-if="item.textureData" size="small" danger type="text" @click="emit('update', { textureData: '' })">{{ $t('editor.auto.7b15e5e8e7') }}</a-button>
                   </div>
                 </div>
               </span>
@@ -152,9 +152,9 @@
 
     <input ref="textureInput" type="file" accept="image/*" style="display: none" @change="(e: any) => onUploadTexture('textureData', e)" />
 
-    <a-modal v-model:open="showLibrary" title="材质库" :destroy-on-close="true" width="560px" @ok="showLibrary = false">
+    <a-modal v-model:open="showLibrary" :title="$t('editor.auto.c91b2edecd')" :destroy-on-close="true" width="560px" @ok="showLibrary = false">
       <div class="material-library-modal">
-        <div class="library-section-title">材质预设</div>
+        <div class="library-section-title">{{ $t('editor.auto.ca8ccd5771') }}</div>
         <div class="preset-grid">
           <button
             v-for="p in presets"
@@ -170,25 +170,25 @@
           </button>
         </div>
 
-        <div class="library-section-title">我的材质库</div>
-        <div v-if="!library.length" class="muted-tip">暂无自定义材质，可保存当前材质参数以便复用。</div>
+        <div class="library-section-title">{{ $t('editor.auto.06914b3297') }}</div>
+        <div v-if="!library.length" class="muted-tip">{{ $t('editor.auto.d7381d05ed') }}</div>
         <div v-else class="library-list">
           <div v-for="m in library" :key="m.id" class="library-item">
             <span class="preset-swatch" :style="{ background: m.color, opacity: m.opacity ?? 1 }"></span>
             <span class="library-name">{{ m.name }}</span>
-            <a-button size="small" type="link" @click="applyLibrary(m)">应用</a-button>
-            <a-button size="small" type="link" danger @click="removeLibrary(m.id)">删除</a-button>
+            <a-button size="small" type="link" @click="applyLibrary(m)">{{ $t('editor.auto.4562024dde') }}</a-button>
+            <a-button size="small" type="link" danger @click="removeLibrary(m.id)">{{ $t('editor.auto.3755f56f2f') }}</a-button>
           </div>
         </div>
 
         <div class="library-save-row">
-          <a-input v-model:value="saveName" size="small" placeholder="材质名称" style="flex: 1" />
-          <a-button size="small" type="primary" @click="saveToLibrary">保存当前材质</a-button>
+          <a-input v-model:value="saveName" size="small" :placeholder="$t('editor.auto.b700e24e32')" style="flex: 1" />
+          <a-button size="small" type="primary" @click="saveToLibrary">{{ $t('editor.auto.ddd53a6a41') }}</a-button>
         </div>
       </div>
     </a-modal>
   </div>
-  <div v-else class="props-empty">请选择一个对象</div>
+  <div v-else class="props-empty">{{ $t('editor.auto.fef27cb5b6') }}</div>
 </template>
 
 <script setup lang="ts">

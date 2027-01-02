@@ -14,6 +14,9 @@ import {
 import * as echarts from "echarts";
 import type { EChartsType } from "echarts";
 import * as systemApi from "@/api/services/SystemApi";
+import * as alarmApi from "@/api/services/AlarmApi";
+import * as maintenanceApi from "@/api/services/MaintenanceApi";
+import { useRouter } from "vue-router";
 import { useI18nLocale } from "@/composables/useI18nLocale";
 import { useSettingStore } from "@/stores/setting";
 import type { DynamicValue } from "@/types/dynamic";
@@ -76,6 +79,68 @@ function num(value: Value, fallback: DynamicValue = 0): number {
 export function useOpsDashboardLogic(__emitDecl?: Value) {
   const { t: __t, locale: __locale } = useI18nLocale();
   const settingStore: DynamicValue = useSettingStore();
+  const router = useRouter();
+
+  const cockpitWorkOrders: DynamicValue = ref<Value[]>([]);
+  const cockpitAlarms: DynamicValue = ref<Value[]>([]);
+  const cockpitDeviceStats: DynamicValue = ref({ online: 0, offline: 0, total: 0 });
+  const cockpitTrend: DynamicValue = ref<Value[]>([]);
+  const cockpitLoading: DynamicValue = ref(false);
+
+  const cockpitStats: DynamicValue = computed(() => {
+    const orders = cockpitWorkOrders.value || [];
+    const activeOrders = orders.filter((item: Value) => !["closed", "completed", "done"].includes(String(item.status || "")));
+    return [
+      { key: "pending", value: activeOrders.filter((item: Value) => ["pending", "assigned"].includes(String(item.status || ""))).length, tone: "warn" },
+      { key: "processing", value: activeOrders.filter((item: Value) => String(item.status || "") === "in_progress").length, tone: "info" },
+      { key: "alarms", value: cockpitAlarms.value.length, tone: "danger" },
+      { key: "devices", value: Number(cockpitDeviceStats.value.online || 0), tone: "ok" }
+    ];
+  });
+
+  function orderStatusLabel(status: DynamicValue): string {
+    const value = String(status || "pending");
+    const keyMap: Record<string, string> = {
+      pending: "maintenance.status.pending",
+      assigned: "maintenance.status.assigned",
+      in_progress: "maintenance.status.inProgress",
+      paused: "maintenance.status.paused",
+      closed: "maintenance.status.completed",
+      completed: "maintenance.status.completed"
+    };
+    const translated = (__t as Value)(keyMap[value] || keyMap.pending);
+    return String(translated);
+  }
+
+  function alarmLevelLabel(level: DynamicValue): string {
+    const numeric = Number(level || 0);
+    const key = numeric >= 4 ? "dataModel.alarm.Deadly" : numeric === 3 ? "dataModel.alarm.Urgency" : numeric === 2 ? "dataModel.alarm.Importance" : numeric === 1 ? "dataModel.alarm.Minor" : "dataModel.alarm.Tips";
+    return String((__t as Value)(key));
+  }
+
+  function alarmTitle(record: Value): string {
+    const raw = record?.AlarmName || record?.AlarmMessage || "-";
+    const translated = (__t as Value)(raw);
+    return translated === raw ? String(raw) : String(translated);
+  }
+
+  function openCockpitLink(path: string, query?: DynamicValue) {
+    void router.push({ path, query: query || {} });
+  }
+
+  function loadCockpit() {
+    cockpitLoading.value = true;
+    Promise.all([
+      maintenanceApi.actiona.workOrderList({ page: 1, page_size: 8 }).then((response: Value) => {
+        const list = response?.data?.list?.list || response?.data?.list || response?.list?.list || response?.list || [];
+        cockpitWorkOrders.value = Array.isArray(list) ? list.slice(0, 8) : [];
+      }).catch(() => { cockpitWorkOrders.value = []; }),
+      alarmApi.getCurrentAlarmList({ deviceList: [], dataList: [] }).then((response: Value) => {
+        const list = response?.data?.list || response?.list || [];
+        cockpitAlarms.value = Array.isArray(list) ? list.slice(0, 6) : [];
+      }).catch(() => { cockpitAlarms.value = []; })
+    ]).finally(() => { cockpitLoading.value = false; });
+  }
 
   const cpuCharts: DynamicValue = ref(null);
   const memCharts: DynamicValue = ref(null);
@@ -357,6 +422,9 @@ export function useOpsDashboardLogic(__emitDecl?: Value) {
             : "--";
 
         SystemInfo.value = next;
+        const totalDevices = num(next.DeviceCount);
+        const offlineDevices = num(next.DeviceOffCount);
+        cockpitDeviceStats.value = { online: Math.max(0, totalDevices - offlineDevices), offline: offlineDevices, total: totalDevices };
         updateCpuChart(next.CpuInfo.UsedPercent[0]);
         updateMemChart(next.MemInfo.usedPercent);
         lastUpdatedLabel.value = getCurrentTimeLabel();
@@ -426,6 +494,7 @@ export function useOpsDashboardLogic(__emitDecl?: Value) {
 
   onMounted(() => {
     GetSystemParams();
+    loadCockpit();
     refreshDashboard();
   });
   onActivated(() => {
@@ -446,6 +515,12 @@ export function useOpsDashboardLogic(__emitDecl?: Value) {
     cpuCharts,
     memCharts,
     viewDisk,
+    cockpitWorkOrders,
+    cockpitAlarms,
+    cockpitDeviceStats,
+    cockpitStats,
+    cockpitLoading,
+    loadCockpit,
     GetSystemAnalysis,
     GetSystemParams,
     refreshDashboard,
@@ -465,6 +540,16 @@ export function useOpsDashboardLogic(__emitDecl?: Value) {
     cpuCharts,
     memCharts,
     viewDisk,
+    cockpitWorkOrders,
+    cockpitAlarms,
+    cockpitDeviceStats,
+    cockpitStats,
+    cockpitLoading,
+    orderStatusLabel,
+    alarmLevelLabel,
+    alarmTitle,
+    openCockpitLink,
+    loadCockpit,
     state
   };
 }

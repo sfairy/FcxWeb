@@ -1,12 +1,6 @@
 import { defineStore } from "pinia";
-import { setLocale } from "@/locales";
+import { normalizeLangCode, setLocale } from "@/locales";
 import type { DynamicRecord, DynamicValue } from "@/types/dynamic";
-
-function normalizeLangCode(raw: string | null): string {
-  if (raw === "CN" || raw === "HK" || raw === "US") return raw;
-  if (raw === "en" || raw === "US") return "US";
-  return "CN";
-}
 
 function readSavedLang(): string {
   try {
@@ -73,14 +67,9 @@ export const useSettingStore: DynamicValue = defineStore("setting", {
   },
   actions: {
     setLang(lang: string) {
-      const code: DynamicValue = normalizeLangCode(lang || "CN");
+      const code = normalizeLangCode(lang || "CN");
       this.lang = code;
-      try {
-        localStorage.setItem("lang", code);
-      } catch {
-        // ignore storage failures
-      }
-      setLocale(code === "US" ? "en" : "zh");
+      setLocale(code);
       return code;
     },
     setTheme(theme: Partial<SettingTheme>) {

@@ -10,14 +10,14 @@
             <AppIcon name="robot" />
           </span>
           <div class="header-meta">
-            <span class="header-title">智能帮助</span>
-            <span class="header-sub"><i class="sub-dot"></i> AI 助手 · 平台知识库</span>
+            <span class="header-title">{{ $t('assistant.title') }}</span>
+            <span class="header-sub"><i class="sub-dot"></i> {{ $t('assistant.subtitle') }}</span>
           </div>
           <div class="header-actions">
-            <button type="button" title="清空对话" class="icon-btn" @click="clearMessages">
+            <button type="button"  :title="$t('assistant.clear')" class="icon-btn" @click="clearMessages">
               <AppIcon name="delete" />
             </button>
-            <button type="button" title="收起智能帮助" class="icon-btn" @click="open = false">
+            <button type="button" :title="$t('assistant.collapse')" class="icon-btn" @click="open = false">
               <AppIcon name="close" />
             </button>
           </div>
@@ -28,12 +28,12 @@
               <span class="fab-icon welcome-logo" style="width: 56px; height: 56px">
                 <AppIcon name="robot" />
               </span>
-              <p class="welcome-title">你好，我是智能助手</p>
+              <p class="welcome-title">{{ $t('assistant.welcomeTitle') }}</p>
               <p class="welcome-desc">
-                可以帮你解答平台功能的位置、配置步骤和常见问题排查，也能查询、分析并导出设备数据。
+                {{ $t('assistant.welcomeDesc') }}
               </p>
               <div class="quick-block">
-                <span class="quick-label">试试这样问</span>
+                <span class="quick-label">{{ $t('assistant.tryAsk') }}</span>
                 <button
                   v-for="question in suggestions"
                   :key="question"
@@ -47,7 +47,7 @@
               </div>
               <p class="welcome-hint">
                 <AppIcon name="picture" />
-                <span>也可以直接粘贴界面截图，问我这个页面怎么配置</span>
+                <span>{{ $t('assistant.screenshotHint') }}</span>
               </p>
             </div>
             <div v-else>
@@ -69,13 +69,13 @@
               <textarea
                 v-model="draft"
                 class="composer-input ant-input"
-                placeholder="输入问题，Enter 发送，可直接粘贴截图"
+                :placeholder="$t('assistant.placeholder')"
                 @keydown="onKeydown"
               />
               <div class="composer-bar">
-                <span class="composer-tip">Shift + Enter 换行</span>
+                <span class="composer-tip">{{ $t('assistant.shiftEnter') }}</span>
                 <button type="button" :disabled="!draft.trim()" class="composer-send" @click="send">
-                  <span>发送</span>
+                  <span>{{ $t('assistant.send') }}</span>
                   <AppIcon name="arrow-right" />
                 </button>
               </div>
@@ -83,7 +83,7 @@
           </div>
         </div>
       </div>
-      <div title="智能帮助" class="assistant-fab" :class="{ 'is-open': open }" @click="open = !open">
+      <div :title="$t('assistant.title')" class="assistant-fab" :class="{ 'is-open': open }" @click="open = !open">
         <span class="fab-icon" style="width: 48px; height: 48px">
           <AppIcon name="robot" />
         </span>
@@ -93,7 +93,8 @@
 </template>
 
 <script setup lang="ts">
-import { nextTick, ref } from "vue";
+import { computed, nextTick, ref } from "vue";
+import { useI18nLocale } from "@/composables/useI18nLocale";
 import AppIcon from "@/components/base/AppIcon.vue";
 
 defineOptions({ name: "AssistantWidget" });
@@ -109,18 +110,14 @@ const draft = ref("");
 const panelWidth = ref(400);
 const panelHeight = ref(507);
 const listRef = ref<HTMLElement | null>(null);
-const suggestions = [
-  "怎么新增一台 Modbus 设备？",
-  "报表设计器怎么用 SQL 查询？",
-  "分析 1 号设备最近 24 小时温度数据并导出",
-  "收不到告警通知怎么排查？"
-];
+const { t, locale } = useI18nLocale();
+const suggestions = computed(() => [t("assistant.q1"), t("assistant.q2"), t("assistant.q3"), t("assistant.q4")]);
 const messages = ref<ChatMessage[]>([
-  { role: "assistant", content: "你好，我是智能助手" }
+  { role: "assistant", content: t("assistant.welcomeTitle") }
 ]);
 
 function clearMessages() {
-  messages.value = [{ role: "assistant", content: "你好，我是智能助手" }];
+  messages.value = [{ role: "assistant", content: t("assistant.welcomeTitle") }];
 }
 
 function sendQuestion(question: string) {
@@ -144,7 +141,7 @@ function send() {
   const text = draft.value.trim();
   if (!text) return;
   messages.value.push({ role: "user", content: text, user: true });
-  messages.value.push({ role: "assistant", content: "已收到您的问题，正在为您处理。" });
+  messages.value.push({ role: "assistant", content: t("assistant.received") });
   draft.value = "";
   scrollBottom();
 }

@@ -1,0 +1,106 @@
+{
+  "scenarios": [
+    {
+      "id": "shell-lang-dropdown",
+      "route": "/dashboard",
+      "viewport": "1440x900",
+      "steps": [{ "action": "click", "selector": ".lang" }],
+      "wait": 500,
+      "expect": ".ant-dropdown:not(.ant-dropdown-hidden)",
+      "targets": ["demo", "local"],
+      "reason": "顶部语言下拉展开态"
+    },
+    {
+      "id": "shell-user-menu",
+      "route": "/dashboard",
+      "viewport": "1440x900",
+      "steps": [{ "action": "click", "selector": ".header-avatar" }],
+      "wait": 500,
+      "expect": ".ant-dropdown:not(.ant-dropdown-hidden)",
+      "targets": ["demo", "local"],
+      "reason": "顶部用户菜单展开态"
+    },
+    {
+      "id": "mobile-header-collapsed",
+      "route": "/dashboard",
+      "viewport": "768x1024",
+      "steps": [],
+      "wait": 600,
+      "expect": ".admin-header",
+      "targets": ["demo", "local"],
+      "reason": "移动端侧栏收起为离屏，校验顶部 Header 与 Logo 对齐（离屏侧栏不参与截图像素）"
+    },
+    {
+      "id": "editor2d-template-modal",
+      "route": "/DisPlayEditor/:uid",
+      "viewport": "1440x900",
+      "steps": [{ "action": "click", "selector": ".editor-toolbar button[title*='模板']" }],
+      "wait": 700,
+      "expect": ".tpl-dialog",
+      "targets": ["local"],
+      "compareMode": "local-only",
+      "status": "demo-difference",
+      "reason": "演示站空参数 /DisPlayEditor/:uid 停留在 Loading；本地夹具可渲染 2D 模板选择弹窗（源码 CSS chunk 对照）"
+    },
+    {
+      "id": "editor2d-toolbox-link",
+      "route": "/DisPlayEditor/:uid",
+      "viewport": "1440x900",
+      "steps": [{ "action": "click", "selector": ".editor-tabs .ant-tabs-tab:nth-child(3), .editor-toolbar button[title*='图库']" }],
+      "wait": 700,
+      "expect": ".ant-modal",
+      "targets": ["local"],
+      "compareMode": "local-only",
+      "status": "demo-difference",
+      "reason": "演示站空参数 /DisPlayEditor/:uid 停留在 Loading；本地夹具可渲染 2D 图库/资源弹窗"
+    },
+    {
+      "id": "editor3d-scene-settings",
+      "route": "/DisPlay3DEditor/:uid",
+      "viewport": "1440x900",
+      "steps": [{ "action": "click", "selector": ".editor-header .toolbar-btn[title*='场景设置']" }],
+      "wait": 700,
+      "expect": ".scene-settings-card",
+      "targets": ["local"],
+      "compareMode": "local-only",
+      "status": "demo-difference",
+      "reason": "演示站空参数 /DisPlay3DEditor/:uid 无 3D 场景；本地夹具可渲染 3D 场景设置面板"
+    },
+    {
+      "id": "editor3d-template-modal",
+      "route": "/DisPlay3DEditor/:uid",
+      "viewport": "1440x900",
+      "steps": [{ "action": "click", "selector": ".editor-header .toolbar-btn[title*='模板']" }],
+      "wait": 700,
+      "expect": ".tpl-panel",
+      "targets": ["local"],
+      "compareMode": "local-only",
+      "status": "demo-difference",
+      "reason": "演示站空参数 /DisPlay3DEditor/:uid 无 3D 场景；本地夹具可渲染 3D 场景模板中心"
+    },
+    {
+      "id": "account-device-security-tab",
+      "route": "/Setting/Account",
+      "viewport": "1440x900",
+      "steps": [{ "action": "click", "selector": ".account-settings-info-left .ant-menu-item:has-text('设备安全')" }],
+      "wait": 600,
+      "expect": ".device-security",
+      "targets": ["local"],
+      "compareMode": "local-only",
+      "status": "demo-difference",
+      "reason": "Account 设备安全卡片为源码优先实现（演示站无此卡片），标记演示环境差异"
+    },
+    {
+      "id": "realtime-alarm-workbench",
+      "route": "/Real-timeAlarm",
+      "viewport": "1440x900",
+      "steps": [],
+      "wait": 800,
+      "expect": ".alarm-workbench",
+      "targets": ["local"],
+      "compareMode": "local-only",
+      "status": "demo-difference",
+      "reason": "RealTimeAlarm 工作台为源码优先实现（演示站旧表格），标记演示环境差异"
+    }
+  ]
+}

@@ -6,7 +6,7 @@
           <div class="data-history-row">
             <div class="data-history-col data-history-col-8">
               <div class="data-history-item">
-                <label class="data-history-label">选择设备</label>
+                <label class="data-history-label">{{ $t('editor.auto.d1f8bd8360') }}</label>
                 <div class="data-history-control">
                   <div class="data-history-select" :class="{ 'is-placeholder': !deviceValue }">
                     <span class="data-history-select__value">{{ deviceValue || "选择设备" }}</span>
@@ -16,7 +16,7 @@
             </div>
             <div class="data-history-col data-history-col-8">
               <div class="data-history-item">
-                <label class="data-history-label">选择数据</label>
+                <label class="data-history-label">{{ $t('editor.auto.d230e22c32') }}</label>
                 <div class="data-history-control">
                   <div class="data-history-select" :class="{ 'is-placeholder': !dataValueText }">
                     <span class="data-history-select__value">{{ dataValueText || "选择数据" }}</span>
@@ -26,7 +26,7 @@
             </div>
             <div class="data-history-col data-history-col-8">
               <div class="data-history-item data-history-item--date-type">
-                <label class="data-history-label">日期类型</label>
+                <label class="data-history-label">{{ $t('editor.auto.6dc7723a8e') }}</label>
                 <div class="data-history-control">
                   <div class="data-history-radio-group">
                     <label
@@ -52,7 +52,7 @@
           <div class="data-history-row data-history-row--second">
             <div class="data-history-col data-history-col-8">
               <div class="data-history-item">
-                <label class="data-history-label">选择日期</label>
+                <label class="data-history-label">{{ $t('editor.auto.8be21651e3') }}</label>
                 <div class="data-history-control">
                   <input
                     class="data-history-input data-history-date-input"
@@ -67,16 +67,14 @@
             </div>
             <div class="data-history-col data-history-col-8 data-history-col--window">
               <div class="data-history-item data-history-item--window">
-                <label class="data-history-label">时间窗口(秒)</label>
+                <label class="data-history-label">{{ $t('editor.auto.c92674eed1') }}</label>
                 <div class="data-history-control data-history-control--window">
                   <input v-model="timeWindow" class="data-history-input" type="text" />
                 </div>
               </div>
             </div>
             <div class="data-history-col data-history-col-2 data-history-col--action">
-              <button type="button" class="data-history-btn data-history-btn--primary" :disabled="loading" @click="onQuery">
-                查 询
-              </button>
+              <button type="button" class="data-history-btn data-history-btn--primary" :disabled="loading" @click="onQuery">{{ $t('editor.auto.0ded0b3729') }}</button>
             </div>
             <div class="data-history-col data-history-col-2 data-history-col--action">
               <button
@@ -84,9 +82,7 @@
                 class="data-history-btn data-history-btn--primary data-history-btn--export"
                 :disabled="!rows.length || loading"
                 @click="onExport"
-              >
-                导 出
-              </button>
+              >{{ $t('editor.auto.f20f33586f') }}</button>
             </div>
           </div>
         </form>
@@ -105,7 +101,7 @@
               </tbody>
             </table>
           </div>
-          <div v-else class="data-history-empty">暂无数据</div>
+          <div v-else class="data-history-empty">{{ $t('editor.auto.b246458f20') }}</div>
         </div>
       </div>
     </div>

@@ -1,39 +1,39 @@
 <template>
-  <a-modal :open="open" title="3D 数字孪生编辑器帮助" width="680px" :footer="null" @cancel="emit('update:open', false)">
+  <a-modal :open="open" :title="$t('editor.auto.b32d260645')" width="680px" :footer="null" @cancel="emit('update:open', false)">
     <div class="editor3d-help">
       <section>
-        <h4>鼠标操作</h4>
+        <h4>{{ $t('editor.auto.efd25dae0b') }}</h4>
         <ul>
-          <li>左键单击：选择对象；左键拖拽：旋转视角</li>
-          <li>右键拖拽：平移视角；中键拖拽：旋转视角；滚轮：缩放</li>
-          <li>双击对象：聚焦对象（编辑态）/ 触发双击事件（预览态）</li>
-          <li>拖拽 Transform 手柄：移动 / 旋转 / 缩放选中对象</li>
-          <li>2D 叠加层：选中后可拖拽移动，拖拽右下角手柄调整大小</li>
-          <li>流动管道绘制：单击场景添加节点，双击或 Enter 完成，ESC 取消</li>
+          <li>{{ $t('editor.auto.0fc4217f7b') }}</li>
+          <li>{{ $t('editor.auto.dbdee5741b') }}</li>
+          <li>{{ $t('editor.auto.0bf498dbc3') }}</li>
+          <li>{{ $t('editor.auto.db881a09bb') }}</li>
+          <li>{{ $t('editor.auto.5f08ba5bc4') }}</li>
+          <li>{{ $t('editor.auto.0a4cbd7787') }}</li>
         </ul>
       </section>
       <section>
-        <h4>键盘快捷键</h4>
+        <h4>{{ $t('editor.auto.021cf99c0d') }}</h4>
         <div class="help-grid">
-          <span>W</span><span>选择工具</span>
-          <span>E</span><span>移动工具</span>
-          <span>R</span><span>旋转工具</span>
-          <span>S</span><span>缩放工具</span>
-          <span>G</span><span>聚焦选中对象</span>
-          <span>F</span><span>全景视角</span>
-          <span>Ctrl/Cmd + Z</span><span>撤销</span>
-          <span>Ctrl/Cmd + Shift + Z / Y</span><span>重做</span>
-          <span>Ctrl/Cmd + D</span><span>复制选中对象</span>
-          <span>Ctrl/Cmd + C / V</span><span>复制 / 粘贴</span>
-          <span>Ctrl/Cmd + S</span><span>保存</span>
-          <span>Delete / Backspace</span><span>删除选中对象</span>
-          <span>方向键</span><span>移动选中对象（Shift 加速）</span>
-          <span>Escape</span><span>取消选择 / 结束管道绘制</span>
+          <span>W</span><span>{{ $t('editor.auto.40ef390c65') }}</span>
+          <span>E</span><span>{{ $t('editor.auto.061de39860') }}</span>
+          <span>R</span><span>{{ $t('editor.auto.38ece09cbc') }}</span>
+          <span>S</span><span>{{ $t('editor.auto.57d0ca48f3') }}</span>
+          <span>G</span><span>{{ $t('editor.auto.fcec619c07') }}</span>
+          <span>F</span><span>{{ $t('editor.auto.2a8169a990') }}</span>
+          <span>Ctrl/Cmd + Z</span><span>{{ $t('editor.auto.9fcefd8dc8') }}</span>
+          <span>Ctrl/Cmd + Shift + Z / Y</span><span>{{ $t('editor.auto.1238f0d363') }}</span>
+          <span>Ctrl/Cmd + D</span><span>{{ $t('editor.auto.b730baaeed') }}</span>
+          <span>Ctrl/Cmd + C / V</span><span>{{ $t('editor.auto.b3222c838c') }}</span>
+          <span>Ctrl/Cmd + S</span><span>{{ $t('editor.auto.fadf24dbc5') }}</span>
+          <span>Delete / Backspace</span><span>{{ $t('editor.auto.024140884e') }}</span>
+          <span>{{ $t('editor.auto.092aaac44f') }}</span><span>{{ $t('editor.auto.9b479da2c7') }}</span>
+          <span>Escape</span><span>{{ $t('editor.auto.f9c6355fa1') }}</span>
         </div>
       </section>
       <section>
-        <h4>功能说明</h4>
-        <p>左侧面板包含组件库（基础/工业/城市/行业/特效/PolyHaven/本地模型）、2D 组件库与场景树；顶部可打开场景设置、灯光设置、场景检查和高级相机工作台；右侧属性面板提供样式、行为、材质、数据、动画、模型动画六个页签。</p>
+        <h4>{{ $t('editor.auto.c1dc7219c3') }}</h4>
+        <p>{{ $t('editor.auto.b3445b2eb1') }}</p>
       </section>
     </div>
   </a-modal>

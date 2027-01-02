@@ -20,8 +20,8 @@
       </slot>
     </div>
     <div v-else-if="error" class="ism-live-player__error">
-      <span>视频加载失败</span>
-      <button type="button" class="ism-live-player__retry" @click.stop="reload">重试</button>
+      <span>{{ $t('editor.auto.1ecfff983c') }}</span>
+      <button type="button" class="ism-live-player__retry" @click.stop="reload">{{ $t('editor.auto.e2d53a6d3a') }}</button>
     </div>
     <div v-if="showPauseIcon" class="ism-live-player__paused-overlay">
       <span class="ism-live-player__pause-icon">❚❚</span>

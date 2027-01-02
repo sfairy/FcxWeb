@@ -6,8 +6,8 @@
           <a-tab-pane v-for="g in filteredGroups" :key="g.key" :tab="g.label" />
         </a-tabs>
         <div class="system-image-actions">
-          <a-input v-model:value="keyword" size="small" allow-clear placeholder="搜索素材" style="width: 160px" />
-          <a-button size="small" @click="triggerUpload">上传素材</a-button>
+          <a-input v-model:value="keyword" size="small" allow-clear :placeholder="$t('editor.auto.7c97e4265a')" style="width: 160px" />
+          <a-button size="small" @click="triggerUpload">{{ $t('editor.auto.287d6fd3a9') }}</a-button>
           <input ref="fileInput" type="file" :accept="accept" hidden @change="onUpload" />
         </div>
       </div>
@@ -29,8 +29,8 @@
         <div v-if="!filteredItems.length" class="prop-empty">{{ loading ? "加载中..." : "暂无素材" }}</div>
       </div>
       <div class="dialog-footer">
-        <a-button @click="close">取消</a-button>
-        <a-button type="primary" :disabled="!selectedUrl" @click="confirmSelected">确定</a-button>
+        <a-button @click="close">{{ $t('editor.auto.4d0b4688c7') }}</a-button>
+        <a-button type="primary" :disabled="!selectedUrl" @click="confirmSelected">{{ $t('editor.auto.f526c89937') }}</a-button>
       </div>
     </div>
   </a-modal>

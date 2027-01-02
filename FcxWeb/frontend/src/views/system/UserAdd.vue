@@ -1,6 +1,6 @@
 <template>
 
-<a-spin class="view-user-add u-padding-1px" :spinning="messageShowLoad" :tip="$t('account.settings.basic.loading')">
+<a-spin wrapper-class-name="view-user-add u-padding-1px" :spinning="messageShowLoad" :tip="$t('account.settings.basic.loading')">
   <div class="account-settings-info-view">
     <a-row :gutter="16" type="flex" justify="center">
       <a-col :order="isMobile?2:1" :md="24" :lg="16">

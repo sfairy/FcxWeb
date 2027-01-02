@@ -1,7 +1,7 @@
 <template>
   <a-layout-sider
-    class="side-menu beauty-scroll shadow fixed-side"
-    :class="{ 'is-collapsed': collapsed }"
+    class="side-menu beauty-scroll"
+    :class="{ 'is-collapsed': collapsed, shadow: !setting.isMobile, 'fixed-side': !setting.isMobile }"
     :collapsed="collapsed"
     :trigger="null"
     collapsible
@@ -59,11 +59,7 @@ const uiRoutes = uiRoutesJson as DynamicRecord[];
 
 const systemName = computed(() => String(setting.systemName || "ISM 组态监控软件"));
 const logo = computed(() => setting.SystemLogo || "");
-const fallbackLogo =
-  "data:image/svg+xml;charset=utf-8," +
-  encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19c8c8"/><stop offset="1" stop-color="#0e9c9c"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#g)"/><path d="M16 36h8l4-12 6 20 5-14 3 6h6" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-  );
+const fallbackLogo = "/static/images/ism-logo.png";
 
 const hiddenMenuKeys = computed<Set<string>>(() => {
   const hidden = new Set<string>();
@@ -180,8 +176,7 @@ function toggleCollapse() {
     background: #ffffff !important;
     border-right: 1px solid #e5eaf0 !important;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    overflow-x: hidden !important;
-    overflow-y: auto;
+    overflow: auto !important;
     z-index: 10;
 
     &.fixed-side {

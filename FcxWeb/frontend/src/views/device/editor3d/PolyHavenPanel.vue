@@ -9,14 +9,14 @@
         </span>
         <input
           v-model="keyword"
-          placeholder="搜索免费模型..."
+          :placeholder="$t('editor.auto.39ff6b857e')"
           type="text"
           class="ant-input ant-input-sm"
           @keyup.enter="doSearch"
         />
         <span class="ant-input-suffix"></span>
       </span>
-      <a-button type="primary" size="small" :loading="loading" @click="doSearch">搜 索</a-button>
+      <a-button type="primary" size="small" :loading="loading" @click="doSearch">{{ $t('editor.auto.04917e44d1') }}</a-button>
     </div>
 
     <div v-if="!filtered.length" class="phb-empty">

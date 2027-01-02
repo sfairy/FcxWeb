@@ -1,0 +1,129 @@
+{
+  "generatedAt": "2027-01-02T12:38:07.345Z",
+  "counts": {
+    "uiRoutes": 176,
+    "uniqueRoutes": 175,
+    "viewFiles": 206,
+    "cssChunks": 148,
+    "jsChunks": 158,
+    "editorFiles": 60,
+    "zhKeys": 7973,
+    "enKeys": 7973,
+    "hkKeys": 7973
+  },
+  "visual": {
+    "demoMatrixExists": true,
+    "localMatrixExists": true,
+    "interactionsExists": true,
+    "reviewExists": true
+  },
+  "checks": [
+    {
+      "name": "路由矩阵 176 条",
+      "pass": true,
+      "detail": "uiRoutes=176 rows=176"
+    },
+    {
+      "name": "去重路由路径 175 条",
+      "pass": true,
+      "detail": "unique=175"
+    },
+    {
+      "name": "视图文件 206 个",
+      "pass": true,
+      "detail": "views=206"
+    },
+    {
+      "name": "视图全部在路由矩阵归类",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "原项目 CSS 148 个",
+      "pass": true,
+      "detail": "css=148"
+    },
+    {
+      "name": "原项目 JS 158 个",
+      "pass": true,
+      "detail": "js=158"
+    },
+    {
+      "name": "缺失路由组件为 0",
+      "pass": true,
+      "detail": "missing=0"
+    },
+    {
+      "name": "路由 pending 为 0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "2D/3D/shared/预览文件 60 个全覆盖",
+      "pass": true,
+      "detail": "count=60 missing=0"
+    },
+    {
+      "name": "编辑器 49 个 Vue 子组件均纳入 i18n 扫描",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "三语 locale key 1:1 对齐",
+      "pass": true,
+      "detail": "zh=7973 en=7973 hk=7973 missing=0 extra=0"
+    },
+    {
+      "name": "getLocale/getLang 返回 CN/HK/US 契约",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Account.vue 设备安全卡片非空实现",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "RealTimeAlarm.vue 命中 aw-head/aw-stats/aw-table/aw-det 工作台结构",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Dashboard.vue 命中 ds-plist/ds-alist/ds-quick/ds-trend",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "2D/3D 运行时关键选择器全部命中",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "演示站视觉矩阵 demo-visual-matrix.json 存在",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "本地视觉矩阵 local-visual-matrix.json 存在",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "交互态清单与截图记录 visual-interactions.json 存在",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "人工复核记录 visual-review.md 存在",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "路由矩阵已写入 visualStatus/demoComparable 字段",
+      "pass": true,
+      "detail": "173/176"
+    }
+  ],
+  "failures": [],
+  "passed": true
+}

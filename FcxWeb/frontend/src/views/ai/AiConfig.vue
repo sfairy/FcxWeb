@@ -1,28 +1,28 @@
 <template>
 
 <div class="ai-config-page view-ai-config">
-  <a-card title="AI 服务配置">
-    <a-alert class="page-alert" type="info" show-icon="" message="配置大模型服务后，「智创中心」才能生成 2D/3D 画面与脚本。API Key 保存后不会明文回显，只显示后 4 位。">
+  <a-card :title="$t('aiConfig.title')">
+    <a-alert class="page-alert" type="info" show-icon="" :message="$t('aiConfig.alert')">
     </a-alert>
     <a-spin :spinning="loading">
       <a-form class="ai-config-form" :label-col="{span:5}" :wrapper-col="{span:19}">
         <a-divider class="section-divider" orientation="left">
-          基础配置</a-divider>
+          {{ $t('aiConfig.basic') }}</a-divider>
           <a-row class="basic-config-row" :gutter="16">
             <a-col :xs="24" :sm="24" :md="12" :lg="8" :xl="7">
-              <a-form-item label="启用 AI 服务" :label-col="{span:9}" :wrapper-col="{span:15}">
-                <a-switch checked-children="开" un-checked-children="关" v-model:checked="form.enabled">
+              <a-form-item :label="$t('aiConfig.enabled')" :label-col="{span:9}" :wrapper-col="{span:15}">
+                <a-switch :checked-children="$t('aiConfig.on')" :un-checked-children="$t('aiConfig.off')" v-model:checked="form.enabled">
                 </a-switch>
               </a-form-item>
             </a-col>
             <a-col :xs="24" :sm="24" :md="12" :lg="8" :xl="8">
-              <a-form-item label="超时（秒）" :label-col="{span:9}" :wrapper-col="{span:15}">
+              <a-form-item :label="$t('aiConfig.timeout')" :label-col="{span:9}" :wrapper-col="{span:15}">
                 <a-input-number class="timeout-input" :min="10" :max="600" v-model:value="form.timeoutSeconds">
                 </a-input-number>
               </a-form-item>
             </a-col>
             <a-col :xs="24" :sm="24" :md="24" :lg="8" :xl="9">
-              <a-form-item label="提示词预算" :label-col="{span:8}" :wrapper-col="{span:16}">
+              <a-form-item :label="$t('aiConfig.budget')" :label-col="{span:8}" :wrapper-col="{span:16}">
                 <a-input-number class="timeout-input" :min="0" :max="200000" :step="1000" v-model:value="form.helpPromptBudget">
                 </a-input-number>
               </a-form-item>
@@ -30,76 +30,76 @@
           </a-row>
           <div class="field-hints">
             <span>
-              超时 10 ~ 600 秒，超出范围保持原值。</span>
+              {{ $t('aiConfig.timeoutHint') }}</span>
               <span>
-                提示词预算：0 = 不限制；8K 模型 4000 ~ 5000，16K 模型 8000 ~ 10000。</span>
+                {{ $t('aiConfig.budgetHint') }}</span>
                 <span>
-                  预算保存后立即生效；修改提示词文件需重启服务。</span>
+                  {{ $t('aiConfig.budgetRestartHint') }}</span>
                 </div>
                 <div class="ai-budget-note">
-                  配置预算后，帮助提示词按预算分片注入：数据查询与操作指令协议、回答规范、平台概述始终保留，功能章节按提问命中；历史对话、本次提问与数据回注额度按比例同步缩放。填 0 或留空表示使用全量提示词。
+                  {{ $t('aiConfig.budgetNote') }}
                 </div>
-                <a-form-item label="接口地址 BaseURL">
+                <a-form-item :label="$t('aiConfig.baseUrl')">
                   <a-input placeholder="https://ark.cn-beijing.volces.com/api/v3/responses" v-model:value="form.baseUrl">
                   </a-input>
                 </a-form-item>
                 <a-form-item label="API Key">
-                  <a-input type="password" placeholder="填写后保存；留空或保持掩码表示不修改" v-model:value="form.apiKey">
+                  <a-input type="password" :placeholder="$t('aiConfig.apiKeyPlaceholder')" v-model:value="form.apiKey">
                   </a-input>
                   <template v-if="apiKeyConfigured">
                     <div class="hint">
-                      已配置，当前显示为掩码：{{ form.apiKey }}</div>
+                      {{ $t('aiConfig.apiKeyConfigured', { key: form.apiKey }) }}</div>
                     </template>
                     <template v-else>
                       <div class="hint warn">
-                        尚未配置 API Key</div>
+                        {{ $t('aiConfig.apiKeyMissing') }}</div>
                       </template>
                     </a-form-item>
-                    <a-form-item label="模型 Model">
+                    <a-form-item :label="$t('aiConfig.model')">
                       <div class="model-selector">
-                        <a-select show-search="" option-filter-prop="children" :placeholder="modelOptions.length?'请选择模型':'请先获取模型列表'" :not-found-content="modelLoading?'正在获取模型列表…':'没有匹配的模型'" v-model:value="form.model">
+                        <a-select show-search="" option-filter-prop="children" :placeholder="modelOptions.length ? $t('aiConfig.selectModel') : $t('aiConfig.fetchFirst')" :not-found-content="modelLoading ? $t('aiConfig.loadingModels') : $t('aiConfig.noModelMatch')" v-model:value="form.model">
                           <template :key="item.id" v-for="item in modelOptions">
                             <a-select-option :value="item.id" >
                               {{ item.label||item.name||item.id }}</a-select-option>
                             </template>
                           </a-select>
                           <a-button :loading="modelLoading" :disabled="!form.baseUrl||!form.apiKey" @click="fetchModels">
-                            获取模型列表</a-button>
+                            {{ $t('aiConfig.fetchModels') }}</a-button>
                           </div>
                           <div class="hint">
-                            默认提供智谱免费模型；也可通过服务商 API 获取完整模型列表，地址或 API Key 修改后请重新获取。</div>
+                            {{ $t('aiConfig.modelHint') }}</div>
                             <template v-if="modelError">
                               <a-alert class="u-margin-top-6px" type="error" :message="modelError" show-icon="">
                               </a-alert>
                             </template>
                           </a-form-item>
                           <a-divider class="section-divider" orientation="left">
-                            MCP 上下文（可选）</a-divider>
-                            <a-form-item label="启用 MCP">
-                              <a-switch checked-children="开" un-checked-children="关" v-model:checked="form.mcpEnabled">
+                            {{ $t('aiConfig.mcpContext') }}</a-divider>
+                            <a-form-item :label="$t('aiConfig.mcpEnabled')">
+                              <a-switch :checked-children="$t('aiConfig.on')" :un-checked-children="$t('aiConfig.off')" v-model:checked="form.mcpEnabled">
                               </a-switch>
                             </a-form-item>
-                            <a-form-item label="MCP 工具名">
+                            <a-form-item :label="$t('aiConfig.mcpToolName')">
                               <a-input v-model:value="form.mcpToolName">
                               </a-input>
                             </a-form-item>
-                            <a-form-item label="MCP 地址">
+                            <a-form-item :label="$t('aiConfig.mcpUrl')">
                               <a-input placeholder="https://your-mcp-server" v-model:value="form.mcpUrl">
                               </a-input>
                             </a-form-item>
                             <a-form-item label="MCP API Key">
-                              <a-input type="password" placeholder="留空或保持掩码表示不修改" v-model:value="form.mcpApiKey">
+                              <a-input type="password" :placeholder="$t('aiConfig.keepMasked')" v-model:value="form.mcpApiKey">
                               </a-input>
                             </a-form-item>
-                            <a-form-item label="MCP 工具参数">
-                              <a-textarea :rows="3" placeholder="必须是合法 JSON，例如 {&quot;key&quot;:&quot;value&quot;}" v-model:value="form.mcpToolArgs">
+                            <a-form-item :label="$t('aiConfig.mcpToolArgs')">
+                              <a-textarea :rows="3" :placeholder="$t('aiConfig.mcpToolArgsPlaceholder')" v-model:value="form.mcpToolArgs">
                               </a-textarea>
                             </a-form-item>
                             <a-form-item class="actions" :wrapper-col="{span:19,offset:5}">
                               <a-button type="primary" :loading="saving" @click="save">
-                                保存配置</a-button>
+                                {{ $t('aiConfig.save') }}</a-button>
                                 <a-button class="u-margin-left-8px" @click="load">
-                                  重新加载</a-button>
+                                  {{ $t('aiConfig.reload') }}</a-button>
                                 </a-form-item>
                               </a-form>
                             </a-spin>
@@ -166,7 +166,7 @@ function load() {
             prevValue.next = 10;
             break;
           }
-          return state.errorMsg = fieldValue.msg || "读取配置失败", prevValue.abrupt("return");
+          return state.errorMsg = fieldValue.msg || "aiConfig.loadFailed", prevValue.abrupt("return");
         case 10:
           fieldValue2 = fieldValue.result || {};
           state.form.enabled = false !== fieldValue2.enabled;
@@ -187,7 +187,7 @@ function load() {
         case 26:
           prevValue.prev = 26;
           prevValue.t0 = prevValue.catch(2);
-          state.errorMsg = "读取配置失败：" + (prevValue.t0 && prevValue.t0.message ? prevValue.t0.message : prevValue.t0);
+          state.errorMsg = __t("aiConfig.loadFailedDetail") + (prevValue.t0 && prevValue.t0.message ? prevValue.t0.message : prevValue.t0);
         case 29:
           return prevValue.prev = 29, state.loading = false, prevValue.finish(29);
         case 32:
@@ -207,13 +207,13 @@ function save() {
             loopCursor.next = 3;
             break;
           }
-          return state.errorMsg = "请先获取模型列表并选择模型", loopCursor.abrupt("return");
+          return state.errorMsg = __t("aiConfig.selectModelRequired"), loopCursor.abrupt("return");
         case 3:
           if ((fieldValue = Number(state.form.helpPromptBudget) || 0) === 0 || !(fieldValue < 2000 || fieldValue > 200000)) {
             loopCursor.next = 7;
             break;
           }
-          return state.errorMsg = "帮助提示词预算应为 0（不限制）或 2000 ~ 200000 之间", loopCursor.abrupt("return");
+          return state.errorMsg = __t("aiConfig.budgetInvalid"), loopCursor.abrupt("return");
         case 7:
           return state.saving = true, state.errorMsg = "", loopCursor.prev = 9, loopCursor.next = 12, aiApi.saveAiConfig({
             enabled: state.form.enabled,
@@ -233,11 +233,11 @@ function save() {
             loopCursor.next = 18;
             break;
           }
-          state.errorMsg = fieldValue3.msg || "保存失败";
+          state.errorMsg = fieldValue3.msg || __t("aiConfig.saveFailed");
           loopCursor.next = 23;
           break;
         case 18:
-          return message.success("AI 配置已保存"), fieldValue4 = state.modelOptions.slice(), loopCursor.next = 22, state.load();
+          return message.success(__t("aiConfig.saveSuccess")), fieldValue4 = state.modelOptions.slice(), loopCursor.next = 22, state.load();
         case 22:
           state.modelOptions = fieldValue4;
         case 23:
@@ -246,7 +246,7 @@ function save() {
         case 25:
           loopCursor.prev = 25;
           loopCursor.t0 = loopCursor.catch(9);
-          state.errorMsg = "保存失败：" + (loopCursor.t0 && loopCursor.t0.message ? loopCursor.t0.message : loopCursor.t0);
+          state.errorMsg = __t("aiConfig.saveFailedDetail") + (loopCursor.t0 && loopCursor.t0.message ? loopCursor.t0.message : loopCursor.t0);
         case 28:
           return loopCursor.prev = 28, state.saving = false, loopCursor.finish(28);
         case 31:
@@ -272,19 +272,19 @@ function fetchModels() {
             loopCursor.next = 10;
             break;
           }
-          throw new Error("接口地址或 API Key 已变化，请重新获取模型列表");
+          throw new Error(__t("aiConfig.endpointChanged"));
         case 10:
           if (!(fieldValue4 = fieldValue3 && fieldValue3.data ? fieldValue3.data : fieldValue3).code || isSuccessCode(fieldValue4.code)) {
             loopCursor.next = 13;
             break;
           }
-          throw new Error(fieldValue4.msg || "获取模型列表失败");
+          throw new Error(fieldValue4.msg || __t("aiConfig.fetchModelsFailed"));
         case 13:
           if ((fieldValue5 = Array.isArray(fieldValue4.result) ? fieldValue4.result : []).length) {
             loopCursor.next = 16;
             break;
           }
-          throw new Error("服务商没有返回可用模型");
+          throw new Error(__t("aiConfig.noModelsReturned"));
         case 16:
           fieldValue6 = fieldValue5.filter(function (entryItem?: DynamicValue) {
             return entryItem && entryItem.id;
@@ -298,9 +298,9 @@ function fetchModels() {
           });
           state.form.model && !fieldValue6.some(function (entryItem) {
             return entryItem.id === state.form.model;
-          }) && (state.form.model = "", state.modelError = "当前配置的模型不在服务商清单中，请重新选择");
+          }) && (state.form.model = "", state.modelError = __t("aiConfig.modelNotInList"));
           state.modelOptions = fieldValue6;
-          message.success("已获取 " + fieldValue6.length + " 个模型");
+          message.success(__t("aiConfig.modelsFetched", { count: fieldValue6.length }));
           loopCursor.next = 25;
           break;
         case 22:
@@ -326,7 +326,7 @@ function builtinModelOptions(fieldValue) {
   }) && itemList.unshift({
     id: fieldValue,
     name: fieldValue,
-    label: fieldValue + "（当前配置）"
+    label: fieldValue + __t("aiConfig.currentModelSuffix")
   }), itemList;
 }
 const state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => createLegacyForm() }; }, 

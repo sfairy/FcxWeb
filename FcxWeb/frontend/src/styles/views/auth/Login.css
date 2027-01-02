@@ -399,237 +399,139 @@ input[type="radio"] {
   margin-bottom: 12px;
 }
 
-/* ===== 登录页布局优化（适配 Ant Design Vue 4 与响应式） ===== */
+/* ===== Ant Design Vue 4 compatibility for legacy login markup ===== */
 .view-login.boxer {
-  display: flex;
-  flex-direction: column;
-  height: auto;
-  min-height: 100vh;
-  overflow-x: hidden;
-  background-position: center;
-}
-.view-login .header {
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-  height: auto;
-  min-height: 100vh;
-}
-.view-login .inner-header.flex {
-  flex: 1 1 auto;
-  height: auto;
-  width: 100%;
-  padding: 48px 24px 0;
-  box-sizing: border-box;
-  align-items: center;
-  justify-content: center;
-}
-.view-login .box1 {
-  display: flex;
-  width: min(1040px, 100%);
-  margin: 0 auto;
-  overflow: hidden;
-  border-radius: 14px;
-  background: #fff;
-  box-shadow: 0 18px 48px rgba(14, 25, 80, 0.18);
-}
-.view-login .middle1 {
-  display: flex;
-  align-items: stretch;
-  width: 100%;
-  height: auto;
-  overflow: hidden;
-}
-.view-login .middle_left {
-  float: none;
-  flex: 1 1 56%;
-  width: auto;
-  min-width: 0;
-  display: flex;
-}
-.view-login .middle_left .ant-skeleton {
-  width: 100%;
-}
-.view-login .middle_left .ant-skeleton,
-.view-login .middle_left .ant-skeleton-content {
-  width: 100%;
-  height: 100%;
+  height: 100vh;
 }
 .view-login .middle_left img.u-width-670px-height-600px-object-fit-cover {
-  display: block;
-  width: 100% !important;
-  height: 100% !important;
-  min-height: 560px;
-  max-height: 600px;
-  object-fit: cover;
-}
-.view-login .middle_right {
-  float: none;
-  flex: 0 0 440px;
-  width: 440px;
-  height: auto;
-  min-height: 560px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 40px 0;
-  box-sizing: border-box;
-  overflow: visible;
-  background: #fff;
-}
-.view-login .mr_box {
-  width: min(360px, calc(100% - 48px));
-  margin: 0 auto;
+  display: inline;
+  width: 670px !important;
+  height: 600px !important;
+  min-height: 0;
+  max-height: none;
+  object-fit: fill;
 }
 .view-login .login-logo {
-  margin-bottom: 18px;
+  display: block;
+  margin: 0;
+  text-align: center;
+  line-height: 0;
 }
+.view-login .login-logo img,
 .view-login .login-logo .ant-avatar {
-  background: transparent;
+  display: inline-block;
+  width: 128px;
+  height: 128px;
 }
 .view-login .mr_box h2 {
-  margin: 0 0 28px;
-  font-size: 26px;
-  font-weight: 600;
-  letter-spacing: 4px;
+  margin: 0 0 50px;
+  font-size: 30px;
+  line-height: 33px;
+  letter-spacing: 2px;
   color: #13c2c2;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.view-login .login-form {
-  text-align: left;
-}
-.view-login .login-form .ant-form-item {
-  margin-bottom: 20px;
-}
-.view-login .login-form .login-auto-item {
-  margin-bottom: 8px;
-}
-.view-login .login-form .login-submit-item {
-  margin-bottom: 0;
-}
-.view-login .login-form .ant-input-affix-wrapper {
-  width: 100% !important;
-  height: 46px;
-  padding: 0 14px;
-  display: flex;
-  align-items: center;
-  box-sizing: border-box;
-  border-radius: 8px;
-  background: #fff;
-}
-.view-login .login-form .ant-input-affix-wrapper .ant-input-prefix {
-  position: static !important;
-  top: auto !important;
-  left: auto !important;
-  transform: none !important;
-  display: inline-flex;
-  align-items: center;
-  margin: 0 10px 0 0;
-  color: #13c2c2;
-  line-height: 1;
-}
-.view-login .login-form .login-input-icon {
-  position: static !important;
-  top: auto !important;
-  right: auto !important;
-  font-size: 18px !important;
-  color: #13c2c2 !important;
-  line-height: 1;
-}
-.view-login .login-form .ant-input-affix-wrapper > input.ant-input {
-  height: 44px;
-  padding: 0 !important;
-  border: none !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  font-size: 15px;
-  line-height: 44px;
-}
-.view-login .login-form .ant-input-affix-wrapper:hover,
-.view-login .login-form .ant-input-affix-wrapper:focus,
-.view-login .login-form .ant-input-affix-wrapper-focused {
-  border-color: #13c2c2 !important;
-  box-shadow: 0 0 0 2px rgba(19, 194, 194, 0.15) !important;
-}
-.view-login .login-form .ant-checkbox-wrapper {
-  height: auto;
-  line-height: 22px;
-  font-size: 14px;
-  color: #595959;
-}
-.view-login .login-form .login {
-  width: 100% !important;
-  height: 46px;
-  line-height: 46px;
-  margin: 10px auto 0;
-  border: none;
-  border-radius: 23px;
-  background: #13c2c2;
-  font-size: 16px;
-  letter-spacing: 4px;
-  box-shadow: 0 8px 18px rgba(19, 194, 194, 0.28);
-}
-.view-login .login-form .login:hover {
-  background: #0fb0b0;
-}
-.view-login .login-lang {
-  margin-top: 22px;
   text-align: center;
 }
+.view-login .login-form {
+  display: block;
+}
+.view-login .login-form .ant-form-item {
+  margin-bottom: 24px;
+}
+.view-login .login-form .login-password-item,
+.view-login .login-form .login-auto-item {
+  margin-bottom: 5px !important;
+}
+.view-login .login-form .login-name-item,
+.view-login .login-form .login-password-item {
+  height: 41px;
+}
+.view-login .login-form .login-name-item .ant-form-item-control-input,
+.view-login .login-form .login-password-item .ant-form-item-control-input {
+  height: 41px;
+}
 .view-login .login-lang .ant-breadcrumb {
-  font-size: 13px;
+  height: 21px;
+  line-height: 21px;
 }
-.view-login .login-lang .ant-breadcrumb a {
-  color: #8c8c8c;
+.view-login .login-form .ant-form-item-control-input {
+  min-height: 0;
+  line-height: 40px;
 }
-.view-login .login-lang .ant-breadcrumb a:hover {
-  color: #13c2c2;
+.view-login .login-form .form-control {
+  position: relative;
+  display: inline-block;
+  vertical-align: top;
+  width: 320px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
-.view-login .waves {
-  flex: 0 0 auto;
-  height: 90px;
-  min-height: 60px;
-  max-height: 110px;
-  margin-top: 24px;
+.view-login .login-form .form-control .ant-input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 320px;
+  height: 40px;
+  padding: 6px 11px 6px 30px;
+  font-size: 16px;
+  line-height: 24px;
+  border: 1px solid #d8e0e8;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: none;
 }
-@media screen and (max-width: 900px) {
-  .view-login .middle_left {
-    display: none;
-  }
-  .view-login .box1 {
-    width: min(440px, 100%);
-  }
-  .view-login .middle_right {
-    flex: 1 1 100%;
-    width: 100%;
-    min-height: auto;
-    padding: 44px 0;
-  }
-  .view-login .mr_box {
-    width: min(340px, calc(100% - 40px));
-    margin: 0 auto;
-  }
+.view-login .login-form .form-control .ant-input:focus,
+.view-login .login-form .form-control .ant-input-focused {
+  border-color: #13c2c2;
+  box-shadow: none;
 }
-@media screen and (max-width: 520px) {
-  .view-login .inner-header.flex {
-    padding: 24px 16px 0;
-  }
-  .view-login .box1 {
-    width: 100%;
-    border-radius: 12px;
-  }
-  .view-login .middle_right {
-    padding: 32px 0;
-  }
-  .view-login .mr_box h2 {
-    font-size: 21px;
-    letter-spacing: 2px;
-    margin-bottom: 22px;
-  }
-  .view-login .waves {
-    height: 60px;
-    min-height: 40px;
-  }
+.view-login .login-form .form-control .ant-input-prefix {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  display: block;
+  width: 0;
+  height: 0;
+  margin: 0;
+  pointer-events: none;
+}
+.view-login .login-form .form-control .login-input-icon {
+  position: absolute !important;
+  top: 9px;
+  left: 7px;
+  font-size: 20px !important;
+  line-height: 1 !important;
+  color: #13c2c2 !important;
+}
+.view-login .login-form .ant-checkbox-wrapper {
+  display: block;
+  float: left;
+  height: 40px;
+  line-height: 40px;
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.65);
+}
+.view-login .login-form .login {
+  display: inline-block;
+  width: 100%;
+  height: 50px;
+  line-height: 50px;
+  margin: 2px 0 0;
+  padding: 0 15px;
+  border: none;
+  border-radius: 60px;
+  background: #13c2c2;
+  color: #fff;
+  font-size: 18px;
+  letter-spacing: 2px;
+  box-shadow: none;
+}
+.view-login .login-form .login:hover,
+.view-login .login-form .login:focus {
+  background: #035757;
+  box-shadow: none;
 }

@@ -992,15 +992,16 @@ li.ant-picker-dropdown-time-picker-select-option-disabled:hover{background:trans
 .ant-dropdown-wrap .anticon-down:before{-webkit-transition:-webkit-transform .2s;transition:-webkit-transform .2s;transition:transform .2s;transition:transform .2s,-webkit-transform .2s}
 .ant-dropdown-wrap-open .anticon-down:before{-webkit-transform:rotate(180deg);transform:rotate(180deg)}
 .ant-dropdown-hidden,.ant-dropdown-menu-hidden{display:none}
-.ant-dropdown-menu{position:relative;margin:0;padding:4px 0;text-align:left;list-style-type:none;background-color:#fff;background-clip:padding-box;border-radius:4px;outline:none;-webkit-box-shadow:0 2px 8px rgba(0,0,0,.15);box-shadow:0 2px 8px rgba(0,0,0,.15);-webkit-transform:translateZ(0)}
+.ant-dropdown-menu{position:relative;margin:0;padding:4px 0!important;text-align:left;list-style-type:none;background-color:#fff;background-clip:padding-box;border-radius:4px;outline:none;-webkit-box-shadow:0 2px 8px rgba(0,0,0,.15);box-shadow:0 2px 8px rgba(0,0,0,.15);-webkit-transform:translateZ(0)}
+.ds-skin .ant-dropdown-menu{padding:6px!important}
 .ant-dropdown-menu-item-group-title{padding:5px 12px;color:rgba(0,0,0,.45);-webkit-transition:all .3s;transition:all .3s}
 .ant-dropdown-menu-submenu-popup{position:absolute;z-index:1050}
 .ant-dropdown-menu-submenu-popup>.ant-dropdown-menu{-webkit-transform-origin:0 0;transform-origin:0 0}
 .ant-dropdown-menu-submenu-popup li,.ant-dropdown-menu-submenu-popup ul{list-style:none}
 .ant-dropdown-menu-submenu-popup ul{margin-right:.3em;margin-left:.3em;padding:0}
-.ant-dropdown-menu-item,.ant-dropdown-menu-submenu-title{clear:both;margin:0;padding:5px 12px;color:rgba(0,0,0,.65);font-weight:400;font-size:14px;line-height:22px;white-space:nowrap;cursor:pointer;-webkit-transition:all .3s;transition:all .3s}
+.ant-dropdown-menu-item,.ant-dropdown-menu-submenu-title{clear:both;display:list-item;align-items:normal;margin:0;padding:5px 12px;color:rgba(0,0,0,.65);font-weight:400;font-size:14px;line-height:22px;white-space:nowrap;cursor:pointer;-webkit-transition:all .3s;transition:all .3s}
 .ant-dropdown-menu-item>.anticon:first-child,.ant-dropdown-menu-item>span>.anticon:first-child,.ant-dropdown-menu-submenu-title>.anticon:first-child,.ant-dropdown-menu-submenu-title>span>.anticon:first-child{min-width:12px;margin-right:8px;font-size:12px}
-.ant-dropdown-menu-item>a,.ant-dropdown-menu-submenu-title>a{display:block;margin:-5px -12px;padding:5px 12px;color:rgba(0,0,0,.65);-webkit-transition:all .3s;transition:all .3s}
+.ant-dropdown-menu-item>a,.ant-dropdown-menu-submenu-title>a{display:block;margin:-5px -12px;padding:5px 12px;color:rgba(0,0,0,.65);line-height:22px;-webkit-transition:all .3s;transition:all .3s}
 .ant-dropdown-menu-item-selected,.ant-dropdown-menu-item-selected>a,.ant-dropdown-menu-submenu-title-selected,.ant-dropdown-menu-submenu-title-selected>a{color:#13c2c2;background-color:#e6fffb}
 .ant-dropdown-menu-item:hover,.ant-dropdown-menu-submenu-title:hover{background-color:#e6fffb}
 .ant-dropdown-menu-item-disabled,.ant-dropdown-menu-submenu-title-disabled{color:rgba(0,0,0,.25);cursor:not-allowed}
@@ -3094,7 +3095,11 @@ li.ant-select-tree-treenode-disabled>.ant-select-tree-node-content-wrapper:hover
 .ant-card{border-color:#e5eaf0!important;border-radius:6px!important;-webkit-box-shadow:0 2px 10px rgba(20,35,50,.035)!important;box-shadow:0 2px 10px rgba(20,35,50,.035)!important}
 .ant-card-head{min-height:44px;border-bottom-color:#e5eaf0!important;background:#ffffff!important}
 .ant-card-head-title{padding:11px 0;color:#1f2933;font-weight:600}
-.ant-card-body{padding:16px}
+.admin-layout .ant-card>.ant-card-body{padding:16px}
+.admin-layout .ant-card-type-inner>.ant-card-body{padding:16px 24px}
+.admin-layout .ant-card-small>.ant-card-body{padding:12px}
+.admin-layout .ant-card-contain-grid:not(.ant-card-loading)>.ant-card-body{margin:-1px 0 0 -1px;padding:0}
+.admin-layout .digital-twin-list-card>.ant-card-body,.admin-layout .display-model-list-card>.ant-card-body{padding:16px 20px 24px}
 .ant-table-wrapper{background:#ffffff!important;border:1px solid #e5eaf0;border-radius:6px;overflow:hidden}
 .ant-table{color:#1f2933}
 .ant-table-thead>tr>th{background:#f4f7fa!important;border-bottom-color:#e5eaf0!important;color:#344450!important;font-weight:600}
@@ -3127,7 +3132,12 @@ li.ant-select-tree-treenode-disabled>.ant-select-tree-node-content-wrapper:hover
 .ant-pagination-item-active{border-color:#13c2c2}
 .ant-pagination-item-active a{color:#13c2c2}
 .ant-dropdown-menu{border-radius:6px;-webkit-box-shadow:0 8px 22px rgba(20,35,50,.12);box-shadow:0 8px 22px rgba(20,35,50,.12)}
-.ant-dropdown-menu-item>a,.ant-dropdown-menu-submenu-title>a{color:#526170!important;font-size:13px!important}
+.ant-dropdown .ant-dropdown-menu{border-radius:6px!important;-webkit-box-shadow:0 8px 22px rgba(20,35,50,.12)!important;box-shadow:0 8px 22px rgba(20,35,50,.12)!important}
+.ant-dropdown .ant-dropdown-menu-item,.ant-dropdown .ant-dropdown-menu-submenu-title{color:rgba(0,0,0,.65)!important;border-radius:0!important;display:list-item!important;align-items:normal!important}
+.ant-dropdown .ant-dropdown-menu-item-divider{background-color:#f0f0f0!important}
+.ant-dropdown .ant-dropdown-menu-item-selected,.ant-dropdown .ant-dropdown-menu-item-selected>a{color:#13c2c2!important;background-color:#e6fffb!important}
+.ant-dropdown .ant-dropdown-menu-item:hover,.ant-dropdown .ant-dropdown-menu-submenu-title:hover{background-color:#e6fffb!important}
+.ant-dropdown-menu-item>a,.ant-dropdown-menu-submenu-title>a{color:#526170!important;font-size:13px!important;line-height:22px!important}
 .ant-dropdown-menu-item:hover,.ant-dropdown-menu-submenu-title:hover{background:#f0fbfb!important}
 .ant-menu-horizontal{border-bottom:0}
 .ant-menu-horizontal>.ant-menu-item,.ant-menu-horizontal>.ant-menu-submenu{top:0}
@@ -3296,3 +3306,7 @@ li.ant-select-tree-treenode-disabled>.ant-select-tree-node-content-wrapper:hover
 .ant-switch.ant-switch-checked .ant-switch-inner-unchecked {
   display: none;
 }
+
+.side-menu .ant-menu-item,.side-menu .ant-menu-submenu-title{display:block!important}
+
+.admin-layout .ant-table-wrapper .ant-table{background:transparent!important;line-height:21px!important}

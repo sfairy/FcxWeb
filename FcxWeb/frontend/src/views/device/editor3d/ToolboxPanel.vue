@@ -1,14 +1,12 @@
 <template>
   <div class="panel-tabs">
     <div class="tab-item" :class="{ active: activeTab === 'model3d' }" @click="activeTab = 'model3d'">
-      <i class="fas fa-th"></i> 组件库
-    </div>
+      <i class="fas fa-th"></i>{{ $t('editor.auto.668c158029') }}</div>
     <div class="tab-item" :class="{ active: activeTab === 'component2d' }" @click="activeTab = 'component2d'">
       <i class="fas fa-layer-group"></i> 2D
     </div>
     <div class="tab-item" :class="{ active: activeTab === 'sceneTree' }" @click="activeTab = 'sceneTree'">
-      <i class="fas fa-sitemap"></i> 场景树
-    </div>
+      <i class="fas fa-sitemap"></i>{{ $t('editor.auto.ec42bc997c') }}</div>
   </div>
 
   <!-- 3D 组件库 -->
@@ -41,10 +39,10 @@
         <div class="local-model-browser">
           <div class="lmb-toolbar">
             <button type="button" class="ant-btn ant-btn-primary ant-btn-sm" @click="emit('upload-model')">
-              <i class="fas fa-folder-open" style="margin-right: 4px"></i><span>选择模型文件</span>
+              <i class="fas fa-folder-open" style="margin-right: 4px"></i><span>{{ $t('editor.auto.6eb8face35') }}</span>
             </button>
             <button type="button" class="ant-btn ant-btn-sm" @click="refreshLocalModels">
-              <i class="fas fa-sync-alt" style="margin-right: 4px"></i><span>刷新列表</span>
+              <i class="fas fa-sync-alt" style="margin-right: 4px"></i><span>{{ $t('editor.auto.bd82e40e45') }}</span>
             </button>
             <input type="file" accept=".glb,.gltf" multiple style="display: none" />
           </div>
@@ -57,11 +55,11 @@
             @drop.prevent="onDropLocalFiles"
           >
             <i class="fas fa-cloud-upload-alt" style="font-size: 24px; color: #13c2c2; display: block; margin-bottom: 6px"></i>
-            <div style="font-size: 12px; color: #666">拖拽 .glb / .gltf 文件到此处</div>
-            <div style="font-size: 11px; color: #999; margin-top: 3px">上传服务器后加载到场景</div>
+            <div style="font-size: 12px; color: #666">{{ $t('editor.auto.14b6212739') }}</div>
+            <div style="font-size: 11px; color: #999; margin-top: 3px">{{ $t('editor.auto.db062370ce') }}</div>
           </div>
           <template v-if="localModels.length">
-            <div class="lmb-section-title">已保存模型（{{ localModels.length }}）</div>
+            <div class="lmb-section-title">{{ $t('editor.auto.543d4fdf9f') }}{{ localModels.length }}）</div>
             <div class="lmb-grid scrollbar">
               <div
                 v-for="m in localModels"
@@ -82,14 +80,14 @@
 
       <template v-else>
         <div class="component-search">
-          <a-input v-model:value="keyword" size="small" placeholder="搜索 3D 组件...">
+          <a-input v-model:value="keyword" size="small" :placeholder="$t('editor.auto.d68c02119f')">
             <template #prefix><SearchOutlined style="color: #555588" /></template>
           </a-input>
         </div>
 
         <div class="component-library-collapse ant-collapse ant-collapse-borderless ant-collapse-icon-position-left">
           <template v-if="keyword.trim()">
-            <div class="search-result-count">匹配 {{ searchResults.length }} 个组件</div>
+            <div class="search-result-count">{{ $t('editor.auto.c7127bb6ee') }}{{ searchResults.length }}{{ $t('editor.auto.29398e6e56') }}</div>
             <div class="search-grid">
               <div
                 v-for="entry in searchResults"
@@ -107,7 +105,7 @@
                 </div>
                 <div class="toolbox-item-text">{{ entry.item.label }}</div>
               </div>
-              <div v-if="!searchResults.length" class="catalog-empty">未找到匹配的 3D 组件</div>
+              <div v-if="!searchResults.length" class="catalog-empty">{{ $t('editor.auto.4cc97d57cb') }}</div>
             </div>
           </template>
 
@@ -159,7 +157,7 @@
                 </div>
               </div>
             </div>
-            <div v-if="!familyGroups.length" class="catalog-empty">该分类暂无组件</div>
+            <div v-if="!familyGroups.length" class="catalog-empty">{{ $t('editor.auto.0fc001fde9') }}</div>
           </template>
         </div>
       </template>

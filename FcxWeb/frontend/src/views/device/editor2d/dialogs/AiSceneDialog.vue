@@ -1,9 +1,9 @@
 <template>
-  <a-modal :open="open" title="AI 场景生成" width="860px" :footer="null" @cancel="close">
+  <a-modal :open="open" :title="$t('editor.auto.4724d19fcd')" width="860px" :footer="null" @cancel="close">
     <div class="ai-scene-dialog">
       <div class="ai-scene-left">
-        <div class="prop-group-title">描述提示词</div>
-        <a-textarea v-model:value="prompt" :rows="6" placeholder="描述要生成的组态画面..." />
+        <div class="prop-group-title">{{ $t('editor.auto.694930466f') }}</div>
+        <a-textarea v-model:value="prompt" :rows="6" :placeholder="$t('editor.auto.b91a431785')" />
         <div class="ai-prompt-list">
           <button v-for="p in defaultPrompts" :key="p" type="button" class="ai-prompt-item" @click="prompt = p">{{ p }}</button>
         </div>
@@ -13,33 +13,33 @@
             <button type="button" class="ai-image-remove" @click="images.splice(idx, 1)">×</button>
           </div>
           <label v-if="images.length < 4" class="ai-image-add">
-            <span>＋ 参考图 {{ images.length }}/4</span>
+            <span>{{ $t('editor.auto.7b3935f215') }}{{ images.length }}/4</span>
             <input type="file" accept="image/*" hidden @change="onFileChange" />
           </label>
         </div>
-        <div class="ai-scene-hint">支持上传或粘贴参考图，最多 4 张，自动压缩为最长边 1024 JPEG。</div>
+        <div class="ai-scene-hint">{{ $t('editor.auto.4a4b7b1569') }}</div>
       </div>
       <div class="ai-scene-right">
         <div class="ai-scene-row">
-          <label>画布宽度</label>
+          <label>{{ $t('editor.auto.98fce6cfc9') }}</label>
           <a-input-number v-model:value="width" :min="300" :max="7680" size="small" />
         </div>
         <div class="ai-scene-row">
-          <label>画布高度</label>
+          <label>{{ $t('editor.auto.e118123006') }}</label>
           <a-input-number v-model:value="height" :min="300" :max="4320" size="small" />
         </div>
         <div class="ai-scene-row">
-          <label>生成方式</label>
+          <label>{{ $t('editor.auto.9d48527d26') }}</label>
           <a-radio-group v-model:value="mode" size="small">
-            <a-radio-button value="replace">替换当前页</a-radio-button>
-            <a-radio-button value="append">追加到当前页</a-radio-button>
+            <a-radio-button value="replace">{{ $t('editor.auto.4b707be642') }}</a-radio-button>
+            <a-radio-button value="append">{{ $t('editor.auto.65475dc18c') }}</a-radio-button>
           </a-radio-group>
         </div>
         <a-alert v-if="errorText" type="error" :message="errorText" show-icon />
         <a-button type="primary" block :loading="generating" class="ai-scene-generate" @click="generate">
           {{ generating ? "AI 生成中..." : "开始生成" }}
         </a-button>
-        <a-button block @click="close">取消</a-button>
+        <a-button block @click="close">{{ $t('editor.auto.4d0b4688c7') }}</a-button>
       </div>
     </div>
   </a-modal>

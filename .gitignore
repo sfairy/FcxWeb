@@ -47,3 +47,7 @@ FcxWeb-Store/backend/logs/
 
 # 对齐/编辑器基准提取的本地缓存
 /.cache/
+
+# 视觉基线采集产物（截图体积大且含登录会话凭据，不入库）
+docs/alignment/visual/
+docs/alignment/visual-baseline/

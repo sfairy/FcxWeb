@@ -1,5 +1,5 @@
 <template>
-  <div class="ism2d-node-renderer" :style="wrapperStyle">
+  <div class="ism2d-node-renderer ism-popup-render" :style="wrapperStyle" @click.stop="emit('trigger', { type: 'popup-click', object: object, detail: detail })">
     <ISM2DNode
       :shape="shape"
       :detail="detail"

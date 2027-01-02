@@ -1,32 +1,49 @@
 <template>
-  <div class="ism-2d-table" :style="wrapStyle">
-    <table class="ism-2d-table__table">
+  <div class="usr-table-wrapper ism-2d-table table-container" :style="wrapStyle">
+    <div v-if="isDocumentViewer" class="viewer-container">
+      <div class="viewer-canvas">
+        <div v-for="(line, index) in documentLines" :key="index" class="viewer-line">{{ line }}</div>
+        <div v-if="!documentLines.length" class="viewer-empty">-</div>
+      </div>
+      <div class="table-pagination-bar viewer-bar">
+        <span>{{ currentPage }} / {{ totalPages }}</span>
+        <button type="button" class="btn-query" :disabled="currentPage <= 1" @click="goPage(currentPage - 1)">‹</button>
+        <button type="button" class="btn-query" :disabled="currentPage >= totalPages" @click="goPage(currentPage + 1)">›</button>
+      </div>
+    </div>
+    <div v-else class="table-scroll">
+    <table class="ism-2d-table__table table-inner">
       <thead>
         <tr>
           <th v-for="col in columns" :key="col.key" :style="{ color: foreColor }">{{ col.title }}</th>
         </tr>
       </thead>
       <tbody>
-        <tr v-for="(row, rowIndex) in rows" :key="rowIndex">
+        <tr v-for="(row, rowIndex) in pagedRows" :key="rowIndex">
           <td v-for="col in columns" :key="col.key" :style="{ color: foreColor }">
             <span v-if="col.key === 'status'" class="ism-2d-table__status" :class="statusClass(row[col.key])">{{ row[col.key] }}</span>
             <template v-else>{{ row[col.key] }}</template>
           </td>
         </tr>
-        <tr v-if="!rows.length">
-          <td :colspan="columns.length" class="ism-2d-table__empty">暂无数据</td>
+        <tr v-if="!pagedRows.length">
+          <td :colspan="columns.length" class="ism-2d-table__empty">{{ $t('editor.table.empty') }}</td>
         </tr>
       </tbody>
     </table>
-    <div v-if="showFooter" class="ism-2d-table__footer">
-      <span>共 {{ total }} 条</span>
-      <span>第 1 / {{ totalPages }} 页</span>
+    </div>
+    <div v-if="showFooter && !isDocumentViewer" class="ism-2d-table__footer table-pagination-bar">
+      <span>{{ $t('editor.table.total', { total }) }}</span>
+      <span class="table-pagination-actions">
+        <button type="button" class="btn-query" :disabled="currentPage <= 1" @click="goPage(currentPage - 1)">‹</button>
+        <span>{{ currentPage }} / {{ totalPages }}</span>
+        <button type="button" class="btn-query" :disabled="currentPage >= totalPages" @click="goPage(currentPage + 1)">›</button>
+      </span>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, ref, watch } from "vue";
 import type { AnyRec } from "../legacyTypes";
 
 defineOptions({ name: "ISM2DTable" });
@@ -186,8 +203,33 @@ const rows = computed<AnyRec[]>(() => {
 });
 
 const total = computed(() => parsedData.value.length || rows.value.length);
-const totalPages = computed(() => Math.max(1, Math.ceil(total.value / 10)));
-const showFooter = computed(() => (Number(style.value.position?.h) || 160) >= 130);
+const currentPage = ref(1);
+const configuredPageSize = computed(() => Math.max(1, Number(diyValue(["pageSize", "page_size", "rowsPerPage"])) || 10));
+const totalPages = computed(() => isDocumentViewer.value ? documentTotalPages.value : Math.max(1, Math.ceil(rows.value.length / configuredPageSize.value)));
+const pagedRows = computed(() => {
+  const start = (currentPage.value - 1) * configuredPageSize.value;
+  return rows.value.slice(start, start + configuredPageSize.value);
+});
+const showFooter = computed(() => Number(diyValue(["showPagination", "showFooter"])) !== 0 && (Number(style.value.position?.h) || 160) >= 130);
+const isDocumentViewer = computed(() => {
+  const viewer = diyValue(["viewer", "documentViewer", "viewMode"]);
+  return Boolean(viewer) || shape.value.includes("document") || shape.value.includes("doc-view");
+});
+const documentLines = computed(() => {
+  const raw = diyValue(["content", "document", "text"]);
+  const text = raw === undefined ? rows.value.map((row) => Object.values(row).join(" | ")).join("\n") : String(raw);
+  return text.split(/\r?\n/).filter((line) => line.length > 0).slice((currentPage.value - 1) * 12, currentPage.value * 12);
+});
+const documentTotalPages = computed(() => {
+  const raw = diyValue(["content", "document", "text"]);
+  const text = raw === undefined ? rows.value.map((row) => Object.values(row).join(" | ")).join("\n") : String(raw);
+  return Math.max(1, Math.ceil(text.split(/\r?\n/).filter((line) => line.length > 0).length / 12));
+});
+watch(total, () => { currentPage.value = Math.min(currentPage.value, Math.max(1, isDocumentViewer.value ? documentTotalPages.value : totalPages.value)); });
+function goPage(page: number) {
+  const max = Math.max(1, isDocumentViewer.value ? documentTotalPages.value : totalPages.value);
+  currentPage.value = Math.min(max, Math.max(1, page));
+}
 
 function statusClass(status: unknown): string {
   const text = String(status ?? "");

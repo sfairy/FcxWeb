@@ -12,7 +12,7 @@
     <div v-else class="ism-remote-component__placeholder">
       <span class="ism-remote-component__badge">WebComponent</span>
       <span class="ism-remote-component__name">{{ componentTitle }}</span>
-      <span class="ism-remote-component__hint">请在「自定义」中上传或选择 WebComponent 资源</span>
+      <span class="ism-remote-component__hint">{{ $t('editor.auto.e3bb722120') }}</span>
     </div>
   </div>
 </template>

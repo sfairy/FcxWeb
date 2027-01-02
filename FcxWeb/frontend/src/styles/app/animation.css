@@ -40,9 +40,6 @@
 .ant-menu-sub{-webkit-animation:subMenuExpand-5d8f0af0 .2s ease forwards;animation:subMenuExpand-5d8f0af0 .2s ease forwards;background-color:#ffffff!important;border-left:2px solid #13c2c2;border-radius:0 8px 8px 0;padding-left:10px!important;width:100%!important}
 @-webkit-keyframes subMenuExpand-5d8f0af0{0%{opacity:0;-webkit-transform:translateX(-5px);transform:translateX(-5px)}to{opacity:1;-webkit-transform:translateX(0);transform:translateX(0)}}
 @keyframes subMenuExpand-5d8f0af0{0%{opacity:0;-webkit-transform:translateX(-5px);transform:translateX(-5px)}to{opacity:1;-webkit-transform:translateX(0);transform:translateX(0)}}
-.is-mobile .side-menu{position:fixed;z-index:1000;height:100vh;width:256px!important;max-width:256px!important;-webkit-animation:mobileSlideIn-5d8f0af0 .3s ease forwards;animation:mobileSlideIn-5d8f0af0 .3s ease forwards;-webkit-box-shadow:2px 0 20px rgba(19,194,194,.15);box-shadow:2px 0 20px rgba(19,194,194,.15);overflow-x:hidden!important}
-@-webkit-keyframes mobileSlideIn-5d8f0af0{0%{-webkit-transform:translateX(-100%);transform:translateX(-100%)}to{-webkit-transform:translateX(0);transform:translateX(0)}}
-@keyframes mobileSlideIn-5d8f0af0{0%{-webkit-transform:translateX(-100%);transform:translateX(-100%)}to{-webkit-transform:translateX(0);transform:translateX(0)}}
 #nprogress .spinner-icon{width:18px;height:18px;-webkit-box-sizing:border-box;box-sizing:border-box;border:2px solid transparent;border-top-color:#13c2c2;border-left-color:#13c2c2;border-radius:50%;-webkit-animation:nprogress-spinner-0437ff7f .4s linear infinite;animation:nprogress-spinner-0437ff7f .4s linear infinite}
 @-webkit-keyframes nprogress-spinner-0437ff7f{0%{-webkit-transform:rotate(0deg)}to{-webkit-transform:rotate(1turn)}}
 @keyframes nprogress-spinner-0437ff7f{0%{-webkit-transform:rotate(0deg);transform:rotate(0deg)}to{-webkit-transform:rotate(1turn);transform:rotate(1turn)}}

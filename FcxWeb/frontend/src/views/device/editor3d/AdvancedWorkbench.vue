@@ -2,8 +2,7 @@
   <div class="advanced-settings-card">
     <div class="light-settings-header">
       <span class="light-settings-title">
-        <i class="fas fa-sliders-h" style="margin-right: 6px; color: rgb(19, 194, 194)"></i>高级
-      </span>
+        <i class="fas fa-sliders-h" style="margin-right: 6px; color: rgb(19, 194, 194)"></i>{{ $t('editor.auto.c009d0ab82') }}</span>
     </div>
     <div class="advanced-workbench editor-advanced-workbench-popup">
       <a-tabs v-model:activeKey="activeTab" size="small" :animated="false">
@@ -11,15 +10,15 @@
           <div class="workbench-toolbar">
             <a-button size="small" @click="captureCamera">
               <i class="fas fa-camera"></i>
-              <span>保存视角</span>
+              <span>{{ $t('editor.auto.9a6153ed30') }}</span>
             </a-button>
             <a-button size="small" :disabled="!selectedView" @click="setDefaultSelected">
               <i class="fas fa-play-circle"></i>
-              <span>设为默认</span>
+              <span>{{ $t('editor.auto.536a009a9b') }}</span>
             </a-button>
             <a-button size="small" :disabled="!selectedView" @click="updateSelected">
               <i class="fas fa-sync"></i>
-              <span>更新</span>
+              <span>{{ $t('editor.auto.d9db02d07a') }}</span>
             </a-button>
           </div>
           <div class="camera-list">
@@ -42,11 +41,11 @@
               <i
                 class="anticon anticon-select fas fa-check-circle"
                 :style="{ color: extras.defaultCameraId === view.id ? '#13c2c2' : undefined }"
-                title="设为默认"
+                :title="$t('editor.auto.536a009a9b')"
                 @click.stop="setDefaultView(view.id)"
               ></i>
-              <i class="anticon anticon-sync fas fa-sync" title="更新" @click.stop="updateView(view)"></i>
-              <i class="anticon anticon-delete fas fa-trash" title="删除" @click.stop="removeView(view.id)"></i>
+              <i class="anticon anticon-sync fas fa-sync" :title="$t('editor.auto.d9db02d07a')" @click.stop="updateView(view)"></i>
+              <i class="anticon anticon-delete fas fa-trash" :title="$t('editor.auto.3755f56f2f')" @click.stop="removeView(view.id)"></i>
             </div>
           </div>
         </a-tab-pane>

@@ -49,7 +49,7 @@
                           <a-button type="default" icon="sync" :loading="messageShowLoad" @click="GetConnectOut">
                             {{ $t('dataModel.refModel') }}</a-button>
                           </a-space>
-                          <a-spin class="u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
+                          <a-spin wrapper-class-name="u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
                             <a-table :pagination="pagination" :columns="columns" :data-source="dataSource" rowKey="OutConnectName">
                               <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
                                 <template #bodyCell="{ column, record, index, text }">
@@ -125,7 +125,7 @@
                                                 <a-button type="default" icon="sync" :loading="messageShowLoad" @click="GetConnectIn">
                                                   {{ $t('dataModel.refModel') }}</a-button>
                                                 </a-space>
-                                                <a-spin class="u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
+                                                <a-spin wrapper-class-name="u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
                                                   <a-table :pagination="pagination" :columns="Incolumns" :data-source="ConnectIn" rowKey="OutConnectName">
                                                     <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
                                                       <template #bodyCell="{ column, record, index, text }">

@@ -1,23 +1,23 @@
 <template>
   <div v-if="item" class="props-form style-props-form">
     <div class="tab-section">
-      <div class="tab-section-title">基础信息</div>
+      <div class="tab-section-title">{{ $t('editor.auto.41654e0268') }}</div>
       <form class="ant-form ant-form-horizontal" size="small">
         <div class="ant-row ant-form-item">
           <div class="ant-col ant-col-6 ant-form-item-label">
-            <label title="名称">名称</label>
+            <label :title="$t('editor.auto.1be7ae4fc2')">{{ $t('editor.auto.1be7ae4fc2') }}</label>
           </div>
           <div class="ant-col ant-col-17 ant-form-item-control-wrapper">
             <div class="ant-form-item-control">
               <span class="ant-form-item-children">
-                <a-input :value="item.name" placeholder="对象名称" @update:value="(v: string) => emit('update', { name: v })" />
+                <a-input :value="item.name" :placeholder="$t('editor.auto.d1776186c4')" @update:value="(v: string) => emit('update', { name: v })" />
               </span>
             </div>
           </div>
         </div>
         <div class="ant-row ant-form-item">
           <div class="ant-col ant-col-6 ant-form-item-label">
-            <label title="可见性">可见性</label>
+            <label :title="$t('editor.auto.747b74cec9')">{{ $t('editor.auto.747b74cec9') }}</label>
           </div>
           <div class="ant-col ant-col-17 ant-form-item-control-wrapper">
             <div class="ant-form-item-control">
@@ -31,11 +31,11 @@
     </div>
 
     <div class="tab-section">
-      <div class="tab-section-title">变换</div>
+      <div class="tab-section-title">{{ $t('editor.auto.d94aa93269') }}</div>
       <form class="ant-form ant-form-horizontal" size="small">
         <div v-for="axis in xyz" :key="`pos-${axis}`" class="ant-row ant-form-item">
           <div class="ant-col ant-col-6 ant-form-item-label">
-            <label :title="`位置${axis.toUpperCase()}`">位置{{ axis.toUpperCase() }}</label>
+            <label :title="`位置${axis.toUpperCase()}`">{{ $t('editor.auto.88c34452cc') }}{{ axis.toUpperCase() }}</label>
           </div>
           <div class="ant-col ant-col-17 ant-form-item-control-wrapper">
             <div class="ant-form-item-control">
@@ -52,7 +52,7 @@
         </div>
         <div v-for="axis in rotAxes" :key="`rot-${axis}`" class="ant-row ant-form-item">
           <div class="ant-col ant-col-6 ant-form-item-label">
-            <label :title="`旋转${axis.slice(1).toUpperCase()}`">旋转{{ axis.slice(1).toUpperCase() }}</label>
+            <label :title="`旋转${axis.slice(1).toUpperCase()}`">{{ $t('editor.auto.a69e51e503') }}{{ axis.slice(1).toUpperCase() }}</label>
           </div>
           <div class="ant-col ant-col-17 ant-form-item-control-wrapper">
             <div class="ant-form-item-control">
@@ -69,7 +69,7 @@
         </div>
         <div v-for="axis in sclAxes" :key="`scl-${axis}`" class="ant-row ant-form-item">
           <div class="ant-col ant-col-6 ant-form-item-label">
-            <label :title="`缩放${axis.slice(1).toUpperCase()}`">缩放{{ axis.slice(1).toUpperCase() }}</label>
+            <label :title="`缩放${axis.slice(1).toUpperCase()}`">{{ $t('editor.auto.12e2ed4d50') }}{{ axis.slice(1).toUpperCase() }}</label>
           </div>
           <div class="ant-col ant-col-17 ant-form-item-control-wrapper">
             <div class="ant-form-item-control">
@@ -90,19 +90,19 @@
 
     <template v-if="isOverlay">
       <div class="tab-section">
-        <div class="tab-section-title">{{ overlayTitle }}样式</div>
+        <div class="tab-section-title">{{ overlayTitle }}{{ $t('editor.auto.393a6c9117') }}</div>
         <div class="section-body">
           <template v-if="is2DOverlay">
-            <div class="form-row hint-row">2D 叠加组件可调整其在 3D 场景中的锚点位置与尺寸，详细样式请使用下方 2D 属性桥。</div>
+            <div class="form-row hint-row">{{ $t('editor.auto.3d3f12d508') }}</div>
           </template>
           <template v-else>
             <div class="form-grid-2">
               <div class="form-row">
-                <label>宽度(px)</label>
+                <label>{{ $t('editor.auto.932bb73592') }}</label>
                 <a-input-number :value="item.uiWidth ?? 180" :min="10" :step="10" style="width: 100%" @update:value="(v: any) => emit('update', { uiWidth: Number(v) || 10 })" />
               </div>
               <div class="form-row">
-                <label>高度(px)</label>
+                <label>{{ $t('editor.auto.286c8961ca') }}</label>
                 <a-input-number :value="item.uiHeight ?? 40" :min="10" :step="10" style="width: 100%" @update:value="(v: any) => emit('update', { uiHeight: Number(v) || 10 })" />
               </div>
               <div class="form-row">
@@ -114,7 +114,7 @@
                 <a-input-number :value="item.uiY ?? 24" :step="10" style="width: 100%" @update:value="(v: any) => emit('update', { uiY: Number(v) || 0 })" />
               </div>
               <div class="form-row">
-                <label>旋转(°)</label>
+                <label>{{ $t('editor.auto.c5f37f7dc5') }}</label>
                 <a-input-number :value="item.uiRotation ?? 0" :step="5" style="width: 100%" @update:value="(v: any) => emit('update', { uiRotation: Number(v) || 0 })" />
               </div>
             </div>
@@ -122,63 +122,63 @@
 
           <template v-if="item.type === 'uiLabel'">
             <div class="form-row">
-              <label>标签文字</label>
+              <label>{{ $t('editor.auto.3db2ce5cbe') }}</label>
               <a-textarea :value="item.textContent ?? ''" :rows="2" @update:value="(v: string) => emit('update', { textContent: v })" />
             </div>
             <div class="form-grid-2">
               <div class="form-row">
-                <label>字体大小</label>
+                <label>{{ $t('editor.auto.cee8bcba20') }}</label>
                 <a-input-number :value="item.fontSize ?? 24" :min="8" :step="1" style="width: 100%" @update:value="(v: any) => emit('update', { fontSize: Number(v) || 14 })" />
               </div>
               <div class="form-row">
-                <label>字体</label>
+                <label>{{ $t('editor.auto.b50d4d8352') }}</label>
                 <a-select :value="item.labelFontFamily || '系统默认'" style="width: 100%" @update:value="(v: any) => emit('update', { labelFontFamily: v })">
                   <a-select-option v-for="f in fontOptions" :key="f" :value="f">{{ f }}</a-select-option>
                 </a-select>
               </div>
               <div class="form-row">
-                <label>文字颜色</label>
+                <label>{{ $t('editor.auto.07f568dada') }}</label>
                 <input type="color" class="color-input" :value="safeColor(item.color, '#ffffff')" @input="(e: any) => emit('update', { color: e.target.value })" />
               </div>
               <div class="form-row">
-                <label>标签透明度</label>
+                <label>{{ $t('editor.auto.24a9e170eb') }}</label>
                 <a-input-number :value="item.labelOpacity ?? 1" :min="0" :max="1" :step="0.1" style="width: 100%" @update:value="(v: any) => emit('update', { labelOpacity: Number(v) })" />
               </div>
             </div>
             <div class="form-row">
-              <label>背景色</label>
+              <label>{{ $t('editor.auto.498e30003d') }}</label>
               <div class="color-with-input">
                 <input type="color" class="color-input" :value="safeColor(item.textBgColor, '#000000')" @input="(e: any) => emit('update', { textBgColor: e.target.value + bgAlphaHex })" />
                 <a-input :value="item.textBgColor ?? '#00000000'" style="flex: 1" @update:value="(v: string) => emit('update', { textBgColor: v })" />
               </div>
             </div>
             <div class="form-row switch-row">
-              <label>标签边框</label>
+              <label>{{ $t('editor.auto.0ed97f051c') }}</label>
               <a-switch :checked="!!item.labelShowBorder" @update:checked="(v: boolean) => emit('update', { labelShowBorder: v })" />
             </div>
             <div v-if="item.labelShowBorder" class="form-grid-2">
               <div class="form-row">
-                <label>边框颜色</label>
+                <label>{{ $t('editor.auto.84b640c803') }}</label>
                 <input type="color" class="color-input" :value="safeColor(item.labelBorderColor, '#ffffff')" @input="(e: any) => emit('update', { labelBorderColor: e.target.value })" />
               </div>
               <div class="form-row">
-                <label>边框宽度</label>
+                <label>{{ $t('editor.auto.4cea9c737f') }}</label>
                 <a-input-number :value="item.labelBorderWidth ?? 1" :min="1" :step="1" style="width: 100%" @update:value="(v: any) => emit('update', { labelBorderWidth: Number(v) || 1 })" />
               </div>
             </div>
             <div class="form-row switch-row">
-              <label>始终面向相机</label>
+              <label>{{ $t('editor.auto.c8707ca2e9') }}</label>
               <a-switch :checked="item.labelFaceCamera !== false" @update:checked="(v: boolean) => emit('update', { labelFaceCamera: v })" />
             </div>
           </template>
 
           <template v-if="item.type === 'uiImage'">
             <div class="form-row">
-              <label>图片地址</label>
-              <a-input :value="item.imageUrl || item.mediaUrl || ''" placeholder="https://... 或 上传 Base64" @update:value="(v: string) => emit('update', { imageUrl: v, mediaUrl: v })" />
+              <label>{{ $t('editor.auto.72582dc34e') }}</label>
+              <a-input :value="item.imageUrl || item.mediaUrl || ''" :placeholder="$t('editor.auto.5b70b4f85b')" @update:value="(v: string) => emit('update', { imageUrl: v, mediaUrl: v })" />
             </div>
             <div class="form-row">
-              <label>上传图片</label>
+              <label>{{ $t('editor.auto.59b308c817') }}</label>
               <input type="file" accept="image/*" @change="onUploadImage" />
             </div>
             <div v-if="item.imageUrl || item.mediaUrl" class="form-row">
@@ -188,34 +188,34 @@
 
           <template v-if="item.type === 'webEmbed'">
             <div class="form-row">
-              <label>网页地址</label>
+              <label>{{ $t('editor.auto.cce5fe3be4') }}</label>
               <a-input :value="item.webUrl || item.mediaUrl || ''" placeholder="https://..." @update:value="(v: string) => emit('update', { webUrl: v, mediaUrl: v })" />
             </div>
           </template>
 
           <template v-if="item.type === 'video3d'">
             <div class="form-row">
-              <label>视频地址</label>
+              <label>{{ $t('editor.auto.08d247248d') }}</label>
               <a-input :value="item.videoUrl || item.mediaUrl || ''" placeholder="rtsp:// / https://...mp4" @update:value="(v: string) => emit('update', { videoUrl: v, mediaUrl: v })" />
             </div>
             <div class="form-row">
-              <label>封面地址</label>
+              <label>{{ $t('editor.auto.dc804dece5') }}</label>
               <a-input :value="item.imageUrl || ''" @update:value="(v: string) => emit('update', { imageUrl: v })" />
             </div>
             <div class="form-row switch-row">
-              <label>自动播放</label>
+              <label>{{ $t('editor.auto.4db314d0f6') }}</label>
               <a-switch :checked="item.mediaAutoplay !== false" @update:checked="(v: boolean) => emit('update', { mediaAutoplay: v })" />
             </div>
             <div class="form-row switch-row">
-              <label>循环播放</label>
+              <label>{{ $t('editor.auto.40d9cb2d8e') }}</label>
               <a-switch :checked="item.mediaLoop !== false" @update:checked="(v: boolean) => emit('update', { mediaLoop: v })" />
             </div>
             <div class="form-row switch-row">
-              <label>静音</label>
+              <label>{{ $t('editor.auto.afdbd1ddec') }}</label>
               <a-switch :checked="item.mediaMuted !== false" @update:checked="(v: boolean) => emit('update', { mediaMuted: v })" />
             </div>
             <div class="form-row">
-              <label>宽高比</label>
+              <label>{{ $t('editor.auto.c1d7844b42') }}</label>
               <a-input-number :value="item.mediaAspect ?? 1.6" :min="0.2" :step="0.1" style="width: 100%" @update:value="(v: any) => emit('update', { mediaAspect: Number(v) || 1.6 })" />
             </div>
           </template>
@@ -225,42 +225,42 @@
 
     <template v-if="isText3D">
       <div class="tab-section">
-        <div class="tab-section-title">3D 文本</div>
+        <div class="tab-section-title">{{ $t('editor.auto.70c09d0313') }}</div>
         <div class="section-body">
           <div class="form-row">
-            <label>文本内容</label>
+            <label>{{ $t('editor.auto.1ed3344f35') }}</label>
             <a-textarea :value="item.textContent ?? ''" :rows="2" @update:value="(v: string) => emit('update', { textContent: v })" />
           </div>
           <div class="form-grid-2">
             <div class="form-row">
-              <label>字体大小</label>
+              <label>{{ $t('editor.auto.cee8bcba20') }}</label>
               <a-input-number :value="item.fontSize ?? 48" :min="8" :step="1" style="width: 100%" @update:value="(v: any) => emit('update', { fontSize: Number(v) || 12 })" />
             </div>
             <div class="form-row">
-              <label>字体</label>
+              <label>{{ $t('editor.auto.b50d4d8352') }}</label>
               <a-select :value="item.labelFontFamily || '系统默认'" style="width: 100%" @update:value="(v: any) => emit('update', { labelFontFamily: v })">
                 <a-select-option v-for="f in fontOptions" :key="f" :value="f">{{ f }}</a-select-option>
               </a-select>
             </div>
             <div class="form-row">
-              <label>字色</label>
+              <label>{{ $t('editor.auto.727a33b65d') }}</label>
               <input type="color" class="color-input" :value="safeColor(item.color, '#ffffff')" @input="(e: any) => emit('update', { color: e.target.value })" />
             </div>
             <div class="form-row">
-              <label>背景色</label>
+              <label>{{ $t('editor.auto.498e30003d') }}</label>
               <input type="color" class="color-input" :value="safeColor(item.textBgColor, '#000000')" @input="(e: any) => emit('update', { textBgColor: e.target.value + bgAlphaHex })" />
             </div>
           </div>
           <div class="form-row">
-            <label>背景色值(ARGB/HEX)</label>
+            <label>{{ $t('editor.auto.8e01cf1384') }}</label>
             <a-input :value="item.textBgColor ?? '#00000000'" @update:value="(v: string) => emit('update', { textBgColor: v })" />
           </div>
           <div class="form-row switch-row">
-            <label>文字边框</label>
+            <label>{{ $t('editor.auto.0c2a1aaba2') }}</label>
             <a-switch :checked="!!item.labelShowBorder" @update:checked="(v: boolean) => emit('update', { labelShowBorder: v })" />
           </div>
           <div v-if="item.labelShowBorder" class="form-row">
-            <label>边框颜色</label>
+            <label>{{ $t('editor.auto.84b640c803') }}</label>
             <input type="color" class="color-input" :value="safeColor(item.labelBorderColor, '#ffffff')" @input="(e: any) => emit('update', { labelBorderColor: e.target.value })" />
           </div>
         </div>
@@ -269,41 +269,41 @@
 
     <template v-if="item.type === 'flowPipe'">
       <div class="tab-section">
-        <div class="tab-section-title">流动管道</div>
+        <div class="tab-section-title">{{ $t('editor.auto.a48ea5395e') }}</div>
         <div class="section-body">
           <div class="form-row">
-            <label>管道半径</label>
+            <label>{{ $t('editor.auto.ac60d9ada4') }}</label>
             <a-input-number :value="item.radius ?? 0.5" :min="0.05" :step="0.1" style="width: 100%" @update:value="(v: any) => emit('update', { radius: Number(v) || 0.1 })" />
           </div>
           <div class="form-row">
-            <label>流速</label>
+            <label>{{ $t('editor.auto.f120556db6') }}</label>
             <a-input-number :value="item.flowSpeed ?? 1" :min="0" :step="0.1" style="width: 100%" @update:value="(v: any) => emit('update', { flowSpeed: Number(v) || 0 })" />
           </div>
           <div class="form-row">
-            <label>流动方向</label>
+            <label>{{ $t('editor.auto.e0f3c3bc95') }}</label>
             <a-select :value="item.flowDirection || 'forward'" style="width: 100%" @update:value="(v: any) => emit('update', { flowDirection: v })">
-              <a-select-option value="forward">正向</a-select-option>
-              <a-select-option value="reverse">反向</a-select-option>
+              <a-select-option value="forward">{{ $t('editor.auto.85ad91b21b') }}</a-select-option>
+              <a-select-option value="reverse">{{ $t('editor.auto.d036db74e2') }}</a-select-option>
             </a-select>
           </div>
           <div class="form-row switch-row">
-            <label>开启流动动画</label>
+            <label>{{ $t('editor.auto.616399f608') }}</label>
             <a-switch :checked="item.flowAnim !== false" @update:checked="(v: boolean) => emit('update', { flowAnim: v })" />
           </div>
           <div class="form-row">
-            <label>高亮颜色</label>
+            <label>{{ $t('editor.auto.19ea6cde7b') }}</label>
             <input type="color" class="color-input" :value="safeColor(item.highlightColor, '#ff6a00')" @input="(e: any) => emit('update', { highlightColor: e.target.value })" />
           </div>
           <div class="form-row">
-            <label>流动虚线长度</label>
+            <label>{{ $t('editor.auto.e09cefc80c') }}</label>
             <a-input-number :value="item.flowDashLength ?? 3" :min="0.5" :step="0.5" style="width: 100%" @update:value="(v: any) => emit('update', { flowDashLength: Number(v) || 1 })" />
           </div>
           <div class="form-row">
-            <label>节点数量</label>
+            <label>{{ $t('editor.auto.4b3f216ba1') }}</label>
             <a-input :value="`${Array.isArray(item.points) ? item.points.length : 0} 个`" disabled />
           </div>
           <div class="form-row">
-            <a-button size="small" @click="emit('redrawPipe')">重新绘制管道节点</a-button>
+            <a-button size="small" @click="emit('redrawPipe')">{{ $t('editor.auto.cfc2511f56') }}</a-button>
           </div>
         </div>
       </div>
@@ -311,27 +311,27 @@
 
     <template v-if="item.type === 'light'">
       <div class="tab-section">
-        <div class="tab-section-title">灯光参数</div>
+        <div class="tab-section-title">{{ $t('editor.auto.cfccbfaf5d') }}</div>
         <div class="section-body">
           <div class="form-row">
-            <label>灯光类型</label>
+            <label>{{ $t('editor.auto.638448d35e') }}</label>
             <a-select :value="item.lightType || 'point'" style="width: 100%" @update:value="(v: any) => emit('update', { lightType: v })">
-              <a-select-option value="point">点光源</a-select-option>
-              <a-select-option value="spot">聚光灯</a-select-option>
-              <a-select-option value="ambient">环境光</a-select-option>
-              <a-select-option value="directional">平行光</a-select-option>
+              <a-select-option value="point">{{ $t('editor.auto.d01e26cc2b') }}</a-select-option>
+              <a-select-option value="spot">{{ $t('editor.auto.8ab98c1be2') }}</a-select-option>
+              <a-select-option value="ambient">{{ $t('editor.auto.97bc3809eb') }}</a-select-option>
+              <a-select-option value="directional">{{ $t('editor.auto.28ea89dce2') }}</a-select-option>
             </a-select>
           </div>
           <div class="form-row">
-            <label>光照强度</label>
+            <label>{{ $t('editor.auto.8731bce6a7') }}</label>
             <a-input-number :value="item.lightIntensity ?? 1" :min="0" :step="0.1" style="width: 100%" @update:value="(v: any) => emit('update', { lightIntensity: Number(v) || 0 })" />
           </div>
           <div class="form-row">
-            <label>光照距离</label>
+            <label>{{ $t('editor.auto.e504a4d3a6') }}</label>
             <a-input-number :value="item.lightDistance ?? 20" :min="0" :step="1" style="width: 100%" @update:value="(v: any) => emit('update', { lightDistance: Number(v) || 0 })" />
           </div>
           <div class="form-row">
-            <label>光照角度(°)</label>
+            <label>{{ $t('editor.auto.804ee78c99') }}</label>
             <a-input-number :value="roundNum(((item.lightAngle ?? Math.PI / 4) * 180) / Math.PI)" :min="1" :max="89" :step="1" style="width: 100%" @update:value="(v: any) => emit('update', { lightAngle: ((Number(v) || 45) * Math.PI) / 180 })" />
           </div>
         </div>
@@ -340,14 +340,14 @@
 
     <template v-if="item.type === 'particle' || item.type === 'particleSystem'">
       <div class="tab-section">
-        <div class="tab-section-title">粒子参数</div>
+        <div class="tab-section-title">{{ $t('editor.auto.27988d3c56') }}</div>
         <div class="section-body">
           <div class="form-row">
-            <label>粒子数量</label>
+            <label>{{ $t('editor.auto.8bcd55612d') }}</label>
             <a-input-number :value="item.particleCount ?? 200" :min="1" :max="5000" :step="10" style="width: 100%" @update:value="(v: any) => emit('update', { particleCount: Number(v) || 100 })" />
           </div>
           <div class="form-row">
-            <label>粒子大小</label>
+            <label>{{ $t('editor.auto.98d163b6bb') }}</label>
             <a-input-number :value="item.particleSize ?? 0.2" :min="0.01" :step="0.05" style="width: 100%" @update:value="(v: any) => emit('update', { particleSize: Number(v) || 0.1 })" />
           </div>
         </div>
@@ -356,21 +356,21 @@
 
     <template v-if="item.type === 'image3d'">
       <div class="tab-section">
-        <div class="tab-section-title">3D 图片</div>
+        <div class="tab-section-title">{{ $t('editor.auto.f9f7cd8858') }}</div>
         <div class="section-body">
           <div class="form-row">
-            <label>图片地址</label>
+            <label>{{ $t('editor.auto.72582dc34e') }}</label>
             <a-input :value="item.imageUrl || ''" @update:value="(v: string) => emit('update', { imageUrl: v })" />
           </div>
           <div class="form-row">
-            <label>上传图片</label>
+            <label>{{ $t('editor.auto.59b308c817') }}</label>
             <input type="file" accept="image/*" @change="onUploadImage" />
           </div>
         </div>
       </div>
     </template>
   </div>
-  <div v-else class="props-empty">请选择一个对象</div>
+  <div v-else class="props-empty">{{ $t('editor.auto.fef27cb5b6') }}</div>
 </template>
 
 <script setup lang="ts">

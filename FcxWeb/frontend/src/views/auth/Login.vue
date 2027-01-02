@@ -6,20 +6,17 @@
       <div class="box1">
         <div class="middle1">
           <div class="middle_left">
-            <a-skeleton :loading="skeletonLoading" active="">
-              <img class="u-width-670px-height-600px-object-fit-cover" :src="systemLoginBg"/>
-            </a-skeleton>
+            <img class="u-width-670px-height-600px-object-fit-cover" :src="systemLoginBg" style="width: 670px; height: 600px;" />
           </div>
           <div class="middle_right">
             <div class="mr_box">
               <div>
                 <div>
                   <div class="login-logo">
-                    <a-skeleton :loading="skeletonLoading" active="">
-                      <a-avatar :size="88" :src="systemLogo || undefined" :style="systemLogo ? 'background-color:transparent;border-radius:0;overflow:visible;font-size:36px' : 'background-color:#13c2c2;font-size:36px'">
-                        {{ (systemName || 'F').slice(0, 1) }}
-                      </a-avatar>
-                    </a-skeleton>
+                    <img v-if="systemLogo" :src="systemLogo" alt="logo" style="width: 128px; height: 128px;" />
+                    <a-avatar v-else :size="128" :style="'background-color:#13c2c2;font-size:36px'">
+                      {{ (systemName || 'F').slice(0, 1) }}
+                    </a-avatar>
                   </div>
                 </div>
                 <h2 :title="systemName">
@@ -28,37 +25,37 @@
                 <a-form class="login-form" ref="__form_ref_form" :model="form.model"  @submit="onSubmit">
                   <a-alert class="u-margin-bottom-24px" type="error" :closable="true" :message="error" showIcon="" v-show="error">
                   </a-alert>
-                  <a-form-item :name="'name'" :rules="[{required:true,message:$t('loginPage.logonUserTips'),whitespace:true}]">
-                    <a-input v-model:value="form.model['name']" class="login-input" autocomplete="autocomplete" size="large" >
+                  <a-form-item class="login-name-item" :name="'name'" :rules="[{required:true,message:$t('loginPage.logonUserTips'),whitespace:true}]">
+                    <a-input v-model:value="form.model['name']" class="form-control login-input" autocomplete="autocomplete" size="large" >
                       <template #prefix><AppIcon class="login-input-icon" name="user" >
                       </AppIcon></template>
                     </a-input>
                   </a-form-item>
-                  <a-form-item :name="'password'" :rules="[{required:true,message:$t('loginPage.logonPasswordTips'),whitespace:true}]">
-                    <a-input v-model:value="form.model['password']" class="login-input" size="large" autocomplete="autocomplete" type="password" >
+                  <a-form-item class="login-password-item" :name="'password'" :rules="[{required:true,message:$t('loginPage.logonPasswordTips'),whitespace:true}]" style="margin-bottom: 5px;">
+                    <a-input v-model:value="form.model['password']" class="form-control login-input" size="large" autocomplete="autocomplete" type="password" >
                       <template #prefix><AppIcon class="login-input-icon" name="lock" size="large" >
                       </AppIcon></template>
                     </a-input>
                   </a-form-item>
-                  <a-form-item class="login-auto-item" :name="'autologin'">
+                  <a-form-item class="login-auto-item" :name="'autologin'" style="margin-bottom: 5px;">
                     <a-checkbox v-model:checked="form.model['autologin']" >
                       {{ $t('loginPage.AutoLogin') }}</a-checkbox>
                   </a-form-item>
                   <a-form-item class="login-submit-item">
-                    <a-button class="login" :loading="logging" size="large" htmlType="submit" type="primary">
+                    <a-button class="login" :loading="logging" size="large" htmlType="submit" type="primary" style="width: 100%; margin-top: 2px;">
                       {{ $t('loginPage.logonBtn') }}</a-button>
                   </a-form-item>
+                  <div class="login-lang">
+                    <a-breadcrumb>
+                      <template :key="item.key" v-for="item in langList">
+                        <a-breadcrumb-item >
+                          <a @click="setLang(item.key)">
+                            {{ item.name }}</a>
+                          </a-breadcrumb-item>
+                      </template>
+                    </a-breadcrumb>
+                  </div>
                 </a-form>
-                <div class="login-lang">
-                  <a-breadcrumb>
-                    <template :key="item.key" v-for="item in langList">
-                      <a-breadcrumb-item >
-                        <a @click="setLang(item.key)">
-                          {{ item.name }}</a>
-                        </a-breadcrumb-item>
-                    </template>
-                  </a-breadcrumb>
-                </div>
                     </div>
                   </div>
                 </div>

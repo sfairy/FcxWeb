@@ -1,41 +1,41 @@
 <template>
   <div v-if="item" class="props-form">
-    <a-divider orientation="left">外部模型信息</a-divider>
+    <a-divider orientation="left">{{ $t('editor.auto.eb5da99273') }}</a-divider>
     <div class="model-info">
-      <div class="info-row"><span>模型名称</span><span>{{ item.modelName || item.name || "-" }}</span></div>
-      <div class="info-row"><span>模型类型</span><span>{{ item.isExternalModel || item.type === "gltf" ? "GLTF / GLB" : item.type }}</span></div>
-      <div class="info-row"><span>数据来源</span><span>{{ sourceLabel }}</span></div>
-      <div class="info-row"><span>数据大小</span><span>{{ sourceSize }}</span></div>
+      <div class="info-row"><span>{{ $t('editor.auto.38719c9968') }}</span><span>{{ item.modelName || item.name || "-" }}</span></div>
+      <div class="info-row"><span>{{ $t('editor.auto.f3d44124bc') }}</span><span>{{ item.isExternalModel || item.type === "gltf" ? "GLTF / GLB" : item.type }}</span></div>
+      <div class="info-row"><span>{{ $t('editor.auto.1f6f90f1a7') }}</span><span>{{ sourceLabel }}</span></div>
+      <div class="info-row"><span>{{ $t('editor.auto.7edd5df6f9') }}</span><span>{{ sourceSize }}</span></div>
     </div>
-    <div v-if="!isExternal" class="muted-tip">当前对象为程序化内置模型，模型动画仅对外部 GLTF/GLB 模型生效。</div>
+    <div v-if="!isExternal" class="muted-tip">{{ $t('editor.auto.8b444541c8') }}</div>
 
     <template v-if="isExternal">
-      <a-divider orientation="left">模型动画片段（{{ availableClips.length }}）</a-divider>
+      <a-divider orientation="left">{{ $t('editor.auto.d73c8fb163') }}{{ availableClips.length }}）</a-divider>
       <div v-if="availableClips.length" class="clip-tags">
         <span v-for="clip in availableClips" :key="clip" class="clip-tag">{{ clip }}</span>
       </div>
-      <div v-else class="muted-tip">尚未检测到模型动画片段（模型加载完成后自动读取 gltf.animations）。</div>
+      <div v-else class="muted-tip">{{ $t('editor.auto.872e7e8aa7') }}</div>
 
       <div class="group-toolbar">
-        <span class="group-count">动画组 {{ groups.length }} 个</span>
-        <a-button size="small" type="primary" @click="addGroup">＋ 添加动画组</a-button>
+        <span class="group-count">{{ $t('editor.auto.ac691051cb') }}{{ groups.length }}{{ $t('editor.auto.f7b2a6ee68') }}</span>
+        <a-button size="small" type="primary" @click="addGroup">{{ $t('editor.auto.9ef199ed2d') }}</a-button>
       </div>
 
-      <div v-if="!groups.length" class="muted-tip">未配置动画组时，模型加载后会默认循环播放全部动画片段。</div>
+      <div v-if="!groups.length" class="muted-tip">{{ $t('editor.auto.249109abab') }}</div>
 
       <div v-for="(group, idx) in groups" :key="idx" class="group-card">
         <div class="group-head">
-          <a-input :value="group.name || ''" size="small" placeholder="动画组名称" style="flex: 1" @update:value="(v: string) => patchGroup(idx, { name: v })" />
-          <a-switch size="small" :checked="group.playing !== false" title="启用播放" @update:checked="(v: boolean) => patchGroup(idx, { playing: v })" />
-          <a-button size="small" danger type="text" @click="removeGroup(idx)">删除</a-button>
+          <a-input :value="group.name || ''" size="small" :placeholder="$t('editor.auto.199f78d7c9')" style="flex: 1" @update:value="(v: string) => patchGroup(idx, { name: v })" />
+          <a-switch size="small" :checked="group.playing !== false" :title="$t('editor.auto.f48f5463eb')" @update:checked="(v: boolean) => patchGroup(idx, { playing: v })" />
+          <a-button size="small" danger type="text" @click="removeGroup(idx)">{{ $t('editor.auto.3755f56f2f') }}</a-button>
         </div>
         <div class="form-row">
-          <label>包含动画片段</label>
+          <label>{{ $t('editor.auto.124e9e9394') }}</label>
           <a-select
             :value="group.clips || []"
             mode="multiple"
             size="small"
-            placeholder="选择动画片段（留空=全部）"
+            :placeholder="$t('editor.auto.14a9d05c77')"
             style="width: 100%"
             @update:value="(v: any) => patchGroup(idx, { clips: v })"
           >
@@ -44,56 +44,56 @@
         </div>
         <div class="form-grid-2">
           <div class="form-row">
-            <label>播放速度</label>
+            <label>{{ $t('editor.auto.f8ef7f2a14') }}</label>
             <a-input-number :value="group.playSpeed ?? 1" :min="0.05" :max="10" :step="0.1" size="small" style="width: 100%" @update:value="(v: any) => patchGroup(idx, { playSpeed: Number(v) || 1 })" />
           </div>
           <div class="form-row switch-row">
-            <label>循环播放</label>
+            <label>{{ $t('editor.auto.40d9cb2d8e') }}</label>
             <a-switch size="small" :checked="group.loop !== false" @update:checked="(v: boolean) => patchGroup(idx, { loop: v })" />
           </div>
         </div>
         <div class="form-row switch-row">
-          <label>条件触发播放</label>
+          <label>{{ $t('editor.auto.af2bc8f8dc') }}</label>
           <a-switch size="small" :checked="!!group.conditionEnabled" @update:checked="(v: boolean) => patchGroup(idx, { conditionEnabled: v, condition: { ...conditionOf(group), conditionEnabled: v } })" />
         </div>
         <template v-if="group.conditionEnabled">
           <div class="form-row switch-row">
-            <label>表达式模式</label>
+            <label>{{ $t('editor.auto.70a74bb7c2') }}</label>
             <a-switch size="small" :checked="!!conditionOf(group).isExpression" @update:checked="(v: boolean) => patchCondition(idx, group, { isExpression: v })" />
           </div>
           <template v-if="conditionOf(group).isExpression">
             <div class="form-row">
-              <label>表达式</label>
+              <label>{{ $t('editor.auto.513c1c6355') }}</label>
               <a-textarea :value="conditionOf(group).expression || ''" :rows="2" size="small" @update:value="(v: string) => patchCondition(idx, group, { expression: v })" />
             </div>
           </template>
           <template v-else>
             <div class="form-grid-2">
               <div class="form-row">
-                <label>设备 SN</label>
+                <label>{{ $t('editor.auto.2e4a5e849e') }}</label>
                 <a-input :value="conditionOf(group).deviceSN || ''" size="small" @update:value="(v: string) => patchCondition(idx, group, { deviceSN: v })" />
               </div>
               <div class="form-row">
-                <label>数据点 ID</label>
+                <label>{{ $t('editor.auto.e5bdc9519c') }}</label>
                 <a-input :value="conditionOf(group).dataID || ''" size="small" @update:value="(v: string) => patchCondition(idx, group, { dataID: v })" />
               </div>
               <div class="form-row">
-                <label>数据点名称</label>
+                <label>{{ $t('editor.auto.fbd84b5d7e') }}</label>
                 <a-input :value="conditionOf(group).dataName || ''" size="small" @update:value="(v: string) => patchCondition(idx, group, { dataName: v })" />
               </div>
               <div class="form-row">
-                <label>判断符</label>
+                <label>{{ $t('editor.auto.2757ce1f8e') }}</label>
                 <a-select :value="conditionOf(group).operator || ''" size="small" style="width: 100%" @update:value="(v: any) => patchCondition(idx, group, { operator: v })">
-                  <a-select-option value="">无条件</a-select-option>
+                  <a-select-option value="">{{ $t('editor.auto.0825edd361') }}</a-select-option>
                   <a-select-option v-for="op in operators" :key="op" :value="op">{{ op }}</a-select-option>
                 </a-select>
               </div>
               <div class="form-row">
-                <label>比较值</label>
+                <label>{{ $t('editor.auto.f4643126b8') }}</label>
                 <a-input :value="conditionOf(group).OperatorValue || ''" size="small" @update:value="(v: string) => patchCondition(idx, group, { OperatorValue: v })" />
               </div>
               <div class="form-row">
-                <label>最大值（区间）</label>
+                <label>{{ $t('editor.auto.7cb09b4866') }}</label>
                 <a-input :value="conditionOf(group).OperatorMaxValue || ''" size="small" @update:value="(v: string) => patchCondition(idx, group, { OperatorMaxValue: v })" />
               </div>
             </div>
@@ -102,7 +102,7 @@
       </div>
     </template>
   </div>
-  <div v-else class="props-empty">请选择一个对象</div>
+  <div v-else class="props-empty">{{ $t('editor.auto.fef27cb5b6') }}</div>
 </template>
 
 <script setup lang="ts">

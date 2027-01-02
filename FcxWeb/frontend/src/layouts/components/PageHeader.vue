@@ -98,8 +98,8 @@ const breadcrumbItems = computed<Crumb[]>(() => [
     width: 100%;
     margin: 0 0 12px !important;
     z-index: 1;
-    border: 0 !important;
-    border-radius: 0 !important;
+    border: 1px solid #e5eaf0 !important;
+    border-radius: 6px !important;
     box-shadow: 0 2px 10px rgba(20, 35, 50, 0.035);
 
     .page-header-wide .breadcrumb {
@@ -110,7 +110,7 @@ const breadcrumbItems = computed<Crumb[]>(() => [
 
       .ant-breadcrumb {
         font-size: 14px;
-        line-height: 23px;
+        line-height: 21px;
 
         .ant-breadcrumb-separator {
           margin: 0 8px;

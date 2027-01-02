@@ -123,7 +123,7 @@
                                 </div>
                               </a-form>
                             </div>
-                            <a-spin class="u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
+                            <a-spin wrapper-class-name="u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
                               <a-table :pagination="pagination" :columns="columns" :data-source="dataSource" rowKey="ID">
                                 <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
                                   <template #bodyCell="{ column, record, index, text }">

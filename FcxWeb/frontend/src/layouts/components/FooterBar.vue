@@ -60,6 +60,7 @@ const copyrightText = computed(() => {
 .admin-layout {
   .footer {
     padding: 22px 40px 18px;
+    color: rgba(0, 0, 0, 0.65);
     text-align: center;
     background-color: #ffffff;
     border-top: 1px solid #eeeeee;

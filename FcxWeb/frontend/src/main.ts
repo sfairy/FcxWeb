@@ -13,6 +13,7 @@ import IconFont from "./components/base/IconFont.vue";
 import "ant-design-vue/dist/reset.css";
 import "./styles/fontawesome.css";
 import "./styles/index.scss";
+import "./styles/views/device/editor/runtime-chunk.css";
 
 const app: DynamicValue = createApp(App);
 

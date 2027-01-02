@@ -1,10 +1,11 @@
 import { computed } from "vue";
 import { useI18n } from "vue-i18n";
-import { getLocale, setLocale } from "@/locales";
+import { getLocale, getLang, setLocale } from "@/locales";
 
 export function useI18nLocale() {
   const i18n: DynamicValue = useI18n({ useScope: "global" });
   const locale: DynamicValue = computed({
+    // Business language code (CN | HK | US) expected by legacy-parity logic.
     get: () => getLocale(),
     set: (value: string) => setLocale(value)
   });
@@ -13,6 +14,7 @@ export function useI18nLocale() {
     te: i18n.te,
     locale,
     getLocale,
+    getLang,
     setLocale
   };
 }

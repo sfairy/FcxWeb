@@ -8,20 +8,29 @@
 import { computed, watchEffect } from "vue";
 import { useI18n } from "vue-i18n";
 import zhCN from "ant-design-vue/es/locale/zh_CN";
+import zhTW from "ant-design-vue/es/locale/zh_TW";
 import enUS from "ant-design-vue/es/locale/en_US";
 import { theme as antdTheme } from "ant-design-vue";
 import dayjs from "dayjs";
 import "dayjs/locale/zh-cn";
+import "dayjs/locale/zh-tw";
 import "dayjs/locale/en";
 import { useSettingStore } from "@/stores/setting";
+import { getLang } from "@/locales";
 import type { DynamicRecord } from "@/types/dynamic";
 
 defineOptions({ name: "App" });
 
 const { locale } = useI18n();
 const setting = useSettingStore();
+const currentLang = computed(() => getLang());
 
-const antdLocale = computed(() => (String(locale.value).startsWith("en") ? enUS : zhCN));
+const antdLocale = computed(() => {
+  const lang = currentLang.value;
+  if (lang === "US" || String(locale.value).startsWith("en")) return enUS;
+  if (lang === "HK" || String(locale.value).toLowerCase() === "zh-hk") return zhTW;
+  return zhCN;
+});
 
 const themeConfig = computed(() => {
   const themeState = (setting.theme || {}) as DynamicRecord;
@@ -41,6 +50,7 @@ const themeConfig = computed(() => {
       colorBorderSecondary: "#e5eaf0",
       borderRadius: 4,
       fontSize: 14,
+      fontFamily: '-apple-system, "system-ui", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol"',
       controlHeight: 32
     },
     algorithm: isDark ? antdTheme.darkAlgorithm : antdTheme.defaultAlgorithm,
@@ -101,7 +111,8 @@ const themeConfig = computed(() => {
 });
 
 watchEffect(() => {
-  const next = String(locale.value || "zh").startsWith("en") ? "en" : "zh-cn";
+  const lang = currentLang.value;
+  const next = lang === "US" ? "en" : lang === "HK" ? "zh-tw" : "zh-cn";
   dayjs.locale(next);
 });
 </script>

@@ -110,15 +110,15 @@
                 @mousedown.stop.prevent="startResize($event, handle)"
               ></span>
             </template>
-            <span class="ism-rotate-handle" :style="rotateHandleStyle" title="旋转" @mousedown.stop.prevent="startRotate($event)"></span>
+            <span class="ism-rotate-handle" :style="rotateHandleStyle" :title="$t('editor.auto.a69e51e503')" @mousedown.stop.prevent="startRotate($event)"></span>
           </template>
 
-          <div v-if="isFormatPainter" class="format-painter-hint">格式刷已启用：点击目标组件应用样式</div>
+          <div v-if="isFormatPainter" class="format-painter-hint">{{ $t('editor.auto.6eee3df1e2') }}</div>
         </div>
       </div>
 
       <div v-if="showMinimap && page" class="canvas-minimap" @mousedown.stop>
-        <div class="canvas-minimap-title">小地图</div>
+        <div class="canvas-minimap-title">{{ $t('editor.auto.d88b330395') }}</div>
         <div class="canvas-minimap-stage" :style="minimapStageStyle" @click="onMinimapClick">
           <div
             v-for="cell in page.cells"

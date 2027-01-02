@@ -1,7 +1,7 @@
 <template>
 
 <a-card class="view-snmp-detail" v-if="1==defaultTabKey">
-  <a-spin class="u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
+  <a-spin wrapper-class-name="u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
     <a-form ref="__form_ref_form" :model="form.model"  @submit="onSubmit">
       <a-alert class="u-margin-bottom-24px" type="error" :closable="true" :message="error" showIcon="" v-show="error">
       </a-alert>
@@ -145,7 +145,7 @@
                                                   {{ $t('dataModel.SnmpTempleteFile') }}</a>
                                                 </a-button>
                                               </a-space>
-                                              <a-spin class="u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
+                                              <a-spin wrapper-class-name="u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
                                                 <a-table class="ant-table-tbody" rowKey="oidPath" :pagination="pagination" :row-selection="rowSelection" :columns="columns" :data-source="dataSource">
                                                   <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
                                                     <template #filterDropdown="{ setSelectedKeys, selectedKeys, confirm, clearFilters, column }">
@@ -193,7 +193,7 @@
                                                               
                                                               </a-table>
                                                               <a-drawer :title="$t('dataModel.EditDataModel')" :width="720" :open="editVisible" root-class-name="drawer-body-bottom-80" @close="onClose">
-                                                                <a-spin class="u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
+                                                                <a-spin wrapper-class-name="u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
                                                                   <a-form ref="__form_ref_EditForm" :model="EditForm.model"  layout="vertical">
                                                                     <a-row :gutter="16">
                                                                       <a-col :span="12">

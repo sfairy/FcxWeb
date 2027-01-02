@@ -1,17 +1,24 @@
 <template>
-  <a-layout class="admin-layout beauty-scroll" :class="{ 'is-mobile': setting.isMobile, 'week-mode': uiConfig.theme.colorWeak }">
-    <Sidebar :collapsed="collapsed" :open-keys="openKeys" @update:open-keys="(keys) => (openKeys = keys)" @toggle="toggleCollapse" />
-    <div class="virtual-side" :style="{ width: sideWidth }"></div>
+  <a-layout class="admin-layout beauty-scroll" :class="{ 'is-mobile': setting.isMobile, 'is-mobile-open': setting.isMobile && mobileOpen, 'week-mode': uiConfig.theme.colorWeak }">
+    <div v-if="setting.isMobile" class="drawer left" :class="mobileOpen ? 'open' : 'close'">
+      <div class="content beauty-scroll">
+        <Sidebar :collapsed="collapsed" :open-keys="openKeys" @update:open-keys="(keys) => (openKeys = keys)" @toggle="toggleCollapse" />
+      </div>
+    </div>
+    <Sidebar v-else :collapsed="collapsed" :open-keys="openKeys" @update:open-keys="(keys) => (openKeys = keys)" @toggle="toggleCollapse" />
+    <div v-if="!setting.isMobile" class="virtual-side" :style="{ width: sideWidth }"></div>
     <a-layout class="admin-layout-main beauty-scroll">
-      <HeaderBar :collapsed="collapsed" @toggle="toggleCollapse" @open-setting="settingOpen = true" />
+      <HeaderBar :collapsed="setting.isMobile ? !mobileOpen : collapsed" @toggle="toggleCollapse" @open-setting="settingOpen = true" />
       <header v-if="setting.fixedHeader" class="ant-layout-header virtual-header multi-page"></header>
       <PageHeader v-if="showPageHeader" />
       <a-layout-content class="admin-layout-content" :style="contentStyle">
-        <router-view v-slot="{ Component }">
-          <transition :name="transitionName" mode="out-in">
-            <component :is="Component" :key="route.fullPath" />
-          </transition>
-        </router-view>
+        <div class="tabs-view-content side fixed">
+          <router-view v-slot="{ Component }">
+            <transition :name="transitionName" mode="out-in">
+              <component :is="Component" :key="route.fullPath" />
+            </transition>
+          </router-view>
+        </div>
       </a-layout-content>
       <a-layout-footer class="admin-layout-footer">
         <FooterBar />
@@ -29,7 +36,7 @@
       @reset="resetConfig"
     />
     <AssistantWidget />
-    <div v-if="setting.isMobile && !collapsed" class="mask open" @click="collapsed = true"></div>
+    <div v-if="setting.isMobile" class="mask" :class="mobileOpen ? 'open' : 'close'" @click="mobileOpen = false"></div>
   </a-layout>
 </template>
 
@@ -54,6 +61,7 @@ const user = useUserStore();
 const permission = usePermissionStore();
 const setting = useSettingStore();
 const collapsed = ref(false);
+const mobileOpen = ref(false);
 const openKeys = ref<string[]>([]);
 const settingOpen = ref(false);
 
@@ -110,6 +118,10 @@ const contentStyle = computed(() => {
 });
 
 function toggleCollapse() {
+  if (setting.isMobile) {
+    mobileOpen.value = !mobileOpen.value;
+    return;
+  }
   collapsed.value = !collapsed.value;
 }
 
@@ -147,8 +159,11 @@ function resetConfig() {
 function syncViewport() {
   if (typeof window === "undefined") return;
   const width = window.innerWidth || 1280;
-  setting.isMobile = width < 768;
-  if (!setting.isMobile) collapsed.value = false;
+  setting.isMobile = width <= 768;
+  if (!setting.isMobile) {
+    collapsed.value = false;
+    mobileOpen.value = false;
+  }
 }
 
 watch(
@@ -183,6 +198,7 @@ onBeforeUnmount(() => {
 
 <style lang="scss">
 .admin-layout {
+  --admin-header-position: static;
   min-height: 100vh;
   background: #f5f7fa;
 
@@ -190,6 +206,11 @@ onBeforeUnmount(() => {
     min-height: 100vh;
     background: #f5f7fa;
     overflow-x: hidden;
+  }
+
+  .admin-header {
+    position: static !important;
+    overflow: hidden !important;
   }
 
   .admin-layout-footer {
@@ -209,14 +230,38 @@ onBeforeUnmount(() => {
   }
 
   .virtual-header {
-    opacity: 0;
+    display: none;
   }
 }
 
-.admin-layout .is-mobile {
-  .side-menu.fixed-side {
-    z-index: 1000;
+.admin-layout.is-mobile {
+  .admin-layout-main {
+    width: 100%;
   }
+
+  .admin-header {
+    position: static !important;
+    width: 100% !important;
+  }
+}
+
+.drawer {
+  position: fixed;
+  transition: 0.5s;
+  height: 100vh;
+  z-index: 100;
+}
+
+.drawer.left {
+  left: 0;
+}
+
+.drawer.left.close {
+  transform: translateX(-100%);
+}
+
+.drawer.left.open {
+  transform: translateX(0);
 }
 
 .mask.open {

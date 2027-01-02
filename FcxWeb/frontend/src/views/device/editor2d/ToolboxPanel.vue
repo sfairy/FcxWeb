@@ -6,7 +6,7 @@
           <span>{{ titleText }}</span>
           <span class="toolbox-count">{{ totalCount }}</span>
         </div>
-        <a-input v-model:value="keyword" size="small" allow-clear placeholder="搜索组件 / 图标 / 名称">
+        <a-input v-model:value="keyword" size="small" allow-clear :placeholder="$t('editor.auto.1b5ba1c8d0')">
           <template #prefix><span>🔍</span></template>
         </a-input>
       </div>
@@ -21,7 +21,7 @@
               </div>
               <span class="toolbox-item-label">{{ labelOf(entry.item) }}</span>
             </div>
-            <div v-if="!searchResults.length" class="toolbox-empty">未找到匹配组件</div>
+            <div v-if="!searchResults.length" class="toolbox-empty">{{ $t('editor.auto.a58c719810') }}</div>
           </div>
         </template>
         <template v-else>
@@ -54,8 +54,7 @@
                 type="button"
                 class="toolbox-more-btn"
                 @click="openMore(group)"
-              >
-                更多 ({{ group.items.length - 100 }})
+              >{{ $t('editor.auto.8122cfa18b') }}{{ group.items.length - 100 }})
               </button>
             </div>
           </div>
@@ -72,11 +71,10 @@
         </div>
         <div class="toolbox-preview-meta">
           <div><strong>{{ previewTitle }}</strong></div>
-          <div>类型：{{ previewItem?.shape || previewItem?.type }}</div>
-          <div v-if="previewItem?.defaultStyle?.position">
-            默认尺寸：{{ previewItem.defaultStyle.position.w }} × {{ previewItem.defaultStyle.position.h }}
+          <div>{{ $t('editor.auto.8f3e9e1fe7') }}{{ previewItem?.shape || previewItem?.type }}</div>
+          <div v-if="previewItem?.defaultStyle?.position">{{ $t('editor.auto.db619abd54') }}{{ previewItem.defaultStyle.position.w }} × {{ previewItem.defaultStyle.position.h }}
           </div>
-          <a-button type="primary" size="small" style="margin-top: 10px" @click="addFromPreview">添加到画布</a-button>
+          <a-button type="primary" size="small" style="margin-top: 10px" @click="addFromPreview">{{ $t('editor.auto.a88f7dd203') }}</a-button>
         </div>
       </div>
     </a-modal>

@@ -3,22 +3,22 @@
     <div class="ism-2d-map__canvas">
       <!-- GIS 栅格底图示意（离线可用） -->
       <template v-if="mapKind === 'gis'">
-        <div class="ism-2d-map__tiles"></div>
+        <div class="ism-2d-map__tiles" :class="`is-layer-${activeLayer}`"></div>
         <svg class="ism-2d-map__roads" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           <path d="M-5 78 C25 62 45 70 62 55 S88 38 105 42" fill="none" stroke="#2a6f97" stroke-width="1.6" opacity="0.75" />
           <path d="M18 -5 C24 25 34 44 30 105" fill="none" stroke="#2a6f97" stroke-width="1.2" opacity="0.6" />
           <path d="M66 -5 C70 30 80 52 96 100" fill="none" stroke="#2a6f97" stroke-width="1" opacity="0.5" />
         </svg>
         <div class="ism-2d-map__water"></div>
-        <div class="ism-2d-map__town">城区</div>
-        <div class="ism-2d-map__road-label" style="left: 40%; top: 70%">滨河大道</div>
+        <div class="ism-2d-map__town">{{ $t('editor.auto.8d2ad85213') }}</div>
+        <div class="ism-2d-map__road-label" style="left: 40%; top: 70%">{{ $t('editor.auto.d621ffabf5') }}</div>
       </template>
       <template v-else>
         <div class="ism-2d-map__floor">
-          <div class="ism-2d-map__room" style="left: 6%; top: 8%; width: 38%; height: 36%">1F 泵房</div>
-          <div class="ism-2d-map__room" style="left: 48%; top: 8%; width: 46%; height: 28%">1F 配电室</div>
-          <div class="ism-2d-map__room" style="left: 6%; top: 50%; width: 26%; height: 42%">2F 中控室</div>
-          <div class="ism-2d-map__room" style="left: 36%; top: 50%; width: 58%; height: 42%">2F 加药间</div>
+          <div class="ism-2d-map__room" style="left: 6%; top: 8%; width: 38%; height: 36%">{{ $t('editor.auto.07696db2b5') }}</div>
+          <div class="ism-2d-map__room" style="left: 48%; top: 8%; width: 46%; height: 28%">{{ $t('editor.auto.d1a6ff29b0') }}</div>
+          <div class="ism-2d-map__room" style="left: 6%; top: 50%; width: 26%; height: 42%">{{ $t('editor.auto.fa122190c0') }}</div>
+          <div class="ism-2d-map__room" style="left: 36%; top: 50%; width: 58%; height: 42%">{{ $t('editor.auto.0c78998db0') }}</div>
           <div class="ism-2d-map__corridor"></div>
         </div>
       </template>
@@ -44,6 +44,11 @@
       </div>
       <div class="ism-2d-map__footer">
         <span>{{ mapKind === "gis" ? mapLayerLabel : "楼层：1F" }}</span>
+        <div v-if="mapKind === 'gis'" class="ism-gis-map__toolbar">
+          <button type="button" class="ism-2d-map__btn" @click.stop="zoom = Math.min(2.5, zoom + 0.15)">＋</button>
+          <button type="button" class="ism-2d-map__btn" @click.stop="zoom = Math.max(0.6, zoom - 0.15)">－</button>
+          <button type="button" class="ism-2d-map__btn" @click.stop="zoom = 1">⟲</button>
+        </div>
         <span v-if="mapKind === 'gis'" class="ism-2d-map__layers">
           <button
             v-for="layer in gisLayers"
@@ -80,7 +85,9 @@ const zoom = ref(1);
 const activeLayer = ref("amap");
 const gisLayers = [
   { key: "amap", label: "高德" },
-  { key: "osm", label: "OSM" }
+  { key: "osm", label: "OSM" },
+  { key: "satellite", label: "卫星" },
+  { key: "offline", label: "离线瓦片" }
 ];
 
 const style = computed<AnyRec>(() => props.detail?.style || {});
@@ -171,3 +178,8 @@ const markers = computed<Marker[]>(() => {
 </script>
 
 <style src="@/styles/views/device/editor/shared/components/ISM2DMap.css" scoped></style>
+<style>
+.ism-2d-map__tiles.is-layer-satellite { filter: saturate(1.35) contrast(1.1) hue-rotate(12deg); }
+.ism-2d-map__tiles.is-layer-offline { filter: grayscale(0.35) contrast(1.05); }
+.ism-gis-map__toolbar { display: inline-flex; gap: 4px; margin-left: 8px; }
+</style>

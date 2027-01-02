@@ -1,7 +1,7 @@
 <template>
 
 <a-card class="view-model-trigger">
-  <a-spin class="u-z-index-9999-margin-right-neg300px" size="large" :spinning="ShowRegisterLoading" tip="Loading...">
+  <a-spin wrapper-class-name="u-z-index-9999-margin-right-neg300px" size="large" :spinning="ShowRegisterLoading" tip="Loading...">
     <a-drawer :title="$t('alarm.trigger.addTriggerTitle')" :width="720" :open="visible" root-class-name="drawer-body-bottom-80" @after-open-change="afterVisibleChange" @close="onClose">
       <a-form ref="__form_ref_form" :model="form.model"  layout="vertical">
         <a-row :gutter="16">
@@ -214,7 +214,7 @@
                                                     {{ $t('dataModel.refModel') }}</a-button>
                                                   </a-space>
                                                   <div>
-                                                    <a-spin class="u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
+                                                    <a-spin wrapper-class-name="u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
                                                       <a-table :pagination="pagination" :columns="columns" :data-source="dataSource" rowKey="TriggerName">
                                                         <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
                                                           <template #bodyCell="{ column, record, index, text }">

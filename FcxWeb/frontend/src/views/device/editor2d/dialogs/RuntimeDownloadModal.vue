@@ -1,14 +1,14 @@
 <template>
-  <a-modal :open="open" title="下载到 LVGL 运行时" width="760px" :footer="null" @cancel="close">
+  <a-modal :open="open" :title="$t('editor.auto.6696b0f40f')" width="760px" :footer="null" @cancel="close">
     <div class="runtime-download-modal">
       <div class="prop-grid-2">
-        <div class="prop-row"><label>运行账号</label><a-input v-model:value="account" size="small" /></div>
-        <div class="prop-row"><label>运行密码</label><a-input-password v-model:value="password" size="small" /></div>
+        <div class="prop-row"><label>{{ $t('editor.auto.22e989d963') }}</label><a-input v-model:value="account" size="small" /></div>
+        <div class="prop-row"><label>{{ $t('editor.auto.5f9180978c') }}</label><a-input-password v-model:value="password" size="small" /></div>
       </div>
       <div class="runtime-actions">
-        <a-button size="small" :loading="discovering" @click="discover">搜索设备</a-button>
-        <a-button size="small" type="primary" :disabled="!selectedIds.length" :loading="downloading" @click="download(false)">下载到选中设备</a-button>
-        <a-button size="small" :disabled="!selectedIds.length" :loading="downloading" @click="download(true)">升级选中设备</a-button>
+        <a-button size="small" :loading="discovering" @click="discover">{{ $t('editor.auto.7e33b59810') }}</a-button>
+        <a-button size="small" type="primary" :disabled="!selectedIds.length" :loading="downloading" @click="download(false)">{{ $t('editor.auto.3cdc8bff19') }}</a-button>
+        <a-button size="small" :disabled="!selectedIds.length" :loading="downloading" @click="download(true)">{{ $t('editor.auto.0d69a41c97') }}</a-button>
       </div>
       <a-alert v-if="errorText" type="error" :message="errorText" show-icon style="margin: 8px 0" />
       <a-table

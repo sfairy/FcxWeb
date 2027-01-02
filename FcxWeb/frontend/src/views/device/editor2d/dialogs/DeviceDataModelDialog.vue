@@ -1,8 +1,8 @@
 <template>
-  <a-modal :open="open" title="选择设备数据点" width="760px" :footer="null" @cancel="emit('update:open', false)">
+  <a-modal :open="open" :title="$t('editor.auto.1446018cc7')" width="760px" :footer="null" @cancel="emit('update:open', false)">
     <div class="device-data-dialog">
       <div class="device-data-left">
-        <a-input v-model:value="keyword" size="small" allow-clear placeholder="搜索设备" style="margin-bottom: 8px" />
+        <a-input v-model:value="keyword" size="small" allow-clear :placeholder="$t('editor.auto.7e33b59810')" style="margin-bottom: 8px" />
         <div class="device-tree-list">
           <div
             v-for="device in filteredDevices"
@@ -20,8 +20,8 @@
       </div>
       <div class="device-data-right">
         <div class="device-data-header">
-          <span>数据点</span>
-          <a-input v-model:value="pointKeyword" size="small" allow-clear placeholder="搜索数据点" style="width: 180px" />
+          <span>{{ $t('editor.auto.2185c79fbf') }}</span>
+          <a-input v-model:value="pointKeyword" size="small" allow-clear :placeholder="$t('editor.auto.8699b124f9')" style="width: 180px" />
         </div>
         <div class="device-point-list">
           <div
@@ -39,8 +39,8 @@
           <div v-if="!filteredPoints.length" class="prop-empty">{{ loadingPoints ? "加载中..." : "请选择左侧设备" }}</div>
         </div>
         <div class="dialog-footer">
-          <a-button @click="emit('update:open', false)">取消</a-button>
-          <a-button type="primary" :disabled="!activePoint" @click="confirmPoint(activePoint)">确定</a-button>
+          <a-button @click="emit('update:open', false)">{{ $t('editor.auto.4d0b4688c7') }}</a-button>
+          <a-button type="primary" :disabled="!activePoint" @click="confirmPoint(activePoint)">{{ $t('editor.auto.f526c89937') }}</a-button>
         </div>
       </div>
     </div>

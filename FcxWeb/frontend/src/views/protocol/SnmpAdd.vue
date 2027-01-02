@@ -1,6 +1,6 @@
 <template>
 
-<a-spin class="view-snmp-add u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
+<a-spin wrapper-class-name="view-snmp-add u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
   <a-card class="card-body-padding-24-32" :bordered="false">
     <a-form ref="__form_ref_form" :model="form.model"  @submit="onSubmit">
       <a-alert class="u-margin-bottom-24px" type="error" :closable="true" :message="error" showIcon="" v-show="error">

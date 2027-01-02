@@ -2,8 +2,7 @@
   <div class="inspect-settings-card">
     <div class="light-settings-header">
       <span class="light-settings-title">
-        <i class="fas fa-search" style="margin-right: 6px; color: rgb(19, 194, 194)"></i>检查
-      </span>
+        <i class="fas fa-search" style="margin-right: 6px; color: rgb(19, 194, 194)"></i>{{ $t('editor.auto.40ffb34860') }}</span>
     </div>
     <div class="inspect-panel-body">
       <div class="metric-grid inspect-metric-grid">
@@ -13,10 +12,10 @@
         </div>
       </div>
       <div class="inspect-actions">
-        <a-button size="small" :disabled="metrics.hiddenObjects <= 0" @click="emit('action', 'showAll')">显示全部</a-button>
-        <a-button size="small" :disabled="metrics.lockedObjects <= 0" @click="emit('action', 'unlockAll')">解锁全部</a-button>
-        <a-button size="small" :disabled="metrics.invalidKeyframes <= 0" @click="emit('action', 'cleanInvalidKeyframes')">清理失效关键帧</a-button>
-        <a-button size="small" :disabled="metrics.invalidEvents <= 0" @click="emit('action', 'cleanInvalidEvents')">清理失效事件</a-button>
+        <a-button size="small" :disabled="metrics.hiddenObjects <= 0" @click="emit('action', 'showAll')">{{ $t('editor.auto.82f0768052') }}</a-button>
+        <a-button size="small" :disabled="metrics.lockedObjects <= 0" @click="emit('action', 'unlockAll')">{{ $t('editor.auto.5edf3245d8') }}</a-button>
+        <a-button size="small" :disabled="metrics.invalidKeyframes <= 0" @click="emit('action', 'cleanInvalidKeyframes')">{{ $t('editor.auto.ef76e528db') }}</a-button>
+        <a-button size="small" :disabled="metrics.invalidEvents <= 0" @click="emit('action', 'cleanInvalidEvents')">{{ $t('editor.auto.556586bd58') }}</a-button>
       </div>
       <a-alert type="warning" show-icon :message="alertMessage" style="margin-bottom: 6px" />
     </div>

@@ -17,7 +17,7 @@
               {{ $t('account.settings.menuMap.security') }}
             </a-menu-item>
             <a-menu-item v-if="isAdmin" key="/account/settings/device" @click="onOpenChange('device')">
-              设备安全
+              {{ $t('account.settings.menuMap.device') }}
             </a-menu-item>
           </a-menu>
         </div>
@@ -74,7 +74,41 @@
               </a-form>
             </div>
 
-            <div v-else class="device-security" />
+            <div v-else class="device-security">
+              <h3 class="device-security-title">{{ $t('account.settings.deviceBinding.title') }}</h3>
+              <a-alert type="info" show-icon :message="$t('account.settings.deviceBinding.description')" />
+              <div class="device-binding-status">
+                <span>{{ $t('account.settings.deviceBinding.status') }}</span>
+                <a-tag v-if="deviceBindEnabled" color="green">{{ $t('account.settings.deviceBinding.bound') }}</a-tag>
+                <a-tag v-else>{{ $t('account.settings.deviceBinding.unbound') }}</a-tag>
+              </div>
+              <p class="device-binding-hint">{{ $t('account.settings.deviceBinding.hint') }}</p>
+              <a-space class="device-binding-actions">
+                <a-button type="primary" :loading="bindingLoading" @click="openBindPlatform">
+                  {{ deviceBindEnabled ? $t('account.settings.deviceBinding.regenerate') : $t('account.settings.deviceBinding.bind') }}
+                </a-button>
+                <a-popconfirm v-if="deviceBindEnabled" :title="$t('account.settings.deviceBinding.unbindConfirm')" @confirm="unbindCurrentDevice">
+                  <a-button danger :loading="bindingLoading">{{ $t('account.settings.deviceBinding.unbind') }}</a-button>
+                </a-popconfirm>
+              </a-space>
+              <a-modal
+                :title="$t('account.settings.deviceBinding.platformTitle')"
+                :ok-text="$t('account.settings.deviceBinding.downloadInstaller')"
+                :cancel-text="$t('common.cancel')"
+                v-model:open="platformVisible"
+                @ok="confirmBindDevice"
+              >
+                <a-radio-group v-model:value="bindingPlatform">
+                  <a-radio value="windows">Windows</a-radio>
+                  <a-radio value="linux">Linux</a-radio>
+                  <a-radio value="android">Android</a-radio>
+                  <a-radio value="ios">iOS</a-radio>
+                </a-radio-group>
+                <p class="platform-hint">
+                  {{ isMobileBindingPlatform ? $t('account.settings.deviceBinding.mobileHint') : $t('account.settings.deviceBinding.desktopHint') }}
+                </p>
+              </a-modal>
+            </div>
           </a-spin>
         </div>
       </div>
@@ -95,6 +129,7 @@ import * as routes from "@/constants/Routes";
 import * as passwordPolicy from "@/utils/modules/PasswordPolicy";
 import type { DynamicValue } from "@/types/dynamic";
 import { isSuccessCode } from "@/utils/response";
+import { downloadBase64Installer, requiresMobileCertificate } from "@/utils/modules/DeviceBinding";
 
 defineOptions({ name: "AccountSettings" });
 
@@ -113,6 +148,11 @@ const isMobile = ref(false);
 const loading = ref(false);
 const saving = ref(false);
 const savingPassword = ref(false);
+const bindingLoading = ref(false);
+const deviceBindEnabled = ref(false);
+const platformVisible = ref(false);
+const bindingPlatform = ref("windows");
+const isMobileBindingPlatform = computed(() => requiresMobileCertificate(bindingPlatform.value));
 const confirmDirty = ref(false);
 const avatarPreview = ref("");
 const option = reactive<DynamicValue>({ img: "", autoCrop: true, autoCropWidth: 180, autoCropHeight: 180, fixedBox: true });
@@ -159,11 +199,59 @@ const confirmRules = [
 
 function onOpenChange(key: string) {
   openKeys.value = key;
+  selectedKeys.value = ["/account/settings/" + key];
+  const nextQuery = { ...(route.query || {}) };
+  if (key === "basic") delete nextQuery.tab;
+  else nextQuery.tab = key;
+  void router.replace({ path: route.path, query: nextQuery });
 }
 function updateMenu() {
-  const matched = router.currentRoute.value.matched;
-  const last = matched[matched.length - 1];
-  selectedKeys.value = last ? [last.path] : [];
+  const tab = String(route.query.tab || openKeys.value || "basic");
+  if (tab === "security" || (tab === "device" && isAdmin.value)) openKeys.value = tab;
+  else openKeys.value = "basic";
+  selectedKeys.value = ["/account/settings/" + openKeys.value];
+}
+function refreshUserSecurity() {
+  userAuthApi.getUserInfo().then((response: DynamicValue) => {
+    if (!isSuccessCode(response?.data?.code)) return;
+    const info = response.data.info || {};
+    deviceBindEnabled.value = Boolean(info.device_bind_enabled ?? info.DeviceBindEnabled);
+  }).catch(() => undefined);
+}
+function openBindPlatform() {
+  bindingPlatform.value = "windows";
+  platformVisible.value = true;
+}
+function confirmBindDevice() {
+  platformVisible.value = false;
+  bindingLoading.value = true;
+  userAuthApi.systemUserDeviceBinding({
+    Enabled: true,
+    Platform: bindingPlatform.value
+  }).then((response: DynamicValue) => {
+    if (isSuccessCode(response?.data?.code)) {
+      downloadBase64Installer(response.data.installer || "", response.data.filename);
+      message.success(isMobileBindingPlatform.value ? t("account.settings.deviceBinding.mobileDownloaded") : t("account.settings.deviceBinding.installerDownloaded"));
+      deviceBindEnabled.value = true;
+      refreshUserSecurity();
+    } else {
+      message.error(response?.data?.msg || t("account.settings.deviceBinding.certificateFailed"));
+    }
+  }).catch(() => message.error(t("account.settings.deviceBinding.certificateFailed")))
+    .finally(() => { bindingLoading.value = false; });
+}
+function unbindCurrentDevice() {
+  bindingLoading.value = true;
+  userAuthApi.systemUserDeviceBinding({ Enabled: false }).then((response: DynamicValue) => {
+    if (isSuccessCode(response?.data?.code)) {
+      message.success(t("account.settings.deviceBinding.unbindSuccess"));
+      deviceBindEnabled.value = false;
+      refreshUserSecurity();
+    } else {
+      message.error(response?.data?.msg || t("account.settings.deviceBinding.unbindFailed"));
+    }
+  }).catch(() => message.error(t("account.settings.deviceBinding.unbindFailed")))
+    .finally(() => { bindingLoading.value = false; });
 }
 function handleConfirmBlur(event: DynamicValue) {
   confirmDirty.value = confirmDirty.value || Boolean(event?.target?.value);
@@ -270,11 +358,11 @@ function uploadAvatar(blob: Blob, fileName: string) {
 
 onMounted(() => {
   updateMenu();
-  if (route.query.tab === "security") openKeys.value = "security";
   loadUserInfo();
+  refreshUserSecurity();
 });
 
-defineExpose({ mode, page, openKeys, selectedKeys, isMobile, user, isAdmin, onOpenChange, updateMenu });
+defineExpose({ mode, page, openKeys, selectedKeys, isMobile, user, isAdmin, onOpenChange, updateMenu, deviceBindEnabled, bindingPlatform, platformVisible, openBindPlatform, confirmBindDevice, unbindCurrentDevice });
 </script>
 
 <style src="@/styles/views/system/Account.css"></style>

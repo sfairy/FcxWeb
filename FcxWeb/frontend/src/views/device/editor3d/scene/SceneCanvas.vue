@@ -43,7 +43,7 @@
           :title="item.object.name || '网页嵌入'"
         ></iframe>
         <div v-else class="scene-ui-placeholder">
-          <span>请配置网页地址</span>
+          <span>{{ $t('editor.auto.e704e374a7') }}</span>
         </div>
       </template>
 
@@ -71,14 +71,14 @@
 
       <template v-if="editMode && item.object.id === selectedId">
         <span class="scene-overlay-badge">{{ item.title }}</span>
-        <span class="scene-overlay-handle" title="拖拽调整大小" @pointerdown.stop="onResizeStart($event, item)"></span>
+        <span class="scene-overlay-handle" :title="$t('editor.auto.3ec045e047')" @pointerdown.stop="onResizeStart($event, item)"></span>
       </template>
     </div>
 
     <!-- 流动管道绘制辅助 -->
     <div v-if="drawPipeMode" class="scene-pipe-tip">
-      <span>流动管道绘制：单击场景添加节点（已添加 {{ drawPoints.length }} 个）</span>
-      <span>双击或 Enter 完成，ESC 取消</span>
+      <span>{{ $t('editor.auto.12850a0504') }}{{ drawPoints.length }}{{ $t('editor.auto.21c203e47d') }}</span>
+      <span>{{ $t('editor.auto.323773ef46') }}</span>
     </div>
 
     <div v-if="emptyTip" class="scene-empty-tip">

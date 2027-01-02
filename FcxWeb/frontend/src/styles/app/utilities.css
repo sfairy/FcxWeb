@@ -619,7 +619,7 @@
   min-height: var(--exception-min-height) !important;
 }
 .avatar-menu.avatar-menu.avatar-menu {
-  width: var(--avatar-menu-width, auto) !important;
+  width: var(--avatar-menu-width, 150px) !important;
 }
 .node-action-toolbar.node-action-toolbar {
   visibility: var(--node-action-visibility, visible) !important;

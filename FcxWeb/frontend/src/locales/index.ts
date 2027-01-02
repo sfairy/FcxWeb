@@ -1,28 +1,61 @@
 import { createI18n } from "vue-i18n";
 import zh from "./Zh";
 
-const storedLocale: DynamicValue = (() => {
-  try {
-    return localStorage.getItem("fcxweb-locale") || "zh";
-  } catch {
-    return "zh";
-  }
-})();
+export type BizLang = "CN" | "HK" | "US";
+export type I18nCode = "zh" | "zh-HK" | "en";
 
-let englishMessagesLoaded: DynamicValue = false;
+export function normalizeLangCode(raw: unknown): BizLang {
+  const value = String(raw || "").trim();
+  if (!value) return "CN";
+  const lower = value.toLowerCase();
+  if (value === "HK" || lower === "zh-hk" || lower === "zh-hant" || lower === "hk" || lower === "tw" || lower === "zh-tw") return "HK";
+  if (value === "US" || lower === "en" || lower.startsWith("en-")) return "US";
+  return "CN";
+}
+
+export function getI18nLocale(lang: BizLang): I18nCode {
+  if (lang === "HK") return "zh-HK";
+  if (lang === "US") return "en";
+  return "zh";
+}
+
+const initialLang: BizLang = normalizeLangCode(
+  (() => {
+    try {
+      return localStorage.getItem("lang") || localStorage.getItem("fcxweb-locale") || "CN";
+    } catch {
+      return "CN";
+    }
+  })()
+);
+
+let hkMessagesLoaded = false;
+let hkMessagesLoading: Promise<void> | null = null;
+let englishMessagesLoaded = false;
 let englishMessagesLoading: Promise<void> | null = null;
 
 export const i18n: DynamicValue = createI18n({
   legacy: false,
   globalInjection: true,
-  locale: storedLocale as "zh",
-  fallbackLocale: "zh",
+  locale: getI18nLocale(initialLang),
+  fallbackLocale: initialLang === "HK" ? { "zh-HK": ["zh"], default: ["zh"] } : "zh",
   messages: {
     zh
   },
   missingWarn: false,
   fallbackWarn: false
 });
+
+function loadHkMessages(): Promise<void> {
+  if (hkMessagesLoaded) return Promise.resolve();
+  if (!hkMessagesLoading) {
+    hkMessagesLoading = import("./Hk").then((module?: DynamicValue) => {
+      i18n.global.setLocaleMessage("zh-HK", module.default);
+      hkMessagesLoaded = true;
+    });
+  }
+  return hkMessagesLoading;
+}
 
 function loadEnglishMessages(): Promise<void> {
   if (englishMessagesLoaded) return Promise.resolve();
@@ -36,26 +69,37 @@ function loadEnglishMessages(): Promise<void> {
 }
 
 export function ensureLocaleMessages(locale: string): Promise<void> {
-  return String(locale).toLowerCase().startsWith("en") ? loadEnglishMessages() : Promise.resolve();
+  const code = String(locale || "").trim();
+  if (code === "HK" || code.toLowerCase() === "zh-hk") return loadHkMessages();
+  if (code === "US" || code.toLowerCase().startsWith("en")) return loadEnglishMessages();
+  return Promise.resolve();
 }
 
-if (storedLocale.toLowerCase().startsWith("en")) {
-  void loadEnglishMessages();
+if (initialLang === "HK") void loadHkMessages();
+if (initialLang === "US") void loadEnglishMessages();
+
+/** Business language code used by legacy logic: CN | HK | US. */
+export function getLang(): BizLang {
+  return normalizeLangCode(i18n.global.locale.value);
 }
 
-export function getLocale(): string {
-  return String(i18n.global.locale.value || "zh");
+/** Business language code (CN | HK | US). Kept for legacy-parity callers. */
+export function getLocale(): BizLang {
+  return getLang();
 }
 
-export function setLocale(locale: string): void {
-  const next: DynamicValue = locale || "zh";
-  (i18n.global.locale as { value: string }).value = next;
+export function setLocale(locale: string): BizLang {
+  const lang = normalizeLangCode(locale);
+  const code = getI18nLocale(lang);
+  (i18n.global.locale as { value: string }).value = code;
   try {
-    localStorage.setItem("fcxweb-locale", next);
+    localStorage.setItem("lang", lang);
+    localStorage.setItem("fcxweb-locale", code);
   } catch {
     // ignore storage failures
   }
-  void ensureLocaleMessages(next);
+  void ensureLocaleMessages(lang);
+  return lang;
 }
 
 export function translate(key: string, ...args: unknown[]): string {

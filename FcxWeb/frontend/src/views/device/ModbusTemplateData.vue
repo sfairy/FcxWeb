@@ -22,7 +22,7 @@
               </AppIcon>
               {{ $t('dataModel.opcuaModel.Back') }}</a-button>
             </a-space>
-            <a-spin class="u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
+            <a-spin wrapper-class-name="u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
               <a-table class="ant-table-tbody" :pagination="pagination" rowKey="name" :columns="registerGroupColumns" :data-source="registerGroupDataSource">
                 <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
                   <template #bodyCell="{ column, record, index, text }">
@@ -101,7 +101,7 @@
                               </a-spin>
                             </a-card>
                             <a-drawer :title="isEdit?$t('dataModel.opcuaModel.EditNodeID'):$t('dataModel.opcuaModel.AddNodeID')" :width="720" :zIndex="100" :open="RegisterVisible" root-class-name="drawer-body-bottom-80" @close="onClose">
-                              <a-spin class="u-padding-1px" :spinning="ShowRegisterLoading" tip="Loading...">
+                              <a-spin wrapper-class-name="u-padding-1px" :spinning="ShowRegisterLoading" tip="Loading...">
                                 <a-form ref="__form_ref_RegisterForm" :model="RegisterForm.model"  layout="vertical" @submit="AddNodeId">
                                   <a-alert class="u-margin-bottom-24px" type="error" :closable="true" :message="error" showIcon="" v-show="error">
                                   </a-alert>

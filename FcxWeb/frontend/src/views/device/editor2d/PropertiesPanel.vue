@@ -12,7 +12,7 @@
       <div class="ism-properties-header">
         <span class="prop-shape-badge">{{ cell.shape }}</span>
         <span class="prop-sel-name">{{ cell.data?.detail?.name || cell.shape }}</span>
-        <span v-if="multiple" class="prop-multi-count">已选 {{ selectedCount }} 项</span>
+        <span v-if="multiple" class="prop-multi-count">{{ $t('editor.auto.f24ddc2bef') }}{{ selectedCount }}{{ $t('editor.auto.64728a7727') }}</span>
       </div>
       <div class="ism-properties-tabs">
         <button

@@ -1,19 +1,19 @@
 <template>
   <div class="ism2d-properties-bridge">
     <div class="bridge-3d-head">
-      <span class="bridge-title">3D 位置信息</span>
+      <span class="bridge-title">{{ $t('editor.auto.86a4eccb1f') }}</span>
       <span class="bridge-sub">{{ object?.name }} · {{ object?.type }}</span>
     </div>
     <div class="bridge-grid">
       <label>X<input type="number" :value="object?.x ?? 0" step="0.1" @change="onNumber('x', $event)" /></label>
       <label>Y<input type="number" :value="object?.y ?? 0" step="0.1" @change="onNumber('y', $event)" /></label>
       <label>Z<input type="number" :value="object?.z ?? 0" step="0.1" @change="onNumber('z', $event)" /></label>
-      <label>旋转Y<input type="number" :value="object?.ry ?? 0" step="1" @change="onNumber('ry', $event)" /></label>
+      <label>{{ $t('editor.auto.674ec9a9e5') }}<input type="number" :value="object?.ry ?? 0" step="1" @change="onNumber('ry', $event)" /></label>
     </div>
     <div class="bridge-2d-section">
       <div class="bridge-3d-head">
-        <span class="bridge-title">2D 组件属性桥</span>
-        <span class="bridge-sub">与 2D 编辑器共用属性页签</span>
+        <span class="bridge-title">{{ $t('editor.auto.5966dd4093') }}</span>
+        <span class="bridge-sub">{{ $t('editor.auto.75ac346be3') }}</span>
       </div>
       <div class="ism-properties-tabs bridge-tabs">
         <button

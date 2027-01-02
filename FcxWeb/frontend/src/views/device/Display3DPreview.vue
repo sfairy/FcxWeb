@@ -316,7 +316,7 @@ function onKeydown(event: KeyboardEvent) {
 }
 
 onMounted(() => {
-  document.title = `ISM 3D 组态 | ${(route.meta && (route.meta.title as string)) || "3D场景预览"}`;
+  document.title = `ISM 组态监控软件 | ${(route.meta && (route.meta.title as string)) || "3D场景预览"}`;
   void runtimeData.loadAuxiliary();
   window.addEventListener("ism-navigate", onGlobalNavigate);
   window.addEventListener("keydown", onKeydown);

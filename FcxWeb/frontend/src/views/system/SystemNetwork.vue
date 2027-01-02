@@ -1,6 +1,6 @@
 <template>
 
-<a-spin class="view-system-network u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
+<a-spin wrapper-class-name="view-system-network u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
   <div class="page-header-index-wide">
     <a-card class="u-height-100pct" :bordered="false" :bodyStyle="{padding:'16px 0',height:'100%'}">
       <div class="account-settings-info-main" :class="{mobile:isMobile}">

@@ -1,14 +1,14 @@
 <template>
   <div class="scene-tree-panel">
     <div class="tree-toolbar">
-      <a-input v-model:value="keyword" size="small" allow-clear placeholder="搜索场景对象..." />
+      <a-input v-model:value="keyword" size="small" allow-clear :placeholder="$t('editor.auto.022f6ced82')" />
     </div>
     <div class="tree-count">
-      <span>共 {{ objects.length }} 个对象</span>
+      <span>{{ $t('editor.auto.3b6ef811b8') }}{{ objects.length }}{{ $t('editor.auto.40d5281049') }}</span>
       <span class="tree-selected-tip">{{ selectedId ? "已选中 1 个" : "未选中对象" }}</span>
     </div>
     <div class="tree-list">
-      <div v-if="!filtered.length" class="tree-empty">场景中暂无对象</div>
+      <div v-if="!filtered.length" class="tree-empty">{{ $t('editor.auto.153a5e57fa') }}</div>
       <div
         v-for="obj in filtered"
         :key="obj.id"
@@ -24,7 +24,7 @@
           v-if="obj.isExternalModel || obj.type === 'gltf'"
           type="button"
           class="tree-action-btn"
-          title="外部模型"
+          :title="$t('editor.auto.57a22bda59')"
           disabled
         >📦</button>
         <button
@@ -42,7 +42,7 @@
         <button
           type="button"
           class="tree-action-btn danger"
-          title="删除对象"
+          :title="$t('editor.auto.bcc49ca84e')"
           @click.stop="emit('delete', obj.id)"
         >✕</button>
       </div>

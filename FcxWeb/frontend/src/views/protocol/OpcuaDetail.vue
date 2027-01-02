@@ -1,7 +1,7 @@
 <template>
 
 <a-card class="view-opcua-detail">
-  <a-spin class="u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
+  <a-spin wrapper-class-name="u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
     <a-form ref="__form_ref_form" :model="form.model"  @submit="onSubmit">
       <a-alert class="u-margin-bottom-24px" type="error" :closable="true" :message="error" showIcon="" v-show="error">
       </a-alert>

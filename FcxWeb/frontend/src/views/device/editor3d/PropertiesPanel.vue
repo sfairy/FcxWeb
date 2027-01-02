@@ -29,7 +29,7 @@
                 <div class="ant-tabs-nav ant-tabs-nav-animated" :style="{ transform: `translate3d(${navOffset}px, 0px, 0px)` }">
                   <div>
                     <div
-                      v-for="tab in tabs"
+                      v-for="tab in visibleTabs"
                       :key="tab.key"
                       role="tab"
                       aria-disabled="false"
@@ -56,7 +56,7 @@
           :style="{ marginLeft: `-${activeIndex * 100}%` }"
         >
           <div
-            v-for="tab in tabs"
+            v-for="tab in visibleTabs"
             :key="tab.key"
             role="tabpanel"
             :aria-hidden="activeTab !== tab.key"
@@ -92,7 +92,7 @@
                 <template v-else-if="tab.key === 'animate'">
                   <AnimatePropertiesTab :item="item" @update="(patch: any) => emit('update', patch)" />
                   <div v-if="item.isExternalModel || item.type === 'gltf'" class="tab-section">
-                    <div class="tab-section-title">模型动画</div>
+                    <div class="tab-section-title">{{ $t('editor.auto.b04e42cd73') }}</div>
                     <ModelAnimationPropertiesTab :item="item" @update="(patch: any) => emit('update', patch)" />
                   </div>
                 </template>
@@ -120,7 +120,7 @@
     <template v-else>
       <div class="no-select-tip">
         <i class="fas fa-mouse-pointer"></i>
-        <div>请在场景中选择一个对象以编辑属性</div>
+        <div>{{ $t('editor.auto.a2e9d914c4') }}</div>
       </div>
     </template>
   </div>
@@ -165,19 +165,21 @@ const tabs = [
   { key: "behavior", label: "事件" },
   { key: "material", label: "材质" },
   { key: "data", label: "数据" },
-  { key: "animate", label: "动画" }
+  { key: "animate", label: "动画" },
+  { key: "modelAnimation", label: "模型动画", hidden: true }
 ];
 
-const activeIndex = computed(() => Math.max(0, tabs.findIndex((tab) => tab.key === activeTab.value)));
+const visibleTabs = computed(() => tabs.filter((tab: any) => !tab.hidden || tab.key === "modelAnimation"));
+const activeIndex = computed(() => Math.max(0, visibleTabs.value.findIndex((tab: any) => tab.key === activeTab.value)));
 // 与演示站 AntD Tabs 一致：最后一个页签激活时导航向左滚动 74px
-const navOffset = computed(() => (activeIndex.value === tabs.length - 1 ? -74 : 0));
+const navOffset = computed(() => (activeIndex.value === visibleTabs.value.length - 1 ? -74 : 0));
 
 function selectPrevTab() {
-  if (activeIndex.value > 0) activeTab.value = tabs[activeIndex.value - 1].key;
+  if (activeIndex.value > 0) activeTab.value = visibleTabs.value[activeIndex.value - 1].key;
 }
 
 function selectNextTab() {
-  if (activeIndex.value < tabs.length - 1) activeTab.value = tabs[activeIndex.value + 1].key;
+  if (activeIndex.value < visibleTabs.value.length - 1) activeTab.value = visibleTabs.value[activeIndex.value + 1].key;
 }
 
 const is2D = computed(() => Boolean(props.item?.is2DComponent || props.item?.type === "2dComponent"));

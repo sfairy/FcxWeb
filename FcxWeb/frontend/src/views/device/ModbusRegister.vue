@@ -35,7 +35,7 @@
                   </AppIcon>
                   {{ $t('dataModel.modbusModel.Back') }}</a-button>
                 </a-space>
-                <a-spin class="u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
+                <a-spin wrapper-class-name="u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
                   <a-table class="ant-table-tbody" :loading="false" :pagination="pagination" row-key="uuid" :row-selection="rowSelection" :columns="columns" :data-source="dataSource">
                     <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
                       <template #filterDropdown="{ setSelectedKeys, selectedKeys, confirm, clearFilters, column }">
@@ -84,7 +84,7 @@
                                 </a-table>
                               </a-spin>
                               <div>
-                                <a-spin class="u-z-index-9999-margin-top-neg600px" size="large" :spinning="ShowRegisterLoading" tip="Loading...">
+                                <a-spin wrapper-class-name="u-z-index-9999-margin-top-neg600px" size="large" :spinning="ShowRegisterLoading" tip="Loading...">
                                   <a-drawer :title="isEditRegisterTrue?$t('dataModel.EditDataModel'):$t('dataModel.modbusModel.add')" :width="720" :open="editVisible" root-class-name="drawer-body-bottom-80" @close="onClose">
                                     <a-form ref="__form_ref_EditForm" :model="EditForm.model"  layout="vertical">
                                       <a-row :gutter="16">
@@ -328,7 +328,7 @@
                                                                                                                 </AppIcon>
                                                                                                                 {{ $t('dataModel.modbusModel.Back') }}</a-button>
                                                                                                               </a-space>
-                                                                                                              <a-spin class="u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
+                                                                                                              <a-spin wrapper-class-name="u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
                                                                                                                 <a-table class="ant-table-tbody" :pagination="pagination" row-key="uuid" :columns="registerGroupColumns" :data-source="registerGroupDataSource">
                                                                                                                   <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
                                                                                                                     <template #bodyCell="{ column, record, index, text }">

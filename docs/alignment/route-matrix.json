@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2027-01-02T06:27:11.390Z",
+  "generatedAt": "2027-01-02T11:27:10.045Z",
   "summary": {
     "uiRoutes": 176,
     "uniqueRoutePaths": 175,
     "routeDeclarations": 178,
-    "viewFiles": 205,
+    "viewFiles": 206,
     "routeReferencedViews": 153,
     "missingComponents": 0,
     "wrapperRoutes": 36,
-    "unroutedViews": 52,
+    "unroutedViews": 53,
     "menuNodesPerVariant": {
       "MenuConfig": 130,
       "OptMenuConfig": 130,
@@ -69,6 +69,7 @@
     "FcxWeb/frontend/src/views/device/editor/shared/components/LivePlayer.vue",
     "FcxWeb/frontend/src/views/device/editor/shared/components/ISMChartRenderer.vue",
     "FcxWeb/frontend/src/views/device/editor/shared/components/VideoDetectionOverlay.vue",
+    "FcxWeb/frontend/src/views/device/editor/shared/components/ISMDataHistoryReport.vue",
     "FcxWeb/frontend/src/views/device/editor/shared/components/RemoteComponentFrame.vue",
     "FcxWeb/frontend/src/views/device/editor/shared/components/ISM2DTable.vue",
     "FcxWeb/frontend/src/views/device/editor/shared/components/ISM2DNode.vue",
@@ -345,7 +346,12 @@
       "demoTitle": null,
       "status": "confirmed-no-change",
       "owner": "routes-aliases",
-      "notes": "路由为重定向/布局节点，无独立组件；已确认与演示一致。"
+      "notes": "路由为重定向/布局节点，无独立组件；已确认与演示一致。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=45.93%; layout=3; style=9; dom=2",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=45.93% layout=3 style=9 dom=2"
     },
     {
       "router": "dashboard",
@@ -374,13 +380,18 @@
       "isWrapper": false,
       "styleFile": "FcxWeb/frontend/src/styles/views/ops/Dashboard.css",
       "hasInlineStyle": true,
-      "lineCount": 218,
+      "lineCount": 345,
       "usage": "route",
       "baselineCaptured": true,
       "demoTitle": "资源统计",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=2.63%; layout=19; style=21; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=2.63% layout=19 style=21 dom=0"
     },
     {
       "router": "DataWarehouse",
@@ -415,7 +426,12 @@
       "demoTitle": "数据仓库",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=1.29%; layout=12; style=24; dom=6",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=1.29% layout=12 style=24 dom=6"
     },
     {
       "router": "DeviceLibraryConfig",
@@ -456,7 +472,12 @@
       "demoTitle": "设备管理",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=2.44%; layout=15; style=21; dom=3",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=2.44% layout=15 style=21 dom=3"
     },
     {
       "router": "DeviceModel",
@@ -496,7 +517,12 @@
       "demoTitle": "数据模型",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=1.75%; layout=3; style=24; dom=9",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=1.75% layout=3 style=24 dom=9"
     },
     {
       "router": "SnmpModel",
@@ -536,7 +562,12 @@
       "demoTitle": "SNMP设备",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=1.56%; layout=12; style=3; dom=3",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=1.56% layout=12 style=3 dom=3"
     },
     {
       "router": "SnmpAdd",
@@ -576,7 +607,12 @@
       "demoTitle": "添加SNMP数据模型",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=1.31%; layout=6; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=1.31% layout=6 style=0 dom=0"
     },
     {
       "router": "SnmpDetail",
@@ -616,7 +652,12 @@
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.09%; layout=6; style=6; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
     },
     {
       "router": "ModbusModel",
@@ -656,7 +697,12 @@
       "demoTitle": "Modbus设备",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=1.77%; layout=12; style=3; dom=3",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=1.77% layout=12 style=3 dom=3"
     },
     {
       "router": "ModbusAdd",
@@ -696,7 +742,12 @@
       "demoTitle": "添加modbus数据模型",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=1.28%; layout=6; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=1.28% layout=6 style=0 dom=0"
     },
     {
       "router": "ModbusRegister",
@@ -736,7 +787,12 @@
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.16%; layout=9; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
     },
     {
       "router": "ModbusDetail",
@@ -776,7 +832,12 @@
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=2.01%; layout=16; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
     },
     {
       "router": "DLT645Model",
@@ -816,7 +877,12 @@
       "demoTitle": "DLT645设备",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=1.58%; layout=12; style=3; dom=3",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=1.58% layout=12 style=3 dom=3"
     },
     {
       "router": "DLT645ModelAdd",
@@ -856,7 +922,12 @@
       "demoTitle": "添加DLT645数据模型",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=1.32%; layout=6; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=1.32% layout=6 style=0 dom=0"
     },
     {
       "router": "DLT645ModelData",
@@ -896,7 +967,12 @@
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.32%; layout=3; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
     },
     {
       "router": "DLT645ModelDetail",
@@ -936,7 +1012,12 @@
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=2.02%; layout=16; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
     },
     {
       "router": "CJT188Model",
@@ -976,7 +1057,12 @@
       "demoTitle": "CJT188仪表",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=1.45%; layout=12; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=1.45% layout=12 style=0 dom=0"
     },
     {
       "router": "CJT188ModelAdd",
@@ -1016,7 +1102,12 @@
       "demoTitle": "添加CJT188数据模型",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=1.32%; layout=6; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=1.32% layout=6 style=0 dom=0"
     },
     {
       "router": "CJT188ModelData",
@@ -1056,7 +1147,12 @@
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.38%; layout=3; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
     },
     {
       "router": "CJT188ModelDetail",
@@ -1096,7 +1192,12 @@
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=2.02%; layout=16; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
     },
     {
       "router": "OPCUAModel",
@@ -1136,7 +1237,12 @@
       "demoTitle": "OPCUA设备",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=1.63%; layout=12; style=3; dom=3",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=1.63% layout=12 style=3 dom=3"
     },
     {
       "router": "OpcuaAdd",
@@ -1176,7 +1282,12 @@
       "demoTitle": "添加OPCUA数据模型",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=1.37%; layout=6; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=1.37% layout=6 style=0 dom=0"
     },
     {
       "router": "OpcuaNodeid",
@@ -1216,7 +1327,12 @@
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.30%; layout=3; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
     },
     {
       "router": "OpcuaDetail",
@@ -1256,7 +1372,12 @@
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.39%; layout=6; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
     },
     {
       "router": "MqttModel",
@@ -1296,7 +1417,12 @@
       "demoTitle": "MQTT设备",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=1.59%; layout=12; style=3; dom=3",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=1.59% layout=12 style=3 dom=3"
     },
     {
       "router": "MqttAdd",
@@ -1336,7 +1462,12 @@
       "demoTitle": "添加MQTT数据模型",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=1.24%; layout=6; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=1.24% layout=6 style=0 dom=0"
     },
     {
       "router": "MqttNodeid",
@@ -1376,7 +1507,12 @@
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.17%; layout=3; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
     },
     {
       "router": "MqttDetail",
@@ -1416,7 +1552,12 @@
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=13.22%; layout=14; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
     },
     {
       "router": "SiemensS7Model",
@@ -1456,7 +1597,12 @@
       "demoTitle": "西门子S7设备",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=1.82%; layout=10; style=3; dom=3",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=1.82% layout=10 style=3 dom=3"
     },
     {
       "router": "SimS7Add",
@@ -1496,7 +1642,12 @@
       "demoTitle": "添加S7模型",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=1.28%; layout=6; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=1.28% layout=6 style=0 dom=0"
     },
     {
       "router": "S7DataList",
@@ -1536,7 +1687,12 @@
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.15%; layout=9; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
     },
     {
       "router": "SimS7Detail",
@@ -1576,7 +1732,12 @@
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.33%; layout=6; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
     },
     {
       "router": "FinsModel",
@@ -1617,7 +1778,12 @@
       "demoTitle": "欧姆龙FINS设备",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=2.11%; layout=12; style=3; dom=3",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=2.11% layout=12 style=3 dom=3"
     },
     {
       "router": "FinsModelAdd",
@@ -1658,7 +1824,12 @@
       "demoTitle": "添加FINS模型",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=2.13%; layout=11; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=2.13% layout=11 style=0 dom=0"
     },
     {
       "router": "FinsModelData",
@@ -1699,7 +1870,12 @@
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.95%; layout=4; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
     },
     {
       "router": "FinsModelDetail",
@@ -1740,7 +1916,12 @@
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.37%; layout=9; style=6; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
     },
     {
       "router": "EthernetIPModel",
@@ -1781,7 +1962,12 @@
       "demoTitle": "EtherNet/IP设备",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=2.25%; layout=12; style=3; dom=3",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=2.25% layout=12 style=3 dom=3"
     },
     {
       "router": "EthernetIPModelAdd",
@@ -1822,7 +2008,12 @@
       "demoTitle": "添加EtherNet/IP模型",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=2.10%; layout=12; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=2.10% layout=12 style=0 dom=0"
     },
     {
       "router": "EthernetIPModelData",
@@ -1863,7 +2054,12 @@
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.89%; layout=3; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
     },
     {
       "router": "EthernetIPModelDetail",
@@ -1904,7 +2100,12 @@
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.39%; layout=9; style=6; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
     },
     {
       "router": "COMLIModel",
@@ -1945,7 +2146,12 @@
       "demoTitle": "ABB COMLI设备",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=2.03%; layout=9; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=2.03% layout=9 style=0 dom=0"
     },
     {
       "router": "COMLIModelAdd",
@@ -1986,7 +2192,12 @@
       "demoTitle": "新增COMLI模型",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=2.08%; layout=12; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=2.08% layout=12 style=0 dom=0"
     },
     {
       "router": "COMLIModelData",
@@ -2027,7 +2238,12 @@
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.85%; layout=6; style=3; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
     },
     {
       "router": "COMLIModelDetail",
@@ -2068,7 +2284,12 @@
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.31%; layout=9; style=6; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
     },
     {
       "router": "IEC104Model",
@@ -2108,7 +2329,12 @@
       "demoTitle": "IEC104设备",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=1.45%; layout=12; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=1.45% layout=12 style=0 dom=0"
     },
     {
       "router": "IEC104ModelAdd",
@@ -2148,7 +2374,12 @@
       "demoTitle": "添加IEC104数据模型",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=1.24%; layout=6; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=1.24% layout=6 style=0 dom=0"
     },
     {
       "router": "IEC104ModelData",
@@ -2188,7 +2419,12 @@
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.16%; layout=3; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
     },
     {
       "router": "IEC104ModelDetail",
@@ -2228,7 +2464,12 @@
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.29%; layout=6; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
     },
     {
       "router": "IEC61850Model",
@@ -2268,7 +2509,12 @@
       "demoTitle": "IEC61850设备",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=1.67%; layout=12; style=3; dom=3",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=1.67% layout=12 style=3 dom=3"
     },
     {
       "router": "IEC61850Add",
@@ -2308,7 +2554,12 @@
       "demoTitle": "添加IEC61850数据模型",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=1.24%; layout=6; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=1.24% layout=6 style=0 dom=0"
     },
     {
       "router": "IEC61850Nodeid",
@@ -2348,7 +2599,12 @@
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.31%; layout=3; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
     },
     {
       "router": "IEC61850Detail",
@@ -2388,7 +2644,12 @@
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.29%; layout=6; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
     },
     {
       "router": "BACnetModel",
@@ -2428,7 +2689,12 @@
       "demoTitle": "BACnet设备",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=1.39%; layout=12; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=1.39% layout=12 style=0 dom=0"
     },
     {
       "router": "BACnetAdd",
@@ -2468,7 +2734,12 @@
       "demoTitle": "添加BACnet数据模型",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=1.24%; layout=6; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=1.24% layout=6 style=0 dom=0"
     },
     {
       "router": "BACnetNodeid",
@@ -2508,7 +2779,12 @@
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.35%; layout=3; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
     },
     {
       "router": "BACnetDetail",
@@ -2548,7 +2824,12 @@
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.29%; layout=6; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
     },
     {
       "router": "RestFulModel",
@@ -2588,7 +2869,12 @@
       "demoTitle": "RESTFul设备",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=1.22%; layout=12; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=1.22% layout=12 style=0 dom=0"
     },
     {
       "router": "RestFulData",
@@ -2628,7 +2914,12 @@
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.15%; layout=3; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
     },
     {
       "router": "HJ212Model",
@@ -2668,7 +2959,12 @@
       "demoTitle": "环保HJ212-2017",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=1.22%; layout=12; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=1.22% layout=12 style=0 dom=0"
     },
     {
       "router": "HJ212Add",
@@ -2708,7 +3004,12 @@
       "demoTitle": "添加环保数据模型",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=1.24%; layout=6; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=1.24% layout=6 style=0 dom=0"
     },
     {
       "router": "HJ212Nodeid",
@@ -2748,7 +3049,12 @@
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.30%; layout=3; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
     },
     {
       "router": "HJ212Detail",
@@ -2788,7 +3094,12 @@
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.29%; layout=6; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
     },
     {
       "router": "VirtualDevice",
@@ -2828,7 +3139,12 @@
       "demoTitle": "虚拟设备",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=1.28%; layout=12; style=3; dom=3",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=1.28% layout=12 style=3 dom=3"
     },
     {
       "router": "VirtualDeviceData",
@@ -2868,7 +3184,12 @@
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.16%; layout=3; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
     },
     {
       "router": "DeviceCustomData",
@@ -2908,7 +3229,12 @@
       "demoTitle": "自定义数据",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=1.15%; layout=12; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=1.15% layout=12 style=0 dom=0"
     },
     {
       "router": "SystemData",
@@ -2948,7 +3274,12 @@
       "demoTitle": "系统变量",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=1.40%; layout=12; style=3; dom=3",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=1.40% layout=12 style=3 dom=3"
     },
     {
       "router": "StaticDataAdd",
@@ -2988,7 +3319,12 @@
       "demoTitle": "添加静态数据模型",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=1.31%; layout=6; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=1.31% layout=6 style=0 dom=0"
     },
     {
       "router": "StaticDataDetail",
@@ -3028,7 +3364,12 @@
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.31%; layout=6; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
     },
     {
       "router": "Application",
@@ -3068,7 +3409,12 @@
       "demoTitle": "应用管理",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=6.60%; layout=0; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=6.60% layout=0 style=0 dom=0"
     },
     {
       "router": "DigitalTwin",
@@ -3108,7 +3454,12 @@
       "demoTitle": "数字孪生",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=7.63%; layout=6; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=7.63% layout=6 style=0 dom=0"
     },
     {
       "router": "AIGenerate",
@@ -3148,7 +3499,12 @@
       "demoTitle": "智创中心",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=2.40%; layout=8; style=30; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=2.40% layout=8 style=30 dom=0"
     },
     {
       "router": "VideoManager",
@@ -3183,7 +3539,12 @@
       "demoTitle": "视频管理",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=1.70%; layout=6; style=12; dom=6",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=1.70% layout=6 style=12 dom=6"
     },
     {
       "router": "videoScreen",
@@ -3218,7 +3579,12 @@
       "demoTitle": "分屏展示",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=82.82%; layout=15; style=6; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=82.82% layout=15 style=6 dom=0"
     },
     {
       "router": "videoList",
@@ -3253,7 +3619,12 @@
       "demoTitle": "视频列表",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=2.54%; layout=12; style=9; dom=3",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=2.54% layout=12 style=9 dom=3"
     },
     {
       "router": "videoAnalysis",
@@ -3294,7 +3665,12 @@
       "demoTitle": "检测模型",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=2.51%; layout=12; style=9; dom=3",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=2.51% layout=12 style=9 dom=3"
     },
     {
       "router": "videoAlarms",
@@ -3336,7 +3712,12 @@
       "demoTitle": "视频告警",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=2.94%; layout=12; style=6; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=2.94% layout=12 style=6 dom=0"
     },
     {
       "router": "GB28281List",
@@ -3371,7 +3752,12 @@
       "demoTitle": "国标视频",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=1.88%; layout=12; style=12; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=1.88% layout=12 style=12 dom=0"
     },
     {
       "router": "RealTimeAlarm",
@@ -3400,13 +3786,18 @@
       "isWrapper": false,
       "styleFile": "FcxWeb/frontend/src/styles/views/ops/RealTimeAlarm.css",
       "hasInlineStyle": true,
-      "lineCount": 91,
+      "lineCount": 242,
       "usage": "route",
       "baselineCaptured": true,
       "demoTitle": "实时告警",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=4.67%; layout=7; style=30; dom=23",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=4.67% layout=7 style=30 dom=23"
     },
     {
       "router": "AlarmStrategy",
@@ -3441,7 +3832,12 @@
       "demoTitle": "告警策略",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=1.57%; layout=6; style=9; dom=9",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=1.57% layout=6 style=9 dom=9"
     },
     {
       "router": "ModelTrigger",
@@ -3476,7 +3872,12 @@
       "demoTitle": "模型触发器",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=2.33%; layout=12; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=2.33% layout=12 style=0 dom=0"
     },
     {
       "router": "AlarmRestoreMask",
@@ -3516,7 +3917,12 @@
       "demoTitle": "告警恢复",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=2.25%; layout=12; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=2.25% layout=12 style=0 dom=0"
     },
     {
       "router": "TaskPlan",
@@ -3551,7 +3957,12 @@
       "demoTitle": "任务计划",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=2.03%; layout=12; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=2.03% layout=12 style=0 dom=0"
     },
     {
       "router": "FlowManager",
@@ -3591,7 +4002,12 @@
       "demoTitle": "流程编排",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=2.06%; layout=9; style=6; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=2.06% layout=9 style=6 dom=0"
     },
     {
       "router": "FcxWebScripts",
@@ -3631,7 +4047,12 @@
       "demoTitle": "404",
       "status": "confirmed-no-change",
       "owner": "routes-aliases",
-      "notes": "演示站该路径 404；按原项目保留本地页面，本地巡检可正常渲染且无未捕获异常。"
+      "notes": "演示站该路径 404；按原项目保留本地页面，本地巡检可正常渲染且无未捕获异常。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=3.99%; layout=6; style=40; dom=41",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=3.99% layout=6 style=40 dom=41"
     },
     {
       "router": "DataPush",
@@ -3666,7 +4087,12 @@
       "demoTitle": "数据接口",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=1.54%; layout=6; style=6; dom=6",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=1.54% layout=6 style=6 dom=6"
     },
     {
       "router": "DataTemplete",
@@ -3701,7 +4127,12 @@
       "demoTitle": "数据模版",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=2.17%; layout=12; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=2.17% layout=12 style=0 dom=0"
     },
     {
       "router": "IEC104DataTemplete",
@@ -3736,7 +4167,12 @@
       "demoTitle": "IEC104数据模版",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=2.02%; layout=12; style=3; dom=3",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=2.02% layout=12 style=3 dom=3"
     },
     {
       "router": "IEC104TempleteData",
@@ -3776,7 +4212,12 @@
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.52%; layout=3; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
     },
     {
       "router": "ModbusDataTemplete",
@@ -3811,7 +4252,12 @@
       "demoTitle": "Modbus 数据模版",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=1.84%; layout=12; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=1.84% layout=12 style=0 dom=0"
     },
     {
       "router": "ModbusTempleteData",
@@ -3851,7 +4297,12 @@
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.28%; layout=3; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
     },
     {
       "router": "DataInterface",
@@ -3886,7 +4337,12 @@
       "demoTitle": "接口管理",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=1.73%; layout=12; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=1.73% layout=12 style=0 dom=0"
     },
     {
       "router": "Reporting",
@@ -3921,7 +4377,12 @@
       "demoTitle": "数据报表",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=1.18%; layout=6; style=6; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=1.18% layout=6 style=6 dom=0"
     },
     {
       "router": "AlarmHistory",
@@ -3956,7 +4417,12 @@
       "demoTitle": "告警报表",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=2.31%; layout=12; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=2.31% layout=12 style=0 dom=0"
     },
     {
       "router": "DataHistory",
@@ -3991,7 +4457,12 @@
       "demoTitle": "历史数据",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=2.46%; layout=12; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=2.46% layout=12 style=0 dom=0"
     },
     {
       "router": "DataHistoryReport",
@@ -4026,7 +4497,12 @@
       "demoTitle": "历史报表",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=2.03%; layout=6; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=2.03% layout=6 style=0 dom=0"
     },
     {
       "router": "SqlReportTemplate",
@@ -4061,7 +4537,12 @@
       "demoTitle": "SQL报表",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=1.38%; layout=12; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=1.38% layout=12 style=0 dom=0"
     },
     {
       "router": "DiyReport",
@@ -4096,7 +4577,12 @@
       "demoTitle": "自定义报表",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=1.74%; layout=15; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=1.74% layout=15 style=0 dom=0"
     },
     {
       "router": "DiyReportTemplete",
@@ -4131,7 +4617,12 @@
       "demoTitle": "报表模板",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=1.27%; layout=12; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=1.27% layout=12 style=0 dom=0"
     },
     {
       "router": "ReportTempleteContent",
@@ -4171,7 +4662,12 @@
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=2.09%; layout=13; style=6; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
     },
     {
       "router": "CustomReport",
@@ -4212,7 +4708,12 @@
       "demoTitle": "报表设计器",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=3.37%; layout=6; style=17; dom=2",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=3.37% layout=6 style=17 dom=2"
     },
     {
       "router": "CustomReportDesigner",
@@ -4253,7 +4754,12 @@
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=2.15%; layout=3; style=6; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
     },
     {
       "router": "CustomReportPreview",
@@ -4294,7 +4800,12 @@
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=0.64%; layout=0; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
     },
     {
       "router": "Maintenance",
@@ -4335,7 +4846,12 @@
       "demoTitle": "维保管理",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=1.75%; layout=6; style=24; dom=6",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=1.75% layout=6 style=24 dom=6"
     },
     {
       "router": "MaintenancePlan",
@@ -4377,7 +4893,12 @@
       "demoTitle": "维保计划",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=2.83%; layout=9; style=21; dom=3",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=2.83% layout=9 style=21 dom=3"
     },
     {
       "router": "MaintenanceRepair",
@@ -4419,7 +4940,12 @@
       "demoTitle": "维保报修",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=2.36%; layout=9; style=21; dom=3",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=2.36% layout=9 style=21 dom=3"
     },
     {
       "router": "MaintenanceWorkOrder",
@@ -4460,7 +4986,12 @@
       "demoTitle": "工单管理",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=3.08%; layout=18; style=21; dom=3",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=3.08% layout=18 style=21 dom=3"
     },
     {
       "router": "MaintenanceMyWorkOrder",
@@ -4502,7 +5033,12 @@
       "demoTitle": "我的工单",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=2.03%; layout=9; style=18; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=2.03% layout=9 style=18 dom=0"
     },
     {
       "router": "MaintenanceDeviceArchive",
@@ -4544,7 +5080,12 @@
       "demoTitle": "设备档案",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=2.23%; layout=12; style=21; dom=3",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=2.23% layout=12 style=21 dom=3"
     },
     {
       "router": "Network",
@@ -4579,7 +5120,12 @@
       "demoTitle": "网络中心",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=1.67%; layout=6; style=6; dom=6",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=1.67% layout=6 style=6 dom=6"
     },
     {
       "router": "SystemNetwork",
@@ -4614,7 +5160,12 @@
       "demoTitle": "网络",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=3.42%; layout=21; style=12; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=3.42% layout=21 style=12 dom=0"
     },
     {
       "router": "FcxWebNetwork",
@@ -4649,7 +5200,12 @@
       "demoTitle": "404",
       "status": "confirmed-no-change",
       "owner": "routes-aliases",
-      "notes": "演示站该路径 404；按原项目保留本地页面，本地巡检可正常渲染且无未捕获异常。"
+      "notes": "演示站该路径 404；按原项目保留本地页面，本地巡检可正常渲染且无未捕获异常。",
+      "visualStatus": "source-only",
+      "visualDiffSummary": "source-only; maskedPixel=0.00%; layout=0; style=0; dom=0",
+      "demoComparable": false,
+      "sourceOnly": true,
+      "visualReason": "source-only：演示站 404 / 无菜单入口，转源码 CSS/JS chunk 对照与本地渲染复核"
     },
     {
       "router": "Redundancy",
@@ -4688,7 +5244,12 @@
       "demoTitle": "冗余",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=1.65%; layout=6; style=15; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=1.65% layout=6 style=15 dom=0"
     },
     {
       "router": "DataBase",
@@ -4723,7 +5284,12 @@
       "demoTitle": "数据库",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=1.77%; layout=6; style=6; dom=6",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=1.77% layout=6 style=6 dom=6"
     },
     {
       "router": "DbManager",
@@ -4762,7 +5328,12 @@
       "demoTitle": "实时数据库",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=2.13%; layout=12; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=2.13% layout=12 style=0 dom=0"
     },
     {
       "router": "HistoryManager",
@@ -4801,7 +5372,12 @@
       "demoTitle": "历史数据库",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=1.93%; layout=12; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=1.93% layout=12 style=0 dom=0"
     },
     {
       "router": "Setting",
@@ -4836,7 +5412,12 @@
       "demoTitle": "设置中心",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=2.25%; layout=6; style=15; dom=6",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=2.25% layout=6 style=15 dom=6"
     },
     {
       "router": "Account",
@@ -4865,13 +5446,18 @@
       "isWrapper": false,
       "styleFile": "FcxWeb/frontend/src/styles/views/system/Account.css",
       "hasInlineStyle": true,
-      "lineCount": 281,
+      "lineCount": 369,
       "usage": "route",
       "baselineCaptured": true,
       "demoTitle": "个人设置",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=4.13%; layout=14; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=4.13% layout=14 style=0 dom=0"
     },
     {
       "router": "UserAdd",
@@ -4908,7 +5494,12 @@
       "demoTitle": "用户添加",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=5.01%; layout=18; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=5.01% layout=18 style=0 dom=0"
     },
     {
       "router": "UserManager",
@@ -4939,13 +5530,18 @@
       "isWrapper": false,
       "styleFile": "FcxWeb/frontend/src/styles/views/system/UserManager.css",
       "hasInlineStyle": true,
-      "lineCount": 364,
+      "lineCount": 354,
       "usage": "route",
       "baselineCaptured": true,
       "demoTitle": "用户管理",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=1.48%; layout=12; style=3; dom=3",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=1.48% layout=12 style=3 dom=3"
     },
     {
       "router": "RoleManager",
@@ -4984,7 +5580,12 @@
       "demoTitle": "角色管理",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=1.98%; layout=7; style=3; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=1.98% layout=7 style=3 dom=0"
     },
     {
       "router": "AlarmTipsSetting",
@@ -5024,7 +5625,12 @@
       "demoTitle": "告警通知",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=2.00%; layout=12; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=2.00% layout=12 style=0 dom=0"
     },
     {
       "router": "SystemParams",
@@ -5064,7 +5670,12 @@
       "demoTitle": "系统参数",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=2.73%; layout=12; style=9; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=2.73% layout=12 style=9 dom=0"
     },
     {
       "router": "AIConfig",
@@ -5099,7 +5710,12 @@
       "demoTitle": "AI服务配置",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=3.69%; layout=0; style=36; dom=48",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=3.69% layout=0 style=36 dom=48"
     },
     {
       "router": "AccessToken",
@@ -5138,7 +5754,12 @@
       "demoTitle": "API令牌",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=1.47%; layout=12; style=2; dom=2",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=1.47% layout=12 style=2 dom=2"
     },
     {
       "router": "Journal",
@@ -5173,7 +5794,12 @@
       "demoTitle": "系统日志",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=1.99%; layout=3; style=18; dom=3",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=1.99% layout=3 style=18 dom=3"
     },
     {
       "router": "RuntimeJournal",
@@ -5208,7 +5834,12 @@
       "demoTitle": "运行日志",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=2.61%; layout=6; style=15; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=2.61% layout=6 style=15 dom=0"
     },
     {
       "router": "OperationJournal",
@@ -5243,7 +5874,12 @@
       "demoTitle": "操作日志",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=1.42%; layout=12; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=1.42% layout=12 style=0 dom=0"
     },
     {
       "router": "Help",
@@ -5278,7 +5914,11 @@
       "demoTitle": "帮助",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：无页头（布局/全屏页），本地渲染无未捕获异常。"
+      "notes": "已完成演示基线与本地巡检核对：无页头（布局/全屏页），本地渲染无未捕获异常。",
+      "visualStatus": "pass",
+      "visualDiffSummary": "pass; maskedPixel=0.00%; layout=0; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false
     },
     {
       "router": "AboutSystem",
@@ -5317,7 +5957,12 @@
       "demoTitle": "关于",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=1.83%; layout=9; style=6; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=1.83% layout=9 style=6 dom=0"
     },
     {
       "router": "SystemAuth",
@@ -5356,7 +6001,12 @@
       "demoTitle": "系统授权",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=2.86%; layout=9; style=3; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=2.86% layout=9 style=3 dom=0"
     },
     {
       "router": "login",
@@ -5389,7 +6039,12 @@
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=45.87%; layout=3; style=9; dom=2",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=45.87% layout=3 style=9 dom=2"
     },
     {
       "router": "auth",
@@ -5422,7 +6077,12 @@
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=76.41%; layout=3; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=76.41% layout=3 style=0 dom=0"
     },
     {
       "router": "loginPhone",
@@ -5455,7 +6115,12 @@
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=45.91%; layout=3; style=9; dom=2",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=45.91% layout=3 style=9 dom=2"
     },
     {
       "router": "FlowDesigner",
@@ -5493,7 +6158,12 @@
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=10.21%; layout=4; style=31; dom=5",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
     },
     {
       "router": "FlowDesignerHelp",
@@ -5531,7 +6201,12 @@
       "demoTitle": "流程组件帮助",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：无页头（布局/全屏页），本地渲染无未捕获异常。"
+      "notes": "已完成演示基线与本地巡检核对：无页头（布局/全屏页），本地渲染无未捕获异常。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=5.35%; layout=3; style=23; dom=9",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=5.35% layout=3 style=23 dom=9"
     },
     {
       "router": "NotFound",
@@ -5597,7 +6272,12 @@
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "pass",
+      "visualDiffSummary": "pass; maskedPixel=0.02%; layout=0; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=1.93% layout=0 style=0 dom=0"
     },
     {
       "router": "500",
@@ -5630,7 +6310,12 @@
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "pass",
+      "visualDiffSummary": "pass; maskedPixel=0.03%; layout=0; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=1.63% layout=0 style=0 dom=0"
     },
     {
       "router": "Project",
@@ -5668,7 +6353,12 @@
       "demoTitle": "项目",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：无页头（布局/全屏页），本地渲染无未捕获异常。"
+      "notes": "已完成演示基线与本地巡检核对：无页头（布局/全屏页），本地渲染无未捕获异常。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=3.75%; layout=9; style=54; dom=21",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=3.75% layout=9 style=54 dom=21"
     },
     {
       "router": "UserDisplayList",
@@ -5701,7 +6391,12 @@
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=0.46%; layout=0; style=12; dom=21",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
     },
     {
       "router": "DisPlayEditor",
@@ -5733,13 +6428,18 @@
       "isWrapper": false,
       "styleFile": "FcxWeb/frontend/src/styles/views/device/DisplayEditor.css",
       "hasInlineStyle": true,
-      "lineCount": 1646,
+      "lineCount": 1751,
       "usage": "route",
       "baselineCaptured": false,
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=33.97%; layout=0; style=9; dom=3",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
     },
     {
       "router": "AmisEditor",
@@ -5777,7 +6477,12 @@
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=0.16%; layout=0; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
     },
     {
       "router": "DisPlay3DEditor",
@@ -5809,13 +6514,18 @@
       "isWrapper": false,
       "styleFile": "FcxWeb/frontend/src/styles/views/device/Display3DEditor.css",
       "hasInlineStyle": true,
-      "lineCount": 1702,
+      "lineCount": 1831,
       "usage": "route",
       "baselineCaptured": false,
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=22.00%; layout=3; style=6; dom=6",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
     },
     {
       "router": "DisPlay3DPreview",
@@ -5848,7 +6558,12 @@
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "source-only",
+      "visualDiffSummary": "source-only; maskedPixel=0.00%; layout=0; style=0; dom=0",
+      "demoComparable": false,
+      "sourceOnly": true,
+      "visualReason": "source-only：演示站 404 / 无菜单入口，转源码 CSS/JS chunk 对照与本地渲染复核"
     },
     {
       "router": "DisPlay3DLogin",
@@ -5881,7 +6596,12 @@
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=89.02%; layout=0; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
     },
     {
       "router": "AppRun",
@@ -5914,7 +6634,12 @@
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=99.60%; layout=0; style=5; dom=5",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
     },
     {
       "router": "ShareApp",
@@ -5947,7 +6672,12 @@
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=98.97%; layout=0; style=2; dom=2",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
     },
     {
       "router": "Share3DApp",
@@ -5980,7 +6710,12 @@
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=89.06%; layout=0; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
     },
     {
       "router": "AppLogin",
@@ -6013,7 +6748,12 @@
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=38.66%; layout=3; style=13; dom=6",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
     },
     {
       "router": "Real-timeAlarm",
@@ -6040,13 +6780,18 @@
       "isWrapper": false,
       "styleFile": "FcxWeb/frontend/src/styles/views/ops/RealTimeAlarm.css",
       "hasInlineStyle": true,
-      "lineCount": 91,
+      "lineCount": 242,
       "usage": "route",
       "baselineCaptured": true,
       "demoTitle": "实时告警",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=4.67%; layout=7; style=30; dom=23",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=4.67% layout=7 style=30 dom=23"
     },
     {
       "router": "FlowHelp",
@@ -6084,7 +6829,12 @@
       "demoTitle": "流程组件帮助",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。"
+      "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=3.43%; layout=15; style=21; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=3.43% layout=15 style=21 dom=0"
     },
     {
       "router": "ScriptCompare",
@@ -6122,7 +6872,12 @@
       "demoTitle": "404",
       "status": "confirmed-no-change",
       "owner": "routes-aliases",
-      "notes": "演示站该路径 404；按原项目保留本地页面，本地巡检可正常渲染且无未捕获异常。"
+      "notes": "演示站该路径 404；按原项目保留本地页面，本地巡检可正常渲染且无未捕获异常。",
+      "visualStatus": "source-only",
+      "visualDiffSummary": "source-only; maskedPixel=0.00%; layout=0; style=0; dom=0",
+      "demoComparable": false,
+      "sourceOnly": true,
+      "visualReason": "source-only：演示站 404 / 无菜单入口，转源码 CSS/JS chunk 对照与本地渲染复核"
     },
     {
       "router": "DisPlay3DRunApp",
@@ -6155,7 +6910,12 @@
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=89.06%; layout=0; style=0; dom=0",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
     },
     {
       "router": "SL651Model",
@@ -6188,7 +6948,12 @@
       "demoTitle": "404",
       "status": "confirmed-no-change",
       "owner": "routes-aliases",
-      "notes": "演示站该路径 404；按原项目保留本地页面，本地巡检可正常渲染且无未捕获异常。"
+      "notes": "演示站该路径 404；按原项目保留本地页面，本地巡检可正常渲染且无未捕获异常。",
+      "visualStatus": "source-only",
+      "visualDiffSummary": "source-only; maskedPixel=0.00%; layout=0; style=0; dom=0",
+      "demoComparable": false,
+      "sourceOnly": true,
+      "visualReason": "source-only：演示站 404 / 无菜单入口，转源码 CSS/JS chunk 对照与本地渲染复核"
     },
     {
       "router": "SL651ModelAdd",
@@ -6221,7 +6986,12 @@
       "demoTitle": "404",
       "status": "confirmed-no-change",
       "owner": "routes-aliases",
-      "notes": "演示站该路径 404；按原项目保留本地页面，本地巡检可正常渲染且无未捕获异常。"
+      "notes": "演示站该路径 404；按原项目保留本地页面，本地巡检可正常渲染且无未捕获异常。",
+      "visualStatus": "source-only",
+      "visualDiffSummary": "source-only; maskedPixel=0.00%; layout=0; style=0; dom=0",
+      "demoComparable": false,
+      "sourceOnly": true,
+      "visualReason": "source-only：演示站 404 / 无菜单入口，转源码 CSS/JS chunk 对照与本地渲染复核"
     },
     {
       "router": "SL651ModelData",
@@ -6320,7 +7090,12 @@
       "demoTitle": "404",
       "status": "confirmed-no-change",
       "owner": "routes-aliases",
-      "notes": "演示站该路径 404；按原项目保留本地页面，本地巡检可正常渲染且无未捕获异常。"
+      "notes": "演示站该路径 404；按原项目保留本地页面，本地巡检可正常渲染且无未捕获异常。",
+      "visualStatus": "source-only",
+      "visualDiffSummary": "source-only; maskedPixel=0.00%; layout=0; style=0; dom=0",
+      "demoComparable": false,
+      "sourceOnly": true,
+      "visualReason": "source-only：演示站 404 / 无菜单入口，转源码 CSS/JS chunk 对照与本地渲染复核"
     },
     {
       "router": "GB28181Device",
@@ -6353,7 +7128,12 @@
       "demoTitle": "404",
       "status": "confirmed-no-change",
       "owner": "routes-aliases",
-      "notes": "演示站该路径 404；按原项目保留本地页面，本地巡检可正常渲染且无未捕获异常。"
+      "notes": "演示站该路径 404；按原项目保留本地页面，本地巡检可正常渲染且无未捕获异常。",
+      "visualStatus": "source-only",
+      "visualDiffSummary": "source-only; maskedPixel=0.00%; layout=0; style=0; dom=0",
+      "demoComparable": false,
+      "sourceOnly": true,
+      "visualReason": "source-only：演示站 404 / 无菜单入口，转源码 CSS/JS chunk 对照与本地渲染复核"
     },
     {
       "router": "DataRecipe",
@@ -6386,7 +7166,12 @@
       "demoTitle": "404",
       "status": "confirmed-no-change",
       "owner": "routes-aliases",
-      "notes": "演示站该路径 404；按原项目保留本地页面，本地巡检可正常渲染且无未捕获异常。"
+      "notes": "演示站该路径 404；按原项目保留本地页面，本地巡检可正常渲染且无未捕获异常。",
+      "visualStatus": "source-only",
+      "visualDiffSummary": "source-only; maskedPixel=0.00%; layout=0; style=0; dom=0",
+      "demoComparable": false,
+      "sourceOnly": true,
+      "visualReason": "source-only：演示站 404 / 无菜单入口，转源码 CSS/JS chunk 对照与本地渲染复核"
     },
     {
       "router": "MenuManager",
@@ -6419,7 +7204,12 @@
       "demoTitle": "404",
       "status": "confirmed-no-change",
       "owner": "routes-aliases",
-      "notes": "演示站该路径 404；按原项目保留本地页面，本地巡检可正常渲染且无未捕获异常。"
+      "notes": "演示站该路径 404；按原项目保留本地页面，本地巡检可正常渲染且无未捕获异常。",
+      "visualStatus": "source-only",
+      "visualDiffSummary": "source-only; maskedPixel=0.00%; layout=0; style=0; dom=0",
+      "demoComparable": false,
+      "sourceOnly": true,
+      "visualReason": "source-only：演示站 404 / 无菜单入口，转源码 CSS/JS chunk 对照与本地渲染复核"
     },
     {
       "router": "PluginManager",
@@ -6452,7 +7242,12 @@
       "demoTitle": "404",
       "status": "confirmed-no-change",
       "owner": "routes-aliases",
-      "notes": "演示站该路径 404；按原项目保留本地页面，本地巡检可正常渲染且无未捕获异常。"
+      "notes": "演示站该路径 404；按原项目保留本地页面，本地巡检可正常渲染且无未捕获异常。",
+      "visualStatus": "source-only",
+      "visualDiffSummary": "source-only; maskedPixel=0.00%; layout=0; style=0; dom=0",
+      "demoComparable": false,
+      "sourceOnly": true,
+      "visualReason": "source-only：演示站 404 / 无菜单入口，转源码 CSS/JS chunk 对照与本地渲染复核"
     },
     {
       "router": "hidden_Download",
@@ -6485,7 +7280,12 @@
       "demoTitle": "404",
       "status": "confirmed-no-change",
       "owner": "routes-aliases",
-      "notes": "演示站该路径 404；按原项目保留本地页面，本地巡检可正常渲染且无未捕获异常。"
+      "notes": "演示站该路径 404；按原项目保留本地页面，本地巡检可正常渲染且无未捕获异常。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=2.85%; layout=5; style=38; dom=36",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=2.85% layout=5 style=38 dom=36"
     },
     {
       "router": "hidden_MaintenanceDeviceArchive",
@@ -6518,7 +7318,12 @@
       "demoTitle": "404",
       "status": "confirmed-no-change",
       "owner": "routes-aliases",
-      "notes": "演示站该路径 404；按原项目保留本地页面，本地巡检可正常渲染且无未捕获异常。"
+      "notes": "演示站该路径 404；按原项目保留本地页面，本地巡检可正常渲染且无未捕获异常。",
+      "visualStatus": "source-only",
+      "visualDiffSummary": "source-only; maskedPixel=0.00%; layout=0; style=0; dom=0",
+      "demoComparable": false,
+      "sourceOnly": true,
+      "visualReason": "source-only：演示站 404 / 无菜单入口，转源码 CSS/JS chunk 对照与本地渲染复核"
     },
     {
       "router": "hidden_MaintenanceMyWorkOrder",
@@ -6551,7 +7356,12 @@
       "demoTitle": "404",
       "status": "confirmed-no-change",
       "owner": "routes-aliases",
-      "notes": "演示站该路径 404；按原项目保留本地页面，本地巡检可正常渲染且无未捕获异常。"
+      "notes": "演示站该路径 404；按原项目保留本地页面，本地巡检可正常渲染且无未捕获异常。",
+      "visualStatus": "source-only",
+      "visualDiffSummary": "source-only; maskedPixel=0.00%; layout=0; style=0; dom=0",
+      "demoComparable": false,
+      "sourceOnly": true,
+      "visualReason": "source-only：演示站 404 / 无菜单入口，转源码 CSS/JS chunk 对照与本地渲染复核"
     },
     {
       "router": "hidden_MaintenancePlan",
@@ -6584,7 +7394,12 @@
       "demoTitle": "404",
       "status": "confirmed-no-change",
       "owner": "routes-aliases",
-      "notes": "演示站该路径 404；按原项目保留本地页面，本地巡检可正常渲染且无未捕获异常。"
+      "notes": "演示站该路径 404；按原项目保留本地页面，本地巡检可正常渲染且无未捕获异常。",
+      "visualStatus": "source-only",
+      "visualDiffSummary": "source-only; maskedPixel=0.00%; layout=0; style=0; dom=0",
+      "demoComparable": false,
+      "sourceOnly": true,
+      "visualReason": "source-only：演示站 404 / 无菜单入口，转源码 CSS/JS chunk 对照与本地渲染复核"
     },
     {
       "router": "hidden_MaintenanceRepair",
@@ -6617,7 +7432,12 @@
       "demoTitle": "404",
       "status": "confirmed-no-change",
       "owner": "routes-aliases",
-      "notes": "演示站该路径 404；按原项目保留本地页面，本地巡检可正常渲染且无未捕获异常。"
+      "notes": "演示站该路径 404；按原项目保留本地页面，本地巡检可正常渲染且无未捕获异常。",
+      "visualStatus": "source-only",
+      "visualDiffSummary": "source-only; maskedPixel=0.00%; layout=0; style=0; dom=0",
+      "demoComparable": false,
+      "sourceOnly": true,
+      "visualReason": "source-only：演示站 404 / 无菜单入口，转源码 CSS/JS chunk 对照与本地渲染复核"
     },
     {
       "router": "hidden_MaintenanceWorkOrder",
@@ -6650,7 +7470,12 @@
       "demoTitle": "404",
       "status": "confirmed-no-change",
       "owner": "routes-aliases",
-      "notes": "演示站该路径 404；按原项目保留本地页面，本地巡检可正常渲染且无未捕获异常。"
+      "notes": "演示站该路径 404；按原项目保留本地页面，本地巡检可正常渲染且无未捕获异常。",
+      "visualStatus": "source-only",
+      "visualDiffSummary": "source-only; maskedPixel=0.00%; layout=0; style=0; dom=0",
+      "demoComparable": false,
+      "sourceOnly": true,
+      "visualReason": "source-only：演示站 404 / 无菜单入口，转源码 CSS/JS chunk 对照与本地渲染复核"
     },
     {
       "router": "hidden_Publish",
@@ -6683,7 +7508,12 @@
       "demoTitle": "404",
       "status": "confirmed-no-change",
       "owner": "routes-aliases",
-      "notes": "演示站该路径 404；按原项目保留本地页面，本地巡检可正常渲染且无未捕获异常。"
+      "notes": "演示站该路径 404；按原项目保留本地页面，本地巡检可正常渲染且无未捕获异常。",
+      "visualStatus": "source-only",
+      "visualDiffSummary": "source-only; maskedPixel=0.00%; layout=0; style=0; dom=0",
+      "demoComparable": false,
+      "sourceOnly": true,
+      "visualReason": "source-only：演示站 404 / 无菜单入口，转源码 CSS/JS chunk 对照与本地渲染复核"
     },
     {
       "router": "hidden_PublishedVersion",
@@ -6716,7 +7546,12 @@
       "demoTitle": "404",
       "status": "confirmed-no-change",
       "owner": "routes-aliases",
-      "notes": "演示站该路径 404；按原项目保留本地页面，本地巡检可正常渲染且无未捕获异常。"
+      "notes": "演示站该路径 404；按原项目保留本地页面，本地巡检可正常渲染且无未捕获异常。",
+      "visualStatus": "source-only",
+      "visualDiffSummary": "source-only; maskedPixel=0.00%; layout=0; style=0; dom=0",
+      "demoComparable": false,
+      "sourceOnly": true,
+      "visualReason": "source-only：演示站 404 / 无菜单入口，转源码 CSS/JS chunk 对照与本地渲染复核"
     },
     {
       "router": "hidden_Retry",
@@ -6749,7 +7584,12 @@
       "demoTitle": "404",
       "status": "confirmed-no-change",
       "owner": "routes-aliases",
-      "notes": "演示站该路径 404；按原项目保留本地页面，本地巡检可正常渲染且无未捕获异常。"
+      "notes": "演示站该路径 404；按原项目保留本地页面，本地巡检可正常渲染且无未捕获异常。",
+      "visualStatus": "source-only",
+      "visualDiffSummary": "source-only; maskedPixel=0.00%; layout=0; style=0; dom=0",
+      "demoComparable": false,
+      "sourceOnly": true,
+      "visualReason": "source-only：演示站 404 / 无菜单入口，转源码 CSS/JS chunk 对照与本地渲染复核"
     },
     {
       "router": "hidden_Run",
@@ -6782,7 +7622,12 @@
       "demoTitle": "404",
       "status": "confirmed-no-change",
       "owner": "routes-aliases",
-      "notes": "演示站该路径 404；按原项目保留本地页面，本地巡检可正常渲染且无未捕获异常。"
+      "notes": "演示站该路径 404；按原项目保留本地页面，本地巡检可正常渲染且无未捕获异常。",
+      "visualStatus": "source-only",
+      "visualDiffSummary": "source-only; maskedPixel=0.00%; layout=0; style=0; dom=0",
+      "demoComparable": false,
+      "sourceOnly": true,
+      "visualReason": "source-only：演示站 404 / 无菜单入口，转源码 CSS/JS chunk 对照与本地渲染复核"
     },
     {
       "router": "hidden_Versions",
@@ -6815,7 +7660,12 @@
       "demoTitle": "404",
       "status": "confirmed-no-change",
       "owner": "routes-aliases",
-      "notes": "演示站该路径 404；按原项目保留本地页面，本地巡检可正常渲染且无未捕获异常。"
+      "notes": "演示站该路径 404；按原项目保留本地页面，本地巡检可正常渲染且无未捕获异常。",
+      "visualStatus": "source-only",
+      "visualDiffSummary": "source-only; maskedPixel=0.00%; layout=0; style=0; dom=0",
+      "demoComparable": false,
+      "sourceOnly": true,
+      "visualReason": "source-only：演示站 404 / 无菜单入口，转源码 CSS/JS chunk 对照与本地渲染复核"
     },
     {
       "router": "hidden_project",
@@ -6848,7 +7698,12 @@
       "demoTitle": "项目",
       "status": "aligned",
       "owner": "views-alignment",
-      "notes": "已完成演示基线与本地巡检核对：无页头（布局/全屏页），本地渲染无未捕获异常。"
+      "notes": "已完成演示基线与本地巡检核对：无页头（布局/全屏页），本地渲染无未捕获异常。",
+      "visualStatus": "visual-diff",
+      "visualDiffSummary": "visual-diff; maskedPixel=3.75%; layout=9; style=54; dom=21",
+      "demoComparable": true,
+      "sourceOnly": false,
+      "visualReason": "未分类视觉差异：maskedPixel=3.75% layout=9 style=54 dom=21"
     },
     {
       "router": "hidden_404",
@@ -6881,7 +7736,12 @@
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "source-only",
+      "visualDiffSummary": "source-only; maskedPixel=0.00%; layout=0; style=0; dom=0",
+      "demoComparable": false,
+      "sourceOnly": true,
+      "visualReason": "source-only：演示站 404 / 无菜单入口，转源码 CSS/JS chunk 对照与本地渲染复核"
     },
     {
       "router": "404",
@@ -6914,7 +7774,12 @@
       "demoTitle": null,
       "status": "aligned",
       "owner": "verification",
-      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。"
+      "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
+      "visualStatus": "source-only",
+      "visualDiffSummary": "source-only; maskedPixel=0.00%; layout=0; style=0; dom=0",
+      "demoComparable": false,
+      "sourceOnly": true,
+      "visualReason": "source-only：演示站 404 / 无菜单入口，转源码 CSS/JS chunk 对照与本地渲染复核"
     }
   ]
 }
