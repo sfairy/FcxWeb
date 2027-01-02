@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T12:38:07.345Z",
+  "generatedAt": "2027-01-02T13:48:31.138Z",
   "counts": {
     "uiRoutes": 176,
     "uniqueRoutes": 175,
@@ -7,9 +7,9 @@
     "cssChunks": 148,
     "jsChunks": 158,
     "editorFiles": 60,
-    "zhKeys": 7973,
-    "enKeys": 7973,
-    "hkKeys": 7973
+    "zhKeys": 8530,
+    "enKeys": 8530,
+    "hkKeys": 8530
   },
   "visual": {
     "demoMatrixExists": true,
@@ -71,7 +71,7 @@
     {
       "name": "三语 locale key 1:1 对齐",
       "pass": true,
-      "detail": "zh=7973 en=7973 hk=7973 missing=0 extra=0"
+      "detail": "zh=8530 en=8530 hk=8530 missing=0 extra=0"
     },
     {
       "name": "getLocale/getLang 返回 CN/HK/US 契约",

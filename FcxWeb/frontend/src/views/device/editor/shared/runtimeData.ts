@@ -10,6 +10,7 @@ import * as request from "@/api/client";
 import { getAuthToken, authModes } from "@/api/client";
 import * as ROUTES from "@/constants/Routes";
 import type { AnyRec } from "./legacyTypes";
+import { translate } from "@/locales";
 
 export interface RuntimePoint {
   key: string;
@@ -424,13 +425,13 @@ export class RuntimeDataStore {
 
   async queryHistory(query: HistoryQuery): Promise<any> {
     if (!query || typeof query.property !== "string" || !query.property.trim()) {
-      throw new Error("history.query 缺少 property");
+      throw new Error(translate("editor.auto.historyQueryMissingProperty"));
     }
     if (query.startTime !== undefined && query.endTime !== undefined && Number(query.startTime) > Number(query.endTime)) {
-      throw new Error("history.query 时间范围无效");
+      throw new Error(translate("editor.auto.historyQueryInvalidTimeRange"));
     }
     if (query.limit !== undefined && (!Number.isFinite(Number(query.limit)) || Number(query.limit) <= 0)) {
-      throw new Error("history.query limit 无效");
+      throw new Error(translate("editor.auto.historyQueryInvalidLimit"));
     }
     const resp = await request.request(
       ROUTES.GETHISTORYDATALIST,

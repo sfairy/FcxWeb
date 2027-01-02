@@ -11,6 +11,7 @@ import * as ROUTES from "@/constants/Routes";
 import { animationEngine } from "./animationEngine";
 import { runtimeData } from "./runtimeData";
 import type { AnyRec } from "./legacyTypes";
+import { translate } from "@/locales";
 
 export const ACTION_EVENTS = ["click", "dblclick", "mousedown", "mouseup", "mouseenter", "mouseleave"] as const;
 export const ACTION_TYPES = ["link", "SetValue", "visible", "SysScript", "DeviceView", "RestApi", "Animation"] as const;
@@ -80,10 +81,10 @@ async function defaultConfirm(action: AnyRec): Promise<boolean> {
   return new Promise((resolve) => {
     try {
       Modal.confirm({
-        title: "操作确认",
-        content: action.actionConfirm === true ? "确认执行该操作吗？" : String(action.actionConfirm),
-        okText: "确定",
-        cancelText: "取消",
+        title: translate("editor.auto.operationConfirmation"),
+        content: action.actionConfirm === true ? translate("editor.auto.executeThisOperation") : String(action.actionConfirm),
+        okText: translate("editor.auto.confirm"),
+        cancelText: translate("editor.auto.cancel"),
         onOk: () => resolve(true),
         onCancel: () => resolve(false)
       });
@@ -95,7 +96,7 @@ async function defaultConfirm(action: AnyRec): Promise<boolean> {
 
 async function defaultPassword(action: AnyRec): Promise<string | null> {
   if (typeof window === "undefined") return null;
-  return window.prompt("请输入操作密码");
+  return window.prompt(translate("editor.auto.operationPasswordPlaceholder"));
 }
 
 function speak(text: string) {
@@ -199,7 +200,7 @@ async function executeSetValue(action: AnyRec, ctx: ActionExecutionContext) {
     if (!binding.dataID && !binding.dataName && !binding.deviceSN) continue;
     let value: any = item.AutoSetValue;
     if (item.IsManual && (value === undefined || value === "" || value === null)) {
-      if (typeof window !== "undefined") value = window.prompt(`请输入 ${binding.dataName || binding.dataID} 的值`);
+      if (typeof window !== "undefined") value = window.prompt(translate("editor.auto.pleaseEnterFieldValueMessage", { p0: binding.dataName || binding.dataID }));
     }
     if (value === undefined || value === null) continue;
     if (typeof value === "string" && value.includes("{value}")) {
@@ -341,14 +342,14 @@ export async function executeAction(action: AnyRec, ctx: ActionExecutionContext 
     const input = await (ctx.password ? ctx.password(action) : defaultPassword(action));
     if (input === null || input === undefined) return;
     if (String(input) !== String(requiredPassword)) {
-      ctx.notify?.("操作密码错误", "error");
+      ctx.notify?.(translate("editor.auto.incorrectOperationPassword"), "error");
       return;
     }
   }
 
   // 语音播报
   if (action.actionVoice) {
-    const text = String(action.actionVoice === true ? action.actionName ?? action.action ?? "操作已执行" : action.actionVoice);
+    const text = String(action.actionVoice === true ? action.actionName ?? action.action ?? translate("editor.auto.operationExecuted") : action.actionVoice);
     if (action.actionVoice === true || /[\u4e00-\u9fa5]/.test(text)) speak(text);
   }
 
@@ -380,7 +381,7 @@ export async function executeAction(action: AnyRec, ctx: ActionExecutionContext 
         break;
     }
   } catch (error: any) {
-    ctx.notify?.(error?.message ? String(error.message) : "动作执行失败", "error");
+    ctx.notify?.(error?.message ? String(error.message) : translate("editor.auto.actionExecutionFailed"), "error");
   }
 }
 

@@ -1,8 +1,8 @@
 <template>
-  <a-modal :open="open" :title="$t('editor.auto.1446018cc7')" width="760px" :footer="null" @cancel="emit('update:open', false)">
+  <a-modal :open="open" :title="$t('editor.auto.selectDeviceDataPoint')" width="760px" :footer="null" @cancel="emit('update:open', false)">
     <div class="device-data-dialog">
       <div class="device-data-left">
-        <a-input v-model:value="keyword" size="small" allow-clear :placeholder="$t('editor.auto.7e33b59810')" style="margin-bottom: 8px" />
+        <a-input v-model:value="keyword" size="small" allow-clear :placeholder="$t('editor.auto.searchDevice')" style="margin-bottom: 8px" />
         <div class="device-tree-list">
           <div
             v-for="device in filteredDevices"
@@ -15,13 +15,13 @@
             <span class="device-tree-name">{{ device.name }}</span>
             <span class="device-tree-sn">{{ device.sn }}</span>
           </div>
-          <div v-if="!filteredDevices.length" class="prop-empty">{{ loadingDevices ? "加载中..." : "暂无设备" }}</div>
+          <div v-if="!filteredDevices.length" class="prop-empty">{{ loadingDevices ? $t('editor.auto.loading') : $t('editor.auto.noDevices') }}</div>
         </div>
       </div>
       <div class="device-data-right">
         <div class="device-data-header">
-          <span>{{ $t('editor.auto.2185c79fbf') }}</span>
-          <a-input v-model:value="pointKeyword" size="small" allow-clear :placeholder="$t('editor.auto.8699b124f9')" style="width: 180px" />
+          <span>{{ $t('editor.auto.dataPoint') }}</span>
+          <a-input v-model:value="pointKeyword" size="small" allow-clear :placeholder="$t('editor.auto.searchDataPoints')" style="width: 180px" />
         </div>
         <div class="device-point-list">
           <div
@@ -36,11 +36,11 @@
             <span class="point-id">{{ point.id }}</span>
             <span class="point-unit">{{ point.unit }}</span>
           </div>
-          <div v-if="!filteredPoints.length" class="prop-empty">{{ loadingPoints ? "加载中..." : "请选择左侧设备" }}</div>
+          <div v-if="!filteredPoints.length" class="prop-empty">{{ loadingPoints ? $t('editor.auto.loading') : $t('editor.auto.pleaseSelectADeviceOnTheLeft') }}</div>
         </div>
         <div class="dialog-footer">
-          <a-button @click="emit('update:open', false)">{{ $t('editor.auto.4d0b4688c7') }}</a-button>
-          <a-button type="primary" :disabled="!activePoint" @click="confirmPoint(activePoint)">{{ $t('editor.auto.f526c89937') }}</a-button>
+          <a-button @click="emit('update:open', false)">{{ $t('editor.auto.cancel') }}</a-button>
+          <a-button type="primary" :disabled="!activePoint" @click="confirmPoint(activePoint)">{{ $t('editor.auto.confirm') }}</a-button>
         </div>
       </div>
     </div>
@@ -51,6 +51,8 @@
 import { computed, ref, watch } from "vue";
 import * as monitorApi from "@/api/services/MonitorApi";
 import { message } from "@/utils/feedback";
+import { useI18nLocale } from "@/composables/useI18nLocale";
+const { t } = useI18nLocale();
 
 defineOptions({ name: "DeviceDataModelDialog" });
 
@@ -144,7 +146,7 @@ async function selectDevice(device: any) {
 function confirmPoint(point: any) {
   const device = devices.value.find((d) => d.id === activeDeviceId.value);
   if (!point) {
-    message.warning("请选择数据点");
+    message.warning(t('editor.auto.pleaseSelectADataPoint'));
     return;
   }
   emit("select", {

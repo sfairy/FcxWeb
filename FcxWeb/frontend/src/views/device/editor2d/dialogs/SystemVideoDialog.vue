@@ -2,7 +2,7 @@
   <SystemImageDialog
     :open="open"
     media-type="video"
-    :title="$t('editor.auto.433fecb74a')"
+    :title="$t('editor.auto.selectSystemVideo')"
     @update:open="(v: boolean) => emit('update:open', v)"
     @select="(p: any) => emit('select', p)"
   />

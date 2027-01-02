@@ -9,6 +9,8 @@
 import { computed, onMounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
 import Display2DPreview from "./Display2DPreview.vue";
+import { useI18nLocale } from "@/composables/useI18nLocale";
+const { t } = useI18nLocale();
 
 defineOptions({ name: "ShareApp" });
 
@@ -19,7 +21,7 @@ const tokenError = ref("");
 
 function validateParams() {
   if (!uid.value || !token.value) {
-    tokenError.value = "分享链接无效";
+    tokenError.value = t('editor.auto.invalidShareLink');
     return;
   }
   tokenError.value = "";

@@ -1,45 +1,45 @@
 <template>
-  <a-modal :open="open" :title="$t('editor.auto.4724d19fcd')" width="860px" :footer="null" @cancel="close">
+  <a-modal :open="open" :title="$t('editor.auto.aiSceneGeneration')" width="860px" :footer="null" @cancel="close">
     <div class="ai-scene-dialog">
       <div class="ai-scene-left">
-        <div class="prop-group-title">{{ $t('editor.auto.694930466f') }}</div>
-        <a-textarea v-model:value="prompt" :rows="6" :placeholder="$t('editor.auto.b91a431785')" />
+        <div class="prop-group-title">{{ $t('editor.auto.describeThePrompt') }}</div>
+        <a-textarea v-model:value="prompt" :rows="6" :placeholder="$t('editor.auto.aiPromptPlaceholder')" />
         <div class="ai-prompt-list">
           <button v-for="p in defaultPrompts" :key="p" type="button" class="ai-prompt-item" @click="prompt = p">{{ p }}</button>
         </div>
         <div class="ai-image-list">
           <div v-for="(img, idx) in images" :key="idx" class="ai-image-item">
-            <img :src="img" alt="参考图" />
+            <img :src="img" :alt="$t('editor.auto.referenceImage')" />
             <button type="button" class="ai-image-remove" @click="images.splice(idx, 1)">×</button>
           </div>
           <label v-if="images.length < 4" class="ai-image-add">
-            <span>{{ $t('editor.auto.7b3935f215') }}{{ images.length }}/4</span>
+            <span>{{ $t('editor.auto.addReferenceImageLabel') }}{{ images.length }}/4</span>
             <input type="file" accept="image/*" hidden @change="onFileChange" />
           </label>
         </div>
-        <div class="ai-scene-hint">{{ $t('editor.auto.4a4b7b1569') }}</div>
+        <div class="ai-scene-hint">{{ $t('editor.auto.referenceImageUploadHint') }}</div>
       </div>
       <div class="ai-scene-right">
         <div class="ai-scene-row">
-          <label>{{ $t('editor.auto.98fce6cfc9') }}</label>
+          <label>{{ $t('editor.auto.canvasWidth') }}</label>
           <a-input-number v-model:value="width" :min="300" :max="7680" size="small" />
         </div>
         <div class="ai-scene-row">
-          <label>{{ $t('editor.auto.e118123006') }}</label>
+          <label>{{ $t('editor.auto.canvasHeight') }}</label>
           <a-input-number v-model:value="height" :min="300" :max="4320" size="small" />
         </div>
         <div class="ai-scene-row">
-          <label>{{ $t('editor.auto.9d48527d26') }}</label>
+          <label>{{ $t('editor.auto.generationMode') }}</label>
           <a-radio-group v-model:value="mode" size="small">
-            <a-radio-button value="replace">{{ $t('editor.auto.4b707be642') }}</a-radio-button>
-            <a-radio-button value="append">{{ $t('editor.auto.65475dc18c') }}</a-radio-button>
+            <a-radio-button value="replace">{{ $t('editor.auto.replaceCurrentPage') }}</a-radio-button>
+            <a-radio-button value="append">{{ $t('editor.auto.appendToCurrentPage') }}</a-radio-button>
           </a-radio-group>
         </div>
         <a-alert v-if="errorText" type="error" :message="errorText" show-icon />
         <a-button type="primary" block :loading="generating" class="ai-scene-generate" @click="generate">
-          {{ generating ? "AI 生成中..." : "开始生成" }}
+          {{ generating ? $t('editor.auto.aiGenerating') : $t('editor.auto.startGenerating') }}
         </a-button>
-        <a-button block @click="close">{{ $t('editor.auto.4d0b4688c7') }}</a-button>
+        <a-button block @click="close">{{ $t('editor.auto.cancel') }}</a-button>
       </div>
     </div>
   </a-modal>
@@ -49,6 +49,8 @@
 import { onBeforeUnmount, ref, watch } from "vue";
 import * as AiApi from "@/api/services/AiApi";
 import { message } from "@/utils/feedback";
+import { useI18nLocale } from "@/composables/useI18nLocale";
+const { t } = useI18nLocale();
 
 defineOptions({ name: "AiSceneDialog" });
 
@@ -64,9 +66,9 @@ const emit = defineEmits<{
 }>();
 
 const defaultPrompts = [
-  "智慧园区综合监控大屏，包含设备总览、趋势图、告警列表和地图",
-  "水处理工艺流程监控画面，包含泵站、水池液位和实时数据卡片",
-  "工厂产线设备运行监控大屏，包含产量统计、设备状态和能耗分析"
+  t('editor.auto.aiPromptExampleSmartPark'),
+  t('editor.auto.aiPromptExampleWaterTreatment'),
+  t('editor.auto.aiPromptExampleFactory')
 ];
 
 const prompt = ref(defaultPrompts[0]);
@@ -114,7 +116,7 @@ function onPaste(event: ClipboardEvent) {
 
 function addImage(file: File) {
   if (images.value.length >= 4) {
-    message.warning("最多上传 4 张参考图");
+    message.warning(t('editor.auto.referenceImageLimitHint'));
     return;
   }
   const reader = new FileReader();
@@ -137,7 +139,7 @@ function addImage(file: File) {
 
 async function generate() {
   if (!prompt.value.trim()) {
-    message.warning("请输入场景描述");
+    message.warning(t('editor.auto.pleaseEnterASceneDescription'));
     return;
   }
   generating.value = true;
@@ -152,7 +154,7 @@ async function generate() {
     });
     const data = res?.data || {};
     if (data.code !== undefined && Number(data.code) < 0) {
-      errorText.value = String(data.msg || "AI 生成失败");
+      errorText.value = String(data.msg || t('editor.auto.aiGenerationFailed'));
       return;
     }
     let payload: any = data.data || data.result || data.scene || data;
@@ -165,14 +167,14 @@ async function generate() {
     }
     const cells = payload?.components?.cells || payload?.cells || payload?.LayerData?.components?.cells;
     if (!Array.isArray(cells) || !cells.length) {
-      errorText.value = "AI 返回结果缺少 components.cells 数据";
+      errorText.value = t('editor.auto.aiMissingCellsDataMessage');
       return;
     }
     emit("apply", { cells, layer: payload?.layer || payload?.LayerData?.layer, mode: mode.value });
-    message.success(`已生成 ${cells.length} 个组件`);
+    message.success(t('editor.auto.generatedComponentsMessage', { p0: cells.length }));
     close();
   } catch (e: any) {
-    errorText.value = e?.response?.data?.msg || e?.message || "AI 场景生成服务不可用，请检查 AI 配置";
+    errorText.value = e?.response?.data?.msg || e?.message || t('editor.auto.aiSceneServiceUnavailable');
   } finally {
     generating.value = false;
   }

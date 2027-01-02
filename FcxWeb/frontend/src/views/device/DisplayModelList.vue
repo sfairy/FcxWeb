@@ -66,7 +66,7 @@
                                   <a class="u-color-565c64-font-size-13px" v-auth:role="'edit'" @click="openRuntimeDownloadModal(item)">
                                     <AppIcon name="download">
                                     </AppIcon>
-                                    下载</a>
+{{ $t('editor.auto.download') }}</a>
                                   </a-menu-item>
                                   <a-menu-item>
                                     <a class="u-color-565c64-font-size-13px" v-auth:role="'edit'" @click="showEditModel(item,index)">
@@ -115,21 +115,21 @@
                           <a-transfer :listStyle="{height:'400px',width:'220px'}" :titles="[$t('displayModel.UserList'),$t('displayModel.AuthUserList')]" :data-source="UserList" show-search="" :filter-option="filterOption" :target-keys="targetKeys" :render="function(value){return value.title;}" @change="handleChange" @search="handleSearch">
                           </a-transfer>
                         </a-modal>
-                        <a-modal title="下载到LVGL运行时" :confirm-loading="runtimeDownloading" ok-text="下载/升级" cancel-text="取消" width="720px" v-model:open="runtimeDownloadVisible" @ok="downloadRuntimeApp">
+                        <a-modal :title="$t('editor.auto.downloadToLvglButton')" :confirm-loading="runtimeDownloading" :ok-text="$t('editor.auto.downloadUpgrade')" :cancel-text="$t('editor.auto.cancel')" width="720px" v-model:open="runtimeDownloadVisible" @ok="downloadRuntimeApp">
                           <a-form :label-col="{span:4}" :wrapper-col="{span:18}">
-                            <a-form-item label="运行账号">
-                              <a-input placeholder="请输入已授权当前应用的用户名" v-model:value="runtimeCredential.username">
+                            <a-form-item :label="$t('editor.auto.runtimeAccount')">
+                              <a-input :placeholder="$t('editor.auto.authorizedUsernamePlaceholder')" v-model:value="runtimeCredential.username">
                               </a-input>
                             </a-form-item>
-                            <a-form-item label="运行密码">
-                              <a-input-password placeholder="请输入运行账号密码" v-model:value="runtimeCredential.password">
+                            <a-form-item :label="$t('editor.auto.runtimePassword')">
+                              <a-input-password :placeholder="$t('editor.auto.runtimePasswordPlaceholder')" v-model:value="runtimeCredential.password">
                               </a-input-password>
                             </a-form-item>
-                            <a-form-item label="目标板子">
+                            <a-form-item :label="$t('editor.auto.targetBoard')">
                               <a-button size="small" icon="reload" :loading="runtimeSearching" @click="discoverRuntimeDevices">
-                                重新搜索</a-button>
+{{ $t('editor.auto.searchAgain') }}</a-button>
                                 <span class="runtime-download-hint">
-                                  可选择一块或多块在线板子</span>
+{{ $t('editor.auto.selectOneOrMoreOnlineBoards') }}</span>
                                 </a-form-item>
                               </a-form>
                               <a-table size="small" rowKey="ip" :pagination="false" :loading="runtimeSearching" :columns="runtimeDeviceColumns" :dataSource="runtimeDevices" :row-selection="{selectedRowKeys:runtimeSelectedKeys,onChange:onRuntimeDeviceSelect}">
@@ -262,9 +262,9 @@ function discoverRuntimeDevices() {
       return -1 !== derivedList.indexOf(entryItem);
     });
     selectedValue.length === 1 && state.runtimeSelectedKeys.length === 0 && (state.runtimeSelectedKeys = [selectedValue[0].ip]);
-    selectedValue.length === 0 && message.warning("未搜索到在线的LVGL运行时板子", 3);
+    selectedValue.length === 0 && message.warning(t('editor.auto.noOnlineLvglBoards'), 3);
   }).catch(function () {
-    message.error("搜索LVGL运行时板子失败", 3);
+    message.error(t('editor.auto.lvglBoardSearchFailed'), 3);
   }).finally(function () {
     state.runtimeSearching = false;
   });
@@ -289,7 +289,7 @@ function downloadRuntimeApp() {
           });
         state.runtimeDownloading = true;
         message.loading({
-          content: "正在下载/升级LVGL运行时...",
+          content: t('editor.auto.lvglDownloadingMessage'),
           duration: 0
         });
         Promise.all(derivedList2).then(function (findValue?: DynamicValue) {
@@ -297,16 +297,16 @@ function downloadRuntimeApp() {
           var findValue2 = findValue.find(function (entryItem) {
             return !isSuccessCode(entryItem.data.code);
           });
-          findValue2 ? message.error(findValue2.data.msg || "下载/升级LVGL运行时失败", 3) : (state.runtimeDownloadVisible = false, message.success("已下载/升级LVGL运行时", 3));
+          findValue2 ? message.error(findValue2.data.msg || t('editor.auto.lvglDownloadUpgradeFailed'), 3) : (state.runtimeDownloadVisible = false, message.success(t('editor.auto.lvglRuntimeUpdated'), 3));
         }).catch(function () {
           message.destroy();
-          message.error("下载/升级LVGL运行时失败", 3);
+          message.error(t('editor.auto.lvglDownloadUpgradeFailed'), 3);
         }).finally(function () {
           state.runtimeDownloading = false;
         });
-      } else message.error("请输入运行账号和密码", 3);
-    } else message.error("请选择要下载的LVGL运行时板子", 3);
-  } else message.error("请选择要下载的应用", 3);
+      } else message.error(t('editor.auto.runtimePasswordRequired'), 3);
+    } else message.error(t('editor.auto.selectLvglBoardHint'), 3);
+  } else message.error(t('editor.auto.selectDownloadAppHint'), 3);
 }
 function afterUpload(fileValue) {
   if ("done" === fileValue.file.status) {
@@ -538,16 +538,16 @@ runtimeCredential.value = {
   password: ""
 };
 runtimeDeviceColumns.value = [{
-  title: "名称",
+  title: t('editor.auto.name'),
   dataIndex: "name"
 }, {
   title: "IP",
   dataIndex: "ip"
 }, {
-  title: "版本",
+  title: t('editor.auto.version'),
   dataIndex: "version"
 }, {
-  title: "类型",
+  title: t('editor.auto.type'),
   dataIndex: "device"
 }];
 loading.value = false;

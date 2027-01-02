@@ -110,15 +110,15 @@
                 @mousedown.stop.prevent="startResize($event, handle)"
               ></span>
             </template>
-            <span class="ism-rotate-handle" :style="rotateHandleStyle" :title="$t('editor.auto.a69e51e503')" @mousedown.stop.prevent="startRotate($event)"></span>
+            <span class="ism-rotate-handle" :style="rotateHandleStyle" :title="$t('editor.auto.rotate')" @mousedown.stop.prevent="startRotate($event)"></span>
           </template>
 
-          <div v-if="isFormatPainter" class="format-painter-hint">{{ $t('editor.auto.6eee3df1e2') }}</div>
+          <div v-if="isFormatPainter" class="format-painter-hint">{{ $t('editor.auto.formatPainterEnabledBanner') }}</div>
         </div>
       </div>
 
       <div v-if="showMinimap && page" class="canvas-minimap" @mousedown.stop>
-        <div class="canvas-minimap-title">{{ $t('editor.auto.d88b330395') }}</div>
+        <div class="canvas-minimap-title">{{ $t('editor.auto.minimap') }}</div>
         <div class="canvas-minimap-stage" :style="minimapStageStyle" @click="onMinimapClick">
           <div
             v-for="cell in page.cells"
@@ -159,6 +159,8 @@ import { Graph } from "@antv/x6";
 import ISM2DNode from "@/views/device/editor/shared/components/ISM2DNode.vue";
 import { EDITOR_REFERENCE } from "@/views/device/editor/shared/componentRegistry";
 import { makeId, deepClone } from "@/views/device/editor/shared/displayPayload";
+import { useI18nLocale } from "@/composables/useI18nLocale";
+const { t } = useI18nLocale();
 
 defineOptions({ name: "Editor2DCanvas" });
 
@@ -715,33 +717,33 @@ function openContextMenu(event: MouseEvent, cell: any) {
 
 function contextLabel(key: string) {
   const labels: Record<string, string> = {
-    Paste: "粘贴",
-    Copy: "复制",
-    Delete: "删除",
-    Lock: "锁定",
-    UnLock: "解锁",
-    PageAttr: "页面属性",
-    Group: "组合",
-    GroupTogether: "组合",
-    UnGroup: "解组",
-    AllSelect: "全选",
-    topAlign: "顶对齐",
-    bottomAlign: "底对齐",
-    leftAlign: "左对齐",
-    rightAlign: "右对齐",
-    VerticalEquidistant: "垂直等距",
-    HorizontalEquidistant: "水平等距",
-    Revolve: "顺时针旋转",
-    Reverse: "逆时针旋转",
-    FlipVertical: "垂直翻转",
-    FlipHorizontally: "水平翻转",
-    ConnectShow: "显示连接点",
-    ConnectHide: "隐藏连接点",
-    AuxiliaryLine: "显示参考线",
-    AuxiliaryLineClose: "关闭参考线",
-    ShowMinMap: "显示小地图",
-    HideMinMap: "隐藏小地图",
-    DeleteVertex: "删除顶点"
+    Paste: t('editor.auto.paste'),
+    Copy: t('editor.auto.copy'),
+    Delete: t('editor.auto.delete'),
+    Lock: t('editor.auto.lock'),
+    UnLock: t('editor.auto.unlock'),
+    PageAttr: t('editor.auto.pageProperties'),
+    Group: t('editor.auto.group'),
+    GroupTogether: t('editor.auto.group'),
+    UnGroup: t('editor.auto.ungroup'),
+    AllSelect: t('editor.auto.selectAll'),
+    topAlign: t('editor.auto.alignTop'),
+    bottomAlign: t('editor.auto.alignBottom'),
+    leftAlign: t('editor.auto.alignLeft'),
+    rightAlign: t('editor.auto.alignRight'),
+    VerticalEquidistant: t('editor.auto.distributeVertically'),
+    HorizontalEquidistant: t('editor.auto.distributeHorizontally'),
+    Revolve: t('editor.auto.rotateClockwise'),
+    Reverse: t('editor.auto.rotateCounterclockwise'),
+    FlipVertical: t('editor.auto.flipVertical'),
+    FlipHorizontally: t('editor.auto.flipHorizontal'),
+    ConnectShow: t('editor.auto.showConnectionPoints'),
+    ConnectHide: t('editor.auto.hideConnectionPoints'),
+    AuxiliaryLine: t('editor.auto.showGuides'),
+    AuxiliaryLineClose: t('editor.auto.hideGuides'),
+    ShowMinMap: t('editor.auto.showMinimap'),
+    HideMinMap: t('editor.auto.hideMinimap'),
+    DeleteVertex: t('editor.auto.deleteVertex')
   };
   return labels[key] || key;
 }

@@ -43,7 +43,7 @@
                 :is="antIconComponent(btn)"
                 v-else
                 :style="{ fontSize: iconPixelSize(btn) + 'px' }"
-                :aria-label="`图标: ${btn.icon || btn.key}`"
+                :aria-label="$t('editor.auto.iconLabel', { p0: btn.icon || btn.key })"
               />
             </button>
           </a-tooltip>
@@ -56,6 +56,8 @@
 <script setup lang="ts">
 import { AppstoreOutlined, DownloadOutlined, ThunderboltOutlined } from "@ant-design/icons-vue";
 import { EDITOR_REFERENCE } from "@/views/device/editor/shared/componentRegistry";
+import { useI18nLocale } from "@/composables/useI18nLocale";
+const { t } = useI18nLocale();
 
 defineOptions({ name: "Editor2DToolbar" });
 
@@ -73,7 +75,7 @@ const props = withDefaults(
   {
     zoomPercent: 100,
     dirty: false,
-    saveStatus: "已保存",
+    saveStatus: "",
     activeAction: "",
     hasSelection: false,
     hasUndo: false,
@@ -90,39 +92,39 @@ const toolbarGroups: Record<string, any>[] = EDITOR_REFERENCE?.editor2d?.toolbar
 const zoomLevels: number[] = EDITOR_REFERENCE?.editor2d?.zoomLevels || [25, 50, 75, 100, 125, 150, 175, 200];
 
 const LABELS: Record<string, string> = {
-  Import: "导入",
-  Export: "导出",
-  Save: "保存",
-  DownloadLvgl: "下载到LVGL运行时",
-  PicTemplete: "图库",
-  "Template2D.title": "2D 模板",
-  View: "预览运行",
-  aiSceneTitle: "AI 场景生成",
-  Delete: "删除",
-  Format: "格式刷",
-  Undo: "撤销",
-  Redo: "重做",
-  ZoomOut: "缩小",
-  ZoomIn: "放大",
-  MoveUpOneIndex: "上移一层",
-  MoveDownOneIndex: "下移一层",
-  MoveFront: "置顶",
-  MoveBack: "置底",
-  "Canvas.menu.Revolve": "顺时针旋转",
-  "Canvas.menu.Reverse": "逆时针旋转",
-  "Canvas.menu.FlipVertical": "垂直翻转",
-  "Canvas.menu.FlipHorizontally": "水平翻转",
-  "Canvas.menu.VerticalEquidistant": "垂直等距",
-  "Canvas.menu.HorizontalEquidistant": "水平等距",
-  "Canvas.menu.topAlign": "顶对齐",
-  "Canvas.menu.bottomAlign": "底对齐",
-  "Canvas.menu.rightAlign": "右对齐",
-  "Canvas.menu.leftAlign": "左对齐",
-  "Canvas.menu.AllSelect": "全选",
-  "Canvas.menu.Lock": "锁定",
-  "Canvas.menu.UnLockAll": "解锁全部",
-  "Canvas.menu.GroupTogether": "组合",
-  "Canvas.menu.UnGroup": "解组"
+  Import: t('editor.auto.import'),
+  Export: t('editor.auto.exportToolbar'),
+  Save: t('editor.auto.save'),
+  DownloadLvgl: t('editor.auto.downloadToLvglButton'),
+  PicTemplete: t('editor.auto.gallery'),
+  "Template2D.title": t('editor.auto.templates2d'),
+  View: t('editor.auto.previewAndRun'),
+  aiSceneTitle: t('editor.auto.aiSceneGeneration'),
+  Delete: t('editor.auto.delete'),
+  Format: t('editor.auto.formatPainter'),
+  Undo: t('editor.auto.undo'),
+  Redo: t('editor.auto.redo'),
+  ZoomOut: t('editor.auto.zoomOut'),
+  ZoomIn: t('editor.auto.zoomIn'),
+  MoveUpOneIndex: t('editor.auto.bringForward'),
+  MoveDownOneIndex: t('editor.auto.sendBackward'),
+  MoveFront: t('editor.auto.bringToFront'),
+  MoveBack: t('editor.auto.sendToBack'),
+  "Canvas.menu.Revolve": t('editor.auto.rotateClockwise'),
+  "Canvas.menu.Reverse": t('editor.auto.rotateCounterclockwise'),
+  "Canvas.menu.FlipVertical": t('editor.auto.flipVertical'),
+  "Canvas.menu.FlipHorizontally": t('editor.auto.flipHorizontal'),
+  "Canvas.menu.VerticalEquidistant": t('editor.auto.distributeVertically'),
+  "Canvas.menu.HorizontalEquidistant": t('editor.auto.distributeHorizontally'),
+  "Canvas.menu.topAlign": t('editor.auto.alignTop'),
+  "Canvas.menu.bottomAlign": t('editor.auto.alignBottom'),
+  "Canvas.menu.rightAlign": t('editor.auto.alignRight'),
+  "Canvas.menu.leftAlign": t('editor.auto.alignLeft'),
+  "Canvas.menu.AllSelect": t('editor.auto.selectAll'),
+  "Canvas.menu.Lock": t('editor.auto.lock'),
+  "Canvas.menu.UnLockAll": t('editor.auto.unlockAll'),
+  "Canvas.menu.GroupTogether": t('editor.auto.group'),
+  "Canvas.menu.UnGroup": t('editor.auto.ungroup')
 };
 
 /** 与演示站实时 DOM 对齐后的 IconFont 图标名 */

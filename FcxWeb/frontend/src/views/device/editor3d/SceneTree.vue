@@ -1,14 +1,14 @@
 <template>
   <div class="scene-tree-panel">
     <div class="tree-toolbar">
-      <a-input v-model:value="keyword" size="small" allow-clear :placeholder="$t('editor.auto.022f6ced82')" />
+      <a-input v-model:value="keyword" size="small" allow-clear :placeholder="$t('editor.auto.searchSceneObjects')" />
     </div>
     <div class="tree-count">
-      <span>{{ $t('editor.auto.3b6ef811b8') }}{{ objects.length }}{{ $t('editor.auto.40d5281049') }}</span>
-      <span class="tree-selected-tip">{{ selectedId ? "已选中 1 个" : "未选中对象" }}</span>
+      <span>{{ $t('editor.auto.total') }}{{ objects.length }}{{ $t('editor.auto.objectCountSuffix') }}</span>
+      <span class="tree-selected-tip">{{ selectedId ? $t('editor.auto.selectedOneStatus') : $t('editor.auto.noObjectSelected') }}</span>
     </div>
     <div class="tree-list">
-      <div v-if="!filtered.length" class="tree-empty">{{ $t('editor.auto.153a5e57fa') }}</div>
+      <div v-if="!filtered.length" class="tree-empty">{{ $t('editor.auto.noObjectsInTheScene') }}</div>
       <div
         v-for="obj in filtered"
         :key="obj.id"
@@ -24,25 +24,25 @@
           v-if="obj.isExternalModel || obj.type === 'gltf'"
           type="button"
           class="tree-action-btn"
-          :title="$t('editor.auto.57a22bda59')"
+          :title="$t('editor.auto.externalModels')"
           disabled
         >📦</button>
         <button
           type="button"
           class="tree-action-btn"
-          :title="obj.visible === false ? '显示对象' : '隐藏对象'"
+          :title="obj.visible === false ? $t('editor.auto.showObject') : $t('editor.auto.hideObject')"
           @click.stop="emit('toggle-visible', obj.id)"
         >{{ obj.visible === false ? "🚫" : "👁" }}</button>
         <button
           type="button"
           class="tree-action-btn"
-          :title="obj.locked ? '解锁对象' : '锁定对象'"
+          :title="obj.locked ? $t('editor.auto.unlockObject') : $t('editor.auto.lockObject')"
           @click.stop="emit('toggle-lock', obj.id)"
         >{{ obj.locked ? "🔒" : "🔓" }}</button>
         <button
           type="button"
           class="tree-action-btn danger"
-          :title="$t('editor.auto.bcc49ca84e')"
+          :title="$t('editor.auto.deleteObject')"
           @click.stop="emit('delete', obj.id)"
         >✕</button>
       </div>

@@ -7,3 +7,19 @@
   width: 100% !important;
   height: 100% !important;
 }
+.ism-render {
+  position: absolute;
+  transform-origin: 0 0;
+}
+.ism-render .ism-render-wrapper,
+.ism-popup-render .ism-render-wrapper {
+  position: absolute;
+  inset: 0;
+}
+.ism-render .ism-render-wrapper-clickable,
+.ism-popup-render .ism-render-wrapper-clickable {
+  cursor: pointer;
+}
+.ism-popup-render {
+  transform-origin: 0 0;
+}

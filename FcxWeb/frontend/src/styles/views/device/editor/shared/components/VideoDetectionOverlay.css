@@ -27,3 +27,28 @@
   border-radius: 2px;
   font-weight: 600;
 }
+.video-detection-overlay,
+.detection-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+.video-detection-box,
+.detection-box {
+  fill: none;
+  stroke: #00ff00;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+.video-detection-label,
+.detection-label {
+  fill: #00ff00;
+  stroke: #111;
+  stroke-width: 0.5;
+  paint-order: stroke;
+  font-size: 18px;
+  font-weight: 700;
+}

@@ -1,58 +1,58 @@
 <template>
   <div v-if="detail" class="ism-properties-section animate-tab">
-    <div class="prop-group-title">{{ $t('editor.auto.69b4692ce4') }}</div>
+    <div class="prop-group-title">{{ $t('editor.auto.animationScene') }}</div>
     <div class="prop-row">
-      <label>{{ $t('editor.auto.6f960cf45e') }}</label>
+      <label>{{ $t('editor.auto.enabledAnimations') }}</label>
       <a-select :value="animate.selected" @update:value="(v: any) => { animate.selected = v; emit('change'); }" mode="multiple" size="small" style="width: 100%" @change="emit('change')">
         <a-select-option v-for="opt in animationOptions" :key="opt.value" :value="opt.value">{{ opt.label }}</a-select-option>
       </a-select>
     </div>
     <div class="prop-grid-2">
       <div class="prop-row prop-row-inline">
-        <label>{{ $t('editor.auto.c5bdfd421d') }}</label>
+        <label>{{ $t('editor.auto.enableCondition') }}</label>
         <a-switch :checked="!!animate.condition?.operator || !!animate.condition?.dataName" size="small" @change="toggleCondition" />
       </div>
       <div class="prop-row prop-row-inline">
-        <label>{{ $t('editor.auto.513c1c6355') }}</label>
+        <label>{{ $t('editor.auto.expression') }}</label>
         <a-switch v-model:checked="animate.isExpression" size="small" @change="emit('change')" />
       </div>
     </div>
-    <div class="prop-sub-title">{{ $t('editor.auto.ec0df11507') }}</div>
+    <div class="prop-sub-title">{{ $t('editor.auto.animationTriggerCondition') }}</div>
     <div class="prop-grid-2">
-      <div class="prop-row"><label>{{ $t('editor.auto.2e4a5e849e') }}</label><a-input :value="ensureCond().deviceSN" @update:value="(v: any) => { ensureCond().deviceSN = v; emit('change'); }" size="small" @change="emit('change')" /></div>
+      <div class="prop-row"><label>{{ $t('editor.auto.deviceSn') }}</label><a-input :value="ensureCond().deviceSN" @update:value="(v: any) => { ensureCond().deviceSN = v; emit('change'); }" size="small" @change="emit('change')" /></div>
       <div class="prop-row prop-row-inline">
-        <label>{{ $t('editor.auto.ff50e6883e') }}</label>
+        <label>{{ $t('editor.auto.bindDevice') }}</label>
         <a-switch :checked="!!ensureCond().isBandDevice" @update:checked="(v: any) => { ensureCond().isBandDevice = v; emit('change'); }" size="small" @change="emit('change')" />
       </div>
-      <div class="prop-row"><label>{{ $t('editor.auto.fbd84b5d7e') }}</label><a-input :value="ensureCond().dataName" @update:value="(v: any) => { ensureCond().dataName = v; emit('change'); }" size="small" @change="emit('change')" /></div>
-      <div class="prop-row"><label>{{ $t('editor.auto.e5bdc9519c') }}</label><a-input :value="ensureCond().dataID" @update:value="(v: any) => { ensureCond().dataID = v; emit('change'); }" size="small" @change="emit('change')" /></div>
+      <div class="prop-row"><label>{{ $t('editor.auto.dataPointName') }}</label><a-input :value="ensureCond().dataName" @update:value="(v: any) => { ensureCond().dataName = v; emit('change'); }" size="small" @change="emit('change')" /></div>
+      <div class="prop-row"><label>{{ $t('editor.auto.dataPointId') }}</label><a-input :value="ensureCond().dataID" @update:value="(v: any) => { ensureCond().dataID = v; emit('change'); }" size="small" @change="emit('change')" /></div>
       <div class="prop-row">
-        <label>{{ $t('editor.auto.b02b0ce5f6') }}</label>
+        <label>{{ $t('editor.auto.operator') }}</label>
         <a-select :value="ensureCond().operator" @update:value="(v: any) => { ensureCond().operator = v; emit('change'); }" size="small" @change="emit('change')">
-          <a-select-option value="">{{ $t('editor.auto.382f4b5559') }}</a-select-option>
+          <a-select-option value="">{{ $t('editor.auto.pleaseSelect') }}</a-select-option>
           <a-select-option v-for="op in operators" :key="op" :value="op">{{ op }}</a-select-option>
         </a-select>
       </div>
-      <div class="prop-row"><label>{{ $t('editor.auto.f4643126b8') }}</label><a-input :value="ensureCond().OperatorValue" @update:value="(v: any) => { ensureCond().OperatorValue = v; emit('change'); }" size="small" @change="emit('change')" /></div>
-      <div class="prop-row"><label>{{ $t('editor.auto.c0dcee5ad1') }}</label><a-input :value="ensureCond().OperatorMaxValue" @update:value="(v: any) => { ensureCond().OperatorMaxValue = v; emit('change'); }" size="small" @change="emit('change')" /></div>
+      <div class="prop-row"><label>{{ $t('editor.auto.comparisonValue') }}</label><a-input :value="ensureCond().OperatorValue" @update:value="(v: any) => { ensureCond().OperatorValue = v; emit('change'); }" size="small" @change="emit('change')" /></div>
+      <div class="prop-row"><label>{{ $t('editor.auto.rangeValue') }}</label><a-input :value="ensureCond().OperatorMaxValue" @update:value="(v: any) => { ensureCond().OperatorMaxValue = v; emit('change'); }" size="small" @change="emit('change')" /></div>
     </div>
-    <a-button size="small" @click="emit('open-device-data', { mode: 'animate', condition: ensureCond() })">{{ $t('editor.auto.8e712983d2') }}</a-button>
+    <a-button size="small" @click="emit('open-device-data', { mode: 'animate', condition: ensureCond() })">{{ $t('editor.auto.selectFromDeviceDataPoints') }}</a-button>
 
     <template v-if="animate.selected?.includes('animateMove')">
-      <div class="prop-sub-title">{{ $t('editor.auto.ae7cec4b03') }}</div>
+      <div class="prop-sub-title">{{ $t('editor.auto.moveBinding') }}</div>
       <div class="prop-grid-2">
-        <div class="prop-row"><label>{{ $t('editor.auto.11e0963d57') }}</label><a-input :value="ensureMove().x.dataName" @update:value="(v: any) => { ensureMove().x.dataName = v; emit('change'); }" size="small" @change="emit('change')" /></div>
-        <div class="prop-row"><label>{{ $t('editor.auto.c355922c72') }}</label><a-input :value="ensureMove().y.dataName" @update:value="(v: any) => { ensureMove().y.dataName = v; emit('change'); }" size="small" @change="emit('change')" /></div>
-        <div class="prop-row"><label>{{ $t('editor.auto.6f31a7d392') }}</label><a-input-number :value="ensureMove().x.scale" @update:value="(v: any) => { ensureMove().x.scale = v; emit('change'); }" size="small" :step="0.1" @change="emit('change')" /></div>
-        <div class="prop-row"><label>{{ $t('editor.auto.9d6880e55f') }}</label><a-input-number :value="ensureMove().y.scale" @update:value="(v: any) => { ensureMove().y.scale = v; emit('change'); }" size="small" :step="0.1" @change="emit('change')" /></div>
-        <div class="prop-row"><label>{{ $t('editor.auto.cd97d9cafb') }}</label><a-input-number :value="ensureMove().x.offset" @update:value="(v: any) => { ensureMove().x.offset = v; emit('change'); }" size="small" :step="0.1" @change="emit('change')" /></div>
-        <div class="prop-row"><label>{{ $t('editor.auto.9d63ee89c6') }}</label><a-input-number :value="ensureMove().y.offset" @update:value="(v: any) => { ensureMove().y.offset = v; emit('change'); }" size="small" :step="0.1" @change="emit('change')" /></div>
-        <div class="prop-row"><label>{{ $t('editor.auto.aa395e6c79') }}</label><a-input-number :value="ensureMove().delay" @update:value="(v: any) => { ensureMove().delay = v; emit('change'); }" size="small" :min="0" @change="emit('change')" /></div>
-        <div class="prop-row"><label>{{ $t('editor.auto.f2fdffbb9e') }}</label><a-input-number :value="ensureMove().speed" @update:value="(v: any) => { ensureMove().speed = v; emit('change'); }" size="small" :min="0.1" :step="0.1" @change="emit('change')" /></div>
+        <div class="prop-row"><label>{{ $t('editor.auto.xDataPoint') }}</label><a-input :value="ensureMove().x.dataName" @update:value="(v: any) => { ensureMove().x.dataName = v; emit('change'); }" size="small" @change="emit('change')" /></div>
+        <div class="prop-row"><label>{{ $t('editor.auto.yDataPoint') }}</label><a-input :value="ensureMove().y.dataName" @update:value="(v: any) => { ensureMove().y.dataName = v; emit('change'); }" size="small" @change="emit('change')" /></div>
+        <div class="prop-row"><label>{{ $t('editor.auto.xFactor') }}</label><a-input-number :value="ensureMove().x.scale" @update:value="(v: any) => { ensureMove().x.scale = v; emit('change'); }" size="small" :step="0.1" @change="emit('change')" /></div>
+        <div class="prop-row"><label>{{ $t('editor.auto.yFactor') }}</label><a-input-number :value="ensureMove().y.scale" @update:value="(v: any) => { ensureMove().y.scale = v; emit('change'); }" size="small" :step="0.1" @change="emit('change')" /></div>
+        <div class="prop-row"><label>{{ $t('editor.auto.xOffset') }}</label><a-input-number :value="ensureMove().x.offset" @update:value="(v: any) => { ensureMove().x.offset = v; emit('change'); }" size="small" :step="0.1" @change="emit('change')" /></div>
+        <div class="prop-row"><label>{{ $t('editor.auto.yOffset') }}</label><a-input-number :value="ensureMove().y.offset" @update:value="(v: any) => { ensureMove().y.offset = v; emit('change'); }" size="small" :step="0.1" @change="emit('change')" /></div>
+        <div class="prop-row"><label>{{ $t('editor.auto.animationDelayMs') }}</label><a-input-number :value="ensureMove().delay" @update:value="(v: any) => { ensureMove().delay = v; emit('change'); }" size="small" :min="0" @change="emit('change')" /></div>
+        <div class="prop-row"><label>{{ $t('editor.auto.speed') }}</label><a-input-number :value="ensureMove().speed" @update:value="(v: any) => { ensureMove().speed = v; emit('change'); }" size="small" :min="0.1" :step="0.1" @change="emit('change')" /></div>
       </div>
     </template>
 
-    <div class="prop-group-title">{{ $t('editor.auto.9db69e8f1a') }}</div>
+    <div class="prop-group-title">{{ $t('editor.auto.animationParameters') }}</div>
     <template v-for="el in animateElements" :key="el.id">
       <div class="prop-card">
         <div class="prop-card-head"><span>{{ el.id }}</span></div>
@@ -83,6 +83,8 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { EDITOR_REFERENCE, DEFAULT_DATA_CONDITION } from "@/views/device/editor/shared/componentRegistry";
+import { useI18nLocale } from "@/composables/useI18nLocale";
+const { t } = useI18nLocale();
 
 defineOptions({ name: "AnimatePropertiesTab" });
 
@@ -91,13 +93,13 @@ const emit = defineEmits<{ (e: "change"): void; (e: "open-device-data", payload:
 const operators: string[] = EDITOR_REFERENCE?.editor2d?.operators || ["==", ">", ">=", "<", "<=", "<>", "!=", "<!>"];
 
 const animationOptions = [
-  { value: "Forbidden", label: "禁用动画" },
-  { value: "blink", label: "闪烁 blink" },
-  { value: "animateMove", label: "移动 animateMove" },
-  { value: "millcolorGrad", label: "颜色渐变 millcolorGrad" },
-  { value: "Zoom", label: "缩放 Zoom" },
-  { value: "animateSpin", label: "旋转 animateSpin" },
-  { value: "visible", label: "显隐 visible" }
+  { value: "Forbidden", get label() { return t('editor.auto.disableAnimation'); } },
+  { value: "blink", get label() { return t('editor.auto.animationBlinkOption'); } },
+  { value: "animateMove", get label() { return t('editor.auto.animationMoveOption'); } },
+  { value: "millcolorGrad", get label() { return t('editor.auto.animationColorGradientOption'); } },
+  { value: "Zoom", get label() { return t('editor.auto.animationZoomOption'); } },
+  { value: "animateSpin", get label() { return t('editor.auto.animationSpinOption'); } },
+  { value: "visible", get label() { return t('editor.auto.animationVisibilityOption'); } }
 ];
 
 const animate = computed<any>(() => {
@@ -126,8 +128,8 @@ const animate = computed<any>(() => {
             type: 6,
             value: 0,
             enumList: [
-              { value: 0, option: "顺时针" },
-              { value: 1, option: "逆时针" }
+              { value: 0, get option() { return t('editor.auto.clockwise'); } },
+              { value: 1, get option() { return t('editor.auto.counterclockwise'); } }
             ],
             key: "spinDirection"
           }

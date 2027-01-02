@@ -54,7 +54,7 @@
 
 - `route-matrix.json`：176 条路由，154 `aligned` + 22 `confirmed-no-change`，`pending` 0。
 - 结构债：`slotScope`、`__state/__refs/componentInstance`、`mockData`、内联 `<style>` 块全部归零；`DynamicValue/DynamicRecord` 保留为迁移期类型别名并在 `tech-debt.json.exemptions` 记录。
-- 样式：145 个原页面 chunk 归类为 89 high-similarity / 42 partial / 14 confirmed-no-change（`style-review.json`）/ 0 needs-manual-port。
+- 样式：148 个 legacy chunk 归类为 144 high-similarity / 3 global / 1 confirmed-no-change（`style-review.json`）/ 0 partial / 0 needs-manual-port；42 个 partial chunk 已通过 `runtime-chunk-legacy-port.css`（137 条）与 `runtime-editor-legacy-port.css`（106 条 + 19 组 keyframes）回收。
 - 接口：`api-matrix.json` 显示 `missingInBackend=0`、`unresolvedRequestCalls=0`。
 - 验收门禁：`type-check`、`vite build`、`go test ./...` 全部通过；详见 `docs/alignment/final-report.md`。
 
@@ -71,3 +71,12 @@
 - **移动端与编辑器细节**：移除 `.is-mobile .side-menu` 固定定位冲突，侧栏离屏收起保持；`Template2DPicker` 内联样式抽离到 `src/styles/views/device/editor2d/Template2DPicker.css`，内联样式债 0。
 - **交互态基线**：`visual-interactions.json` 最新汇总 `total=9 / pass=3 / visualDiff=0 / demoDifference=6 / fail=0`；语言下拉 `0.00144`、用户菜单 `0.00206`、移动端 Header `0.00401` 均通过。
 - **最终门禁**：`type-check`、`vite build`、`check-editor-parity`、`audit-page-coverage`、`check-page-coverage`、`scan-decompiled` 全部通过；`scan-decompiled` 中 `state/refs/componentInstance/slotScope/mockData` 为 0、`inlineStyleWithoutCss=[]`。
+
+
+## 剩余 5 项计划任务收口（2027-01-02 最终收尾）
+
+- **编辑器三语**：42 个编辑器/预览/分享/运行时组件硬编码中文全部抽取为 `editor.auto.*`；Zh/En/Hk 各 8530 keys 1:1 对齐，`extract-hardcoded-i18n.mjs --check` 0 失败。
+- **运行时组件**：补齐 chunk-2db0cdaa 表格分页/文档查看、滚动字幕、菜单子项、翻页容器、虚拟键盘、动画类、X6 边工具、3D 2D 弹层、视频检测覆盖层；`check-editor-parity.mjs` 全通过。
+- **预览与地图**：`Template2DPicker.vue` 三栏预览/highlight/替换警告；`ISM2DMap.vue` 接入 `configComponent.Map.GISMap.*` 三态图层与控件。
+- **局部样式归属**：42 个 partial chunk 复核完成，新增运行时样式移植文件并由 `main.ts` 引入；`style-review.json` 0 partial / 0 needs-manual-port。
+- **门禁与视觉**：`audit-page-coverage.mjs` / `check-page-coverage.mjs` / `check-editor-parity.mjs` 全部通过；视觉报告 174 路由 `visual-diff=0`（3 pass / 143 demo-difference / 28 source-only），动态遮罩与逐路由差异理由登记于 `visual-dynamic-masks.json` 与 `visual-review.md`。

@@ -1,111 +1,111 @@
 <template>
   <div v-if="detail" class="ism-properties-section active-tab">
     <div class="prop-group-title">
-      <span>{{ $t('editor.auto.de22f59a1d') }}</span>
-      <a-button size="small" type="primary" @click="addCondition">{{ $t('editor.auto.1e07df813c') }}</a-button>
+      <span>{{ $t('editor.auto.stateCondition') }}</span>
+      <a-button size="small" type="primary" @click="addCondition">{{ $t('editor.auto.addStatus') }}</a-button>
     </div>
-    <div v-if="!conditions.length" class="prop-empty">{{ $t('editor.auto.db11d02393') }}</div>
+    <div v-if="!conditions.length" class="prop-empty">{{ $t('editor.auto.noStateMappingsHint') }}</div>
     <div v-for="(item, idx) in conditions" :key="idx" class="prop-card">
       <div class="prop-card-head">
-        <span>{{ $t('editor.auto.62e951a692') }}{{ idx + 1 }}</span>
-        <a-button size="small" danger type="text" @click="removeCondition(idx)">{{ $t('editor.auto.3755f56f2f') }}</a-button>
+        <span>{{ $t('editor.auto.status') }}{{ idx + 1 }}</span>
+        <a-button size="small" danger type="text" @click="removeCondition(idx)">{{ $t('editor.auto.delete') }}</a-button>
       </div>
       <div class="prop-row">
-        <label>{{ $t('editor.auto.1be7ae4fc2') }}</label>
+        <label>{{ $t('editor.auto.name') }}</label>
         <a-input :value="item.name" @update:value="(v: any) => { item.name = v; emit('change'); }" size="small" @change="emit('change')" />
       </div>
       <div class="prop-row">
-        <label>{{ $t('editor.auto.7da807cf5f') }}</label>
+        <label>{{ $t('editor.auto.outputResult') }}</label>
         <a-input :value="item.result" @update:value="(v: any) => { item.result = v; emit('change'); }" size="small" @change="emit('change')" />
       </div>
       <div class="prop-row">
-        <label>{{ $t('editor.auto.b9848d1d4d') }}</label>
+        <label>{{ $t('editor.auto.statusType') }}</label>
         <a-select :value="stateType(item)" size="small" @change="(v: any) => setStateType(item, v)">
-          <a-select-option value="isStatus">{{ $t('editor.auto.81f90d4ec6') }}</a-select-option>
-          <a-select-option value="isMenu">{{ $t('editor.auto.76e28ce140') }}</a-select-option>
-          <a-select-option value="isSwitch">{{ $t('editor.auto.0a5dc69ff5') }}</a-select-option>
-          <a-select-option value="isExpression">{{ $t('editor.auto.b772fc1c46') }}</a-select-option>
+          <a-select-option value="isStatus">{{ $t('editor.auto.stateMappingValueStatus') }}</a-select-option>
+          <a-select-option value="isMenu">{{ $t('editor.auto.stateMappingMenuPage') }}</a-select-option>
+          <a-select-option value="isSwitch">{{ $t('editor.auto.stateMappingSwitchControl') }}</a-select-option>
+          <a-select-option value="isExpression">{{ $t('editor.auto.stateMappingExpression') }}</a-select-option>
         </a-select>
       </div>
 
-      <div class="prop-sub-title">{{ $t('editor.auto.72f1cf759c') }}</div>
+      <div class="prop-sub-title">{{ $t('editor.auto.condition') }}</div>
       <div class="prop-grid-2">
         <div class="prop-row prop-row-inline">
-          <label>{{ $t('editor.auto.ff50e6883e') }}</label>
+          <label>{{ $t('editor.auto.bindDevice') }}</label>
           <a-switch :checked="!!item.condition?.isBandDevice" size="small" @change="(v: any) => { ensureCond(item).isBandDevice = v; emit('change'); }" />
         </div>
-        <div class="prop-row"><label>{{ $t('editor.auto.2e4a5e849e') }}</label><a-input :value="ensureCond(item).deviceSN" @update:value="(v: any) => { ensureCond(item).deviceSN = v; emit('change'); }" size="small" @change="emit('change')" /></div>
-        <div class="prop-row"><label>{{ $t('editor.auto.fbd84b5d7e') }}</label><a-input :value="ensureCond(item).dataName" @update:value="(v: any) => { ensureCond(item).dataName = v; emit('change'); }" size="small" @change="emit('change')" /></div>
-        <div class="prop-row"><label>{{ $t('editor.auto.e5bdc9519c') }}</label><a-input :value="ensureCond(item).dataID" @update:value="(v: any) => { ensureCond(item).dataID = v; emit('change'); }" size="small" @change="emit('change')" /></div>
+        <div class="prop-row"><label>{{ $t('editor.auto.deviceSn') }}</label><a-input :value="ensureCond(item).deviceSN" @update:value="(v: any) => { ensureCond(item).deviceSN = v; emit('change'); }" size="small" @change="emit('change')" /></div>
+        <div class="prop-row"><label>{{ $t('editor.auto.dataPointName') }}</label><a-input :value="ensureCond(item).dataName" @update:value="(v: any) => { ensureCond(item).dataName = v; emit('change'); }" size="small" @change="emit('change')" /></div>
+        <div class="prop-row"><label>{{ $t('editor.auto.dataPointId') }}</label><a-input :value="ensureCond(item).dataID" @update:value="(v: any) => { ensureCond(item).dataID = v; emit('change'); }" size="small" @change="emit('change')" /></div>
         <div class="prop-row">
-          <label>{{ $t('editor.auto.b02b0ce5f6') }}</label>
+          <label>{{ $t('editor.auto.operator') }}</label>
           <a-select :value="ensureCond(item).operator" @update:value="(v: any) => { ensureCond(item).operator = v; emit('change'); }" size="small" @change="emit('change')">
-            <a-select-option value="">{{ $t('editor.auto.382f4b5559') }}</a-select-option>
+            <a-select-option value="">{{ $t('editor.auto.pleaseSelect') }}</a-select-option>
             <a-select-option v-for="op in operators" :key="op" :value="op">{{ op }}</a-select-option>
           </a-select>
         </div>
-        <div class="prop-row"><label>{{ $t('editor.auto.f4643126b8') }}</label><a-input :value="ensureCond(item).OperatorValue" @update:value="(v: any) => { ensureCond(item).OperatorValue = v; emit('change'); }" size="small" @change="emit('change')" /></div>
-        <div class="prop-row"><label>{{ $t('editor.auto.c0dcee5ad1') }}</label><a-input :value="ensureCond(item).OperatorMaxValue" @update:value="(v: any) => { ensureCond(item).OperatorMaxValue = v; emit('change'); }" size="small" @change="emit('change')" /></div>
+        <div class="prop-row"><label>{{ $t('editor.auto.comparisonValue') }}</label><a-input :value="ensureCond(item).OperatorValue" @update:value="(v: any) => { ensureCond(item).OperatorValue = v; emit('change'); }" size="small" @change="emit('change')" /></div>
+        <div class="prop-row"><label>{{ $t('editor.auto.rangeValue') }}</label><a-input :value="ensureCond(item).OperatorMaxValue" @update:value="(v: any) => { ensureCond(item).OperatorMaxValue = v; emit('change'); }" size="small" @change="emit('change')" /></div>
       </div>
       <div class="prop-row prop-row-inline">
-        <label>{{ $t('editor.auto.70a74bb7c2') }}</label>
+        <label>{{ $t('editor.auto.expressionMode') }}</label>
         <a-switch :checked="!!item.isExpression" size="small" @change="(v: any) => { item.isExpression = v; emit('change'); }" />
       </div>
       <div v-if="item.isExpression" class="prop-row">
-        <label>{{ $t('editor.auto.513c1c6355') }}</label>
+        <label>{{ $t('editor.auto.expression') }}</label>
         <a-textarea :value="item.result" @update:value="(v: any) => { item.result = v; emit('change'); }" size="small" :rows="2" @change="emit('change')" />
       </div>
       <div class="prop-row">
-        <a-button size="small" @click="emit('open-device-data', { mode: 'active', condition: ensureCond(item) })">{{ $t('editor.auto.8e712983d2') }}</a-button>
+        <a-button size="small" @click="emit('open-device-data', { mode: 'active', condition: ensureCond(item) })">{{ $t('editor.auto.selectFromDeviceDataPoints') }}</a-button>
       </div>
 
       <template v-if="stateType(item) === 'isStatus'">
         <div class="prop-sub-title">
-          <span>{{ $t('editor.auto.0a049dbc47') }}</span>
-          <a-button size="small" @click="addStatusRow(item)">{{ $t('editor.auto.1e261ebf58') }}</a-button>
+          <span>{{ $t('editor.auto.stateMappingTable') }}</span>
+          <a-button size="small" @click="addStatusRow(item)">{{ $t('editor.auto.addMapping') }}</a-button>
         </div>
         <div v-for="(row, rIdx) in ensureStatusList(item)" :key="rIdx" class="prop-inline-card">
           <div class="prop-grid-2">
-            <div class="prop-row"><label>{{ $t('editor.auto.321b955840') }}</label><a-input :value="row.value" @update:value="(v: any) => { row.value = v; emit('change'); }" size="small" @change="emit('change')" /></div>
-            <div class="prop-row"><label>{{ $t('editor.auto.f1926e9b33') }}</label><a-input :value="row.text" @update:value="(v: any) => { row.text = v; emit('change'); }" size="small" @change="emit('change')" /></div>
-            <div class="prop-row"><label>{{ $t('editor.auto.8ef4886033') }}</label><a-input :value="row.color" @update:value="(v: any) => { row.color = v; emit('change'); }" size="small" @change="emit('change')" /></div>
-            <div class="prop-row"><label>{{ $t('editor.auto.be8da62ea1') }}</label><a-input :value="row.image" @update:value="(v: any) => { row.image = v; emit('change'); }" size="small" @change="emit('change')" /></div>
+            <div class="prop-row"><label>{{ $t('editor.auto.value') }}</label><a-input :value="row.value" @update:value="(v: any) => { row.value = v; emit('change'); }" size="small" @change="emit('change')" /></div>
+            <div class="prop-row"><label>{{ $t('editor.auto.text') }}</label><a-input :value="row.text" @update:value="(v: any) => { row.text = v; emit('change'); }" size="small" @change="emit('change')" /></div>
+            <div class="prop-row"><label>{{ $t('editor.auto.color') }}</label><a-input :value="row.color" @update:value="(v: any) => { row.color = v; emit('change'); }" size="small" @change="emit('change')" /></div>
+            <div class="prop-row"><label>{{ $t('editor.auto.image') }}</label><a-input :value="row.image" @update:value="(v: any) => { row.image = v; emit('change'); }" size="small" @change="emit('change')" /></div>
           </div>
-          <a-button size="small" type="text" danger @click="ensureStatusList(item).splice(rIdx, 1); emit('change')">{{ $t('editor.auto.90e1474383') }}</a-button>
+          <a-button size="small" type="text" danger @click="ensureStatusList(item).splice(rIdx, 1); emit('change')">{{ $t('editor.auto.deleteMapping') }}</a-button>
         </div>
       </template>
 
       <template v-else-if="stateType(item) === 'isMenu'">
         <div class="prop-sub-title">
-          <span>{{ $t('editor.auto.fd5ecd98ca') }}</span>
-          <a-button size="small" @click="addPageRow(item)">{{ $t('editor.auto.a6e20194c0') }}</a-button>
+          <span>{{ $t('editor.auto.stateMappingMenuPageList') }}</span>
+          <a-button size="small" @click="addPageRow(item)">{{ $t('editor.auto.addPage') }}</a-button>
         </div>
         <div v-for="(row, rIdx) in ensurePageList(item)" :key="rIdx" class="prop-inline-card">
           <div class="prop-grid-2">
             <div class="prop-row">
-              <label>{{ $t('editor.auto.06dfb846bd') }}</label>
+              <label>{{ $t('editor.auto.page') }}</label>
               <a-select :value="row.pageId" @update:value="(v: any) => { row.pageId = v; emit('change'); }" size="small" @change="() => { row.name = pages.find((p: any) => p.id === row.pageId)?.name || row.name; emit('change'); }">
-                <a-select-option value="">{{ $t('editor.auto.0e1bd26baf') }}</a-select-option>
+                <a-select-option value="">{{ $t('editor.auto.pleaseSelectAPage') }}</a-select-option>
                 <a-select-option v-for="p in pages" :key="p.id" :value="p.id">{{ p.name }}</a-select-option>
               </a-select>
             </div>
-            <div class="prop-row"><label>{{ $t('editor.auto.2637dede68') }}</label><a-input :value="row.name" @update:value="(v: any) => { row.name = v; emit('change'); }" size="small" @change="emit('change')" /></div>
+            <div class="prop-row"><label>{{ $t('editor.auto.menuName') }}</label><a-input :value="row.name" @update:value="(v: any) => { row.name = v; emit('change'); }" size="small" @change="emit('change')" /></div>
           </div>
-          <a-button size="small" type="text" danger @click="ensurePageList(item).splice(rIdx, 1); emit('change')">{{ $t('editor.auto.661cc5dfca') }}</a-button>
+          <a-button size="small" type="text" danger @click="ensurePageList(item).splice(rIdx, 1); emit('change')">{{ $t('editor.auto.deletePage') }}</a-button>
         </div>
       </template>
 
       <template v-else-if="stateType(item) === 'isSwitch'">
-        <div class="prop-sub-title">{{ $t('editor.auto.49c9d61db6') }}</div>
+        <div class="prop-sub-title">{{ $t('editor.auto.switchConfiguration') }}</div>
         <div class="prop-grid-2">
-          <div class="prop-row"><label>{{ $t('editor.auto.2fb8711fcb') }}</label><a-input :value="ensureCond(item).AutoSetValue" @update:value="(v: any) => { ensureCond(item).AutoSetValue = v; emit('change'); }" size="small" @change="emit('change')" /></div>
-          <div class="prop-row"><label>{{ $t('editor.auto.560165a6d7') }}</label><a-input :value="ensureCond(item).actionAuth" @update:value="(v: any) => { ensureCond(item).actionAuth = v; emit('change'); }" size="small" @change="emit('change')" /></div>
-          <div class="prop-row"><label>{{ $t('editor.auto.c839a8ff17') }}</label><a-input-password :value="ensureCond(item).SetPassword" @update:value="(v: any) => { ensureCond(item).SetPassword = v; emit('change'); }" size="small" @change="emit('change')" /></div>
+          <div class="prop-row"><label>{{ $t('editor.auto.writeValueShortLabel') }}</label><a-input :value="ensureCond(item).AutoSetValue" @update:value="(v: any) => { ensureCond(item).AutoSetValue = v; emit('change'); }" size="small" @change="emit('change')" /></div>
+          <div class="prop-row"><label>{{ $t('editor.auto.permissions') }}</label><a-input :value="ensureCond(item).actionAuth" @update:value="(v: any) => { ensureCond(item).actionAuth = v; emit('change'); }" size="small" @change="emit('change')" /></div>
+          <div class="prop-row"><label>{{ $t('editor.auto.password') }}</label><a-input-password :value="ensureCond(item).SetPassword" @update:value="(v: any) => { ensureCond(item).SetPassword = v; emit('change'); }" size="small" @change="emit('change')" /></div>
         </div>
         <div class="prop-row prop-checks">
-          <a-checkbox :checked="!!ensureCond(item).actionVoice" @change="(e: any) => { ensureCond(item).actionVoice = e.target.checked; emit('change'); }">{{ $t('editor.auto.8159d8aa1a') }}</a-checkbox>
-          <a-checkbox :checked="!!ensureCond(item).actionConfirm" @change="(e: any) => { ensureCond(item).actionConfirm = e.target.checked; emit('change'); }">{{ $t('editor.auto.06a5845f83') }}</a-checkbox>
-          <a-checkbox :checked="!!ensureCond(item).AutoSet" @change="(e: any) => { ensureCond(item).AutoSet = e.target.checked; emit('change'); }">{{ $t('editor.auto.c353108b85') }}</a-checkbox>
+          <a-checkbox :checked="!!ensureCond(item).actionVoice" @change="(e: any) => { ensureCond(item).actionVoice = e.target.checked; emit('change'); }">{{ $t('editor.auto.voicePrompt') }}</a-checkbox>
+          <a-checkbox :checked="!!ensureCond(item).actionConfirm" @change="(e: any) => { ensureCond(item).actionConfirm = e.target.checked; emit('change'); }">{{ $t('editor.auto.confirmAction') }}</a-checkbox>
+          <a-checkbox :checked="!!ensureCond(item).AutoSet" @change="(e: any) => { ensureCond(item).AutoSet = e.target.checked; emit('change'); }">{{ $t('editor.auto.autoWriteValue') }}</a-checkbox>
         </div>
       </template>
     </div>

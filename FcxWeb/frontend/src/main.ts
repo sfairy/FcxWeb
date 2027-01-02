@@ -14,6 +14,8 @@ import "ant-design-vue/dist/reset.css";
 import "./styles/fontawesome.css";
 import "./styles/index.scss";
 import "./styles/views/device/editor/runtime-chunk.css";
+import "./styles/views/device/editor/runtime-chunk-legacy-port.css";
+import "./styles/views/device/runtime-editor-legacy-port.css";
 
 const app: DynamicValue = createApp(App);
 

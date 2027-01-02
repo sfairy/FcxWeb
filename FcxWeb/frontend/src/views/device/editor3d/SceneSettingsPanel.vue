@@ -2,27 +2,27 @@
   <div class="scene-settings-card">
     <div class="light-settings-header">
       <span class="light-settings-title">
-        <i class="fas fa-cog" style="margin-right: 6px; color: rgb(19, 194, 194)"></i>{{ $t('editor.auto.6ff2d68ec3') }}</span>
-      <i :title="$t('editor.auto.207d12d684')" class="far fa-question-circle" style="color: #999; cursor: pointer; font-size: 13px"></i>
+        <i class="fas fa-cog" style="margin-right: 6px; color: rgb(19, 194, 194)"></i>{{ $t('editor.auto.sceneSettings') }}</span>
+      <i :title="$t('editor.auto.sceneEnvironmentHint')" class="far fa-question-circle" style="color: #999; cursor: pointer; font-size: 13px"></i>
     </div>
     <div class="light-settings-body scene-settings-body">
       <a-tabs v-model:activeKey="activeTab" class="scene-settings-tabs" size="small" :animated="false">
-        <a-tab-pane key="basic" tab="基础">
+        <a-tab-pane key="basic" :tab="$t('editor.auto.basic')">
           <div class="light-section">
             <div class="light-section-title">
-              <i class="fas fa-cube" style="margin-right: 6px; color: #666"></i>{{ $t('editor.auto.60e93e22e5') }}</div>
+              <i class="fas fa-cube" style="margin-right: 6px; color: #666"></i>{{ $t('editor.auto.modelOptimization3d') }}</div>
             <a-switch size="small" :checked="!!settings.modelOptimize" @update:checked="(v: boolean) => patch({ modelOptimize: v })" />
           </div>
           <div class="light-section">
             <div class="light-section-title">
-              <i class="fas fa-image" style="margin-right: 6px; color: #666"></i>{{ $t('editor.auto.99b01ada87') }}</div>
+              <i class="fas fa-image" style="margin-right: 6px; color: #666"></i>{{ $t('editor.auto.backgroundType') }}</div>
             <a-radio-group :value="normalizeBackgroundMode(settings.backgroundMode)" size="small" @update:value="(v: any) => patch({ backgroundMode: v })">
-              <a-radio-button value="solid">{{ $t('editor.auto.c502e4a090') }}</a-radio-button>
-              <a-radio-button value="gradient">{{ $t('editor.auto.204be2bcb7') }}</a-radio-button>
-              <a-radio-button value="image">{{ $t('editor.auto.be8da62ea1') }}</a-radio-button>
+              <a-radio-button value="solid">{{ $t('editor.auto.solidColor') }}</a-radio-button>
+              <a-radio-button value="gradient">{{ $t('editor.auto.gradient') }}</a-radio-button>
+              <a-radio-button value="image">{{ $t('editor.auto.image') }}</a-radio-button>
             </a-radio-group>
             <div v-if="normalizeBackgroundMode(settings.backgroundMode) === 'gradient'" class="light-row" style="margin-top: 6px">
-              <span class="light-label">{{ $t('editor.auto.39fecb42af') }}</span>
+              <span class="light-label">{{ $t('editor.auto.gradientColor') }}</span>
               <div class="light-color-wrap">
                 <input
                   type="color"
@@ -30,7 +30,7 @@
                   :value="safeColor(settings.backgroundColor2, '#c7d2ce')"
                   @input="(e: any) => patch({ backgroundColor2: e.target.value })"
                 />
-                <button type="button" :title="$t('editor.auto.7a4defe30a')" class="light-clear-btn" @click="patch({ backgroundColor2: '' })">
+                <button type="button" :title="$t('editor.auto.clearColor')" class="light-clear-btn" @click="patch({ backgroundColor2: '' })">
                   <i class="fas fa-times"></i>
                 </button>
               </div>
@@ -38,7 +38,7 @@
           </div>
           <div class="light-section">
             <div class="light-section-title">
-              <i class="fas fa-globe" style="margin-right: 6px; color: #666"></i>{{ $t('editor.auto.961a5fa5ac') }}</div>
+              <i class="fas fa-globe" style="margin-right: 6px; color: #666"></i>{{ $t('editor.auto.environmentPreset') }}</div>
             <a-radio-group :value="settings.environmentPreset || 'sky'" size="small" @update:value="(v: any) => emit('apply-env', v)">
               <a-radio-button v-for="p in environmentOptions" :key="p.value" :value="p.value">{{ p.label }}</a-radio-button>
             </a-radio-group>
@@ -53,16 +53,16 @@
           </div>
         </a-tab-pane>
 
-        <a-tab-pane key="environment" tab="天空/地面">
+        <a-tab-pane key="environment" :tab="$t('editor.auto.skyGround')">
           <div class="light-section">
             <div class="light-section-title">
-              <i class="fas fa-cloud" style="margin-right: 6px; color: #666"></i>{{ $t('editor.auto.c63cdb40f7') }}</div>
+              <i class="fas fa-cloud" style="margin-right: 6px; color: #666"></i>{{ $t('editor.auto.skybox') }}</div>
             <div class="light-row">
-              <span class="light-label">{{ $t('editor.auto.d4e9ca3dd4') }}</span>
+              <span class="light-label">{{ $t('editor.auto.enable') }}</span>
               <a-switch size="small" :checked="settings.skyboxEnabled !== false" @update:checked="(v: boolean) => patch({ skyboxEnabled: v })" />
             </div>
             <div class="light-row">
-              <span class="light-label">{{ $t('editor.auto.a4ce420c69') }}</span>
+              <span class="light-label">{{ $t('editor.auto.style') }}</span>
               <a-select
                 :value="settings.skyboxPreset || 'blueSky'"
                 size="small"
@@ -73,8 +73,8 @@
               </a-select>
             </div>
             <div v-if="settings.skyboxPreset === 'customImage'" class="light-row">
-              <span class="light-label">{{ $t('editor.auto.0e11b3c084') }}</span>
-              <a-input size="small" :value="settings.skyboxImage || ''" :placeholder="$t('editor.auto.cb202be279')" @update:value="(v: string) => patch({ skyboxImage: v })" />
+              <span class="light-label">{{ $t('editor.auto.texture') }}</span>
+              <a-input size="small" :value="settings.skyboxImage || ''" :placeholder="$t('editor.auto.imageUrl')" @update:value="(v: string) => patch({ skyboxImage: v })" />
             </div>
             <div v-if="settings.skyboxPreset === 'customHdri'" class="light-row">
               <span class="light-label">HDRI</span>
@@ -83,13 +83,13 @@
           </div>
           <div class="light-section">
             <div class="light-section-title">
-              <i class="fas fa-mountain" style="margin-right: 6px; color: #666"></i>{{ $t('editor.auto.41d50b0d24') }}</div>
+              <i class="fas fa-mountain" style="margin-right: 6px; color: #666"></i>{{ $t('editor.auto.ground') }}</div>
             <div class="light-row">
-              <span class="light-label">{{ $t('editor.auto.d4e9ca3dd4') }}</span>
+              <span class="light-label">{{ $t('editor.auto.enable') }}</span>
               <a-switch size="small" :checked="settings.groundEnabled !== false" @update:checked="(v: boolean) => patch({ groundEnabled: v })" />
             </div>
             <div class="light-row">
-              <span class="light-label">{{ $t('editor.auto.a4ce420c69') }}</span>
+              <span class="light-label">{{ $t('editor.auto.style') }}</span>
               <a-select
                 :value="settings.groundStyle || 'slate'"
                 size="small"
@@ -101,7 +101,7 @@
             </div>
             <template v-if="settings.groundStyle === 'tunnelSection'">
               <div class="light-row">
-                <span class="light-label">{{ $t('editor.auto.a5394989b6') }}</span>
+                <span class="light-label">{{ $t('editor.auto.length') }}</span>
                 <a-input-number
                   size="small"
                   :value="settings.sectionLength ?? 220"
@@ -111,7 +111,7 @@
                 />
               </div>
               <div class="light-row">
-                <span class="light-label">{{ $t('editor.auto.b29ee13085') }}</span>
+                <span class="light-label">{{ $t('editor.auto.radius') }}</span>
                 <a-input-number
                   size="small"
                   :value="settings.tunnelRadius ?? 18"
@@ -123,7 +123,7 @@
             </template>
             <template v-if="settings.groundStyle === 'geologySection'">
               <div class="light-row">
-                <span class="light-label">{{ $t('editor.auto.a5394989b6') }}</span>
+                <span class="light-label">{{ $t('editor.auto.length') }}</span>
                 <a-input-number
                   size="small"
                   :value="settings.sectionLength ?? 220"
@@ -133,7 +133,7 @@
                 />
               </div>
               <div class="light-row">
-                <span class="light-label">{{ $t('editor.auto.86ec1ca75c') }}</span>
+                <span class="light-label">{{ $t('editor.auto.widthLabel') }}</span>
                 <a-input-number
                   size="small"
                   :value="settings.sectionWidth ?? 36"
@@ -143,7 +143,7 @@
                 />
               </div>
               <div class="light-row">
-                <span class="light-label">{{ $t('editor.auto.eea51aa44b') }}</span>
+                <span class="light-label">{{ $t('editor.auto.heightLabel') }}</span>
                 <a-input-number
                   size="small"
                   :value="settings.sectionHeight ?? 18"
@@ -156,10 +156,10 @@
           </div>
         </a-tab-pane>
 
-        <a-tab-pane key="lighting" tab="灯光">
+        <a-tab-pane key="lighting" :tab="$t('editor.auto.lighting')">
           <div class="light-section">
             <div class="light-section-title">
-              <i class="fas fa-sun" style="margin-right: 6px; color: #666"></i>{{ $t('editor.auto.148eaf9db1') }}</div>
+              <i class="fas fa-sun" style="margin-right: 6px; color: #666"></i>{{ $t('editor.auto.sceneLighting') }}</div>
             <a-select
               :value="settings.lightingPreset || 'day'"
               size="small"
@@ -171,22 +171,22 @@
           </div>
           <div class="light-section">
             <div class="light-section-title">
-              <i class="fas fa-layer-group" style="margin-right: 6px; color: #666"></i>{{ $t('editor.auto.a1b4595b26') }}</div>
+              <i class="fas fa-layer-group" style="margin-right: 6px; color: #666"></i>{{ $t('editor.auto.floorReflection') }}</div>
             <a-radio-group :value="settings.floorReflection || 'none'" size="small" @update:value="(v: any) => patch({ floorReflection: v })">
               <a-radio-button v-for="r in floorReflections" :key="r.value" :value="r.value">{{ r.label }}</a-radio-button>
             </a-radio-group>
           </div>
           <div class="light-section">
             <div class="light-section-title">
-              <i class="fas fa-expand" style="margin-right: 6px; color: #666"></i>{{ $t('editor.auto.24cd2deace') }}</div>
+              <i class="fas fa-expand" style="margin-right: 6px; color: #666"></i>{{ $t('editor.auto.enhanceDepth') }}</div>
             <a-switch size="small" :checked="settings.enhanceDepth !== false" @update:checked="(v: boolean) => patch({ enhanceDepth: v })" />
           </div>
         </a-tab-pane>
 
-        <a-tab-pane key="background" tab="背景">
+        <a-tab-pane key="background" :tab="$t('editor.auto.background')">
           <div class="light-section">
             <div class="light-section-title">
-              <i class="fas fa-fill-drip" style="margin-right: 6px; color: #666"></i>{{ $t('editor.auto.498e30003d') }}</div>
+              <i class="fas fa-fill-drip" style="margin-right: 6px; color: #666"></i>{{ $t('editor.auto.backgroundColor') }}</div>
             <div class="light-row">
               <div class="light-color-wrap">
                 <input
@@ -195,7 +195,7 @@
                   :value="safeColor(settings.backgroundColor, '#e3eeee')"
                   @input="(e: any) => patch({ backgroundColor: e.target.value })"
                 />
-                <button type="button" :title="$t('editor.auto.7a4defe30a')" class="light-clear-btn" @click="patch({ backgroundColor: '' })">
+                <button type="button" :title="$t('editor.auto.clearColor')" class="light-clear-btn" @click="patch({ backgroundColor: '' })">
                   <i class="fas fa-times"></i>
                 </button>
               </div>
@@ -204,7 +204,7 @@
           </div>
           <div class="light-section">
             <div class="light-section-title">
-              <i class="fas fa-cloud-upload-alt" style="margin-right: 6px; color: #666"></i>{{ $t('editor.auto.7b40120de9') }}</div>
+              <i class="fas fa-cloud-upload-alt" style="margin-right: 6px; color: #666"></i>{{ $t('editor.auto.backgroundModel') }}</div>
             <div
               class="scene-bg-model-drop"
               :class="{ dragover: bgModelDragOver }"
@@ -214,19 +214,19 @@
               @drop.prevent="onBgModelDrop"
             >
               <i class="fas fa-image"></i>
-              <div class="scene-bg-model-title">{{ $t('editor.auto.ad7c374d82') }}</div>
-              <div class="scene-bg-model-hint">{{ $t('editor.auto.1f8f39e8cd') }}</div>
+              <div class="scene-bg-model-title">{{ $t('editor.auto.loadGlbGltfModel') }}</div>
+              <div class="scene-bg-model-hint">{{ $t('editor.auto.dropOrClickToSelectGlbGltf') }}</div>
             </div>
             <input ref="bgModelInput" type="file" accept=".glb,.gltf" class="editor-hidden-file-input" @change="onBgModelPicked" />
           </div>
         </a-tab-pane>
 
-        <a-tab-pane key="grid" tab="网格">
+        <a-tab-pane key="grid" :tab="$t('editor.auto.grid')">
           <div class="light-section">
             <div class="light-section-title">
-              <i class="fas fa-border-all" style="margin-right: 6px; color: #666"></i>{{ $t('editor.auto.25efa5f4cf') }}</div>
+              <i class="fas fa-border-all" style="margin-right: 6px; color: #666"></i>{{ $t('editor.auto.gridSettings') }}</div>
             <div class="light-row">
-              <span class="light-label">{{ $t('editor.auto.6317cca457') }}</span>
+              <span class="light-label">{{ $t('editor.auto.widthHeight') }}</span>
               <a-input-number
                 size="small"
                 :value="settings.size ?? 260"
@@ -238,7 +238,7 @@
               />
             </div>
             <div class="light-row">
-              <span class="light-label">{{ $t('editor.auto.9206a236e5') }}</span>
+              <span class="light-label">{{ $t('editor.auto.segments') }}</span>
               <a-input-number
                 size="small"
                 :value="settings.divisions ?? 100"
@@ -250,7 +250,7 @@
               />
             </div>
             <div class="light-row">
-              <span class="light-label">{{ $t('editor.auto.8ef4886033') }}</span>
+              <span class="light-label">{{ $t('editor.auto.color') }}</span>
               <div class="light-color-wrap">
                 <input
                   type="color"
@@ -258,13 +258,13 @@
                   :value="safeColor(settings.colorGrid, '#4f7e89')"
                   @input="(e: any) => patch({ colorGrid: e.target.value })"
                 />
-                <button type="button" :title="$t('editor.auto.7a4defe30a')" class="light-clear-btn" @click="patch({ colorGrid: '' })">
+                <button type="button" :title="$t('editor.auto.clearColor')" class="light-clear-btn" @click="patch({ colorGrid: '' })">
                   <i class="fas fa-times"></i>
                 </button>
               </div>
             </div>
             <div class="light-row">
-              <span class="light-label">{{ $t('editor.auto.06f53a8fe1') }}</span>
+              <span class="light-label">{{ $t('editor.auto.centerLine') }}</span>
               <div class="light-color-wrap">
                 <input
                   type="color"
@@ -272,13 +272,13 @@
                   :value="safeColor(settings.colorCenterLine, '#74d9ef')"
                   @input="(e: any) => patch({ colorCenterLine: e.target.value })"
                 />
-                <button type="button" :title="$t('editor.auto.7a4defe30a')" class="light-clear-btn" @click="patch({ colorCenterLine: '' })">
+                <button type="button" :title="$t('editor.auto.clearColor')" class="light-clear-btn" @click="patch({ colorCenterLine: '' })">
                   <i class="fas fa-times"></i>
                 </button>
               </div>
             </div>
             <div class="light-row">
-              <span class="light-label">{{ $t('editor.auto.71b6771bc7') }}</span>
+              <span class="light-label">{{ $t('editor.auto.show') }}</span>
               <a-switch size="small" :checked="settings.showGrid !== false" @update:checked="(v: boolean) => patch({ showGrid: v })" />
             </div>
           </div>

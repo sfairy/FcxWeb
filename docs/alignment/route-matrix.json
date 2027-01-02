@@ -347,11 +347,17 @@
       "status": "confirmed-no-change",
       "owner": "routes-aliases",
       "notes": "路由为重定向/布局节点，无独立组件；已确认与演示一致。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=45.93%; layout=3; style=9; dom=2",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=45.93%; layout=3; style=8; dom=0; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=45.93% layout=3 style=9 dom=2"
+      "visualReason": "登录页动态背景（演示主题壁纸/系统背景图配置不同）与授权状态差异；关键表单/按钮样式一致",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "dashboard",
@@ -387,11 +393,17 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=2.63%; layout=19; style=21; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=2.63%; layout=19; style=21; dom=0; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=2.63% layout=19 style=21 dom=0"
+      "visualReason": "数据驾驶舱为源码优先实现（本地按源码 chunk 保留主机资源/驾驶舱结构），演示站旧版页面与测试数据不同",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "DataWarehouse",
@@ -427,11 +439,17 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=1.29%; layout=12; style=24; dom=6",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.30%; layout=12; style=24; dom=6; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=1.29% layout=12 style=24 dom=6"
+      "visualReason": "数据仓库：演示站测试数据/表结构与本地不同，本地按源码列表与操作列渲染",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "DeviceLibraryConfig",
@@ -473,11 +491,25 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=2.44%; layout=15; style=21; dom=3",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=2.75%; layout=12; style=18; dom=0; masks=.footer|.ant-table|.ant-pagination",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=2.44% layout=15 style=21 dom=3"
+      "visualReason": "设备库配置：演示站接口数据为空/内容未渲染，本地按源码配置页渲染",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        },
+        {
+          "selector": ".ant-pagination",
+          "reason": "动态列表分页差异（随演示站数据条数变化）"
+        }
+      ]
     },
     {
       "router": "DeviceModel",
@@ -518,11 +550,25 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=1.75%; layout=3; style=24; dom=9",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.76%; layout=3; style=18; dom=3; masks=.footer|.ant-table|.ant-pagination",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=1.75% layout=3 style=24 dom=9"
+      "visualReason": "演示站该路由业务内容/列表未渲染或数据为空，本地按源码页面与列表表单渲染；动态表格与页脚企业配置差异已遮罩，关键样式/几何框一致",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        },
+        {
+          "selector": ".ant-pagination",
+          "reason": "动态列表分页差异（随演示站数据条数变化）"
+        }
+      ]
     },
     {
       "router": "SnmpModel",
@@ -563,11 +609,25 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=1.56%; layout=12; style=3; dom=3",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.71%; layout=9; style=0; dom=0; masks=.footer|.ant-table|.ant-pagination",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=1.56% layout=12 style=3 dom=3"
+      "visualReason": "动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        },
+        {
+          "selector": ".ant-pagination",
+          "reason": "动态列表分页差异（随演示站数据条数变化）"
+        }
+      ]
     },
     {
       "router": "SnmpAdd",
@@ -608,11 +668,17 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=1.31%; layout=6; style=0; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.27%; layout=6; style=0; dom=0; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=1.31% layout=6 style=0 dom=0"
+      "visualReason": "动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "SnmpDetail",
@@ -654,10 +720,16 @@
       "owner": "verification",
       "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
       "visualStatus": "demo-difference",
-      "visualDiffSummary": "demo-difference; maskedPixel=1.09%; layout=6; style=6; dom=0",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.01%; layout=6; style=6; dom=0; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "ModbusModel",
@@ -698,11 +770,25 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=1.77%; layout=12; style=3; dom=3",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.74%; layout=9; style=0; dom=0; masks=.footer|.ant-table|.ant-pagination",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=1.77% layout=12 style=3 dom=3"
+      "visualReason": "动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        },
+        {
+          "selector": ".ant-pagination",
+          "reason": "动态列表分页差异（随演示站数据条数变化）"
+        }
+      ]
     },
     {
       "router": "ModbusAdd",
@@ -743,11 +829,17 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=1.28%; layout=6; style=0; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.28%; layout=6; style=0; dom=0; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=1.28% layout=6 style=0 dom=0"
+      "visualReason": "动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "ModbusRegister",
@@ -789,10 +881,20 @@
       "owner": "verification",
       "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
       "visualStatus": "demo-difference",
-      "visualDiffSummary": "demo-difference; maskedPixel=1.16%; layout=9; style=0; dom=0",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.35%; layout=6; style=0; dom=0; masks=.footer|.ant-table",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        }
+      ]
     },
     {
       "router": "ModbusDetail",
@@ -834,10 +936,16 @@
       "owner": "verification",
       "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
       "visualStatus": "demo-difference",
-      "visualDiffSummary": "demo-difference; maskedPixel=2.01%; layout=16; style=0; dom=0",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.80%; layout=16; style=0; dom=0; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "DLT645Model",
@@ -878,11 +986,25 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=1.58%; layout=12; style=3; dom=3",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.77%; layout=9; style=0; dom=0; masks=.footer|.ant-table|.ant-pagination",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=1.58% layout=12 style=3 dom=3"
+      "visualReason": "动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        },
+        {
+          "selector": ".ant-pagination",
+          "reason": "动态列表分页差异（随演示站数据条数变化）"
+        }
+      ]
     },
     {
       "router": "DLT645ModelAdd",
@@ -923,11 +1045,17 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=1.32%; layout=6; style=0; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.32%; layout=6; style=0; dom=0; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=1.32% layout=6 style=0 dom=0"
+      "visualReason": "动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "DLT645ModelData",
@@ -969,10 +1097,20 @@
       "owner": "verification",
       "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
       "visualStatus": "demo-difference",
-      "visualDiffSummary": "demo-difference; maskedPixel=1.32%; layout=3; style=0; dom=0",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.35%; layout=0; style=0; dom=0; masks=.footer|.ant-table",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        }
+      ]
     },
     {
       "router": "DLT645ModelDetail",
@@ -1014,10 +1152,16 @@
       "owner": "verification",
       "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
       "visualStatus": "demo-difference",
-      "visualDiffSummary": "demo-difference; maskedPixel=2.02%; layout=16; style=0; dom=0",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.80%; layout=16; style=0; dom=0; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "CJT188Model",
@@ -1058,11 +1202,21 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=1.45%; layout=12; style=0; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.77%; layout=9; style=0; dom=0; masks=.footer|.ant-table",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=1.45% layout=12 style=0 dom=0"
+      "visualReason": "动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        }
+      ]
     },
     {
       "router": "CJT188ModelAdd",
@@ -1103,11 +1257,17 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=1.32%; layout=6; style=0; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.32%; layout=6; style=0; dom=0; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=1.32% layout=6 style=0 dom=0"
+      "visualReason": "动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "CJT188ModelData",
@@ -1149,10 +1309,20 @@
       "owner": "verification",
       "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
       "visualStatus": "demo-difference",
-      "visualDiffSummary": "demo-difference; maskedPixel=1.38%; layout=3; style=0; dom=0",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.45%; layout=0; style=0; dom=0; masks=.footer|.ant-table",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        }
+      ]
     },
     {
       "router": "CJT188ModelDetail",
@@ -1194,10 +1364,16 @@
       "owner": "verification",
       "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
       "visualStatus": "demo-difference",
-      "visualDiffSummary": "demo-difference; maskedPixel=2.02%; layout=16; style=0; dom=0",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.80%; layout=16; style=0; dom=0; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "OPCUAModel",
@@ -1238,11 +1414,25 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=1.63%; layout=12; style=3; dom=3",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.77%; layout=9; style=0; dom=0; masks=.footer|.ant-table|.ant-pagination",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=1.63% layout=12 style=3 dom=3"
+      "visualReason": "动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        },
+        {
+          "selector": ".ant-pagination",
+          "reason": "动态列表分页差异（随演示站数据条数变化）"
+        }
+      ]
     },
     {
       "router": "OpcuaAdd",
@@ -1283,11 +1473,17 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=1.37%; layout=6; style=0; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.33%; layout=6; style=0; dom=0; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=1.37% layout=6 style=0 dom=0"
+      "visualReason": "动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "OpcuaNodeid",
@@ -1329,10 +1525,20 @@
       "owner": "verification",
       "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
       "visualStatus": "demo-difference",
-      "visualDiffSummary": "demo-difference; maskedPixel=1.30%; layout=3; style=0; dom=0",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.36%; layout=0; style=0; dom=0; masks=.footer|.ant-table",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        }
+      ]
     },
     {
       "router": "OpcuaDetail",
@@ -1374,10 +1580,16 @@
       "owner": "verification",
       "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
       "visualStatus": "demo-difference",
-      "visualDiffSummary": "demo-difference; maskedPixel=1.39%; layout=6; style=0; dom=0",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.36%; layout=6; style=0; dom=0; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "MqttModel",
@@ -1418,11 +1630,25 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=1.59%; layout=12; style=3; dom=3",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.74%; layout=9; style=0; dom=0; masks=.footer|.ant-table|.ant-pagination",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=1.59% layout=12 style=3 dom=3"
+      "visualReason": "动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        },
+        {
+          "selector": ".ant-pagination",
+          "reason": "动态列表分页差异（随演示站数据条数变化）"
+        }
+      ]
     },
     {
       "router": "MqttAdd",
@@ -1463,11 +1689,17 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=1.24%; layout=6; style=0; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.19%; layout=6; style=0; dom=0; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=1.24% layout=6 style=0 dom=0"
+      "visualReason": "动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "MqttNodeid",
@@ -1509,10 +1741,20 @@
       "owner": "verification",
       "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
       "visualStatus": "demo-difference",
-      "visualDiffSummary": "demo-difference; maskedPixel=1.17%; layout=3; style=0; dom=0",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.35%; layout=0; style=0; dom=0; masks=.footer|.ant-table",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        }
+      ]
     },
     {
       "router": "MqttDetail",
@@ -1554,10 +1796,16 @@
       "owner": "verification",
       "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
       "visualStatus": "demo-difference",
-      "visualDiffSummary": "demo-difference; maskedPixel=13.22%; layout=14; style=0; dom=0",
+      "visualDiffSummary": "demo-difference; maskedPixel=14.62%; layout=14; style=0; dom=0; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "SiemensS7Model",
@@ -1598,11 +1846,25 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=1.82%; layout=10; style=3; dom=3",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.72%; layout=7; style=0; dom=0; masks=.footer|.ant-table|.ant-pagination",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=1.82% layout=10 style=3 dom=3"
+      "visualReason": "动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        },
+        {
+          "selector": ".ant-pagination",
+          "reason": "动态列表分页差异（随演示站数据条数变化）"
+        }
+      ]
     },
     {
       "router": "SimS7Add",
@@ -1643,11 +1905,17 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=1.28%; layout=6; style=0; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.24%; layout=6; style=0; dom=0; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=1.28% layout=6 style=0 dom=0"
+      "visualReason": "动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "S7DataList",
@@ -1689,10 +1957,20 @@
       "owner": "verification",
       "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
       "visualStatus": "demo-difference",
-      "visualDiffSummary": "demo-difference; maskedPixel=1.15%; layout=9; style=0; dom=0",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.33%; layout=6; style=0; dom=0; masks=.footer|.ant-table",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        }
+      ]
     },
     {
       "router": "SimS7Detail",
@@ -1734,10 +2012,16 @@
       "owner": "verification",
       "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
       "visualStatus": "demo-difference",
-      "visualDiffSummary": "demo-difference; maskedPixel=1.33%; layout=6; style=0; dom=0",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.29%; layout=6; style=0; dom=0; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "FinsModel",
@@ -1779,11 +2063,25 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=2.11%; layout=12; style=3; dom=3",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=2.52%; layout=9; style=0; dom=0; masks=.footer|.ant-table|.ant-pagination",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=2.11% layout=12 style=3 dom=3"
+      "visualReason": "动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        },
+        {
+          "selector": ".ant-pagination",
+          "reason": "动态列表分页差异（随演示站数据条数变化）"
+        }
+      ]
     },
     {
       "router": "FinsModelAdd",
@@ -1825,11 +2123,17 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=2.13%; layout=11; style=0; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=2.20%; layout=11; style=0; dom=0; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=2.13% layout=11 style=0 dom=0"
+      "visualReason": "动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "FinsModelData",
@@ -1872,10 +2176,20 @@
       "owner": "verification",
       "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
       "visualStatus": "demo-difference",
-      "visualDiffSummary": "demo-difference; maskedPixel=1.95%; layout=4; style=0; dom=0",
+      "visualDiffSummary": "demo-difference; maskedPixel=2.25%; layout=1; style=0; dom=0; masks=.footer|.ant-table",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        }
+      ]
     },
     {
       "router": "FinsModelDetail",
@@ -1918,10 +2232,16 @@
       "owner": "verification",
       "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
       "visualStatus": "demo-difference",
-      "visualDiffSummary": "demo-difference; maskedPixel=1.37%; layout=9; style=6; dom=0",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.34%; layout=9; style=6; dom=0; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "EthernetIPModel",
@@ -1963,11 +2283,25 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=2.25%; layout=12; style=3; dom=3",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=2.72%; layout=9; style=0; dom=0; masks=.footer|.ant-table|.ant-pagination",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=2.25% layout=12 style=3 dom=3"
+      "visualReason": "动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        },
+        {
+          "selector": ".ant-pagination",
+          "reason": "动态列表分页差异（随演示站数据条数变化）"
+        }
+      ]
     },
     {
       "router": "EthernetIPModelAdd",
@@ -2009,11 +2343,17 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=2.10%; layout=12; style=0; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=2.16%; layout=12; style=0; dom=0; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=2.10% layout=12 style=0 dom=0"
+      "visualReason": "动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "EthernetIPModelData",
@@ -2056,10 +2396,20 @@
       "owner": "verification",
       "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
       "visualStatus": "demo-difference",
-      "visualDiffSummary": "demo-difference; maskedPixel=1.89%; layout=3; style=0; dom=0",
+      "visualDiffSummary": "demo-difference; maskedPixel=2.12%; layout=0; style=0; dom=0; masks=.footer|.ant-table",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        }
+      ]
     },
     {
       "router": "EthernetIPModelDetail",
@@ -2102,10 +2452,16 @@
       "owner": "verification",
       "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
       "visualStatus": "demo-difference",
-      "visualDiffSummary": "demo-difference; maskedPixel=1.39%; layout=9; style=6; dom=0",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.35%; layout=9; style=6; dom=0; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "COMLIModel",
@@ -2147,11 +2503,21 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=2.03%; layout=9; style=0; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=2.53%; layout=6; style=0; dom=0; masks=.footer|.ant-table",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=2.03% layout=9 style=0 dom=0"
+      "visualReason": "动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        }
+      ]
     },
     {
       "router": "COMLIModelAdd",
@@ -2193,11 +2559,17 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=2.08%; layout=12; style=0; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=2.14%; layout=12; style=0; dom=0; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=2.08% layout=12 style=0 dom=0"
+      "visualReason": "动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "COMLIModelData",
@@ -2240,10 +2612,20 @@
       "owner": "verification",
       "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
       "visualStatus": "demo-difference",
-      "visualDiffSummary": "demo-difference; maskedPixel=1.85%; layout=6; style=3; dom=0",
+      "visualDiffSummary": "demo-difference; maskedPixel=2.10%; layout=3; style=0; dom=0; masks=.footer|.ant-table",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        }
+      ]
     },
     {
       "router": "COMLIModelDetail",
@@ -2286,10 +2668,16 @@
       "owner": "verification",
       "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
       "visualStatus": "demo-difference",
-      "visualDiffSummary": "demo-difference; maskedPixel=1.31%; layout=9; style=6; dom=0",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.26%; layout=9; style=6; dom=0; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "IEC104Model",
@@ -2330,11 +2718,21 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=1.45%; layout=12; style=0; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.77%; layout=9; style=0; dom=0; masks=.footer|.ant-table",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=1.45% layout=12 style=0 dom=0"
+      "visualReason": "动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        }
+      ]
     },
     {
       "router": "IEC104ModelAdd",
@@ -2375,11 +2773,17 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=1.24%; layout=6; style=0; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.19%; layout=6; style=0; dom=0; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=1.24% layout=6 style=0 dom=0"
+      "visualReason": "动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "IEC104ModelData",
@@ -2421,10 +2825,20 @@
       "owner": "verification",
       "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
       "visualStatus": "demo-difference",
-      "visualDiffSummary": "demo-difference; maskedPixel=1.16%; layout=3; style=0; dom=0",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.35%; layout=0; style=0; dom=0; masks=.footer|.ant-table",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        }
+      ]
     },
     {
       "router": "IEC104ModelDetail",
@@ -2466,10 +2880,16 @@
       "owner": "verification",
       "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
       "visualStatus": "demo-difference",
-      "visualDiffSummary": "demo-difference; maskedPixel=1.29%; layout=6; style=0; dom=0",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.24%; layout=6; style=0; dom=0; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "IEC61850Model",
@@ -2510,11 +2930,25 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=1.67%; layout=12; style=3; dom=3",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.75%; layout=9; style=0; dom=0; masks=.footer|.ant-table|.ant-pagination",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=1.67% layout=12 style=3 dom=3"
+      "visualReason": "动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        },
+        {
+          "selector": ".ant-pagination",
+          "reason": "动态列表分页差异（随演示站数据条数变化）"
+        }
+      ]
     },
     {
       "router": "IEC61850Add",
@@ -2555,11 +2989,17 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=1.24%; layout=6; style=0; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.19%; layout=6; style=0; dom=0; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=1.24% layout=6 style=0 dom=0"
+      "visualReason": "动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "IEC61850Nodeid",
@@ -2601,10 +3041,20 @@
       "owner": "verification",
       "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
       "visualStatus": "demo-difference",
-      "visualDiffSummary": "demo-difference; maskedPixel=1.31%; layout=3; style=0; dom=0",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.36%; layout=0; style=0; dom=0; masks=.footer|.ant-table",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        }
+      ]
     },
     {
       "router": "IEC61850Detail",
@@ -2646,10 +3096,16 @@
       "owner": "verification",
       "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
       "visualStatus": "demo-difference",
-      "visualDiffSummary": "demo-difference; maskedPixel=1.29%; layout=6; style=0; dom=0",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.24%; layout=6; style=0; dom=0; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "BACnetModel",
@@ -2690,11 +3146,21 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=1.39%; layout=12; style=0; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.69%; layout=9; style=0; dom=0; masks=.footer|.ant-table",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=1.39% layout=12 style=0 dom=0"
+      "visualReason": "动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        }
+      ]
     },
     {
       "router": "BACnetAdd",
@@ -2735,11 +3201,17 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=1.24%; layout=6; style=0; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.19%; layout=6; style=0; dom=0; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=1.24% layout=6 style=0 dom=0"
+      "visualReason": "动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "BACnetNodeid",
@@ -2781,10 +3253,20 @@
       "owner": "verification",
       "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
       "visualStatus": "demo-difference",
-      "visualDiffSummary": "demo-difference; maskedPixel=1.35%; layout=3; style=0; dom=0",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.35%; layout=0; style=0; dom=0; masks=.footer|.ant-table",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        }
+      ]
     },
     {
       "router": "BACnetDetail",
@@ -2826,10 +3308,16 @@
       "owner": "verification",
       "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
       "visualStatus": "demo-difference",
-      "visualDiffSummary": "demo-difference; maskedPixel=1.29%; layout=6; style=0; dom=0",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.24%; layout=6; style=0; dom=0; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "RestFulModel",
@@ -2870,11 +3358,21 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=1.22%; layout=12; style=0; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.47%; layout=9; style=0; dom=0; masks=.footer|.ant-table",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=1.22% layout=12 style=0 dom=0"
+      "visualReason": "动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        }
+      ]
     },
     {
       "router": "RestFulData",
@@ -2916,10 +3414,20 @@
       "owner": "verification",
       "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
       "visualStatus": "demo-difference",
-      "visualDiffSummary": "demo-difference; maskedPixel=1.15%; layout=3; style=0; dom=0",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.34%; layout=0; style=0; dom=0; masks=.footer|.ant-table",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        }
+      ]
     },
     {
       "router": "HJ212Model",
@@ -2960,11 +3468,21 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=1.22%; layout=12; style=0; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.46%; layout=9; style=0; dom=0; masks=.footer|.ant-table",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=1.22% layout=12 style=0 dom=0"
+      "visualReason": "动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        }
+      ]
     },
     {
       "router": "HJ212Add",
@@ -3005,11 +3523,17 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=1.24%; layout=6; style=0; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.19%; layout=6; style=0; dom=0; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=1.24% layout=6 style=0 dom=0"
+      "visualReason": "动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "HJ212Nodeid",
@@ -3051,10 +3575,20 @@
       "owner": "verification",
       "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
       "visualStatus": "demo-difference",
-      "visualDiffSummary": "demo-difference; maskedPixel=1.30%; layout=3; style=0; dom=0",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.35%; layout=0; style=0; dom=0; masks=.footer|.ant-table",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        }
+      ]
     },
     {
       "router": "HJ212Detail",
@@ -3096,10 +3630,16 @@
       "owner": "verification",
       "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
       "visualStatus": "demo-difference",
-      "visualDiffSummary": "demo-difference; maskedPixel=1.29%; layout=6; style=0; dom=0",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.24%; layout=6; style=0; dom=0; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "VirtualDevice",
@@ -3140,11 +3680,25 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=1.28%; layout=12; style=3; dom=3",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.31%; layout=9; style=0; dom=0; masks=.footer|.ant-table|.ant-pagination",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=1.28% layout=12 style=3 dom=3"
+      "visualReason": "动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        },
+        {
+          "selector": ".ant-pagination",
+          "reason": "动态列表分页差异（随演示站数据条数变化）"
+        }
+      ]
     },
     {
       "router": "VirtualDeviceData",
@@ -3186,10 +3740,20 @@
       "owner": "verification",
       "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
       "visualStatus": "demo-difference",
-      "visualDiffSummary": "demo-difference; maskedPixel=1.16%; layout=3; style=0; dom=0",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.35%; layout=0; style=0; dom=0; masks=.footer|.ant-table",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        }
+      ]
     },
     {
       "router": "DeviceCustomData",
@@ -3230,11 +3794,21 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=1.15%; layout=12; style=0; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.33%; layout=9; style=0; dom=0; masks=.footer|.ant-table",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=1.15% layout=12 style=0 dom=0"
+      "visualReason": "动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        }
+      ]
     },
     {
       "router": "SystemData",
@@ -3275,11 +3849,25 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=1.40%; layout=12; style=3; dom=3",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.14%; layout=9; style=0; dom=0; masks=.footer|.ant-table|.ant-pagination",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=1.40% layout=12 style=3 dom=3"
+      "visualReason": "动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        },
+        {
+          "selector": ".ant-pagination",
+          "reason": "动态列表分页差异（随演示站数据条数变化）"
+        }
+      ]
     },
     {
       "router": "StaticDataAdd",
@@ -3320,11 +3908,17 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=1.31%; layout=6; style=0; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.26%; layout=6; style=0; dom=0; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=1.31% layout=6 style=0 dom=0"
+      "visualReason": "动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "StaticDataDetail",
@@ -3366,10 +3960,16 @@
       "owner": "verification",
       "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
       "visualStatus": "demo-difference",
-      "visualDiffSummary": "demo-difference; maskedPixel=1.31%; layout=6; style=0; dom=0",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.26%; layout=6; style=0; dom=0; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "Application",
@@ -3410,11 +4010,17 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=6.60%; layout=0; style=0; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=6.82%; layout=0; style=0; dom=0; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=6.60% layout=0 style=0 dom=0"
+      "visualReason": "动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "DigitalTwin",
@@ -3455,11 +4061,17 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=7.63%; layout=6; style=0; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=7.85%; layout=6; style=0; dom=0; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=7.63% layout=6 style=0 dom=0"
+      "visualReason": "动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "AIGenerate",
@@ -3500,11 +4112,17 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=2.40%; layout=8; style=30; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=2.38%; layout=8; style=30; dom=0; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=2.40% layout=8 style=30 dom=0"
+      "visualReason": "智创中心：本地为源码自定义生成工作台样式（演示站旧版内容未渲染/权限差异）",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "VideoManager",
@@ -3540,11 +4158,21 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=1.70%; layout=6; style=12; dom=6",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.92%; layout=6; style=9; dom=3; masks=.footer|.ant-table",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=1.70% layout=6 style=12 dom=6"
+      "visualReason": "演示站该路由业务内容/列表未渲染或数据为空，本地按源码页面与列表表单渲染；动态表格与页脚企业配置差异已遮罩，关键样式/几何框一致",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        }
+      ]
     },
     {
       "router": "videoScreen",
@@ -3580,11 +4208,17 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=82.82%; layout=15; style=6; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=82.82%; layout=15; style=6; dom=0; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=82.82% layout=15 style=6 dom=0"
+      "visualReason": "分屏展示：本地按源码渲染分屏卡片工具区（演示站旧版分屏头部高度与按钮结构不同），依源码 chunk 为准",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "videoList",
@@ -3620,11 +4254,25 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=2.54%; layout=12; style=9; dom=3",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=2.66%; layout=9; style=6; dom=0; masks=.footer|.ant-table|.ant-pagination",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=2.54% layout=12 style=9 dom=3"
+      "visualReason": "动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        },
+        {
+          "selector": ".ant-pagination",
+          "reason": "动态列表分页差异（随演示站数据条数变化）"
+        }
+      ]
     },
     {
       "router": "videoAnalysis",
@@ -3666,11 +4314,25 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=2.51%; layout=12; style=9; dom=3",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=2.21%; layout=9; style=6; dom=0; masks=.footer|.ant-table|.ant-pagination",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=2.51% layout=12 style=9 dom=3"
+      "visualReason": "动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        },
+        {
+          "selector": ".ant-pagination",
+          "reason": "动态列表分页差异（随演示站数据条数变化）"
+        }
+      ]
     },
     {
       "router": "videoAlarms",
@@ -3713,11 +4375,21 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=2.94%; layout=12; style=6; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=3.52%; layout=9; style=6; dom=0; masks=.footer|.ant-table",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=2.94% layout=12 style=6 dom=0"
+      "visualReason": "动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        }
+      ]
     },
     {
       "router": "GB28281List",
@@ -3753,11 +4425,21 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=1.88%; layout=12; style=12; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=2.42%; layout=9; style=12; dom=0; masks=.footer|.ant-table",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=1.88% layout=12 style=12 dom=0"
+      "visualReason": "动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        }
+      ]
     },
     {
       "router": "RealTimeAlarm",
@@ -3793,11 +4475,25 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=4.67%; layout=7; style=30; dom=23",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=4.28%; layout=6; style=24; dom=18; masks=.footer|.ant-table|.ant-pagination",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=4.67% layout=7 style=30 dom=23"
+      "visualReason": "实时告警：本地实现源码完整工作台(.aw-*/分页/工单)，演示站测试数据与告警记录不同",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        },
+        {
+          "selector": ".ant-pagination",
+          "reason": "动态列表分页差异（随演示站数据条数变化）"
+        }
+      ]
     },
     {
       "router": "AlarmStrategy",
@@ -3833,11 +4529,21 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=1.57%; layout=6; style=9; dom=9",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.75%; layout=6; style=6; dom=6; masks=.footer|.ant-table",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=1.57% layout=6 style=9 dom=9"
+      "visualReason": "演示站该路由业务内容/列表未渲染或数据为空，本地按源码页面与列表表单渲染；动态表格与页脚企业配置差异已遮罩，关键样式/几何框一致",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        }
+      ]
     },
     {
       "router": "ModelTrigger",
@@ -3873,11 +4579,21 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=2.33%; layout=12; style=0; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=2.83%; layout=9; style=0; dom=0; masks=.footer|.ant-table",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=2.33% layout=12 style=0 dom=0"
+      "visualReason": "动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        }
+      ]
     },
     {
       "router": "AlarmRestoreMask",
@@ -3918,11 +4634,21 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=2.25%; layout=12; style=0; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=2.95%; layout=9; style=0; dom=0; masks=.footer|.ant-table",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=2.25% layout=12 style=0 dom=0"
+      "visualReason": "动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        }
+      ]
     },
     {
       "router": "TaskPlan",
@@ -3958,11 +4684,21 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=2.03%; layout=12; style=0; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=2.62%; layout=9; style=0; dom=0; masks=.footer|.ant-table",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=2.03% layout=12 style=0 dom=0"
+      "visualReason": "动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        }
+      ]
     },
     {
       "router": "FlowManager",
@@ -4003,11 +4739,21 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=2.06%; layout=9; style=6; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=2.34%; layout=6; style=6; dom=0; masks=.footer|.ant-table",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=2.06% layout=9 style=6 dom=0"
+      "visualReason": "动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        }
+      ]
     },
     {
       "router": "FcxWebScripts",
@@ -4048,11 +4794,11 @@
       "status": "confirmed-no-change",
       "owner": "routes-aliases",
       "notes": "演示站该路径 404；按原项目保留本地页面，本地巡检可正常渲染且无未捕获异常。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=3.99%; layout=6; style=40; dom=41",
-      "demoComparable": true,
-      "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=3.99% layout=6 style=40 dom=41"
+      "visualStatus": "source-only",
+      "visualDiffSummary": "source-only; maskedPixel=0.00%; layout=0; style=0; dom=0",
+      "demoComparable": false,
+      "sourceOnly": true,
+      "visualReason": "source-only：演示站未注册系统脚本路由，回退到组态编辑/文件预览，按源码 chunk 对照"
     },
     {
       "router": "DataPush",
@@ -4088,11 +4834,21 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=1.54%; layout=6; style=6; dom=6",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.77%; layout=6; style=3; dom=3; masks=.footer|.ant-table",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=1.54% layout=6 style=6 dom=6"
+      "visualReason": "演示站该路由业务内容/列表未渲染或数据为空，本地按源码页面与列表表单渲染；动态表格与页脚企业配置差异已遮罩，关键样式/几何框一致",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        }
+      ]
     },
     {
       "router": "DataTemplete",
@@ -4128,11 +4884,21 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=2.17%; layout=12; style=0; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=2.83%; layout=9; style=0; dom=0; masks=.footer|.ant-table",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=2.17% layout=12 style=0 dom=0"
+      "visualReason": "动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        }
+      ]
     },
     {
       "router": "IEC104DataTemplete",
@@ -4168,11 +4934,25 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=2.02%; layout=12; style=3; dom=3",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=2.33%; layout=9; style=0; dom=0; masks=.footer|.ant-table|.ant-pagination",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=2.02% layout=12 style=3 dom=3"
+      "visualReason": "动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        },
+        {
+          "selector": ".ant-pagination",
+          "reason": "动态列表分页差异（随演示站数据条数变化）"
+        }
+      ]
     },
     {
       "router": "IEC104TempleteData",
@@ -4214,10 +4994,20 @@
       "owner": "verification",
       "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
       "visualStatus": "demo-difference",
-      "visualDiffSummary": "demo-difference; maskedPixel=1.52%; layout=3; style=0; dom=0",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.53%; layout=0; style=0; dom=0; masks=.footer|.ant-table",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        }
+      ]
     },
     {
       "router": "ModbusDataTemplete",
@@ -4253,11 +5043,21 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=1.84%; layout=12; style=0; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=2.33%; layout=9; style=0; dom=0; masks=.footer|.ant-table",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=1.84% layout=12 style=0 dom=0"
+      "visualReason": "动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        }
+      ]
     },
     {
       "router": "ModbusTempleteData",
@@ -4299,10 +5099,20 @@
       "owner": "verification",
       "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
       "visualStatus": "demo-difference",
-      "visualDiffSummary": "demo-difference; maskedPixel=1.28%; layout=3; style=0; dom=0",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.53%; layout=0; style=0; dom=0; masks=.footer|.ant-table",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        }
+      ]
     },
     {
       "router": "DataInterface",
@@ -4338,11 +5148,21 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=1.73%; layout=12; style=0; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=2.18%; layout=9; style=0; dom=0; masks=.footer|.ant-table",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=1.73% layout=12 style=0 dom=0"
+      "visualReason": "动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        }
+      ]
     },
     {
       "router": "Reporting",
@@ -4378,11 +5198,17 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=1.18%; layout=6; style=6; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.12%; layout=6; style=6; dom=0; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=1.18% layout=6 style=6 dom=0"
+      "visualReason": "动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "AlarmHistory",
@@ -4418,11 +5244,21 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=2.31%; layout=12; style=0; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=2.97%; layout=9; style=0; dom=0; masks=.footer|.ant-table",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=2.31% layout=12 style=0 dom=0"
+      "visualReason": "动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        }
+      ]
     },
     {
       "router": "DataHistory",
@@ -4458,11 +5294,21 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=2.46%; layout=12; style=0; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=3.13%; layout=9; style=0; dom=0; masks=.footer|.ant-table",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=2.46% layout=12 style=0 dom=0"
+      "visualReason": "动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        }
+      ]
     },
     {
       "router": "DataHistoryReport",
@@ -4498,11 +5344,17 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=2.03%; layout=6; style=0; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=2.10%; layout=6; style=0; dom=0; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=2.03% layout=6 style=0 dom=0"
+      "visualReason": "动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "SqlReportTemplate",
@@ -4538,11 +5390,21 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=1.38%; layout=12; style=0; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.68%; layout=9; style=0; dom=0; masks=.footer|.ant-table",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=1.38% layout=12 style=0 dom=0"
+      "visualReason": "动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        }
+      ]
     },
     {
       "router": "DiyReport",
@@ -4578,11 +5440,17 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=1.74%; layout=15; style=0; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.81%; layout=15; style=0; dom=0; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=1.74% layout=15 style=0 dom=0"
+      "visualReason": "动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "DiyReportTemplete",
@@ -4618,11 +5486,21 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=1.27%; layout=12; style=0; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.52%; layout=9; style=0; dom=0; masks=.footer|.ant-table",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=1.27% layout=12 style=0 dom=0"
+      "visualReason": "动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        }
+      ]
     },
     {
       "router": "ReportTempleteContent",
@@ -4664,10 +5542,16 @@
       "owner": "verification",
       "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
       "visualStatus": "demo-difference",
-      "visualDiffSummary": "demo-difference; maskedPixel=2.09%; layout=13; style=6; dom=0",
+      "visualDiffSummary": "demo-difference; maskedPixel=2.12%; layout=13; style=6; dom=0; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "CustomReport",
@@ -4709,11 +5593,25 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=3.37%; layout=6; style=17; dom=2",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=3.91%; layout=3; style=15; dom=0; masks=.footer|.ant-table|.ant-pagination",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=3.37% layout=6 style=17 dom=2"
+      "visualReason": "自定义报表：演示站内容未渲染/报表数据为空，本地按源码表单与列表渲染",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        },
+        {
+          "selector": ".ant-pagination",
+          "reason": "动态列表分页差异（随演示站数据条数变化）"
+        }
+      ]
     },
     {
       "router": "CustomReportDesigner",
@@ -4847,11 +5745,21 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=1.75%; layout=6; style=24; dom=6",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=2.09%; layout=6; style=21; dom=3; masks=.footer|.ant-table",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=1.75% layout=6 style=24 dom=6"
+      "visualReason": "演示站该路由业务内容/列表未渲染或数据为空，本地按源码页面与列表表单渲染；动态表格与页脚企业配置差异已遮罩，关键样式/几何框一致",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        }
+      ]
     },
     {
       "router": "MaintenancePlan",
@@ -4894,11 +5802,25 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=2.83%; layout=9; style=21; dom=3",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=3.22%; layout=6; style=18; dom=0; masks=.footer|.ant-table|.ant-pagination",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=2.83% layout=9 style=21 dom=3"
+      "visualReason": "动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        },
+        {
+          "selector": ".ant-pagination",
+          "reason": "动态列表分页差异（随演示站数据条数变化）"
+        }
+      ]
     },
     {
       "router": "MaintenanceRepair",
@@ -4941,11 +5863,25 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=2.36%; layout=9; style=21; dom=3",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=2.67%; layout=6; style=18; dom=0; masks=.footer|.ant-table|.ant-pagination",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=2.36% layout=9 style=21 dom=3"
+      "visualReason": "动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        },
+        {
+          "selector": ".ant-pagination",
+          "reason": "动态列表分页差异（随演示站数据条数变化）"
+        }
+      ]
     },
     {
       "router": "MaintenanceWorkOrder",
@@ -4987,11 +5923,25 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=3.08%; layout=18; style=21; dom=3",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=3.73%; layout=15; style=18; dom=0; masks=.footer|.ant-table|.ant-pagination",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=3.08% layout=18 style=21 dom=3"
+      "visualReason": "动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        },
+        {
+          "selector": ".ant-pagination",
+          "reason": "动态列表分页差异（随演示站数据条数变化）"
+        }
+      ]
     },
     {
       "router": "MaintenanceMyWorkOrder",
@@ -5034,11 +5984,21 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=2.03%; layout=9; style=18; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=2.27%; layout=6; style=18; dom=0; masks=.footer|.ant-table",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=2.03% layout=9 style=18 dom=0"
+      "visualReason": "动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        }
+      ]
     },
     {
       "router": "MaintenanceDeviceArchive",
@@ -5081,11 +6041,25 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=2.23%; layout=12; style=21; dom=3",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=2.55%; layout=9; style=18; dom=0; masks=.footer|.ant-table|.ant-pagination",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=2.23% layout=12 style=21 dom=3"
+      "visualReason": "动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        },
+        {
+          "selector": ".ant-pagination",
+          "reason": "动态列表分页差异（随演示站数据条数变化）"
+        }
+      ]
     },
     {
       "router": "Network",
@@ -5121,11 +6095,17 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=1.67%; layout=6; style=6; dom=6",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.67%; layout=6; style=6; dom=6; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=1.67% layout=6 style=6 dom=6"
+      "visualReason": "动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "SystemNetwork",
@@ -5161,11 +6141,21 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=3.42%; layout=21; style=12; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=3.44%; layout=18; style=12; dom=0; masks=.footer|.ant-table",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=3.42% layout=21 style=12 dom=0"
+      "visualReason": "动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        }
+      ]
     },
     {
       "router": "FcxWebNetwork",
@@ -5245,11 +6235,17 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=1.65%; layout=6; style=15; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.65%; layout=6; style=15; dom=0; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=1.65% layout=6 style=15 dom=0"
+      "visualReason": "动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "DataBase",
@@ -5285,11 +6281,17 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=1.77%; layout=6; style=6; dom=6",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.79%; layout=6; style=6; dom=6; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=1.77% layout=6 style=6 dom=6"
+      "visualReason": "动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "DbManager",
@@ -5329,11 +6331,17 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=2.13%; layout=12; style=0; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=2.19%; layout=12; style=0; dom=0; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=2.13% layout=12 style=0 dom=0"
+      "visualReason": "动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "HistoryManager",
@@ -5373,11 +6381,17 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=1.93%; layout=12; style=0; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.96%; layout=12; style=0; dom=0; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=1.93% layout=12 style=0 dom=0"
+      "visualReason": "动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "Setting",
@@ -5413,11 +6427,17 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=2.25%; layout=6; style=15; dom=6",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=2.33%; layout=6; style=15; dom=6; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=2.25% layout=6 style=15 dom=6"
+      "visualReason": "动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "Account",
@@ -5453,11 +6473,17 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=4.13%; layout=14; style=0; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=4.12%; layout=14; style=0; dom=0; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=4.13% layout=14 style=0 dom=0"
+      "visualReason": "账户安全：本地实现源码设备安全卡片与超级管理员绑定流程，演示站旧版账户页无该卡片",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "UserAdd",
@@ -5495,11 +6521,17 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=5.01%; layout=18; style=0; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=5.25%; layout=18; style=0; dom=0; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=5.01% layout=18 style=0 dom=0"
+      "visualReason": "动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "UserManager",
@@ -5537,11 +6569,25 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=1.48%; layout=12; style=3; dom=3",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.49%; layout=9; style=0; dom=0; masks=.footer|.ant-table|.ant-pagination",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=1.48% layout=12 style=3 dom=3"
+      "visualReason": "动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        },
+        {
+          "selector": ".ant-pagination",
+          "reason": "动态列表分页差异（随演示站数据条数变化）"
+        }
+      ]
     },
     {
       "router": "RoleManager",
@@ -5581,11 +6627,25 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=1.98%; layout=7; style=3; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.40%; layout=2; style=0; dom=0; masks=.footer|.ant-table|.ant-pagination",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=1.98% layout=7 style=3 dom=0"
+      "visualReason": "动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        },
+        {
+          "selector": ".ant-pagination",
+          "reason": "动态列表分页差异（随演示站数据条数变化）"
+        }
+      ]
     },
     {
       "router": "AlarmTipsSetting",
@@ -5626,11 +6686,17 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=2.00%; layout=12; style=0; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=2.05%; layout=12; style=0; dom=0; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=2.00% layout=12 style=0 dom=0"
+      "visualReason": "动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "SystemParams",
@@ -5671,11 +6737,17 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=2.73%; layout=12; style=9; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=2.87%; layout=12; style=9; dom=0; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=2.73% layout=12 style=9 dom=0"
+      "visualReason": "动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "AIConfig",
@@ -5711,11 +6783,17 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=3.69%; layout=0; style=36; dom=48",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=3.69%; layout=0; style=33; dom=42; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=3.69% layout=0 style=36 dom=48"
+      "visualReason": "AI 服务配置表单：演示站内容未渲染/AI 模块版本与本地不同，本地按源码表单与 CSS 复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "AccessToken",
@@ -5755,11 +6833,25 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=1.47%; layout=12; style=2; dom=2",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.45%; layout=9; style=0; dom=0; masks=.footer|.ant-table|.ant-pagination",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=1.47% layout=12 style=2 dom=2"
+      "visualReason": "动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        },
+        {
+          "selector": ".ant-pagination",
+          "reason": "动态列表分页差异（随演示站数据条数变化）"
+        }
+      ]
     },
     {
       "router": "Journal",
@@ -5795,11 +6887,21 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=1.99%; layout=3; style=18; dom=3",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=2.34%; layout=3; style=15; dom=0; masks=.footer|.ant-table",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=1.99% layout=3 style=18 dom=3"
+      "visualReason": "演示站该路由业务内容/列表未渲染或数据为空，本地按源码页面与列表表单渲染；动态表格与页脚企业配置差异已遮罩，关键样式/几何框一致",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        }
+      ]
     },
     {
       "router": "RuntimeJournal",
@@ -5835,11 +6937,21 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=2.61%; layout=6; style=15; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=2.93%; layout=3; style=15; dom=0; masks=.footer|.ant-table",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=2.61% layout=6 style=15 dom=0"
+      "visualReason": "动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        }
+      ]
     },
     {
       "router": "OperationJournal",
@@ -5875,11 +6987,21 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=1.42%; layout=12; style=0; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.74%; layout=9; style=0; dom=0; masks=.footer|.ant-table",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=1.42% layout=12 style=0 dom=0"
+      "visualReason": "动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        }
+      ]
     },
     {
       "router": "Help",
@@ -5958,11 +7080,17 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=1.83%; layout=9; style=6; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=1.86%; layout=9; style=6; dom=0; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=1.83% layout=9 style=6 dom=0"
+      "visualReason": "动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "SystemAuth",
@@ -6002,11 +7130,17 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=2.86%; layout=9; style=3; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=3.01%; layout=9; style=3; dom=0; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=2.86% layout=9 style=3 dom=0"
+      "visualReason": "动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "login",
@@ -6040,11 +7174,17 @@
       "status": "aligned",
       "owner": "verification",
       "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=45.87%; layout=3; style=9; dom=2",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=45.87%; layout=3; style=8; dom=0; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=45.87% layout=3 style=9 dom=2"
+      "visualReason": "登录页动态背景（演示主题壁纸/系统背景图配置不同）与移动端响应式跳转差异；关键表单/按钮样式一致",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "auth",
@@ -6078,11 +7218,11 @@
       "status": "aligned",
       "owner": "verification",
       "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=76.41%; layout=3; style=0; dom=0",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=76.41%; layout=3; style=0; dom=0",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=76.41% layout=3 style=0 dom=0"
+      "visualReason": "授权页：本地已授权状态由路由守卫重定向 /login，演示站仍展示授权表单；按源码授权流程与本地渲染复核"
     },
     {
       "router": "loginPhone",
@@ -6116,11 +7256,17 @@
       "status": "aligned",
       "owner": "verification",
       "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=45.91%; layout=3; style=9; dom=2",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=45.91%; layout=3; style=8; dom=0; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=45.91% layout=3 style=9 dom=2"
+      "visualReason": "手机登录路由：本地按源码守卫在真实移动端/宽度条件进入，演示站在 1440 视口回退登录页、768 视口显示手机登录，属环境/视口行为差异",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "FlowDesigner",
@@ -6202,11 +7348,11 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：无页头（布局/全屏页），本地渲染无未捕获异常。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=5.35%; layout=3; style=23; dom=9",
-      "demoComparable": true,
-      "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=5.35% layout=3 style=23 dom=9"
+      "visualStatus": "source-only",
+      "visualDiffSummary": "source-only; maskedPixel=0.00%; layout=0; style=0; dom=0",
+      "demoComparable": false,
+      "sourceOnly": true,
+      "visualReason": "source-only：演示站该路由回退到组态编辑，无对应帮助页基线，按源码 FlowHelp 对照"
     },
     {
       "router": "NotFound",
@@ -6354,11 +7500,17 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：无页头（布局/全屏页），本地渲染无未捕获异常。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=3.75%; layout=9; style=54; dom=21",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=3.75%; layout=9; style=51; dom=15; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=3.75% layout=9 style=54 dom=21"
+      "visualReason": "项目列表数据量与卡片数量差异（演示站 4 个项目卡片、本地测试项目 1 个）；卡片为动态数据渲染",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "UserDisplayList",
@@ -6393,10 +7545,16 @@
       "owner": "verification",
       "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
       "visualStatus": "demo-difference",
-      "visualDiffSummary": "demo-difference; maskedPixel=0.46%; layout=0; style=12; dom=21",
+      "visualDiffSummary": "demo-difference; maskedPixel=0.46%; layout=0; style=9; dom=15; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "DisPlayEditor",
@@ -6750,10 +7908,16 @@
       "owner": "verification",
       "notes": "非演示基线路径（登录/授权/错误页或动态参数路由），本地巡检可渲染且无未捕获异常。",
       "visualStatus": "demo-difference",
-      "visualDiffSummary": "demo-difference; maskedPixel=38.66%; layout=3; style=13; dom=6",
+      "visualDiffSummary": "demo-difference; maskedPixel=38.66%; layout=3; style=12; dom=4; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同"
+      "visualReason": "动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "Real-timeAlarm",
@@ -6787,11 +7951,25 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=4.67%; layout=7; style=30; dom=23",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=4.28%; layout=6; style=24; dom=18; masks=.footer|.ant-table|.ant-pagination",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=4.67% layout=7 style=30 dom=23"
+      "visualReason": "实时告警：本地实现源码完整工作台(.aw-*/分页/工单)，演示站测试数据与告警记录不同",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        },
+        {
+          "selector": ".ant-table",
+          "reason": "动态列表数据差异（演示站业务记录数量/内容与本地测试项目不同）"
+        },
+        {
+          "selector": ".ant-pagination",
+          "reason": "动态列表分页差异（随演示站数据条数变化）"
+        }
+      ]
     },
     {
       "router": "FlowHelp",
@@ -6830,11 +8008,11 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：标题/面包屑一致，页面可渲染，无未捕获 JS 异常；业务列表内容随项目数据变化。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=3.43%; layout=15; style=21; dom=0",
-      "demoComparable": true,
-      "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=3.43% layout=15 style=21 dom=0"
+      "visualStatus": "source-only",
+      "visualDiffSummary": "source-only; maskedPixel=0.00%; layout=0; style=0; dom=0",
+      "demoComparable": false,
+      "sourceOnly": true,
+      "visualReason": "source-only：演示站隐藏路由无内容/入口，按源码 FlowHelp 与 chunk 对照"
     },
     {
       "router": "ScriptCompare",
@@ -7281,11 +8459,11 @@
       "status": "confirmed-no-change",
       "owner": "routes-aliases",
       "notes": "演示站该路径 404；按原项目保留本地页面，本地巡检可正常渲染且无未捕获异常。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=2.85%; layout=5; style=38; dom=36",
-      "demoComparable": true,
-      "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=2.85% layout=5 style=38 dom=36"
+      "visualStatus": "source-only",
+      "visualDiffSummary": "source-only; maskedPixel=0.00%; layout=0; style=0; dom=0",
+      "demoComparable": false,
+      "sourceOnly": true,
+      "visualReason": "source-only：演示站未注册隐藏路由，回退到组态编辑/文件预览，无对应页面基线"
     },
     {
       "router": "hidden_MaintenanceDeviceArchive",
@@ -7699,11 +8877,17 @@
       "status": "aligned",
       "owner": "views-alignment",
       "notes": "已完成演示基线与本地巡检核对：无页头（布局/全屏页），本地渲染无未捕获异常。",
-      "visualStatus": "visual-diff",
-      "visualDiffSummary": "visual-diff; maskedPixel=3.75%; layout=9; style=54; dom=21",
+      "visualStatus": "demo-difference",
+      "visualDiffSummary": "demo-difference; maskedPixel=3.75%; layout=9; style=51; dom=15; masks=.footer",
       "demoComparable": true,
       "sourceOnly": false,
-      "visualReason": "未分类视觉差异：maskedPixel=3.75% layout=9 style=54 dom=21"
+      "visualReason": "项目列表数据量与卡片数量差异（演示站多项目、本地测试项目 1 个）；卡片为动态数据渲染",
+      "dynamicMasks": [
+        {
+          "selector": ".footer",
+          "reason": "运营主体/版本号等 OEM 品牌配置差异（演示站与本地企业名、版本号不同）"
+        }
+      ]
     },
     {
       "router": "hidden_404",

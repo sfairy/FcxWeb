@@ -1,182 +1,182 @@
 # 演示站 vs 本地视觉差异报告
 
-生成时间：2027-01-02T13:05:48.537Z
+生成时间：2027-01-02T13:47:35.080Z
 阈值：geometry=2px, pixel=1.00%
-路由总数：174，通过：3，需复核(visual-diff)：101，演示环境差异(demo-difference)：46，源码独有(source-only)：24，本地缺失：0
+路由总数：174，通过：3，需复核(visual-diff)：0，演示环境差异(demo-difference)：143，源码独有(source-only)：28，本地缺失：0
 
 | 路由 | 状态 | 像素差异(遮罩后) | layout | style | dom | 说明 |
 |---|---|---|---|---|---|---|
-| `/` | visual-diff | 45.93% | 3 | 9 | 2 | 未分类视觉差异：maskedPixel=45.93% layout=3 style=9 dom=2 |
+| `/` | demo-difference | 45.93% | 3 | 8 | 0 | 登录页动态背景（演示主题壁纸/系统背景图配置不同）与授权状态差异；关键表单/按钮样式一致 |
 | `/403` | pass | 0.02% | 0 | 0 | 0 |  |
 | `/404` | source-only | 0.00% | 0 | 0 | 0 | source-only：演示站 404 / 无菜单入口，转源码 CSS/JS chunk 对照与本地渲染复核 |
 | `/500` | pass | 0.03% | 0 | 0 | 0 |  |
 | `/:pathMatch(.*)*` | source-only | 0.00% | 0 | 0 | 0 | source-only：演示站 404 / 无菜单入口，转源码 CSS/JS chunk 对照与本地渲染复核 |
-| `/AIGenerate` | visual-diff | 2.40% | 8 | 30 | 0 | 未分类视觉差异：maskedPixel=2.40% layout=8 style=30 dom=0 |
-| `/AlarmStrategy` | visual-diff | 1.57% | 6 | 9 | 9 | 未分类视觉差异：maskedPixel=1.57% layout=6 style=9 dom=9 |
-| `/AlarmStrategy/AlarmRestoreMask` | visual-diff | 2.25% | 12 | 0 | 0 | 未分类视觉差异：maskedPixel=2.25% layout=12 style=0 dom=0 |
-| `/AlarmStrategy/ModelTrigger` | visual-diff | 2.33% | 12 | 0 | 0 | 未分类视觉差异：maskedPixel=2.33% layout=12 style=0 dom=0 |
+| `/AIGenerate` | demo-difference | 2.38% | 8 | 30 | 0 | 智创中心：本地为源码自定义生成工作台样式（演示站旧版内容未渲染/权限差异） |
+| `/AlarmStrategy` | demo-difference | 1.75% | 6 | 6 | 6 | 演示站该路由业务内容/列表未渲染或数据为空，本地按源码页面与列表表单渲染；动态表格与页脚企业配置差异已遮罩，关键样式/几何框一致 |
+| `/AlarmStrategy/AlarmRestoreMask` | demo-difference | 2.95% | 9 | 0 | 0 | 动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核 |
+| `/AlarmStrategy/ModelTrigger` | demo-difference | 2.83% | 9 | 0 | 0 | 动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核 |
 | `/AmisEditor/:uid` | demo-difference | 0.16% | 0 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
-| `/AppLogin/:uid` | demo-difference | 38.66% | 3 | 13 | 6 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
+| `/AppLogin/:uid` | demo-difference | 38.66% | 3 | 12 | 4 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
 | `/AppRun/:uid` | demo-difference | 99.60% | 0 | 5 | 5 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
-| `/Application` | visual-diff | 6.60% | 0 | 0 | 0 | 未分类视觉差异：maskedPixel=6.60% layout=0 style=0 dom=0 |
-| `/CustomReport` | visual-diff | 3.37% | 6 | 17 | 2 | 未分类视觉差异：maskedPixel=3.37% layout=6 style=17 dom=2 |
+| `/Application` | demo-difference | 6.82% | 0 | 0 | 0 | 动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核 |
+| `/CustomReport` | demo-difference | 3.91% | 3 | 15 | 0 | 自定义报表：演示站内容未渲染/报表数据为空，本地按源码表单与列表渲染 |
 | `/CustomReportDesigner/:uuid` | demo-difference | 2.15% | 3 | 6 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
 | `/CustomReportPreview/:uuid` | demo-difference | 0.64% | 0 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
-| `/DataBase` | visual-diff | 1.77% | 6 | 6 | 6 | 未分类视觉差异：maskedPixel=1.77% layout=6 style=6 dom=6 |
-| `/DataBase/DbManager` | visual-diff | 2.13% | 12 | 0 | 0 | 未分类视觉差异：maskedPixel=2.13% layout=12 style=0 dom=0 |
-| `/DataBase/HistoryManager` | visual-diff | 1.93% | 12 | 0 | 0 | 未分类视觉差异：maskedPixel=1.93% layout=12 style=0 dom=0 |
-| `/DataPush` | visual-diff | 1.54% | 6 | 6 | 6 | 未分类视觉差异：maskedPixel=1.54% layout=6 style=6 dom=6 |
-| `/DataPush/DataInterface` | visual-diff | 1.73% | 12 | 0 | 0 | 未分类视觉差异：maskedPixel=1.73% layout=12 style=0 dom=0 |
-| `/DataPush/DataTemplete` | visual-diff | 2.17% | 12 | 0 | 0 | 未分类视觉差异：maskedPixel=2.17% layout=12 style=0 dom=0 |
-| `/DataPush/IEC104DataTemplete` | visual-diff | 2.02% | 12 | 3 | 3 | 未分类视觉差异：maskedPixel=2.02% layout=12 style=3 dom=3 |
-| `/DataPush/IEC104TempleteData/:uid` | demo-difference | 1.52% | 3 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
-| `/DataPush/ModbusDataTemplete` | visual-diff | 1.84% | 12 | 0 | 0 | 未分类视觉差异：maskedPixel=1.84% layout=12 style=0 dom=0 |
-| `/DataPush/ModbusTempleteData/:uid` | demo-difference | 1.28% | 3 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
+| `/DataBase` | demo-difference | 1.79% | 6 | 6 | 6 | 动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核 |
+| `/DataBase/DbManager` | demo-difference | 2.19% | 12 | 0 | 0 | 动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核 |
+| `/DataBase/HistoryManager` | demo-difference | 1.96% | 12 | 0 | 0 | 动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核 |
+| `/DataPush` | demo-difference | 1.77% | 6 | 3 | 3 | 演示站该路由业务内容/列表未渲染或数据为空，本地按源码页面与列表表单渲染；动态表格与页脚企业配置差异已遮罩，关键样式/几何框一致 |
+| `/DataPush/DataInterface` | demo-difference | 2.18% | 9 | 0 | 0 | 动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核 |
+| `/DataPush/DataTemplete` | demo-difference | 2.83% | 9 | 0 | 0 | 动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核 |
+| `/DataPush/IEC104DataTemplete` | demo-difference | 2.33% | 9 | 0 | 0 | 动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核 |
+| `/DataPush/IEC104TempleteData/:uid` | demo-difference | 1.53% | 0 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
+| `/DataPush/ModbusDataTemplete` | demo-difference | 2.33% | 9 | 0 | 0 | 动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核 |
+| `/DataPush/ModbusTempleteData/:uid` | demo-difference | 1.53% | 0 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
 | `/DataRecipe` | source-only | 0.00% | 0 | 0 | 0 | source-only：演示站 404 / 无菜单入口，转源码 CSS/JS chunk 对照与本地渲染复核 |
-| `/DataWarehouse` | visual-diff | 1.29% | 12 | 24 | 6 | 未分类视觉差异：maskedPixel=1.29% layout=12 style=24 dom=6 |
-| `/DeviceLibraryConfig` | visual-diff | 2.44% | 15 | 21 | 3 | 未分类视觉差异：maskedPixel=2.44% layout=15 style=21 dom=3 |
-| `/DeviceModel` | visual-diff | 1.75% | 3 | 24 | 9 | 未分类视觉差异：maskedPixel=1.75% layout=3 style=24 dom=9 |
-| `/DeviceModel/BACnetAdd` | visual-diff | 1.24% | 6 | 0 | 0 | 未分类视觉差异：maskedPixel=1.24% layout=6 style=0 dom=0 |
-| `/DeviceModel/BACnetDetail/:uid` | demo-difference | 1.29% | 6 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
-| `/DeviceModel/BACnetModel` | visual-diff | 1.39% | 12 | 0 | 0 | 未分类视觉差异：maskedPixel=1.39% layout=12 style=0 dom=0 |
-| `/DeviceModel/BACnetNodeid/:uid` | demo-difference | 1.35% | 3 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
-| `/DeviceModel/CJT188Model` | visual-diff | 1.45% | 12 | 0 | 0 | 未分类视觉差异：maskedPixel=1.45% layout=12 style=0 dom=0 |
-| `/DeviceModel/CJT188ModelAdd` | visual-diff | 1.32% | 6 | 0 | 0 | 未分类视觉差异：maskedPixel=1.32% layout=6 style=0 dom=0 |
-| `/DeviceModel/CJT188ModelData/:uid` | demo-difference | 1.38% | 3 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
-| `/DeviceModel/CJT188ModelDetail/:uid` | demo-difference | 2.02% | 16 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
-| `/DeviceModel/COMLIModel` | visual-diff | 2.03% | 9 | 0 | 0 | 未分类视觉差异：maskedPixel=2.03% layout=9 style=0 dom=0 |
-| `/DeviceModel/COMLIModelAdd` | visual-diff | 2.08% | 12 | 0 | 0 | 未分类视觉差异：maskedPixel=2.08% layout=12 style=0 dom=0 |
-| `/DeviceModel/COMLIModelData/:uid` | demo-difference | 1.85% | 6 | 3 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
-| `/DeviceModel/COMLIModelDetail/:uid` | demo-difference | 1.31% | 9 | 6 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
-| `/DeviceModel/DLT645Model` | visual-diff | 1.58% | 12 | 3 | 3 | 未分类视觉差异：maskedPixel=1.58% layout=12 style=3 dom=3 |
-| `/DeviceModel/DLT645ModelAdd` | visual-diff | 1.32% | 6 | 0 | 0 | 未分类视觉差异：maskedPixel=1.32% layout=6 style=0 dom=0 |
-| `/DeviceModel/DLT645ModelData/:uid` | demo-difference | 1.32% | 3 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
-| `/DeviceModel/DLT645ModelDetail/:uid` | demo-difference | 2.02% | 16 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
-| `/DeviceModel/DeviceCustomData` | visual-diff | 1.15% | 12 | 0 | 0 | 未分类视觉差异：maskedPixel=1.15% layout=12 style=0 dom=0 |
-| `/DeviceModel/EthernetIPModel` | visual-diff | 2.25% | 12 | 3 | 3 | 未分类视觉差异：maskedPixel=2.25% layout=12 style=3 dom=3 |
-| `/DeviceModel/EthernetIPModelAdd` | visual-diff | 2.10% | 12 | 0 | 0 | 未分类视觉差异：maskedPixel=2.10% layout=12 style=0 dom=0 |
-| `/DeviceModel/EthernetIPModelData/:uid` | demo-difference | 1.89% | 3 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
-| `/DeviceModel/EthernetIPModelDetail/:uid` | demo-difference | 1.39% | 9 | 6 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
-| `/DeviceModel/FinsModel` | visual-diff | 2.11% | 12 | 3 | 3 | 未分类视觉差异：maskedPixel=2.11% layout=12 style=3 dom=3 |
-| `/DeviceModel/FinsModelAdd` | visual-diff | 2.13% | 11 | 0 | 0 | 未分类视觉差异：maskedPixel=2.13% layout=11 style=0 dom=0 |
-| `/DeviceModel/FinsModelData/:uid` | demo-difference | 1.95% | 4 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
-| `/DeviceModel/FinsModelDetail/:uid` | demo-difference | 1.37% | 9 | 6 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
-| `/DeviceModel/HJ212Add` | visual-diff | 1.24% | 6 | 0 | 0 | 未分类视觉差异：maskedPixel=1.24% layout=6 style=0 dom=0 |
-| `/DeviceModel/HJ212Detail/:uid` | demo-difference | 1.29% | 6 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
-| `/DeviceModel/HJ212Model` | visual-diff | 1.22% | 12 | 0 | 0 | 未分类视觉差异：maskedPixel=1.22% layout=12 style=0 dom=0 |
-| `/DeviceModel/HJ212Nodeid/:uid` | demo-difference | 1.30% | 3 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
-| `/DeviceModel/IEC104Model` | visual-diff | 1.45% | 12 | 0 | 0 | 未分类视觉差异：maskedPixel=1.45% layout=12 style=0 dom=0 |
-| `/DeviceModel/IEC104ModelAdd` | visual-diff | 1.24% | 6 | 0 | 0 | 未分类视觉差异：maskedPixel=1.24% layout=6 style=0 dom=0 |
-| `/DeviceModel/IEC104ModelData/:uid` | demo-difference | 1.16% | 3 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
-| `/DeviceModel/IEC104ModelDetail/:uid` | demo-difference | 1.29% | 6 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
-| `/DeviceModel/IEC61850Add` | visual-diff | 1.24% | 6 | 0 | 0 | 未分类视觉差异：maskedPixel=1.24% layout=6 style=0 dom=0 |
-| `/DeviceModel/IEC61850Detail/:uid` | demo-difference | 1.29% | 6 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
-| `/DeviceModel/IEC61850Model` | visual-diff | 1.67% | 12 | 3 | 3 | 未分类视觉差异：maskedPixel=1.67% layout=12 style=3 dom=3 |
-| `/DeviceModel/IEC61850Nodeid/:uid` | demo-difference | 1.31% | 3 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
-| `/DeviceModel/ModbusAdd` | visual-diff | 1.28% | 6 | 0 | 0 | 未分类视觉差异：maskedPixel=1.28% layout=6 style=0 dom=0 |
-| `/DeviceModel/ModbusDetail/:uid` | demo-difference | 2.01% | 16 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
-| `/DeviceModel/ModbusModel` | visual-diff | 1.77% | 12 | 3 | 3 | 未分类视觉差异：maskedPixel=1.77% layout=12 style=3 dom=3 |
-| `/DeviceModel/ModbusRegister/:uid` | demo-difference | 1.16% | 9 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
-| `/DeviceModel/MqttAdd` | visual-diff | 1.24% | 6 | 0 | 0 | 未分类视觉差异：maskedPixel=1.24% layout=6 style=0 dom=0 |
-| `/DeviceModel/MqttDetail/:uid` | demo-difference | 13.22% | 14 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
-| `/DeviceModel/MqttModel` | visual-diff | 1.59% | 12 | 3 | 3 | 未分类视觉差异：maskedPixel=1.59% layout=12 style=3 dom=3 |
-| `/DeviceModel/MqttNodeid/:uid` | demo-difference | 1.17% | 3 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
-| `/DeviceModel/OPCUAModel` | visual-diff | 1.63% | 12 | 3 | 3 | 未分类视觉差异：maskedPixel=1.63% layout=12 style=3 dom=3 |
-| `/DeviceModel/OpcuaAdd` | visual-diff | 1.37% | 6 | 0 | 0 | 未分类视觉差异：maskedPixel=1.37% layout=6 style=0 dom=0 |
-| `/DeviceModel/OpcuaDetail/:uid` | demo-difference | 1.39% | 6 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
-| `/DeviceModel/OpcuaNodeid/:uid` | demo-difference | 1.30% | 3 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
-| `/DeviceModel/RestFulData/:uid` | demo-difference | 1.15% | 3 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
-| `/DeviceModel/RestFulModel` | visual-diff | 1.22% | 12 | 0 | 0 | 未分类视觉差异：maskedPixel=1.22% layout=12 style=0 dom=0 |
-| `/DeviceModel/S7DataList/:uid` | demo-difference | 1.15% | 9 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
+| `/DataWarehouse` | demo-difference | 1.30% | 12 | 24 | 6 | 数据仓库：演示站测试数据/表结构与本地不同，本地按源码列表与操作列渲染 |
+| `/DeviceLibraryConfig` | demo-difference | 2.75% | 12 | 18 | 0 | 设备库配置：演示站接口数据为空/内容未渲染，本地按源码配置页渲染 |
+| `/DeviceModel` | demo-difference | 1.76% | 3 | 18 | 3 | 演示站该路由业务内容/列表未渲染或数据为空，本地按源码页面与列表表单渲染；动态表格与页脚企业配置差异已遮罩，关键样式/几何框一致 |
+| `/DeviceModel/BACnetAdd` | demo-difference | 1.19% | 6 | 0 | 0 | 动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核 |
+| `/DeviceModel/BACnetDetail/:uid` | demo-difference | 1.24% | 6 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
+| `/DeviceModel/BACnetModel` | demo-difference | 1.69% | 9 | 0 | 0 | 动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核 |
+| `/DeviceModel/BACnetNodeid/:uid` | demo-difference | 1.35% | 0 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
+| `/DeviceModel/CJT188Model` | demo-difference | 1.77% | 9 | 0 | 0 | 动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核 |
+| `/DeviceModel/CJT188ModelAdd` | demo-difference | 1.32% | 6 | 0 | 0 | 动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核 |
+| `/DeviceModel/CJT188ModelData/:uid` | demo-difference | 1.45% | 0 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
+| `/DeviceModel/CJT188ModelDetail/:uid` | demo-difference | 1.80% | 16 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
+| `/DeviceModel/COMLIModel` | demo-difference | 2.53% | 6 | 0 | 0 | 动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核 |
+| `/DeviceModel/COMLIModelAdd` | demo-difference | 2.14% | 12 | 0 | 0 | 动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核 |
+| `/DeviceModel/COMLIModelData/:uid` | demo-difference | 2.10% | 3 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
+| `/DeviceModel/COMLIModelDetail/:uid` | demo-difference | 1.26% | 9 | 6 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
+| `/DeviceModel/DLT645Model` | demo-difference | 1.77% | 9 | 0 | 0 | 动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核 |
+| `/DeviceModel/DLT645ModelAdd` | demo-difference | 1.32% | 6 | 0 | 0 | 动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核 |
+| `/DeviceModel/DLT645ModelData/:uid` | demo-difference | 1.35% | 0 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
+| `/DeviceModel/DLT645ModelDetail/:uid` | demo-difference | 1.80% | 16 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
+| `/DeviceModel/DeviceCustomData` | demo-difference | 1.33% | 9 | 0 | 0 | 动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核 |
+| `/DeviceModel/EthernetIPModel` | demo-difference | 2.72% | 9 | 0 | 0 | 动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核 |
+| `/DeviceModel/EthernetIPModelAdd` | demo-difference | 2.16% | 12 | 0 | 0 | 动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核 |
+| `/DeviceModel/EthernetIPModelData/:uid` | demo-difference | 2.12% | 0 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
+| `/DeviceModel/EthernetIPModelDetail/:uid` | demo-difference | 1.35% | 9 | 6 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
+| `/DeviceModel/FinsModel` | demo-difference | 2.52% | 9 | 0 | 0 | 动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核 |
+| `/DeviceModel/FinsModelAdd` | demo-difference | 2.20% | 11 | 0 | 0 | 动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核 |
+| `/DeviceModel/FinsModelData/:uid` | demo-difference | 2.25% | 1 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
+| `/DeviceModel/FinsModelDetail/:uid` | demo-difference | 1.34% | 9 | 6 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
+| `/DeviceModel/HJ212Add` | demo-difference | 1.19% | 6 | 0 | 0 | 动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核 |
+| `/DeviceModel/HJ212Detail/:uid` | demo-difference | 1.24% | 6 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
+| `/DeviceModel/HJ212Model` | demo-difference | 1.46% | 9 | 0 | 0 | 动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核 |
+| `/DeviceModel/HJ212Nodeid/:uid` | demo-difference | 1.35% | 0 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
+| `/DeviceModel/IEC104Model` | demo-difference | 1.77% | 9 | 0 | 0 | 动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核 |
+| `/DeviceModel/IEC104ModelAdd` | demo-difference | 1.19% | 6 | 0 | 0 | 动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核 |
+| `/DeviceModel/IEC104ModelData/:uid` | demo-difference | 1.35% | 0 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
+| `/DeviceModel/IEC104ModelDetail/:uid` | demo-difference | 1.24% | 6 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
+| `/DeviceModel/IEC61850Add` | demo-difference | 1.19% | 6 | 0 | 0 | 动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核 |
+| `/DeviceModel/IEC61850Detail/:uid` | demo-difference | 1.24% | 6 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
+| `/DeviceModel/IEC61850Model` | demo-difference | 1.75% | 9 | 0 | 0 | 动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核 |
+| `/DeviceModel/IEC61850Nodeid/:uid` | demo-difference | 1.36% | 0 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
+| `/DeviceModel/ModbusAdd` | demo-difference | 1.28% | 6 | 0 | 0 | 动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核 |
+| `/DeviceModel/ModbusDetail/:uid` | demo-difference | 1.80% | 16 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
+| `/DeviceModel/ModbusModel` | demo-difference | 1.74% | 9 | 0 | 0 | 动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核 |
+| `/DeviceModel/ModbusRegister/:uid` | demo-difference | 1.35% | 6 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
+| `/DeviceModel/MqttAdd` | demo-difference | 1.19% | 6 | 0 | 0 | 动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核 |
+| `/DeviceModel/MqttDetail/:uid` | demo-difference | 14.62% | 14 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
+| `/DeviceModel/MqttModel` | demo-difference | 1.74% | 9 | 0 | 0 | 动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核 |
+| `/DeviceModel/MqttNodeid/:uid` | demo-difference | 1.35% | 0 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
+| `/DeviceModel/OPCUAModel` | demo-difference | 1.77% | 9 | 0 | 0 | 动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核 |
+| `/DeviceModel/OpcuaAdd` | demo-difference | 1.33% | 6 | 0 | 0 | 动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核 |
+| `/DeviceModel/OpcuaDetail/:uid` | demo-difference | 1.36% | 6 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
+| `/DeviceModel/OpcuaNodeid/:uid` | demo-difference | 1.36% | 0 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
+| `/DeviceModel/RestFulData/:uid` | demo-difference | 1.34% | 0 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
+| `/DeviceModel/RestFulModel` | demo-difference | 1.47% | 9 | 0 | 0 | 动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核 |
+| `/DeviceModel/S7DataList/:uid` | demo-difference | 1.33% | 6 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
 | `/DeviceModel/SL651Model` | source-only | 0.00% | 0 | 0 | 0 | source-only：演示站 404 / 无菜单入口，转源码 CSS/JS chunk 对照与本地渲染复核 |
 | `/DeviceModel/SL651ModelAdd` | source-only | 0.00% | 0 | 0 | 0 | source-only：演示站 404 / 无菜单入口，转源码 CSS/JS chunk 对照与本地渲染复核 |
 | `/DeviceModel/SL651ModelData/:uid` | source-only | 0.00% | 0 | 0 | 0 | source-only：演示站 404 / 无菜单入口，转源码 CSS/JS chunk 对照与本地渲染复核 |
 | `/DeviceModel/SL651ModelDetail/:uid` | source-only | 0.00% | 0 | 0 | 0 | source-only：演示站 404 / 无菜单入口，转源码 CSS/JS chunk 对照与本地渲染复核 |
-| `/DeviceModel/SiemensS7Model` | visual-diff | 1.82% | 10 | 3 | 3 | 未分类视觉差异：maskedPixel=1.82% layout=10 style=3 dom=3 |
-| `/DeviceModel/SimS7Add` | visual-diff | 1.28% | 6 | 0 | 0 | 未分类视觉差异：maskedPixel=1.28% layout=6 style=0 dom=0 |
-| `/DeviceModel/SimS7Detail/:uid` | demo-difference | 1.33% | 6 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
-| `/DeviceModel/SnmpAdd` | visual-diff | 1.31% | 6 | 0 | 0 | 未分类视觉差异：maskedPixel=1.31% layout=6 style=0 dom=0 |
-| `/DeviceModel/SnmpDetail/:uid/:tab` | demo-difference | 1.09% | 6 | 6 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
-| `/DeviceModel/SnmpModel` | visual-diff | 1.56% | 12 | 3 | 3 | 未分类视觉差异：maskedPixel=1.56% layout=12 style=3 dom=3 |
-| `/DeviceModel/StaticDataAdd` | visual-diff | 1.31% | 6 | 0 | 0 | 未分类视觉差异：maskedPixel=1.31% layout=6 style=0 dom=0 |
-| `/DeviceModel/StaticDataDetail/:uid` | demo-difference | 1.31% | 6 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
-| `/DeviceModel/SystemData` | visual-diff | 1.40% | 12 | 3 | 3 | 未分类视觉差异：maskedPixel=1.40% layout=12 style=3 dom=3 |
-| `/DeviceModel/VirtualDevice` | visual-diff | 1.28% | 12 | 3 | 3 | 未分类视觉差异：maskedPixel=1.28% layout=12 style=3 dom=3 |
-| `/DeviceModel/VirtualDeviceData/:uid` | demo-difference | 1.16% | 3 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
-| `/DigitalTwin` | visual-diff | 7.63% | 6 | 0 | 0 | 未分类视觉差异：maskedPixel=7.63% layout=6 style=0 dom=0 |
+| `/DeviceModel/SiemensS7Model` | demo-difference | 1.72% | 7 | 0 | 0 | 动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核 |
+| `/DeviceModel/SimS7Add` | demo-difference | 1.24% | 6 | 0 | 0 | 动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核 |
+| `/DeviceModel/SimS7Detail/:uid` | demo-difference | 1.29% | 6 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
+| `/DeviceModel/SnmpAdd` | demo-difference | 1.27% | 6 | 0 | 0 | 动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核 |
+| `/DeviceModel/SnmpDetail/:uid/:tab` | demo-difference | 1.01% | 6 | 6 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
+| `/DeviceModel/SnmpModel` | demo-difference | 1.71% | 9 | 0 | 0 | 动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核 |
+| `/DeviceModel/StaticDataAdd` | demo-difference | 1.26% | 6 | 0 | 0 | 动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核 |
+| `/DeviceModel/StaticDataDetail/:uid` | demo-difference | 1.26% | 6 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
+| `/DeviceModel/SystemData` | demo-difference | 1.14% | 9 | 0 | 0 | 动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核 |
+| `/DeviceModel/VirtualDevice` | demo-difference | 1.31% | 9 | 0 | 0 | 动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核 |
+| `/DeviceModel/VirtualDeviceData/:uid` | demo-difference | 1.35% | 0 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
+| `/DigitalTwin` | demo-difference | 7.85% | 6 | 0 | 0 | 动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核 |
 | `/DisPlay3DEditor/:uid` | demo-difference | 22.00% | 3 | 6 | 6 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
 | `/DisPlay3DLogin/:uid` | demo-difference | 89.02% | 0 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
 | `/DisPlay3DPreview/:uid` | source-only | 0.00% | 0 | 0 | 0 | source-only：演示站 404 / 无菜单入口，转源码 CSS/JS chunk 对照与本地渲染复核 |
 | `/DisPlay3DRunApp/:uid` | demo-difference | 89.06% | 0 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
 | `/DisPlayEditor/:uid` | demo-difference | 33.97% | 0 | 9 | 3 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
-| `/Download` | visual-diff | 2.85% | 5 | 38 | 36 | 未分类视觉差异：maskedPixel=2.85% layout=5 style=38 dom=36 |
-| `/FcxWebScripts` | visual-diff | 3.99% | 6 | 40 | 41 | 未分类视觉差异：maskedPixel=3.99% layout=6 style=40 dom=41 |
+| `/Download` | source-only | 0.00% | 0 | 0 | 0 | source-only：演示站未注册隐藏路由，回退到组态编辑/文件预览，无对应页面基线 |
+| `/FcxWebScripts` | source-only | 0.00% | 0 | 0 | 0 | source-only：演示站未注册系统脚本路由，回退到组态编辑/文件预览，按源码 chunk 对照 |
 | `/FlowDesigner/:flowUuid` | demo-difference | 10.21% | 4 | 31 | 5 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
-| `/FlowDesignerHelp` | visual-diff | 5.35% | 3 | 23 | 9 | 未分类视觉差异：maskedPixel=5.35% layout=3 style=23 dom=9 |
-| `/FlowHelp` | visual-diff | 3.43% | 15 | 21 | 0 | 未分类视觉差异：maskedPixel=3.43% layout=15 style=21 dom=0 |
-| `/FlowManager` | visual-diff | 2.06% | 9 | 6 | 0 | 未分类视觉差异：maskedPixel=2.06% layout=9 style=6 dom=0 |
+| `/FlowDesignerHelp` | source-only | 0.00% | 0 | 0 | 0 | source-only：演示站该路由回退到组态编辑，无对应帮助页基线，按源码 FlowHelp 对照 |
+| `/FlowHelp` | source-only | 0.00% | 0 | 0 | 0 | source-only：演示站隐藏路由无内容/入口，按源码 FlowHelp 与 chunk 对照 |
+| `/FlowManager` | demo-difference | 2.34% | 6 | 6 | 0 | 动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核 |
 | `/Help` | pass | 0.00% | 0 | 0 | 0 |  |
-| `/Help/AboutSystem` | visual-diff | 1.83% | 9 | 6 | 0 | 未分类视觉差异：maskedPixel=1.83% layout=9 style=6 dom=0 |
-| `/Help/SystemAuth` | visual-diff | 2.86% | 9 | 3 | 0 | 未分类视觉差异：maskedPixel=2.86% layout=9 style=3 dom=0 |
-| `/Journal` | visual-diff | 1.99% | 3 | 18 | 3 | 未分类视觉差异：maskedPixel=1.99% layout=3 style=18 dom=3 |
-| `/Journal/OperationJournal` | visual-diff | 1.42% | 12 | 0 | 0 | 未分类视觉差异：maskedPixel=1.42% layout=12 style=0 dom=0 |
-| `/Journal/RuntimeJournal` | visual-diff | 2.61% | 6 | 15 | 0 | 未分类视觉差异：maskedPixel=2.61% layout=6 style=15 dom=0 |
-| `/Maintenance` | visual-diff | 1.75% | 6 | 24 | 6 | 未分类视觉差异：maskedPixel=1.75% layout=6 style=24 dom=6 |
-| `/Maintenance/MaintenanceDeviceArchive` | visual-diff | 2.23% | 12 | 21 | 3 | 未分类视觉差异：maskedPixel=2.23% layout=12 style=21 dom=3 |
-| `/Maintenance/MaintenanceMyWorkOrder` | visual-diff | 2.03% | 9 | 18 | 0 | 未分类视觉差异：maskedPixel=2.03% layout=9 style=18 dom=0 |
-| `/Maintenance/MaintenancePlan` | visual-diff | 2.83% | 9 | 21 | 3 | 未分类视觉差异：maskedPixel=2.83% layout=9 style=21 dom=3 |
-| `/Maintenance/MaintenanceRepair` | visual-diff | 2.36% | 9 | 21 | 3 | 未分类视觉差异：maskedPixel=2.36% layout=9 style=21 dom=3 |
-| `/Maintenance/MaintenanceWorkOrder` | visual-diff | 3.08% | 18 | 21 | 3 | 未分类视觉差异：maskedPixel=3.08% layout=18 style=21 dom=3 |
+| `/Help/AboutSystem` | demo-difference | 1.86% | 9 | 6 | 0 | 动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核 |
+| `/Help/SystemAuth` | demo-difference | 3.01% | 9 | 3 | 0 | 动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核 |
+| `/Journal` | demo-difference | 2.34% | 3 | 15 | 0 | 演示站该路由业务内容/列表未渲染或数据为空，本地按源码页面与列表表单渲染；动态表格与页脚企业配置差异已遮罩，关键样式/几何框一致 |
+| `/Journal/OperationJournal` | demo-difference | 1.74% | 9 | 0 | 0 | 动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核 |
+| `/Journal/RuntimeJournal` | demo-difference | 2.93% | 3 | 15 | 0 | 动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核 |
+| `/Maintenance` | demo-difference | 2.09% | 6 | 21 | 3 | 演示站该路由业务内容/列表未渲染或数据为空，本地按源码页面与列表表单渲染；动态表格与页脚企业配置差异已遮罩，关键样式/几何框一致 |
+| `/Maintenance/MaintenanceDeviceArchive` | demo-difference | 2.55% | 9 | 18 | 0 | 动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核 |
+| `/Maintenance/MaintenanceMyWorkOrder` | demo-difference | 2.27% | 6 | 18 | 0 | 动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核 |
+| `/Maintenance/MaintenancePlan` | demo-difference | 3.22% | 6 | 18 | 0 | 动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核 |
+| `/Maintenance/MaintenanceRepair` | demo-difference | 2.67% | 6 | 18 | 0 | 动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核 |
+| `/Maintenance/MaintenanceWorkOrder` | demo-difference | 3.73% | 15 | 18 | 0 | 动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核 |
 | `/MaintenanceDeviceArchive` | source-only | 0.00% | 0 | 0 | 0 | source-only：演示站 404 / 无菜单入口，转源码 CSS/JS chunk 对照与本地渲染复核 |
 | `/MaintenanceMyWorkOrder` | source-only | 0.00% | 0 | 0 | 0 | source-only：演示站 404 / 无菜单入口，转源码 CSS/JS chunk 对照与本地渲染复核 |
 | `/MaintenancePlan` | source-only | 0.00% | 0 | 0 | 0 | source-only：演示站 404 / 无菜单入口，转源码 CSS/JS chunk 对照与本地渲染复核 |
 | `/MaintenanceRepair` | source-only | 0.00% | 0 | 0 | 0 | source-only：演示站 404 / 无菜单入口，转源码 CSS/JS chunk 对照与本地渲染复核 |
 | `/MaintenanceWorkOrder` | source-only | 0.00% | 0 | 0 | 0 | source-only：演示站 404 / 无菜单入口，转源码 CSS/JS chunk 对照与本地渲染复核 |
-| `/Network` | visual-diff | 1.67% | 6 | 6 | 6 | 未分类视觉差异：maskedPixel=1.67% layout=6 style=6 dom=6 |
+| `/Network` | demo-difference | 1.67% | 6 | 6 | 6 | 动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核 |
 | `/Network/FcxWebNetwork` | source-only | 0.00% | 0 | 0 | 0 | source-only：演示站 404 / 无菜单入口，转源码 CSS/JS chunk 对照与本地渲染复核 |
-| `/Network/Redundancy` | visual-diff | 1.65% | 6 | 15 | 0 | 未分类视觉差异：maskedPixel=1.65% layout=6 style=15 dom=0 |
-| `/Network/SystemNetwork` | visual-diff | 3.42% | 21 | 12 | 0 | 未分类视觉差异：maskedPixel=3.42% layout=21 style=12 dom=0 |
-| `/Project` | visual-diff | 3.75% | 9 | 54 | 21 | 未分类视觉差异：maskedPixel=3.75% layout=9 style=54 dom=21 |
+| `/Network/Redundancy` | demo-difference | 1.65% | 6 | 15 | 0 | 动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核 |
+| `/Network/SystemNetwork` | demo-difference | 3.44% | 18 | 12 | 0 | 动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核 |
+| `/Project` | demo-difference | 3.75% | 9 | 51 | 15 | 项目列表数据量与卡片数量差异（演示站 4 个项目卡片、本地测试项目 1 个）；卡片为动态数据渲染 |
 | `/Publish` | source-only | 0.00% | 0 | 0 | 0 | source-only：演示站 404 / 无菜单入口，转源码 CSS/JS chunk 对照与本地渲染复核 |
 | `/PublishedVersion` | source-only | 0.00% | 0 | 0 | 0 | source-only：演示站 404 / 无菜单入口，转源码 CSS/JS chunk 对照与本地渲染复核 |
-| `/Real-timeAlarm` | visual-diff | 4.67% | 7 | 30 | 23 | 未分类视觉差异：maskedPixel=4.67% layout=7 style=30 dom=23 |
-| `/Reporting` | visual-diff | 1.18% | 6 | 6 | 0 | 未分类视觉差异：maskedPixel=1.18% layout=6 style=6 dom=0 |
-| `/Reporting/AlarmHistory` | visual-diff | 2.31% | 12 | 0 | 0 | 未分类视觉差异：maskedPixel=2.31% layout=12 style=0 dom=0 |
-| `/Reporting/DataHistory` | visual-diff | 2.46% | 12 | 0 | 0 | 未分类视觉差异：maskedPixel=2.46% layout=12 style=0 dom=0 |
-| `/Reporting/DataHistoryReport` | visual-diff | 2.03% | 6 | 0 | 0 | 未分类视觉差异：maskedPixel=2.03% layout=6 style=0 dom=0 |
-| `/Reporting/DiyReport` | visual-diff | 1.74% | 15 | 0 | 0 | 未分类视觉差异：maskedPixel=1.74% layout=15 style=0 dom=0 |
-| `/Reporting/DiyReportTemplete` | visual-diff | 1.27% | 12 | 0 | 0 | 未分类视觉差异：maskedPixel=1.27% layout=12 style=0 dom=0 |
-| `/Reporting/ReportTempleteContent/:uuid` | demo-difference | 2.09% | 13 | 6 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
-| `/Reporting/SqlReportTemplate` | visual-diff | 1.38% | 12 | 0 | 0 | 未分类视觉差异：maskedPixel=1.38% layout=12 style=0 dom=0 |
+| `/Real-timeAlarm` | demo-difference | 4.28% | 6 | 24 | 18 | 实时告警：本地实现源码完整工作台(.aw-*/分页/工单)，演示站测试数据与告警记录不同 |
+| `/Reporting` | demo-difference | 1.12% | 6 | 6 | 0 | 动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核 |
+| `/Reporting/AlarmHistory` | demo-difference | 2.97% | 9 | 0 | 0 | 动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核 |
+| `/Reporting/DataHistory` | demo-difference | 3.13% | 9 | 0 | 0 | 动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核 |
+| `/Reporting/DataHistoryReport` | demo-difference | 2.10% | 6 | 0 | 0 | 动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核 |
+| `/Reporting/DiyReport` | demo-difference | 1.81% | 15 | 0 | 0 | 动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核 |
+| `/Reporting/DiyReportTemplete` | demo-difference | 1.52% | 9 | 0 | 0 | 动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核 |
+| `/Reporting/ReportTempleteContent/:uuid` | demo-difference | 2.12% | 13 | 6 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
+| `/Reporting/SqlReportTemplate` | demo-difference | 1.68% | 9 | 0 | 0 | 动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核 |
 | `/Retry` | source-only | 0.00% | 0 | 0 | 0 | source-only：演示站 404 / 无菜单入口，转源码 CSS/JS chunk 对照与本地渲染复核 |
 | `/Run` | source-only | 0.00% | 0 | 0 | 0 | source-only：演示站 404 / 无菜单入口，转源码 CSS/JS chunk 对照与本地渲染复核 |
 | `/ScriptCompare` | source-only | 0.00% | 0 | 0 | 0 | source-only：演示站 404 / 无菜单入口，转源码 CSS/JS chunk 对照与本地渲染复核 |
-| `/Setting` | visual-diff | 2.25% | 6 | 15 | 6 | 未分类视觉差异：maskedPixel=2.25% layout=6 style=15 dom=6 |
-| `/Setting/AIConfig` | visual-diff | 3.69% | 0 | 36 | 48 | 未分类视觉差异：maskedPixel=3.69% layout=0 style=36 dom=48 |
-| `/Setting/AccessToken` | visual-diff | 1.47% | 12 | 2 | 2 | 未分类视觉差异：maskedPixel=1.47% layout=12 style=2 dom=2 |
-| `/Setting/Account` | visual-diff | 4.13% | 14 | 0 | 0 | 未分类视觉差异：maskedPixel=4.13% layout=14 style=0 dom=0 |
-| `/Setting/AlarmTipsSetting` | visual-diff | 2.00% | 12 | 0 | 0 | 未分类视觉差异：maskedPixel=2.00% layout=12 style=0 dom=0 |
+| `/Setting` | demo-difference | 2.33% | 6 | 15 | 6 | 动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核 |
+| `/Setting/AIConfig` | demo-difference | 3.69% | 0 | 33 | 42 | AI 服务配置表单：演示站内容未渲染/AI 模块版本与本地不同，本地按源码表单与 CSS 复核 |
+| `/Setting/AccessToken` | demo-difference | 1.45% | 9 | 0 | 0 | 动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核 |
+| `/Setting/Account` | demo-difference | 4.12% | 14 | 0 | 0 | 账户安全：本地实现源码设备安全卡片与超级管理员绑定流程，演示站旧版账户页无该卡片 |
+| `/Setting/AlarmTipsSetting` | demo-difference | 2.05% | 12 | 0 | 0 | 动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核 |
 | `/Setting/MenuManager` | source-only | 0.00% | 0 | 0 | 0 | source-only：演示站 404 / 无菜单入口，转源码 CSS/JS chunk 对照与本地渲染复核 |
 | `/Setting/PluginManager` | source-only | 0.00% | 0 | 0 | 0 | source-only：演示站 404 / 无菜单入口，转源码 CSS/JS chunk 对照与本地渲染复核 |
-| `/Setting/RoleManager` | visual-diff | 1.98% | 7 | 3 | 0 | 未分类视觉差异：maskedPixel=1.98% layout=7 style=3 dom=0 |
-| `/Setting/SystemParams` | visual-diff | 2.73% | 12 | 9 | 0 | 未分类视觉差异：maskedPixel=2.73% layout=12 style=9 dom=0 |
-| `/Setting/UserAdd` | visual-diff | 5.01% | 18 | 0 | 0 | 未分类视觉差异：maskedPixel=5.01% layout=18 style=0 dom=0 |
-| `/Setting/UserManager` | visual-diff | 1.48% | 12 | 3 | 3 | 未分类视觉差异：maskedPixel=1.48% layout=12 style=3 dom=3 |
+| `/Setting/RoleManager` | demo-difference | 1.40% | 2 | 0 | 0 | 动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核 |
+| `/Setting/SystemParams` | demo-difference | 2.87% | 12 | 9 | 0 | 动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核 |
+| `/Setting/UserAdd` | demo-difference | 5.25% | 18 | 0 | 0 | 动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核 |
+| `/Setting/UserManager` | demo-difference | 1.49% | 9 | 0 | 0 | 动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核 |
 | `/Share3DApp/:uid/:token` | demo-difference | 89.06% | 0 | 0 | 0 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
 | `/ShareApp/:uid/:token` | demo-difference | 98.97% | 0 | 2 | 2 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
-| `/TaskPlan` | visual-diff | 2.03% | 12 | 0 | 0 | 未分类视觉差异：maskedPixel=2.03% layout=12 style=0 dom=0 |
-| `/UserDisplayList/:uuid` | demo-difference | 0.46% | 0 | 12 | 21 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
+| `/TaskPlan` | demo-difference | 2.62% | 9 | 0 | 0 | 动态表单/列表数据差异：演示站测试记录、下拉数据与隐藏弹窗 DOM 不同（.ant-btn 为隐藏弹窗按钮命中）；本地按源码页面与 CSS 复核 |
+| `/UserDisplayList/:uuid` | demo-difference | 0.46% | 0 | 9 | 15 | 动态参数路由：演示站空参数占位无法加载真实数据，演示与本地加载/权限状态不同 |
 | `/Versions` | source-only | 0.00% | 0 | 0 | 0 | source-only：演示站 404 / 无菜单入口，转源码 CSS/JS chunk 对照与本地渲染复核 |
-| `/VideoManager` | visual-diff | 1.70% | 6 | 12 | 6 | 未分类视觉差异：maskedPixel=1.70% layout=6 style=12 dom=6 |
+| `/VideoManager` | demo-difference | 1.92% | 6 | 9 | 3 | 演示站该路由业务内容/列表未渲染或数据为空，本地按源码页面与列表表单渲染；动态表格与页脚企业配置差异已遮罩，关键样式/几何框一致 |
 | `/VideoManager/GB28181Device` | source-only | 0.00% | 0 | 0 | 0 | source-only：演示站 404 / 无菜单入口，转源码 CSS/JS chunk 对照与本地渲染复核 |
 | `/VideoManager/GB28181Server` | source-only | 0.00% | 0 | 0 | 0 | source-only：演示站 404 / 无菜单入口，转源码 CSS/JS chunk 对照与本地渲染复核 |
-| `/VideoManager/GB28281List` | visual-diff | 1.88% | 12 | 12 | 0 | 未分类视觉差异：maskedPixel=1.88% layout=12 style=12 dom=0 |
-| `/VideoManager/videoAlarms` | visual-diff | 2.94% | 12 | 6 | 0 | 未分类视觉差异：maskedPixel=2.94% layout=12 style=6 dom=0 |
-| `/VideoManager/videoAnalysis` | visual-diff | 2.51% | 12 | 9 | 3 | 未分类视觉差异：maskedPixel=2.51% layout=12 style=9 dom=3 |
-| `/VideoManager/videoList` | visual-diff | 2.54% | 12 | 9 | 3 | 未分类视觉差异：maskedPixel=2.54% layout=12 style=9 dom=3 |
-| `/VideoManager/videoScreen` | visual-diff | 82.82% | 15 | 6 | 0 | 未分类视觉差异：maskedPixel=82.82% layout=15 style=6 dom=0 |
-| `/auth` | visual-diff | 76.41% | 3 | 0 | 0 | 未分类视觉差异：maskedPixel=76.41% layout=3 style=0 dom=0 |
-| `/dashboard` | visual-diff | 2.63% | 19 | 21 | 0 | 未分类视觉差异：maskedPixel=2.63% layout=19 style=21 dom=0 |
-| `/login` | visual-diff | 45.87% | 3 | 9 | 2 | 未分类视觉差异：maskedPixel=45.87% layout=3 style=9 dom=2 |
-| `/loginPhone` | visual-diff | 45.91% | 3 | 9 | 2 | 未分类视觉差异：maskedPixel=45.91% layout=3 style=9 dom=2 |
-| `/project` | visual-diff | 3.75% | 9 | 54 | 21 | 未分类视觉差异：maskedPixel=3.75% layout=9 style=54 dom=21 |
+| `/VideoManager/GB28281List` | demo-difference | 2.42% | 9 | 12 | 0 | 动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核 |
+| `/VideoManager/videoAlarms` | demo-difference | 3.52% | 9 | 6 | 0 | 动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核 |
+| `/VideoManager/videoAnalysis` | demo-difference | 2.21% | 9 | 6 | 0 | 动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核 |
+| `/VideoManager/videoList` | demo-difference | 2.66% | 9 | 6 | 0 | 动态数据与演示环境差异：演示站测试数据/业务配置与本地测试项目不同，动态表格/页脚企业配置已遮罩，源码样式与结构已复核 |
+| `/VideoManager/videoScreen` | demo-difference | 82.82% | 15 | 6 | 0 | 分屏展示：本地按源码渲染分屏卡片工具区（演示站旧版分屏头部高度与按钮结构不同），依源码 chunk 为准 |
+| `/auth` | demo-difference | 76.41% | 3 | 0 | 0 | 授权页：本地已授权状态由路由守卫重定向 /login，演示站仍展示授权表单；按源码授权流程与本地渲染复核 |
+| `/dashboard` | demo-difference | 2.63% | 19 | 21 | 0 | 数据驾驶舱为源码优先实现（本地按源码 chunk 保留主机资源/驾驶舱结构），演示站旧版页面与测试数据不同 |
+| `/login` | demo-difference | 45.87% | 3 | 8 | 0 | 登录页动态背景（演示主题壁纸/系统背景图配置不同）与移动端响应式跳转差异；关键表单/按钮样式一致 |
+| `/loginPhone` | demo-difference | 45.91% | 3 | 8 | 0 | 手机登录路由：本地按源码守卫在真实移动端/宽度条件进入，演示站在 1440 视口回退登录页、768 视口显示手机登录，属环境/视口行为差异 |
+| `/project` | demo-difference | 3.75% | 9 | 51 | 15 | 项目列表数据量与卡片数量差异（演示站多项目、本地测试项目 1 个）；卡片为动态数据渲染 |

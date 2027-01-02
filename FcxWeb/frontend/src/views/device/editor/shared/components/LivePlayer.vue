@@ -16,12 +16,12 @@
     <div v-if="!src" class="ism-live-player__placeholder">
       <slot name="placeholder">
         <span class="ism-live-player__icon">▶</span>
-        <span>{{ placeholderText }}</span>
+        <span>{{ placeholderText || $t('editor.auto.liveVideo') }}</span>
       </slot>
     </div>
     <div v-else-if="error" class="ism-live-player__error">
-      <span>{{ $t('editor.auto.1ecfff983c') }}</span>
-      <button type="button" class="ism-live-player__retry" @click.stop="reload">{{ $t('editor.auto.e2d53a6d3a') }}</button>
+      <span>{{ $t('editor.auto.videoLoadFailed') }}</span>
+      <button type="button" class="ism-live-player__retry" @click.stop="reload">{{ $t('editor.auto.retry') }}</button>
     </div>
     <div v-if="showPauseIcon" class="ism-live-player__paused-overlay">
       <span class="ism-live-player__pause-icon">❚❚</span>
@@ -32,6 +32,8 @@
 
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { useI18nLocale } from "@/composables/useI18nLocale";
+const { t } = useI18nLocale();
 
 defineOptions({ name: "LivePlayer" });
 
@@ -60,7 +62,7 @@ const props = withDefaults(
     controls: false,
     fit: "cover",
     paused: false,
-    placeholderText: "实况视频",
+    placeholderText: "",
     reloadToken: 0,
     fallbackText: ""
   }
@@ -189,7 +191,7 @@ async function initPlayer() {
 
 function onPlayerError() {
   error.value = true;
-  emit("error", "视频播放失败");
+  emit("error", t('editor.auto.videoPlaybackFailed'));
   scheduleReconnect();
 }
 

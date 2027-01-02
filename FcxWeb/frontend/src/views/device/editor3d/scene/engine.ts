@@ -16,6 +16,7 @@ import { resolveObjectRuntime, runObjectActions, type Runtime3DResolution } from
 import { TransformRig, type TransformToolMode } from "./transformRig";
 import { applyCameraState, applyPresetCamera, readCameraState, type CameraPreset } from "./cameraViews";
 import { clearAllMedia } from "./media";
+import { translate } from "@/locales";
 
 export interface SceneEngineOptions {
   editMode?: boolean;
@@ -86,7 +87,7 @@ export class ThreeSceneEngine {
     try {
       this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
     } catch (error) {
-      throw new Error("当前浏览器不支持 WebGL，无法初始化 3D 场景");
+      throw new Error(translate("editor.auto.webglNotSupported"));
     }
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     this.renderer.setSize(width, height, false);

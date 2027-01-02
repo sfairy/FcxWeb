@@ -4,14 +4,14 @@
       <form class="material-form ant-form ant-form-horizontal" size="small">
         <div class="ant-row ant-form-item">
           <div class="ant-col ant-col-5 ant-form-item-label">
-            <label :title="$t('editor.auto.c91b2edecd')">{{ $t('editor.auto.c91b2edecd') }}</label>
+            <label :title="$t('editor.auto.materialLibrary')">{{ $t('editor.auto.materialLibrary') }}</label>
           </div>
           <div class="ant-col ant-col-18 ant-form-item-control-wrapper">
             <div class="ant-form-item-control">
               <span class="ant-form-item-children">
                 <div class="material-library-entry">
-                  <a-button type="primary" size="small" ghost @click="showLibrary = true">{{ $t('editor.auto.f121f63d0b') }}</a-button>
-                  <a-button size="small" @click="restoreMaterial">{{ $t('editor.auto.fec86dc391') }}</a-button>
+                  <a-button type="primary" size="small" ghost @click="showLibrary = true">{{ $t('editor.auto.openMaterialLibrary') }}</a-button>
+                  <a-button size="small" @click="restoreMaterial">{{ $t('editor.auto.restoreOriginal') }}</a-button>
                 </div>
               </span>
             </div>
@@ -20,7 +20,7 @@
 
         <div class="ant-row ant-form-item">
           <div class="ant-col ant-col-5 ant-form-item-label">
-            <label :title="$t('editor.auto.8ef4886033')">{{ $t('editor.auto.8ef4886033') }}</label>
+            <label :title="$t('editor.auto.color')">{{ $t('editor.auto.color') }}</label>
           </div>
           <div class="ant-col ant-col-18 ant-form-item-control-wrapper">
             <div class="ant-form-item-control">
@@ -29,7 +29,7 @@
                   <input type="color" class="cip" :value="safeColor(item.color)" @input="(e: any) => onColorChange(e.target.value)" />
                   <div class="color-input-wrap">
                     <input type="text" class="ant-input" :value="item.color || ''" @input="(e: any) => onColorChange(e.target.value)" />
-                    <button type="button" :title="$t('editor.auto.7b15e5e8e7')" class="clear-btn" @click="onColorChange('#4a90d9')"><i class="fas fa-times"></i></button>
+                    <button type="button" :title="$t('editor.auto.clear')" class="clear-btn" @click="onColorChange('#4a90d9')"><i class="fas fa-times"></i></button>
                   </div>
                 </div>
               </span>
@@ -39,7 +39,7 @@
 
         <div class="ant-row ant-form-item">
           <div class="ant-col ant-col-5 ant-form-item-label">
-            <label :title="$t('editor.auto.61b101b501')">{{ $t('editor.auto.61b101b501') }}</label>
+            <label :title="$t('editor.auto.opacityLabel')">{{ $t('editor.auto.opacityLabel') }}</label>
           </div>
           <div class="ant-col ant-col-18 ant-form-item-control-wrapper">
             <div class="ant-form-item-control">
@@ -52,7 +52,7 @@
 
         <div class="ant-row ant-form-item">
           <div class="ant-col ant-col-5 ant-form-item-label">
-            <label :title="$t('editor.auto.62718d1bb6')">{{ $t('editor.auto.62718d1bb6') }}</label>
+            <label :title="$t('editor.auto.metallic')">{{ $t('editor.auto.metallic') }}</label>
           </div>
           <div class="ant-col ant-col-18 ant-form-item-control-wrapper">
             <div class="ant-form-item-control">
@@ -65,7 +65,7 @@
 
         <div class="ant-row ant-form-item">
           <div class="ant-col ant-col-5 ant-form-item-label">
-            <label :title="$t('editor.auto.5c902086ca')">{{ $t('editor.auto.5c902086ca') }}</label>
+            <label :title="$t('editor.auto.roughness')">{{ $t('editor.auto.roughness') }}</label>
           </div>
           <div class="ant-col ant-col-18 ant-form-item-control-wrapper">
             <div class="ant-form-item-control">
@@ -78,7 +78,7 @@
 
         <div class="ant-row ant-form-item">
           <div class="ant-col ant-col-5 ant-form-item-label">
-            <label :title="$t('editor.auto.aac6233507')">{{ $t('editor.auto.aac6233507') }}</label>
+            <label :title="$t('editor.auto.emissive')">{{ $t('editor.auto.emissive') }}</label>
           </div>
           <div class="ant-col ant-col-18 ant-form-item-control-wrapper">
             <div class="ant-form-item-control">
@@ -87,7 +87,7 @@
                   <input type="color" class="cip" :value="safeColor(item.emissive, '#000000')" @input="(e: any) => emit('update', { emissive: e.target.value, materialOverridden: true })" />
                   <div class="color-input-wrap">
                     <input type="text" class="ant-input" :value="item.emissive || '#000000'" @input="(e: any) => emit('update', { emissive: e.target.value, materialOverridden: true })" />
-                    <button type="button" :title="$t('editor.auto.7b15e5e8e7')" class="clear-btn" @click="emit('update', { emissive: '#000000', materialOverridden: true })"><i class="fas fa-times"></i></button>
+                    <button type="button" :title="$t('editor.auto.clear')" class="clear-btn" @click="emit('update', { emissive: '#000000', materialOverridden: true })"><i class="fas fa-times"></i></button>
                   </div>
                 </div>
               </span>
@@ -97,7 +97,7 @@
 
         <div class="ant-row ant-form-item">
           <div class="ant-col ant-col-5 ant-form-item-label">
-            <label :title="$t('editor.auto.143fd5e9b8')">{{ $t('editor.auto.143fd5e9b8') }}</label>
+            <label :title="$t('editor.auto.wireframe')">{{ $t('editor.auto.wireframe') }}</label>
           </div>
           <div class="ant-col ant-col-18 ant-form-item-control-wrapper">
             <div class="ant-form-item-control">
@@ -110,7 +110,7 @@
 
         <div class="ant-row ant-form-item">
           <div class="ant-col ant-col-5 ant-form-item-label">
-            <label :title="$t('editor.auto.43e83e83ac')">{{ $t('editor.auto.43e83e83ac') }}</label>
+            <label :title="$t('editor.auto.showShadows')">{{ $t('editor.auto.showShadows') }}</label>
           </div>
           <div class="ant-col ant-col-18 ant-form-item-control-wrapper">
             <div class="ant-form-item-control">
@@ -125,22 +125,22 @@
 
         <div class="ant-row ant-form-item">
           <div class="ant-col ant-col-5 ant-form-item-label">
-            <label :title="$t('editor.auto.0e11b3c084')">{{ $t('editor.auto.0e11b3c084') }}</label>
+            <label :title="$t('editor.auto.texture')">{{ $t('editor.auto.texture') }}</label>
           </div>
           <div class="ant-col ant-col-18 ant-form-item-control-wrapper">
             <div class="ant-form-item-control">
               <span class="ant-form-item-children">
                 <div class="texture-row">
-                  <div class="texture-preview" :title="$t('editor.auto.54a9f69c1e')" @click="openTexturePicker">
+                  <div class="texture-preview" :title="$t('editor.auto.clickToSelectTexture')" @click="openTexturePicker">
                     <img v-if="item.textureData" :src="item.textureData" alt="texture" />
                     <i v-else class="fas fa-image" style="font-size: 24px; color: #ccc"></i>
                   </div>
                   <div class="texture-actions">
                     <a-button size="small" @click="openTexturePicker">
                       <i class="anticon anticon-picture"><PictureOutlined /></i>
-                      <span>{{ $t('editor.auto.18104edf89') }}</span>
+                      <span>{{ $t('editor.auto.selectImage') }}</span>
                     </a-button>
-                    <a-button v-if="item.textureData" size="small" danger type="text" @click="emit('update', { textureData: '' })">{{ $t('editor.auto.7b15e5e8e7') }}</a-button>
+                    <a-button v-if="item.textureData" size="small" danger type="text" @click="emit('update', { textureData: '' })">{{ $t('editor.auto.clear') }}</a-button>
                   </div>
                 </div>
               </span>
@@ -152,9 +152,9 @@
 
     <input ref="textureInput" type="file" accept="image/*" style="display: none" @change="(e: any) => onUploadTexture('textureData', e)" />
 
-    <a-modal v-model:open="showLibrary" :title="$t('editor.auto.c91b2edecd')" :destroy-on-close="true" width="560px" @ok="showLibrary = false">
+    <a-modal v-model:open="showLibrary" :title="$t('editor.auto.materialLibrary')" :destroy-on-close="true" width="560px" @ok="showLibrary = false">
       <div class="material-library-modal">
-        <div class="library-section-title">{{ $t('editor.auto.ca8ccd5771') }}</div>
+        <div class="library-section-title">{{ $t('editor.auto.materialPresets') }}</div>
         <div class="preset-grid">
           <button
             v-for="p in presets"
@@ -170,31 +170,33 @@
           </button>
         </div>
 
-        <div class="library-section-title">{{ $t('editor.auto.06914b3297') }}</div>
-        <div v-if="!library.length" class="muted-tip">{{ $t('editor.auto.d7381d05ed') }}</div>
+        <div class="library-section-title">{{ $t('editor.auto.myMaterialLibrary') }}</div>
+        <div v-if="!library.length" class="muted-tip">{{ $t('editor.auto.noCustomMaterialsHint') }}</div>
         <div v-else class="library-list">
           <div v-for="m in library" :key="m.id" class="library-item">
             <span class="preset-swatch" :style="{ background: m.color, opacity: m.opacity ?? 1 }"></span>
             <span class="library-name">{{ m.name }}</span>
-            <a-button size="small" type="link" @click="applyLibrary(m)">{{ $t('editor.auto.4562024dde') }}</a-button>
-            <a-button size="small" type="link" danger @click="removeLibrary(m.id)">{{ $t('editor.auto.3755f56f2f') }}</a-button>
+            <a-button size="small" type="link" @click="applyLibrary(m)">{{ $t('editor.auto.apply') }}</a-button>
+            <a-button size="small" type="link" danger @click="removeLibrary(m.id)">{{ $t('editor.auto.delete') }}</a-button>
           </div>
         </div>
 
         <div class="library-save-row">
-          <a-input v-model:value="saveName" size="small" :placeholder="$t('editor.auto.b700e24e32')" style="flex: 1" />
-          <a-button size="small" type="primary" @click="saveToLibrary">{{ $t('editor.auto.ddd53a6a41') }}</a-button>
+          <a-input v-model:value="saveName" size="small" :placeholder="$t('editor.auto.materialName')" style="flex: 1" />
+          <a-button size="small" type="primary" @click="saveToLibrary">{{ $t('editor.auto.saveCurrentMaterial') }}</a-button>
         </div>
       </div>
     </a-modal>
   </div>
-  <div v-else class="props-empty">{{ $t('editor.auto.fef27cb5b6') }}</div>
+  <div v-else class="props-empty">{{ $t('editor.auto.pleaseSelectAnObject') }}</div>
 </template>
 
 <script setup lang="ts">
 import { ref } from "vue";
 import { PictureOutlined } from "@ant-design/icons-vue";
 import { listMaterialPresets, restoreOriginalMaterial, type MaterialPresetItem } from "../scene/materials";
+import { useI18nLocale } from "@/composables/useI18nLocale";
+const { t } = useI18nLocale();
 
 defineOptions({ name: "Editor3DMaterialPropertiesTab" });
 
@@ -290,7 +292,7 @@ function restoreMaterial() {
 }
 
 function saveToLibrary() {
-  const name = saveName.value.trim() || `材质-${library.value.length + 1}`;
+  const name = saveName.value.trim() || t('editor.auto.materialItemLabel', { p0: library.value.length + 1 });
   const item = props.item || {};
   library.value = [
     ...library.value,

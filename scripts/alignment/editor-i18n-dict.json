@@ -1,0 +1,3946 @@
+{
+ "1# 水泵": {
+  "en": "1# Pump",
+  "hk": "1# 水泵"
+ },
+ "1# 泵出口压力过高": {
+  "en": "1# Pump outlet pressure too high",
+  "hk": "1# 泵出口壓力過高"
+ },
+ "1# 泵频率": {
+  "en": "1# Pump frequency",
+  "hk": "1# 泵頻率"
+ },
+ "1F 泵房": {
+  "en": "1F Pump Room",
+  "hk": "1F 泵房"
+ },
+ "1F 配电室": {
+  "en": "1F Distribution Room",
+  "hk": "1F 配電室"
+ },
+ "2# 泵通信中断": {
+  "en": "2# Pump communication interrupted",
+  "hk": "2# 泵通信中斷"
+ },
+ "2D 叠加层：选中后可拖拽移动，拖拽右下角手柄调整大小": {
+  "en": "2D overlay: drag to move after selection; drag the bottom-right handle to resize",
+  "hk": "2D 疊加層：選中後可拖拽移動，拖拽右下角手柄調整大小"
+ },
+ "2D 叠加组件可调整其在 3D 场景中的锚点位置与尺寸，详细样式请使用下方 2D 属性桥。": {
+  "en": "2D overlay components can adjust their anchor position and size in the 3D scene. Use the 2D property bridge below for detailed styles.",
+  "hk": "2D 疊加組件可調整其在 3D 場景中的錨點位置與尺寸，詳細樣式請使用下方 2D 屬性橋。"
+ },
+ "2D 地图": {
+  "en": "2D Map",
+  "hk": "2D 地圖"
+ },
+ "2D 模板": {
+  "en": "2D Templates",
+  "hk": "2D 模板"
+ },
+ "2D 组件": {
+  "en": "2D Component",
+  "hk": "2D 組件"
+ },
+ "2D 组件属性桥": {
+  "en": "2D Component Property Bridge",
+  "hk": "2D 組件屬性橋"
+ },
+ "2D 组态": {
+  "en": "2D Configuration",
+  "hk": "2D 組態"
+ },
+ "2D 组态应用": {
+  "en": "2D Configuration App",
+  "hk": "2D 組態應用"
+ },
+ "2D 组态编辑器": {
+  "en": "2D Configuration Editor",
+  "hk": "2D 組態編輯器"
+ },
+ "2D 组态运行": {
+  "en": "2D Configuration Runtime",
+  "hk": "2D 組態運行"
+ },
+ "2D组件": {
+  "en": "2D Component",
+  "hk": "2D組件"
+ },
+ "2D组态运行": {
+  "en": "2D Configuration Runtime",
+  "hk": "2D組態運行"
+ },
+ "2F 中控室": {
+  "en": "2F Control Room",
+  "hk": "2F 中控室"
+ },
+ "2F 加药间": {
+  "en": "2F Dosing Room",
+  "hk": "2F 加藥間"
+ },
+ "3D 位置信息": {
+  "en": "3D Position Info",
+  "hk": "3D 位置信息"
+ },
+ "3D 图片": {
+  "en": "3D Image",
+  "hk": "3D 圖片"
+ },
+ "3D 地图": {
+  "en": "3D Map",
+  "hk": "3D 地圖"
+ },
+ "3D 场景已导入": {
+  "en": "3D scene imported",
+  "hk": "3D 場景已導入"
+ },
+ "3D 场景已导出": {
+  "en": "3D scene exported",
+  "hk": "3D 場景已導出"
+ },
+ "3D 数字孪生": {
+  "en": "3D Digital Twin",
+  "hk": "3D 數字孿生"
+ },
+ "3D 数字孪生编辑器帮助": {
+  "en": "3D Digital Twin Editor Help",
+  "hk": "3D 數字孿生編輯器幫助"
+ },
+ "3D 文本": {
+  "en": "3D Text",
+  "hk": "3D 文本"
+ },
+ "3D 模型": {
+  "en": "3D Model",
+  "hk": "3D 模型"
+ },
+ "3D 模型库": {
+  "en": "3D Model Library",
+  "hk": "3D 模型庫"
+ },
+ "3D场景预览": {
+  "en": "3D Scene Preview",
+  "hk": "3D場景預覽"
+ },
+ "3D模型优化": {
+  "en": "3D Model Optimization",
+  "hk": "3D模型優化"
+ },
+ "A 型瓶装": {
+  "en": "Type A Bottled",
+  "hk": "A 型瓶裝"
+ },
+ "AI 场景生成": {
+  "en": "AI Scene Generation",
+  "hk": "AI 場景生成"
+ },
+ "AI 场景生成服务不可用，请检查 AI 配置": {
+  "en": "AI scene generation service unavailable. Please check AI configuration.",
+  "hk": "AI 場景生成服務不可用，請檢查 AI 配置"
+ },
+ "AI 生成中...": {
+  "en": "AI generating...",
+  "hk": "AI 生成中..."
+ },
+ "AI 生成失败": {
+  "en": "AI generation failed",
+  "hk": "AI 生成失敗"
+ },
+ "AI 返回结果缺少 components.cells 数据": {
+  "en": "AI response is missing components.cells data",
+  "hk": "AI 返回結果缺少 components.cells 數據"
+ },
+ "B 型瓶装": {
+  "en": "Type B Bottled",
+  "hk": "B 型瓶裝"
+ },
+ "GIS 地图": {
+  "en": "GIS Map",
+  "hk": "GIS 地圖"
+ },
+ "HDRI 环境": {
+  "en": "HDRI Environment",
+  "hk": "HDRI 環境"
+ },
+ "ISM 组态监控软件 | {p0}": {
+  "en": "ISM Configuration Monitoring Software | {p0}",
+  "hk": "ISM 組態監控軟件 | {p0}"
+ },
+ "JSON 无效：{p0}": {
+  "en": "Invalid JSON: {p0}",
+  "hk": "JSON 無效：{p0}"
+ },
+ "JSON 无法应用：{p0}": {
+  "en": "Unable to apply JSON: {p0}",
+  "hk": "JSON 無法應用：{p0}"
+ },
+ "JSON 格式正确": {
+  "en": "JSON format is valid",
+  "hk": "JSON 格式正確"
+ },
+ "LVGL 设备": {
+  "en": "LVGL Device",
+  "hk": "LVGL 設備"
+ },
+ "LVGL 运行时服务不可用": {
+  "en": "LVGL runtime service unavailable",
+  "hk": "LVGL 運行時服務不可用"
+ },
+ "MES 工具箱": {
+  "en": "MES Toolbox",
+  "hk": "MES 工具箱"
+ },
+ "MES 标准": {
+  "en": "MES Standard",
+  "hk": "MES 標準"
+ },
+ "MES 表格": {
+  "en": "MES Table",
+  "hk": "MES 表格"
+ },
+ "PC端": {
+  "en": "PC",
+  "hk": "PC端"
+ },
+ "PolyHaven 模型下载失败": {
+  "en": "Failed to download PolyHaven model",
+  "hk": "PolyHaven 模型下載失敗"
+ },
+ "REST 接口": {
+  "en": "REST API",
+  "hk": "REST 接口"
+ },
+ "REST 接口 RestApi": {
+  "en": "REST API RestApi",
+  "hk": "REST 接口 RestApi"
+ },
+ "SQL 报表": {
+  "en": "SQL Report",
+  "hk": "SQL 報表"
+ },
+ "SQL 查询": {
+  "en": "SQL Query",
+  "hk": "SQL 查詢"
+ },
+ "SQL 查询结果": {
+  "en": "SQL Query Result",
+  "hk": "SQL 查詢結果"
+ },
+ "UI 图片": {
+  "en": "UI Image",
+  "hk": "UI 圖片"
+ },
+ "UI 标签": {
+  "en": "UI Label",
+  "hk": "UI 標籤"
+ },
+ "URL / 系统图库": {
+  "en": "URL / System Gallery",
+  "hk": "URL / 系統圖庫"
+ },
+ "URL 远程地址": {
+  "en": "Remote URL",
+  "hk": "URL 遠程地址"
+ },
+ "WebComponent 组件": {
+  "en": "WebComponent",
+  "hk": "WebComponent 組件"
+ },
+ "X 偏移": {
+  "en": "X Offset",
+  "hk": "X 偏移"
+ },
+ "X 数据点": {
+  "en": "X Data Point",
+  "hk": "X 數據點"
+ },
+ "X 系数": {
+  "en": "X Factor",
+  "hk": "X 係數"
+ },
+ "X 轴": {
+  "en": "X Axis",
+  "hk": "X 軸"
+ },
+ "Y 偏移": {
+  "en": "Y Offset",
+  "hk": "Y 偏移"
+ },
+ "Y 数据点": {
+  "en": "Y Data Point",
+  "hk": "Y 數據點"
+ },
+ "Y 系数": {
+  "en": "Y Factor",
+  "hk": "Y 係數"
+ },
+ "Y 轴": {
+  "en": "Y Axis",
+  "hk": "Y 軸"
+ },
+ "Z 轴": {
+  "en": "Z Axis",
+  "hk": "Z 軸"
+ },
+ "https://... 或 上传 Base64": {
+  "en": "https://... or upload Base64",
+  "hk": "https://... 或 上傳 Base64"
+ },
+ "{p0} - 更多组件": {
+  "en": "{p0} - More Components",
+  "hk": "{p0} - 更多組件"
+ },
+ "{p0} 副本": {
+  "en": "{p0} Copy",
+  "hk": "{p0} 副本"
+ },
+ "{p0}{p1} - 单击或拖拽添加": {
+  "en": "{p0}{p1} - Click or drag to add",
+  "hk": "{p0}{p1} - 單擊或拖拽添加"
+ },
+ "一号灌装线": {
+  "en": "Filling Line 1",
+  "hk": "一號灌裝線"
+ },
+ "一般": {
+  "en": "Normal",
+  "hk": "一般"
+ },
+ "三坐标绑定": {
+  "en": "3-Axis Binding",
+  "hk": "三坐標綁定"
+ },
+ "上传": {
+  "en": "Upload",
+  "hk": "上傳"
+ },
+ "上传图片": {
+  "en": "Upload Image",
+  "hk": "上傳圖片"
+ },
+ "上传失败": {
+  "en": "Upload failed",
+  "hk": "上傳失敗"
+ },
+ "上传成功": {
+  "en": "Upload succeeded",
+  "hk": "上傳成功"
+ },
+ "上传服务器后加载到场景": {
+  "en": "Upload to server and load into scene",
+  "hk": "上傳服務器後加載到場景"
+ },
+ "上传素材": {
+  "en": "Upload Asset",
+  "hk": "上傳素材"
+ },
+ "上移一层": {
+  "en": "Bring Forward",
+  "hk": "上移一層"
+ },
+ "下单": {
+  "en": "Order",
+  "hk": "下單"
+ },
+ "下拉框": {
+  "en": "Dropdown",
+  "hk": "下拉框"
+ },
+ "下移一层": {
+  "en": "Send Backward",
+  "hk": "下移一層"
+ },
+ "下载": {
+  "en": "Download",
+  "hk": "下載"
+ },
+ "下载/升级": {
+  "en": "Download/Upgrade",
+  "hk": "下載/升級"
+ },
+ "下载/升级LVGL运行时失败": {
+  "en": "Failed to download/upgrade LVGL runtime",
+  "hk": "下載/升級LVGL運行時失敗"
+ },
+ "下载到 LVGL 运行时": {
+  "en": "Download to LVGL Runtime",
+  "hk": "下載到 LVGL 運行時"
+ },
+ "下载到LVGL运行时": {
+  "en": "Download to LVGL Runtime",
+  "hk": "下載到LVGL運行時"
+ },
+ "下载到选中设备": {
+  "en": "Download to Selected Device",
+  "hk": "下載到選中設備"
+ },
+ "下载完成": {
+  "en": "Download complete",
+  "hk": "下載完成"
+ },
+ "不透明度": {
+  "en": "Opacity",
+  "hk": "不透明度"
+ },
+ "与 2D 编辑器共用属性页签": {
+  "en": "Shares property tabs with the 2D editor",
+  "hk": "與 2D 編輯器共用屬性頁籤"
+ },
+ "个": {
+  "en": "",
+  "hk": "個"
+ },
+ "个对象": {
+  "en": " objects",
+  "hk": "個對象"
+ },
+ "个模板": {
+  "en": " templates",
+  "hk": "個模板"
+ },
+ "个组件": {
+  "en": " components",
+  "hk": "個組件"
+ },
+ "个）": {
+  "en": ")",
+  "hk": "個）"
+ },
+ "中心线": {
+  "en": "Center Line",
+  "hk": "中心線"
+ },
+ "中控台": {
+  "en": "Control Desk",
+  "hk": "中控臺"
+ },
+ "事件": {
+  "en": "Events",
+  "hk": "事件"
+ },
+ "事件类型": {
+  "en": "Event Type",
+  "hk": "事件類型"
+ },
+ "二号灌装线": {
+  "en": "Filling Line 2",
+  "hk": "二號灌裝線"
+ },
+ "二次确认": {
+  "en": "Confirm Action",
+  "hk": "二次確認"
+ },
+ "产品": {
+  "en": "Product",
+  "hk": "產品"
+ },
+ "产线": {
+  "en": "Line",
+  "hk": "產線"
+ },
+ "产线设备运行状态": {
+  "en": "Production line equipment status",
+  "hk": "產線設備運行狀態"
+ },
+ "仅支持 GLTF / GLB / FBX / OBJ / STL / PLY 模型文件": {
+  "en": "Only GLTF / GLB / FBX / OBJ / STL / PLY model files are supported",
+  "hk": "僅支持 GLTF / GLB / FBX / OBJ / STL / PLY 模型文件"
+ },
+ "从系统图库选择": {
+  "en": "Select from System Gallery",
+  "hk": "從系統圖庫選擇"
+ },
+ "从设备数据点选择": {
+  "en": "Select from Device Data Points",
+  "hk": "從設備數據點選擇"
+ },
+ "代码编辑": {
+  "en": "Code Editor",
+  "hk": "代碼編輯"
+ },
+ "位置: (": {
+  "en": "Position: (",
+  "hk": "位置: ("
+ },
+ "位置{p0}": {
+  "en": "Position {p0}",
+  "hk": "位置{p0}"
+ },
+ "余氯": {
+  "en": "Residual Chlorine",
+  "hk": "餘氯"
+ },
+ "例如：value > 80": {
+  "en": "e.g. value > 80",
+  "hk": "例如：value > 80"
+ },
+ "侧视": {
+  "en": "Side View",
+  "hk": "側視"
+ },
+ "保存中...": {
+  "en": "Saving...",
+  "hk": "保存中..."
+ },
+ "保存失败": {
+  "en": "Save failed",
+  "hk": "保存失敗"
+ },
+ "保存失败，请检查网络连接": {
+  "en": "Save failed. Please check the network connection.",
+  "hk": "保存失敗，請檢查網絡連接"
+ },
+ "保存当前材质": {
+  "en": "Save Current Material",
+  "hk": "保存當前材質"
+ },
+ "保存成功": {
+  "en": "Saved successfully",
+  "hk": "保存成功"
+ },
+ "保存空页面": {
+  "en": "Save Empty Page",
+  "hk": "保存空頁面"
+ },
+ "保存视角": {
+  "en": "Save View",
+  "hk": "保存視角"
+ },
+ "值": {
+  "en": "Value",
+  "hk": "值"
+ },
+ "值状态映射 isStatus": {
+  "en": "Value Status Mapping isStatus",
+  "hk": "值狀態映射 isStatus"
+ },
+ "停止": {
+  "en": "Stop",
+  "hk": "停止"
+ },
+ "停止 / 禁用": {
+  "en": "Stop / Disable",
+  "hk": "停止 / 禁用"
+ },
+ "储罐-03": {
+  "en": "Tank-03",
+  "hk": "儲罐-03"
+ },
+ "储罐液位": {
+  "en": "Tank Level",
+  "hk": "儲罐液位"
+ },
+ "元素名称": {
+  "en": "Element Name",
+  "hk": "元素名稱"
+ },
+ "光照强度": {
+  "en": "Light Intensity",
+  "hk": "光照強度"
+ },
+ "光照角度(°)": {
+  "en": "Light Angle (°)",
+  "hk": "光照角度(°)"
+ },
+ "光照距离": {
+  "en": "Light Distance",
+  "hk": "光照距離"
+ },
+ "全屏": {
+  "en": "Fullscreen",
+  "hk": "全屏"
+ },
+ "全景": {
+  "en": "Panorama",
+  "hk": "全景"
+ },
+ "全景视角": {
+  "en": "Panorama View",
+  "hk": "全景視角"
+ },
+ "全选": {
+  "en": "Select All",
+  "hk": "全選"
+ },
+ "全部": {
+  "en": "All",
+  "hk": "全部"
+ },
+ "共": {
+  "en": "Total",
+  "hk": "共"
+ },
+ "关闭参考线": {
+  "en": "Hide Guides",
+  "hk": "關閉參考線"
+ },
+ "内部页面": {
+  "en": "Internal Page",
+  "hk": "內部頁面"
+ },
+ "写值": {
+  "en": "Write Value",
+  "hk": "寫值"
+ },
+ "写入值": {
+  "en": "Write Value",
+  "hk": "寫入值"
+ },
+ "写入值 SetValue": {
+  "en": "Write Value SetValue",
+  "hk": "寫入值 SetValue"
+ },
+ "写入数据点": {
+  "en": "Write Data Point",
+  "hk": "寫入數據點"
+ },
+ "冷却塔-02": {
+  "en": "Cooling Tower-02",
+  "hk": "冷卻塔-02"
+ },
+ "出口压力高于上限": {
+  "en": "Outlet pressure above upper limit",
+  "hk": "出口壓力高於上限"
+ },
+ "出水压力": {
+  "en": "Outlet Pressure",
+  "hk": "出水壓力"
+ },
+ "分享链接无效": {
+  "en": "Invalid share link",
+  "hk": "分享鏈接無效"
+ },
+ "分割数": {
+  "en": "Segments",
+  "hk": "分割數"
+ },
+ "切换": {
+  "en": "Switch",
+  "hk": "切換"
+ },
+ "切换视角": {
+  "en": "Switch View",
+  "hk": "切換視角"
+ },
+ "删除对象": {
+  "en": "Delete Object",
+  "hk": "刪除對象"
+ },
+ "删除当前页": {
+  "en": "Delete Current Page",
+  "hk": "刪除當前頁"
+ },
+ "删除映射": {
+  "en": "Delete Mapping",
+  "hk": "刪除映射"
+ },
+ "删除选中对象": {
+  "en": "Delete Selected Object",
+  "hk": "刪除選中對象"
+ },
+ "删除页面失败": {
+  "en": "Failed to delete page",
+  "hk": "刪除頁面失敗"
+ },
+ "删除顶点": {
+  "en": "Delete Vertex",
+  "hk": "刪除頂點"
+ },
+ "判断符": {
+  "en": "Operator",
+  "hk": "判斷符"
+ },
+ "刷新列表": {
+  "en": "Refresh List",
+  "hk": "刷新列表"
+ },
+ "前景色": {
+  "en": "Foreground Color",
+  "hk": "前景色"
+ },
+ "功能说明": {
+  "en": "Feature Description",
+  "hk": "功能說明"
+ },
+ "加偏移量": {
+  "en": "Add Offset",
+  "hk": "加偏移量"
+ },
+ "加压泵-01": {
+  "en": "Booster Pump-01",
+  "hk": "加壓泵-01"
+ },
+ "加药泵": {
+  "en": "Dosing Pump",
+  "hk": "加藥泵"
+ },
+ "加载 2D 组态数据失败": {
+  "en": "Failed to load 2D configuration data",
+  "hk": "加載 2D 組態數據失敗"
+ },
+ "加载 3D 场景数据失败": {
+  "en": "Failed to load 3D scene data",
+  "hk": "加載 3D 場景數據失敗"
+ },
+ "加载 3D 数字孪生场景失败": {
+  "en": "Failed to load 3D digital twin scene",
+  "hk": "加載 3D 數字孿生場景失敗"
+ },
+ "加载 GLB/GLTF 模型": {
+  "en": "Load GLB/GLTF Model",
+  "hk": "加載 GLB/GLTF 模型"
+ },
+ "加载中...": {
+  "en": "Loading...",
+  "hk": "加載中..."
+ },
+ "加载应用失败": {
+  "en": "Failed to load application",
+  "hk": "加載應用失敗"
+ },
+ "加载模型": {
+  "en": "Load Model",
+  "hk": "加載模型"
+ },
+ "加载运行画面失败": {
+  "en": "Failed to load runtime screen",
+  "hk": "加載運行畫面失敗"
+ },
+ "加载运行画面失败，请检查网络连接": {
+  "en": "Failed to load runtime screen. Please check the network connection.",
+  "hk": "加載運行畫面失敗，請檢查網絡連接"
+ },
+ "动作": {
+  "en": "Action",
+  "hk": "動作"
+ },
+ "动作密码": {
+  "en": "Action Password",
+  "hk": "動作密碼"
+ },
+ "动作类型": {
+  "en": "Action Type",
+  "hk": "動作類型"
+ },
+ "动画参数": {
+  "en": "Animation Parameters",
+  "hk": "動畫參數"
+ },
+ "动画场景": {
+  "en": "Animation Scene",
+  "hk": "動畫場景"
+ },
+ "动画对象": {
+  "en": "Animated Objects",
+  "hk": "動畫對象"
+ },
+ "动画控制": {
+  "en": "Animation Control",
+  "hk": "動畫控制"
+ },
+ "动画控制 Animation": {
+  "en": "Animation Control Animation",
+  "hk": "動畫控制 Animation"
+ },
+ "动画状态控制": {
+  "en": "Animation State Control",
+  "hk": "動畫狀態控制"
+ },
+ "动画组": {
+  "en": "Animation Group",
+  "hk": "動畫組"
+ },
+ "动画组 {p0}": {
+  "en": "Animation Group {p0}",
+  "hk": "動畫組 {p0}"
+ },
+ "动画组名称": {
+  "en": "Animation Group Name",
+  "hk": "動畫組名稱"
+ },
+ "动画触发条件": {
+  "en": "Animation Trigger Condition",
+  "hk": "動畫觸發條件"
+ },
+ "包含": {
+  "en": "Contains",
+  "hk": "包含"
+ },
+ "包含动画片段": {
+  "en": "Included Animation Clips",
+  "hk": "包含動畫片段"
+ },
+ "包装线": {
+  "en": "Packaging Line",
+  "hk": "包裝線"
+ },
+ "匹配": {
+  "en": "Match",
+  "hk": "匹配"
+ },
+ "区域{p0}": {
+  "en": "Region {p0}",
+  "hk": "區域{p0}"
+ },
+ "区间值": {
+  "en": "Range Value",
+  "hk": "區間值"
+ },
+ "升级完成": {
+  "en": "Upgrade complete",
+  "hk": "升級完成"
+ },
+ "升级选中设备": {
+  "en": "Upgrade Selected Device",
+  "hk": "升級選中設備"
+ },
+ "半径": {
+  "en": "Radius",
+  "hk": "半徑"
+ },
+ "单位": {
+  "en": "Unit",
+  "hk": "單位"
+ },
+ "单击 (click)": {
+  "en": "Click (click)",
+  "hk": "單擊 (click)"
+ },
+ "卫星": {
+  "en": "Satellite",
+  "hk": "衛星"
+ },
+ "历史图片列表": {
+  "en": "History Image List",
+  "hk": "歷史圖片列表"
+ },
+ "历史图表": {
+  "en": "History Chart",
+  "hk": "歷史圖表"
+ },
+ "历史视频列表": {
+  "en": "History Video List",
+  "hk": "歷史視頻列表"
+ },
+ "参数 JSON": {
+  "en": "Parameters JSON",
+  "hk": "參數 JSON"
+ },
+ "参考图": {
+  "en": "Reference Image",
+  "hk": "參考圖"
+ },
+ "双击 (dblclick)": {
+  "en": "Double Click (dblclick)",
+  "hk": "雙擊 (dblclick)"
+ },
+ "双击 dblclick": {
+  "en": "Double Click dblclick",
+  "hk": "雙擊 dblclick"
+ },
+ "双击对象：聚焦对象（编辑态）/ 触发双击事件（预览态）": {
+  "en": "Double-click object: focus object (edit mode) / trigger double-click event (preview mode)",
+  "hk": "雙擊對象：聚焦對象（編輯態）/ 觸發雙擊事件（預覽態）"
+ },
+ "双击或 Enter 完成，ESC 取消": {
+  "en": "Double-click or press Enter to finish, ESC to cancel",
+  "hk": "雙擊或 Enter 完成，ESC 取消"
+ },
+ "反向": {
+  "en": "Reverse",
+  "hk": "反向"
+ },
+ "取消选择 / 结束管道绘制": {
+  "en": "Deselect / Finish Pipe Drawing",
+  "hk": "取消選擇 / 結束管道繪製"
+ },
+ "变换": {
+  "en": "Transform",
+  "hk": "變換"
+ },
+ "变量": {
+  "en": "Variable",
+  "hk": "變量"
+ },
+ "叠加层": {
+  "en": "Overlay",
+  "hk": "疊加層"
+ },
+ "可见": {
+  "en": "Visible",
+  "hk": "可見"
+ },
+ "可见性": {
+  "en": "Visibility",
+  "hk": "可見性"
+ },
+ "可选择一块或多块在线板子": {
+  "en": "Select one or more online boards",
+  "hk": "可選擇一塊或多塊在線板子"
+ },
+ "右对齐": {
+  "en": "Align Right",
+  "hk": "右對齊"
+ },
+ "右移页面顺序": {
+  "en": "Move Page Right",
+  "hk": "右移頁面順序"
+ },
+ "右键平移": {
+  "en": "Right-drag to pan",
+  "hk": "右鍵平移"
+ },
+ "右键拖拽：平移视角；中键拖拽：旋转视角；滚轮：缩放": {
+  "en": "Right-drag: pan view; middle-drag: rotate view; wheel: zoom",
+  "hk": "右鍵拖拽：平移視角；中鍵拖拽：旋轉視角；滾輪：縮放"
+ },
+ "右键画布或组件打开上下文菜单（复制、粘贴、锁定、组合、对齐、分布、旋转、翻转、参考线、小地图）": {
+  "en": "Right-click the canvas or component to open the context menu (copy, paste, lock, group, align, distribute, rotate, flip, guides, minimap)",
+  "hk": "右鍵畫布或組件打開上下文菜單（複製、粘貼、鎖定、組合、對齊、分布、旋轉、翻轉、參考線、小地圖）"
+ },
+ "启用": {
+  "en": "Enable",
+  "hk": "啓用"
+ },
+ "启用播放": {
+  "en": "Enable Playback",
+  "hk": "啓用播放"
+ },
+ "启用的动画": {
+  "en": "Enabled Animations",
+  "hk": "啓用的動畫"
+ },
+ "启用绑定": {
+  "en": "Enable Binding",
+  "hk": "啓用綁定"
+ },
+ "告警": {
+  "en": "Alarm",
+  "hk": "告警"
+ },
+ "告警内容": {
+  "en": "Alarm Content",
+  "hk": "告警內容"
+ },
+ "告警点": {
+  "en": "Alarm Point",
+  "hk": "告警點"
+ },
+ "周报": {
+  "en": "Weekly Report",
+  "hk": "周報"
+ },
+ "咨询": {
+  "en": "Consultation",
+  "hk": "諮詢"
+ },
+ "图库": {
+  "en": "Gallery",
+  "hk": "圖庫"
+ },
+ "图标: search": {
+  "en": "Icon: search",
+  "hk": "圖標: search"
+ },
+ "图标: {p0}": {
+  "en": "Icon: {p0}",
+  "hk": "圖標: {p0}"
+ },
+ "图片": {
+  "en": "Image",
+  "hk": "圖片"
+ },
+ "图片 URL": {
+  "en": "Image URL",
+  "hk": "圖片 URL"
+ },
+ "图片地址": {
+  "en": "Image Address",
+  "hk": "圖片地址"
+ },
+ "圆角": {
+  "en": "Border Radius",
+  "hk": "圓角"
+ },
+ "在线": {
+  "en": "Online",
+  "hk": "在線"
+ },
+ "地图": {
+  "en": "Map",
+  "hk": "地圖"
+ },
+ "地板反射": {
+  "en": "Floor Reflection",
+  "hk": "地板反射"
+ },
+ "地面": {
+  "en": "Ground",
+  "hk": "地面"
+ },
+ "场景中暂无对象": {
+  "en": "No objects in the scene",
+  "hk": "場景中暫無對象"
+ },
+ "场景光照": {
+  "en": "Scene Lighting",
+  "hk": "場景光照"
+ },
+ "场景对象数量较多，建议拆分页面以提升编辑性能。": {
+  "en": "The scene has many objects. Consider splitting pages to improve editing performance.",
+  "hk": "場景對象數量較多，建議拆分頁面以提升編輯性能。"
+ },
+ "场景已导入": {
+  "en": "Scene imported",
+  "hk": "場景已導入"
+ },
+ "场景已导出": {
+  "en": "Scene exported",
+  "hk": "場景已導出"
+ },
+ "场景树": {
+  "en": "Scene Tree",
+  "hk": "場景樹"
+ },
+ "场景模板": {
+  "en": "Scene Templates",
+  "hk": "場景模板"
+ },
+ "场景模板已应用": {
+  "en": "Scene template applied",
+  "hk": "場景模板已應用"
+ },
+ "场景模板库": {
+  "en": "Scene Template Library",
+  "hk": "場景模板庫"
+ },
+ "场景设置": {
+  "en": "Scene Settings",
+  "hk": "場景設置"
+ },
+ "垂直等距": {
+  "en": "Distribute Vertically",
+  "hk": "垂直等距"
+ },
+ "垂直翻转": {
+  "en": "Flip Vertical",
+  "hk": "垂直翻轉"
+ },
+ "城区": {
+  "en": "Urban Area",
+  "hk": "城區"
+ },
+ "城市": {
+  "en": "City",
+  "hk": "城市"
+ },
+ "基础": {
+  "en": "Basic",
+  "hk": "基礎"
+ },
+ "基础信息": {
+  "en": "Basic Information",
+  "hk": "基礎信息"
+ },
+ "增强立体感": {
+  "en": "Enhance Depth",
+  "hk": "增強立體感"
+ },
+ "复制 JSON": {
+  "en": "Copy JSON",
+  "hk": "複製 JSON"
+ },
+ "复制失败，请手动选择复制": {
+  "en": "Copy failed. Please select and copy manually.",
+  "hk": "複製失敗，請手動選擇複製"
+ },
+ "复制当前页": {
+  "en": "Copy Current Page",
+  "hk": "複製當前頁"
+ },
+ "复制选中对象": {
+  "en": "Copy Selected Object",
+  "hk": "複製選中對象"
+ },
+ "复制页面失败": {
+  "en": "Failed to copy page",
+  "hk": "複製頁面失敗"
+ },
+ "外部": {
+  "en": "External",
+  "hk": "外部"
+ },
+ "外部地址": {
+  "en": "External Address",
+  "hk": "外部地址"
+ },
+ "外部模型": {
+  "en": "External Models",
+  "hk": "外部模型"
+ },
+ "外部模型信息": {
+  "en": "External Model Info",
+  "hk": "外部模型信息"
+ },
+ "外部链接": {
+  "en": "External Link",
+  "hk": "外部鏈接"
+ },
+ "大屏图表": {
+  "en": "Dashboard Charts",
+  "hk": "大屏圖表"
+ },
+ "大屏图表库": {
+  "en": "Dashboard Chart Library",
+  "hk": "大屏圖表庫"
+ },
+ "大屏装饰": {
+  "en": "Dashboard Decorations",
+  "hk": "大屏裝飾"
+ },
+ "大屏边框": {
+  "en": "Dashboard Borders",
+  "hk": "大屏邊框"
+ },
+ "天气": {
+  "en": "Weather",
+  "hk": "天氣"
+ },
+ "天空/地面": {
+  "en": "Sky/Ground",
+  "hk": "天空/地面"
+ },
+ "天空盒": {
+  "en": "Skybox",
+  "hk": "天空盒"
+ },
+ "失效事件": {
+  "en": "Invalid Events",
+  "hk": "失效事件"
+ },
+ "失效关键帧": {
+  "en": "Invalid Keyframes",
+  "hk": "失效關鍵幀"
+ },
+ "始终面向相机": {
+  "en": "Always Face Camera",
+  "hk": "始終面向相機"
+ },
+ "字体大小": {
+  "en": "Font Size",
+  "hk": "字體大小"
+ },
+ "字色": {
+  "en": "Text Color",
+  "hk": "字色"
+ },
+ "字距": {
+  "en": "Letter Spacing",
+  "hk": "字距"
+ },
+ "字重": {
+  "en": "Font Weight",
+  "hk": "字重"
+ },
+ "实况视频": {
+  "en": "Live Video",
+  "hk": "實況視頻"
+ },
+ "实时表格": {
+  "en": "Real-time Table",
+  "hk": "實時表格"
+ },
+ "实时视频": {
+  "en": "Live Video",
+  "hk": "實時視頻"
+ },
+ "实线 solid": {
+  "en": "Solid",
+  "hk": "實線 solid"
+ },
+ "室内地图": {
+  "en": "Indoor Map",
+  "hk": "室內地圖"
+ },
+ "宽": {
+  "en": "Width",
+  "hk": "寬"
+ },
+ "宽高": {
+  "en": "Width/Height",
+  "hk": "寬高"
+ },
+ "宽高比": {
+  "en": "Aspect Ratio",
+  "hk": "寬高比"
+ },
+ "密码": {
+  "en": "Password",
+  "hk": "密碼"
+ },
+ "密码校验": {
+  "en": "Password Verification",
+  "hk": "密碼校驗"
+ },
+ "对象": {
+  "en": "Objects",
+  "hk": "對象"
+ },
+ "对象:": {
+  "en": "Objects:",
+  "hk": "對象:"
+ },
+ "对象名称": {
+  "en": "Object Name",
+  "hk": "對象名稱"
+ },
+ "对象数": {
+  "en": "Object Count",
+  "hk": "對象數"
+ },
+ "导 出": {
+  "en": "Export",
+  "hk": "導 出"
+ },
+ "导入": {
+  "en": "Import",
+  "hk": "導入"
+ },
+ "导入场景 JSON": {
+  "en": "Import Scene JSON",
+  "hk": "導入場景 JSON"
+ },
+ "导入失败：文件格式不正确或已损坏": {
+  "en": "Import failed: invalid or corrupted file format",
+  "hk": "導入失敗：文件格式不正確或已損壞"
+ },
+ "导入文件中没有可用的场景数据": {
+  "en": "No usable scene data in the imported file",
+  "hk": "導入文件中沒有可用的場景數據"
+ },
+ "导出": {
+  "en": "Export",
+  "hk": "導出"
+ },
+ "导出场景 JSON": {
+  "en": "Export Scene JSON",
+  "hk": "導出場景 JSON"
+ },
+ "导出失败": {
+  "en": "Export failed",
+  "hk": "導出失敗"
+ },
+ "导航菜单": {
+  "en": "Navigation Menu",
+  "hk": "導航菜單"
+ },
+ "封面地址": {
+  "en": "Cover URL",
+  "hk": "封面地址"
+ },
+ "小地图": {
+  "en": "Minimap",
+  "hk": "小地圖"
+ },
+ "尚未检测到模型动画片段（模型加载完成后自动读取 gltf.animations）。": {
+  "en": "No model animation clips detected yet (gltf.animations is read automatically after the model loads).",
+  "hk": "尚未檢測到模型動畫片段（模型加載完成後自動讀取 gltf.animations）。"
+ },
+ "就绪": {
+  "en": "Ready",
+  "hk": "就緒"
+ },
+ "层级 zIndex": {
+  "en": "Layer zIndex",
+  "hk": "層級 zIndex"
+ },
+ "居中": {
+  "en": "Center",
+  "hk": "居中"
+ },
+ "展开: 属性": {
+  "en": "Expand: Properties",
+  "hk": "展開: 屬性"
+ },
+ "展开: 工具箱": {
+  "en": "Expand: Toolbox",
+  "hk": "展開: 工具箱"
+ },
+ "展开属性面板": {
+  "en": "Expand Properties Panel",
+  "hk": "展開屬性面板"
+ },
+ "展开工具箱": {
+  "en": "Expand Toolbox",
+  "hk": "展開工具箱"
+ },
+ "属性": {
+  "en": "Properties",
+  "hk": "屬性"
+ },
+ "属性名 property": {
+  "en": "Property Name property",
+  "hk": "屬性名 property"
+ },
+ "工业": {
+  "en": "Industrial",
+  "hk": "工業"
+ },
+ "工业制造": {
+  "en": "Industrial Manufacturing",
+  "hk": "工業製造"
+ },
+ "工具栏：文件 / 素材 / 编辑 / 缩放 / 层级 / 变换 / 对齐 / 选择 / 组合": {
+  "en": "Toolbar: File / Assets / Edit / Zoom / Layer / Transform / Align / Select / Group",
+  "hk": "工具欄：文件 / 素材 / 編輯 / 縮放 / 層級 / 變換 / 對齊 / 選擇 / 組合"
+ },
+ "工具箱": {
+  "en": "Toolbox",
+  "hk": "工具箱"
+ },
+ "工单号": {
+  "en": "Work Order No.",
+  "hk": "工單號"
+ },
+ "工厂产线设备运行监控大屏，包含产量统计、设备状态和能耗分析": {
+  "en": "Factory production line equipment monitoring dashboard with output statistics, equipment status and energy analysis",
+  "hk": "工廠產線設備運行監控大屏，包含產量統計、設備狀態和能耗分析"
+ },
+ "左侧面板包含组件库（基础/工业/城市/行业/特效/PolyHaven/本地模型）、2D 组件库与场景树；顶部可打开场景设置、灯光设置、场景检查和高级相机工作台；右侧属性面板提供样式、行为、材质、数据、动画、模型动画六个页签。": {
+  "en": "The left panel contains the component library (Basic/Industrial/City/Domain/Effects/PolyHaven/Local Models), 2D component library and scene tree; the top bar opens scene settings, light settings, scene inspect and the advanced camera workbench; the right property panel provides six tabs: Style, Behavior, Material, Data, Animation and Model Animation.",
+  "hk": "左側面板包含組件庫（基礎/工業/城市/行業/特效/PolyHaven/本地模型）、2D 組件庫與場景樹；頂部可打開場景設置、燈光設置、場景檢查和高級相機工作檯；右側屬性面板提供樣式、行爲、材質、數據、動畫、模型動畫六個頁籤。"
+ },
+ "左对齐": {
+  "en": "Align Left",
+  "hk": "左對齊"
+ },
+ "左移页面顺序": {
+  "en": "Move Page Left",
+  "hk": "左移頁面順序"
+ },
+ "左键单击：选择对象；左键拖拽：旋转视角": {
+  "en": "Left-click: select object; left-drag: rotate view",
+  "hk": "左鍵單擊：選擇對象；左鍵拖拽：旋轉視角"
+ },
+ "左键操作 Gizmo · 右键旋转视角 · 滚轮缩放 · W/E/R/S 切换模式 · 右键菜单": {
+  "en": "Left-click to operate Gizmo · right-drag to rotate view · wheel to zoom · W/E/R/S to switch mode · right-click for menu",
+  "hk": "左鍵操作 Gizmo · 右鍵旋轉視角 · 滾輪縮放 · W/E/R/S 切換模式 · 右鍵菜單"
+ },
+ "左键旋转视角": {
+  "en": "Left-drag to rotate view",
+  "hk": "左鍵旋轉視角"
+ },
+ "已下载/升级LVGL运行时": {
+  "en": "LVGL runtime downloaded/upgraded",
+  "hk": "已下載/升級LVGL運行時"
+ },
+ "已保存": {
+  "en": "Saved",
+  "hk": "已保存"
+ },
+ "已保存当前相机视角": {
+  "en": "Current camera view saved",
+  "hk": "已保存當前相機視角"
+ },
+ "已保存模型（": {
+  "en": "Saved model (",
+  "hk": "已保存模型（"
+ },
+ "已切换为空白场景": {
+  "en": "Switched to blank scene",
+  "hk": "已切換爲空白場景"
+ },
+ "已删除顶点": {
+  "en": "Vertex deleted",
+  "hk": "已刪除頂點"
+ },
+ "已复制 JSON": {
+  "en": "JSON copied",
+  "hk": "已複製 JSON"
+ },
+ "已完成": {
+  "en": "Completed",
+  "hk": "已完成"
+ },
+ "已应用视角：{p0}": {
+  "en": "Applied view: {p0}",
+  "hk": "已應用視角：{p0}"
+ },
+ "已恢复": {
+  "en": "Restored",
+  "hk": "已恢復"
+ },
+ "已显示连接点": {
+  "en": "Connection points shown",
+  "hk": "已顯示連接點"
+ },
+ "已更新相机视角": {
+  "en": "Camera view updated",
+  "hk": "已更新相機視角"
+ },
+ "已清理无效事件": {
+  "en": "Invalid events cleaned",
+  "hk": "已清理無效事件"
+ },
+ "已清理无效关键帧": {
+  "en": "Invalid keyframes cleaned",
+  "hk": "已清理無效關鍵幀"
+ },
+ "已生成 {p0} 个组件": {
+  "en": "Generated {p0} components",
+  "hk": "已生成 {p0} 個組件"
+ },
+ "已确认": {
+  "en": "Acknowledged",
+  "hk": "已確認"
+ },
+ "已组合": {
+  "en": "Grouped",
+  "hk": "已組合"
+ },
+ "已解组": {
+  "en": "Ungrouped",
+  "hk": "已解組"
+ },
+ "已设为首页": {
+  "en": "Set as home page",
+  "hk": "已設爲首頁"
+ },
+ "已选": {
+  "en": "Selected",
+  "hk": "已選"
+ },
+ "已选中 1 个": {
+  "en": "1 selected",
+  "hk": "已選中 1 個"
+ },
+ "已隐藏连接点": {
+  "en": "Connection points hidden",
+  "hk": "已隱藏連接點"
+ },
+ "布局：顶部 36px 标题栏，左侧 430px 工具箱，中间 X6 画布，右侧 430px 属性面板。": {
+  "en": "Layout: 36px top title bar, 430px left toolbox, X6 canvas in the center, 430px right property panel.",
+  "hk": "布局：頂部 36px 標題欄，左側 430px 工具箱，中間 X6 畫布，右側 430px 屬性面板。"
+ },
+ "帧率": {
+  "en": "FPS",
+  "hk": "幀率"
+ },
+ "帮助与关于": {
+  "en": "Help & About",
+  "hk": "幫助與關於"
+ },
+ "帮助与快捷键": {
+  "en": "Help & Shortcuts",
+  "hk": "幫助與快捷鍵"
+ },
+ "常规图表": {
+  "en": "Standard Charts",
+  "hk": "常規圖表"
+ },
+ "平行光": {
+  "en": "Directional Light",
+  "hk": "平行光"
+ },
+ "底对齐": {
+  "en": "Align Bottom",
+  "hk": "底對齊"
+ },
+ "延时(ms)": {
+  "en": "Delay (ms)",
+  "hk": "延時(ms)"
+ },
+ "延时(毫秒)": {
+  "en": "Delay (ms)",
+  "hk": "延時(毫秒)"
+ },
+ "延迟(ms)": {
+  "en": "Delay (ms)",
+  "hk": "延遲(ms)"
+ },
+ "开关": {
+  "en": "Switch",
+  "hk": "開關"
+ },
+ "开关控制 isSwitch": {
+  "en": "Switch Control isSwitch",
+  "hk": "開關控制 isSwitch"
+ },
+ "开关配置": {
+  "en": "Switch Configuration",
+  "hk": "開關配置"
+ },
+ "开启流动动画": {
+  "en": "Enable Flow Animation",
+  "hk": "開啓流動動畫"
+ },
+ "开始 / 启用": {
+  "en": "Start / Enable",
+  "hk": "開始 / 啓用"
+ },
+ "开始生成": {
+  "en": "Start Generating",
+  "hk": "開始生成"
+ },
+ "张": {
+  "en": "pcs",
+  "hk": "張"
+ },
+ "弹窗宽": {
+  "en": "Dialog Width",
+  "hk": "彈窗寬"
+ },
+ "弹窗打开": {
+  "en": "Open in Dialog",
+  "hk": "彈窗打開"
+ },
+ "弹窗方式打开": {
+  "en": "Open in Dialog",
+  "hk": "彈窗方式打開"
+ },
+ "弹窗标题": {
+  "en": "Dialog Title",
+  "hk": "彈窗標題"
+ },
+ "弹窗高": {
+  "en": "Dialog Height",
+  "hk": "彈窗高"
+ },
+ "强度": {
+  "en": "Intensity",
+  "hk": "強度"
+ },
+ "当前值": {
+  "en": "Current Value",
+  "hk": "當前值"
+ },
+ "当前场景为空，可添加对象或应用模板。": {
+  "en": "The current scene is empty. You can add objects or apply a template.",
+  "hk": "當前場景爲空，可添加對象或應用模板。"
+ },
+ "当前场景复杂度正常。": {
+  "en": "Scene complexity is normal.",
+  "hk": "當前場景複雜度正常。"
+ },
+ "当前场景有未保存的修改，确定放弃修改并返回吗？": {
+  "en": "The current scene has unsaved changes. Discard changes and go back?",
+  "hk": "當前場景有未保存的修改，確定放棄修改並返回嗎？"
+ },
+ "当前对象为程序化内置模型，模型动画仅对外部 GLTF/GLB 模型生效。": {
+  "en": "The current object is a procedural built-in model; model animation only applies to external GLTF/GLB models.",
+  "hk": "當前對象爲程序化內置模型，模型動畫僅對外部 GLTF/GLB 模型生效。"
+ },
+ "当前无法读取相机状态": {
+  "en": "Unable to read camera state",
+  "hk": "當前無法讀取相機狀態"
+ },
+ "当前浏览器无法创建 WebGL 场景，请确认已开启硬件加速": {
+  "en": "This browser cannot create a WebGL scene. Please ensure hardware acceleration is enabled.",
+  "hk": "當前瀏覽器無法創建 WebGL 場景，請確認已開啓硬件加速"
+ },
+ "当前窗口": {
+  "en": "Current Window",
+  "hk": "當前窗口"
+ },
+ "当前页面": {
+  "en": "Current Page",
+  "hk": "當前頁面"
+ },
+ "当前页面 JSON": {
+  "en": "Current Page JSON",
+  "hk": "當前頁面 JSON"
+ },
+ "当前页面暂无 3D 对象": {
+  "en": "No 3D objects on the current page",
+  "hk": "當前頁面暫無 3D 對象"
+ },
+ "当前页面有未保存的修改，确定放弃修改并返回吗？": {
+  "en": "The current page has unsaved changes. Discard changes and go back?",
+  "hk": "當前頁面有未保存的修改，確定放棄修改並返回嗎？"
+ },
+ "当前页面有未保存的修改，确定离开吗？": {
+  "en": "The current page has unsaved changes. Leave anyway?",
+  "hk": "當前頁面有未保存的修改，確定離開嗎？"
+ },
+ "当前页面没有任何组件，确定要保存吗？": {
+  "en": "The current page has no components. Save anyway?",
+  "hk": "當前頁面沒有任何組件，確定要保存嗎？"
+ },
+ "待机": {
+  "en": "Standby",
+  "hk": "待機"
+ },
+ "循环播放": {
+  "en": "Loop Playback",
+  "hk": "循環播放"
+ },
+ "快捷键：Ctrl+S 保存、Ctrl+Z 撤销、Ctrl+Shift+Z/Ctrl+Y 重做、Ctrl+C/V 复制粘贴、Delete 删除、方向键微调、Ctrl+G 组合": {
+  "en": "Shortcuts: Ctrl+S Save, Ctrl+Z Undo, Ctrl+Shift+Z/Ctrl+Y Redo, Ctrl+C/V Copy/Paste, Delete Delete, Arrow Keys Nudge, Ctrl+G Group",
+  "hk": "快捷鍵：Ctrl+S 保存、Ctrl+Z 撤銷、Ctrl+Shift+Z/Ctrl+Y 重做、Ctrl+C/V 複製粘貼、Delete 刪除、方向鍵微調、Ctrl+G 組合"
+ },
+ "恢复": {
+  "en": "Redo",
+  "hk": "恢復"
+ },
+ "恢复 (Ctrl+Shift+Z / Ctrl+Y)": {
+  "en": "Redo (Ctrl+Shift+Z / Ctrl+Y)",
+  "hk": "恢復 (Ctrl+Shift+Z / Ctrl+Y)"
+ },
+ "恢复原始": {
+  "en": "Restore Original",
+  "hk": "恢復原始"
+ },
+ "我的材质库": {
+  "en": "My Material Library",
+  "hk": "我的材質庫"
+ },
+ "手动写入": {
+  "en": "Manual Write",
+  "hk": "手動寫入"
+ },
+ "手机端": {
+  "en": "Mobile",
+  "hk": "手機端"
+ },
+ "打开方式": {
+  "en": "Open Mode",
+  "hk": "打開方式"
+ },
+ "打开材质库": {
+  "en": "Open Material Library",
+  "hk": "打開材質庫"
+ },
+ "打开链接 link": {
+  "en": "Open Link link",
+  "hk": "打開鏈接 link"
+ },
+ "抓拍历史视频": {
+  "en": "Captured History Video",
+  "hk": "抓拍歷史視頻"
+ },
+ "抓拍图片-001": {
+  "en": "Snapshot-001",
+  "hk": "抓拍圖片-001"
+ },
+ "抓拍图片-002": {
+  "en": "Snapshot-002",
+  "hk": "抓拍圖片-002"
+ },
+ "折叠: 属性": {
+  "en": "Collapse: Properties",
+  "hk": "摺疊: 屬性"
+ },
+ "折叠: 工具箱": {
+  "en": "Collapse: Toolbox",
+  "hk": "摺疊: 工具箱"
+ },
+ "抬起 mouseup": {
+  "en": "Mouse Up mouseup",
+  "hk": "抬起 mouseup"
+ },
+ "拖入或点击选择 .glb / .gltf": {
+  "en": "Drop or click to select .glb / .gltf",
+  "hk": "拖入或點擊選擇 .glb / .gltf"
+ },
+ "拖拽 .glb / .gltf 文件到此处": {
+  "en": "Drag .glb / .gltf files here",
+  "hk": "拖拽 .glb / .gltf 文件到此處"
+ },
+ "拖拽 Transform 手柄：移动 / 旋转 / 缩放选中对象": {
+  "en": "Drag the Transform handle to move / rotate / scale the selected object",
+  "hk": "拖拽 Transform 手柄：移動 / 旋轉 / 縮放選中對象"
+ },
+ "拖拽场景中的太阳图标调整方向光位置": {
+  "en": "Drag the sun icon in the scene to adjust the directional light position",
+  "hk": "拖拽場景中的太陽圖標調整方向光位置"
+ },
+ "拖拽调整大小": {
+  "en": "Drag to resize",
+  "hk": "拖拽調整大小"
+ },
+ "指标": {
+  "en": "Indicator",
+  "hk": "指標"
+ },
+ "指标A": {
+  "en": "Indicator A",
+  "hk": "指標A"
+ },
+ "指标B": {
+  "en": "Indicator B",
+  "hk": "指標B"
+ },
+ "指标C": {
+  "en": "Indicator C",
+  "hk": "指標C"
+ },
+ "指标D": {
+  "en": "Indicator D",
+  "hk": "指標D"
+ },
+ "指标E": {
+  "en": "Indicator E",
+  "hk": "指標E"
+ },
+ "按下 mousedown": {
+  "en": "Mouse Down mousedown",
+  "hk": "按下 mousedown"
+ },
+ "按比例缩放": {
+  "en": "Scale Proportionally",
+  "hk": "按比例縮放"
+ },
+ "按钮": {
+  "en": "Button",
+  "hk": "按鈕"
+ },
+ "排水防涝一张图": {
+  "en": "Urban Drainage and Flood Control Map",
+  "hk": "排水防澇一張圖"
+ },
+ "描述提示词": {
+  "en": "Describe the Prompt",
+  "hk": "描述提示詞"
+ },
+ "描述要生成的组态画面...": {
+  "en": "Describe the configuration screen to generate...",
+  "hk": "描述要生成的組態畫面..."
+ },
+ "提示": {
+  "en": "Tip",
+  "hk": "提示"
+ },
+ "插画": {
+  "en": "Illustration",
+  "hk": "插畫"
+ },
+ "搜 索": {
+  "en": "Search",
+  "hk": "搜 索"
+ },
+ "搜索LVGL运行时板子失败": {
+  "en": "Failed to search LVGL runtime boards",
+  "hk": "搜索LVGL運行時板子失敗"
+ },
+ "搜索免费模型...": {
+  "en": "Search free models...",
+  "hk": "搜索免費模型..."
+ },
+ "搜索场景对象...": {
+  "en": "Search scene objects...",
+  "hk": "搜索場景對象..."
+ },
+ "搜索场景模板...": {
+  "en": "Search scene templates...",
+  "hk": "搜索場景模板..."
+ },
+ "搜索数据点": {
+  "en": "Search Data Points",
+  "hk": "搜索數據點"
+ },
+ "搜索素材": {
+  "en": "Search Assets",
+  "hk": "搜索素材"
+ },
+ "搜索组件 / 图标 / 名称": {
+  "en": "Search components / icons / names",
+  "hk": "搜索組件 / 圖標 / 名稱"
+ },
+ "搜索设备失败": {
+  "en": "Failed to search devices",
+  "hk": "搜索設備失敗"
+ },
+ "搜索设备失败，请检查 LVGL 服务配置": {
+  "en": "Failed to search devices. Please check LVGL service configuration.",
+  "hk": "搜索設備失敗，請檢查 LVGL 服務配置"
+ },
+ "播放": {
+  "en": "Play",
+  "hk": "播放"
+ },
+ "播放速度": {
+  "en": "Playback Speed",
+  "hk": "播放速度"
+ },
+ "操作失败": {
+  "en": "Operation failed",
+  "hk": "操作失敗"
+ },
+ "操作符": {
+  "en": "Operator",
+  "hk": "操作符"
+ },
+ "支持 {value}": {
+  "en": "Supports {value}",
+  "hk": "支持 {value}"
+ },
+ "支持上传或粘贴参考图，最多 4 张，自动压缩为最长边 1024 JPEG。": {
+  "en": "Supports uploading or pasting reference images, up to 4, automatically compressed to a 1024px longest edge JPEG.",
+  "hk": "支持上傳或粘貼參考圖，最多 4 張，自動壓縮爲最長邊 1024 JPEG。"
+ },
+ "收起属性面板": {
+  "en": "Collapse Properties Panel",
+  "hk": "收起屬性面板"
+ },
+ "收起工具箱": {
+  "en": "Collapse Toolbox",
+  "hk": "收起工具箱"
+ },
+ "放大": {
+  "en": "Zoom In",
+  "hk": "放大"
+ },
+ "放弃并离开": {
+  "en": "Discard and Leave",
+  "hk": "放棄並離開"
+ },
+ "放弃并返回": {
+  "en": "Discard and Go Back",
+  "hk": "放棄並返回"
+ },
+ "数据": {
+  "en": "Data",
+  "hk": "數據"
+ },
+ "数据历史查询_{p0}.csv": {
+  "en": "data-history-query_{p0}.csv",
+  "hk": "數據歷史查詢_{p0}.csv"
+ },
+ "数据大小": {
+  "en": "Data Size",
+  "hk": "數據大小"
+ },
+ "数据来源": {
+  "en": "Data Source",
+  "hk": "數據來源"
+ },
+ "数据点": {
+  "en": "Data Point",
+  "hk": "數據點"
+ },
+ "数据点 ID": {
+  "en": "Data Point ID",
+  "hk": "數據點 ID"
+ },
+ "数据点名称": {
+  "en": "Data Point Name",
+  "hk": "數據點名稱"
+ },
+ "数据表格": {
+  "en": "Data Table",
+  "hk": "數據表格"
+ },
+ "文件格式不正确": {
+  "en": "Invalid file format",
+  "hk": "文件格式不正確"
+ },
+ "文字边框": {
+  "en": "Text Border",
+  "hk": "文字邊框"
+ },
+ "文字颜色": {
+  "en": "Text Color",
+  "hk": "文字顏色"
+ },
+ "文本": {
+  "en": "Text",
+  "hk": "文本"
+ },
+ "文本内容": {
+  "en": "Text Content",
+  "hk": "文本內容"
+ },
+ "斜体": {
+  "en": "Italic",
+  "hk": "斜體"
+ },
+ "新增页面失败": {
+  "en": "Failed to add page",
+  "hk": "新增頁面失敗"
+ },
+ "新建登录页": {
+  "en": "New Login Page",
+  "hk": "新建登錄頁"
+ },
+ "新建页面": {
+  "en": "New Page",
+  "hk": "新建頁面"
+ },
+ "新窗口": {
+  "en": "New Window",
+  "hk": "新窗口"
+ },
+ "方向光": {
+  "en": "Directional Light",
+  "hk": "方向光"
+ },
+ "方向键": {
+  "en": "Arrow Keys",
+  "hk": "方向鍵"
+ },
+ "方法": {
+  "en": "Method",
+  "hk": "方法"
+ },
+ "旋转 animateSpin": {
+  "en": "Spin animateSpin",
+  "hk": "旋轉 animateSpin"
+ },
+ "旋转{p0}": {
+  "en": "Rotate {p0}",
+  "hk": "旋轉{p0}"
+ },
+ "旋转工具": {
+  "en": "Rotate Tool",
+  "hk": "旋轉工具"
+ },
+ "旋转模式": {
+  "en": "Rotate Mode",
+  "hk": "旋轉模式"
+ },
+ "旋转角度": {
+  "en": "Rotation Angle",
+  "hk": "旋轉角度"
+ },
+ "旋转轴": {
+  "en": "Rotation Axis",
+  "hk": "旋轉軸"
+ },
+ "旋转速度": {
+  "en": "Spin Speed",
+  "hk": "旋轉速度"
+ },
+ "无": {
+  "en": "None",
+  "hk": "無"
+ },
+ "无条件": {
+  "en": "Unconditional",
+  "hk": "無條件"
+ },
+ "无法应用所选相机视角": {
+  "en": "Unable to apply the selected camera view",
+  "hk": "無法應用所選相機視角"
+ },
+ "日报": {
+  "en": "Daily Report",
+  "hk": "日報"
+ },
+ "日期类型": {
+  "en": "Date Type",
+  "hk": "日期類型"
+ },
+ "时间": {
+  "en": "Time",
+  "hk": "時間"
+ },
+ "时间窗口(秒)": {
+  "en": "Time Window (s)",
+  "hk": "時間窗口(秒)"
+ },
+ "星期一": {
+  "en": "Monday",
+  "hk": "星期一"
+ },
+ "星期三": {
+  "en": "Wednesday",
+  "hk": "星期三"
+ },
+ "星期二": {
+  "en": "Tuesday",
+  "hk": "星期二"
+ },
+ "星期五": {
+  "en": "Friday",
+  "hk": "星期五"
+ },
+ "星期六": {
+  "en": "Saturday",
+  "hk": "星期六"
+ },
+ "星期四": {
+  "en": "Thursday",
+  "hk": "星期四"
+ },
+ "星期日": {
+  "en": "Sunday",
+  "hk": "星期日"
+ },
+ "显示": {
+  "en": "Show",
+  "hk": "顯示"
+ },
+ "显示 / 隐藏元素": {
+  "en": "Show / Hide Element",
+  "hk": "顯示 / 隱藏元素"
+ },
+ "显示 / 隐藏对象": {
+  "en": "Show / Hide Object",
+  "hk": "顯示 / 隱藏對象"
+ },
+ "显示 UUID": {
+  "en": "Show UUID",
+  "hk": "顯示 UUID"
+ },
+ "显示/隐藏": {
+  "en": "Show/Hide",
+  "hk": "顯示/隱藏"
+ },
+ "显示元素": {
+  "en": "Show Element",
+  "hk": "顯示元素"
+ },
+ "显示全部": {
+  "en": "Show All",
+  "hk": "顯示全部"
+ },
+ "显示参考线": {
+  "en": "Show Guides",
+  "hk": "顯示參考線"
+ },
+ "显示对象": {
+  "en": "Show Object",
+  "hk": "顯示對象"
+ },
+ "显示小地图": {
+  "en": "Show Minimap",
+  "hk": "顯示小地圖"
+ },
+ "显示类型": {
+  "en": "Display Type",
+  "hk": "顯示類型"
+ },
+ "显示连接点": {
+  "en": "Show Connection Points",
+  "hk": "顯示連接點"
+ },
+ "显示阴影": {
+  "en": "Show Shadows",
+  "hk": "顯示陰影"
+ },
+ "显隐": {
+  "en": "Visibility",
+  "hk": "顯隱"
+ },
+ "显隐 visible": {
+  "en": "Visibility visible",
+  "hk": "顯隱 visible"
+ },
+ "显隐控制 visible": {
+  "en": "Visibility Control visible",
+  "hk": "顯隱控制 visible"
+ },
+ "智慧园区综合监控大屏，包含设备总览、趋势图、告警列表和地图": {
+  "en": "Smart park integrated monitoring dashboard with device overview, trend charts, alarm list and map",
+  "hk": "智慧園區綜合監控大屏，包含設備總覽、趨勢圖、告警列表和地圖"
+ },
+ "智慧城市": {
+  "en": "Smart City",
+  "hk": "智慧城市"
+ },
+ "智慧城市排水防涝": {
+  "en": "Smart City Drainage and Flood Control",
+  "hk": "智慧城市排水防澇"
+ },
+ "智慧工厂监控": {
+  "en": "Smart Factory Monitoring",
+  "hk": "智慧工廠監控"
+ },
+ "暂停": {
+  "en": "Pause",
+  "hk": "暫停"
+ },
+ "暂停巡览": {
+  "en": "Pause Tour",
+  "hk": "暫停巡覽"
+ },
+ "暂无事件动作，点击“添加动作”配置交互行为。": {
+  "en": "No event actions yet. Click \"Add Action\" to configure interactions.",
+  "hk": "暫無事件動作，點擊「添加動作」配置交互行爲。"
+ },
+ "暂无匹配模型": {
+  "en": "No matching models",
+  "hk": "暫無匹配模型"
+ },
+ "暂无可定位组件": {
+  "en": "No locatable components",
+  "hk": "暫無可定位組件"
+ },
+ "暂无可运行页面": {
+  "en": "No runnable page",
+  "hk": "暫無可運行頁面"
+ },
+ "暂无数据绑定，点击“添加绑定”关联设备数据点或变量。": {
+  "en": "No data bindings yet. Click \"Add Binding\" to link device data points or variables.",
+  "hk": "暫無數據綁定，點擊「添加綁定」關聯設備數據點或變量。"
+ },
+ "暂无查询数据": {
+  "en": "No query data",
+  "hk": "暫無查詢數據"
+ },
+ "暂无状态映射，点击“添加状态”配置设备条件与状态输出。": {
+  "en": "No state mappings yet. Click \"Add State\" to configure device conditions and state outputs.",
+  "hk": "暫無狀態映射，點擊「添加狀態」配置設備條件與狀態輸出。"
+ },
+ "暂无素材": {
+  "en": "No assets",
+  "hk": "暫無素材"
+ },
+ "暂无自定义材质，可保存当前材质参数以便复用。": {
+  "en": "No custom materials yet. Save current material parameters for reuse.",
+  "hk": "暫無自定義材質，可保存當前材質參數以便復用。"
+ },
+ "暂无设备": {
+  "en": "No devices",
+  "hk": "暫無設備"
+ },
+ "更多 (": {
+  "en": "More (",
+  "hk": "更多 ("
+ },
+ "更新": {
+  "en": "Update",
+  "hk": "更新"
+ },
+ "更新时间": {
+  "en": "Update Time",
+  "hk": "更新時間"
+ },
+ "替换当前页": {
+  "en": "Replace Current Page",
+  "hk": "替換當前頁"
+ },
+ "最多上传 4 张参考图": {
+  "en": "Up to 4 reference images can be uploaded",
+  "hk": "最多上傳 4 張參考圖"
+ },
+ "最大值": {
+  "en": "Max",
+  "hk": "最大值"
+ },
+ "最大值（区间）": {
+  "en": "Max (Range)",
+  "hk": "最大值（區間）"
+ },
+ "最小透明度": {
+  "en": "Min Opacity",
+  "hk": "最小透明度"
+ },
+ "月报": {
+  "en": "Monthly Report",
+  "hk": "月報"
+ },
+ "未保存": {
+  "en": "Unsaved",
+  "hk": "未保存"
+ },
+ "未发现可用的 LVGL 运行时设备": {
+  "en": "No available LVGL runtime devices found",
+  "hk": "未發現可用的 LVGL 運行時設備"
+ },
+ "未找到匹配的 3D 组件": {
+  "en": "No matching 3D components",
+  "hk": "未找到匹配的 3D 組件"
+ },
+ "未找到匹配的模板": {
+  "en": "No matching templates",
+  "hk": "未找到匹配的模板"
+ },
+ "未找到匹配组件": {
+  "en": "No matching components",
+  "hk": "未找到匹配組件"
+ },
+ "未找到该数字孪生应用的页面数据": {
+  "en": "Page data not found for this digital twin application",
+  "hk": "未找到該數字孿生應用的頁面數據"
+ },
+ "未搜索到在线的LVGL运行时板子": {
+  "en": "No online LVGL runtime boards found",
+  "hk": "未搜索到在線的LVGL運行時板子"
+ },
+ "未登录": {
+  "en": "Not logged in",
+  "hk": "未登錄"
+ },
+ "未确认": {
+  "en": "Unacknowledged",
+  "hk": "未確認"
+ },
+ "未选中对象": {
+  "en": "No object selected",
+  "hk": "未選中對象"
+ },
+ "未配置动画组时，模型加载后会默认循环播放全部动画片段。": {
+  "en": "When no animation group is configured, all animation clips loop by default after the model loads.",
+  "hk": "未配置動畫組時，模型加載後會默認循環播放全部動畫片段。"
+ },
+ "本地": {
+  "en": "Local",
+  "hk": "本地"
+ },
+ "本地上传 Base64": {
+  "en": "Local Upload Base64",
+  "hk": "本地上傳 Base64"
+ },
+ "本地上传素材": {
+  "en": "Local Uploaded Asset",
+  "hk": "本地上傳素材"
+ },
+ "本地临时对象": {
+  "en": "Local Temporary Object",
+  "hk": "本地臨時對象"
+ },
+ "本地原生对齐版 · 数据协议与演示站一致": {
+  "en": "Native Aligned Edition · Data protocol matches the demo site",
+  "hk": "本地原生對齊版 · 數據協議與演示站一致"
+ },
+ "本地模型": {
+  "en": "Local Models",
+  "hk": "本地模型"
+ },
+ "本地模型列表已刷新": {
+  "en": "Local model list refreshed",
+  "hk": "本地模型列表已刷新"
+ },
+ "权限": {
+  "en": "Permissions",
+  "hk": "權限"
+ },
+ "权限标识": {
+  "en": "Permission Key",
+  "hk": "權限標識"
+ },
+ "材质": {
+  "en": "Material",
+  "hk": "材質"
+ },
+ "材质-{p0}": {
+  "en": "Material-{p0}",
+  "hk": "材質-{p0}"
+ },
+ "材质名称": {
+  "en": "Material Name",
+  "hk": "材質名稱"
+ },
+ "材质库": {
+  "en": "Material Library",
+  "hk": "材質庫"
+ },
+ "材质预设": {
+  "en": "Material Presets",
+  "hk": "材質預設"
+ },
+ "条件": {
+  "en": "Condition",
+  "hk": "條件"
+ },
+ "条件启用": {
+  "en": "Enable Condition",
+  "hk": "條件啓用"
+ },
+ "条件模式": {
+  "en": "Condition Mode",
+  "hk": "條件模式"
+ },
+ "条件触发播放": {
+  "en": "Play When Condition Met",
+  "hk": "條件觸發播放"
+ },
+ "查 询": {
+  "en": "Query",
+  "hk": "查 詢"
+ },
+ "标准": {
+  "en": "Standard",
+  "hk": "標準"
+ },
+ "标签文字": {
+  "en": "Label Text",
+  "hk": "標籤文字"
+ },
+ "标签边框": {
+  "en": "Label Border",
+  "hk": "標籤邊框"
+ },
+ "标签透明度": {
+  "en": "Label Opacity",
+  "hk": "標籤透明度"
+ },
+ "校验语法": {
+  "en": "Validate Syntax",
+  "hk": "校驗語法"
+ },
+ "校验通过": {
+  "en": "Validation passed",
+  "hk": "校驗通過"
+ },
+ "样式与边框": {
+  "en": "Style & Border",
+  "hk": "樣式與邊框"
+ },
+ "格式刷": {
+  "en": "Format Painter",
+  "hk": "格式刷"
+ },
+ "格式刷已启用，点击目标组件应用样式": {
+  "en": "Format painter enabled. Click target components to apply the style.",
+  "hk": "格式刷已啓用，點擊目標組件應用樣式"
+ },
+ "格式刷已启用：点击目标组件应用样式": {
+  "en": "Format painter enabled: click target components to apply the style",
+  "hk": "格式刷已啓用：點擊目標組件應用樣式"
+ },
+ "检查": {
+  "en": "Inspect",
+  "hk": "檢查"
+ },
+ "楼层：1F": {
+  "en": "Floor: 1F",
+  "hk": "樓層：1F"
+ },
+ "模型": {
+  "en": "Model",
+  "hk": "模型"
+ },
+ "模型 {p0} 下载成功": {
+  "en": "Model {p0} downloaded successfully",
+  "hk": "模型 {p0} 下載成功"
+ },
+ "模型加载失败：{p0}": {
+  "en": "Model load failed: {p0}",
+  "hk": "模型加載失敗：{p0}"
+ },
+ "模型动画": {
+  "en": "Model Animation",
+  "hk": "模型動畫"
+ },
+ "模型动画片段（": {
+  "en": "Model Animation Clips (",
+  "hk": "模型動畫片段（"
+ },
+ "模型名称": {
+  "en": "Model Name",
+  "hk": "模型名稱"
+ },
+ "模型已上传并添加到场景": {
+  "en": "Model uploaded and added to the scene",
+  "hk": "模型已上傳並添加到場景"
+ },
+ "模型已加载到场景": {
+  "en": "Model loaded into the scene",
+  "hk": "模型已加載到場景"
+ },
+ "模型文件过大（超过 60MB）": {
+  "en": "Model file is too large (over 60MB)",
+  "hk": "模型文件過大（超過 60MB）"
+ },
+ "模型类型": {
+  "en": "Model Type",
+  "hk": "模型類型"
+ },
+ "模板已应用": {
+  "en": "Template applied",
+  "hk": "模板已應用"
+ },
+ "正向": {
+  "en": "Forward",
+  "hk": "正向"
+ },
+ "正在下发升级...": {
+  "en": "Deploying upgrade...",
+  "hk": "正在下發升級..."
+ },
+ "正在下载/升级LVGL运行时...": {
+  "en": "Downloading/upgrading LVGL runtime...",
+  "hk": "正在下載/升級LVGL運行時..."
+ },
+ "正在下载运行时...": {
+  "en": "Downloading runtime...",
+  "hk": "正在下載運行時..."
+ },
+ "正在加载 3D 场景数据...": {
+  "en": "Loading 3D scene data...",
+  "hk": "正在加載 3D 場景數據..."
+ },
+ "正在加载 3D 数字孪生场景...": {
+  "en": "Loading 3D digital twin scene...",
+  "hk": "正在加載 3D 數字孿生場景..."
+ },
+ "正在加载 PolyHaven 模型库...": {
+  "en": "Loading PolyHaven model library...",
+  "hk": "正在加載 PolyHaven 模型庫..."
+ },
+ "正在加载组态数据...": {
+  "en": "Loading configuration data...",
+  "hk": "正在加載組態數據..."
+ },
+ "正在加载运行画面...": {
+  "en": "Loading runtime screen...",
+  "hk": "正在加載運行畫面..."
+ },
+ "正在处理模型文件...": {
+  "en": "Processing model file...",
+  "hk": "正在處理模型文件..."
+ },
+ "正常": {
+  "en": "Normal",
+  "hk": "正常"
+ },
+ "正视": {
+  "en": "Front View",
+  "hk": "正視"
+ },
+ "比较值": {
+  "en": "Comparison Value",
+  "hk": "比較值"
+ },
+ "水厂 B": {
+  "en": "Water Plant B",
+  "hk": "水廠 B"
+ },
+ "水处理工艺流程监控画面，包含泵站、水池液位和实时数据卡片": {
+  "en": "Water treatment process monitoring screen with pump stations, tank levels and real-time data cards",
+  "hk": "水處理工藝流程監控畫面，包含泵站、水池液位和實時數據卡片"
+ },
+ "水平等距": {
+  "en": "Distribute Horizontally",
+  "hk": "水平等距"
+ },
+ "水平翻转": {
+  "en": "Flip Horizontal",
+  "hk": "水平翻轉"
+ },
+ "泵站 A": {
+  "en": "Pump Station A",
+  "hk": "泵站 A"
+ },
+ "流动方向": {
+  "en": "Flow Direction",
+  "hk": "流動方向"
+ },
+ "流动管道": {
+  "en": "Flow Pipe",
+  "hk": "流動管道"
+ },
+ "流动管道 {p0}": {
+  "en": "Flow Pipe {p0}",
+  "hk": "流動管道 {p0}"
+ },
+ "流动管道创建成功": {
+  "en": "Flow pipe created",
+  "hk": "流動管道創建成功"
+ },
+ "流动管道绘制模式：点击场景添加节点，双击或 Enter 完成，Esc 取消": {
+  "en": "Flow pipe drawing mode: click the scene to add nodes, double-click or press Enter to finish, Esc to cancel",
+  "hk": "流動管道繪製模式：點擊場景添加節點，雙擊或 Enter 完成，Esc 取消"
+ },
+ "流动管道绘制：单击场景添加节点（已添加": {
+  "en": "Flow pipe drawing: click the scene to add nodes (added",
+  "hk": "流動管道繪製：單擊場景添加節點（已添加"
+ },
+ "流动管道绘制：单击场景添加节点，双击或 Enter 完成，ESC 取消": {
+  "en": "Flow pipe drawing: click the scene to add nodes, double-click or press Enter to finish, ESC to cancel",
+  "hk": "流動管道繪製：單擊場景添加節點，雙擊或 Enter 完成，ESC 取消"
+ },
+ "流动虚线长度": {
+  "en": "Flow Dash Length",
+  "hk": "流動虛線長度"
+ },
+ "流速": {
+  "en": "Flow Speed",
+  "hk": "流速"
+ },
+ "流量波动超限": {
+  "en": "Flow fluctuation out of range",
+  "hk": "流量波動超限"
+ },
+ "浮动": {
+  "en": "Float",
+  "hk": "浮動"
+ },
+ "浮动幅度": {
+  "en": "Float Amplitude",
+  "hk": "浮動幅度"
+ },
+ "浮动速度": {
+  "en": "Float Speed",
+  "hk": "浮動速度"
+ },
+ "液位低于下限": {
+  "en": "Level below lower limit",
+  "hk": "液位低於下限"
+ },
+ "液位低限报警": {
+  "en": "Low level alarm",
+  "hk": "液位低限報警"
+ },
+ "添加到画布": {
+  "en": "Add to Canvas",
+  "hk": "添加到畫布"
+ },
+ "添加动作": {
+  "en": "Add Action",
+  "hk": "添加動作"
+ },
+ "添加数据点": {
+  "en": "Add Data Point",
+  "hk": "添加數據點"
+ },
+ "添加映射": {
+  "en": "Add Mapping",
+  "hk": "添加映射"
+ },
+ "添加行为": {
+  "en": "Add Behavior",
+  "hk": "添加行爲"
+ },
+ "清理失效事件": {
+  "en": "Clean Invalid Events",
+  "hk": "清理失效事件"
+ },
+ "清理失效关键帧": {
+  "en": "Clean Invalid Keyframes",
+  "hk": "清理失效關鍵幀"
+ },
+ "清除": {
+  "en": "Clear",
+  "hk": "清除"
+ },
+ "清除颜色": {
+  "en": "Clear Color",
+  "hk": "清除顏色"
+ },
+ "渐变": {
+  "en": "Gradient",
+  "hk": "漸變"
+ },
+ "渐变色": {
+  "en": "Gradient Color",
+  "hk": "漸變色"
+ },
+ "滑块": {
+  "en": "Slider",
+  "hk": "滑塊"
+ },
+ "滚动字幕": {
+  "en": "Scrolling Marquee",
+  "hk": "滾動字幕"
+ },
+ "滚动字幕内容": {
+  "en": "Scrolling Marquee Content",
+  "hk": "滾動字幕內容"
+ },
+ "滚轮缩放": {
+  "en": "Wheel to zoom",
+  "hk": "滾輪縮放"
+ },
+ "滨河大道": {
+  "en": "Binhe Avenue",
+  "hk": "濱河大道"
+ },
+ "灯光": {
+  "en": "Lighting",
+  "hk": "燈光"
+ },
+ "灯光参数": {
+  "en": "Light Parameters",
+  "hk": "燈光參數"
+ },
+ "灯光类型": {
+  "en": "Light Type",
+  "hk": "燈光類型"
+ },
+ "灯光设置": {
+  "en": "Light Settings",
+  "hk": "燈光設置"
+ },
+ "点位名称": {
+  "en": "Point Name",
+  "hk": "點位名稱"
+ },
+ "点光源": {
+  "en": "Point Light",
+  "hk": "點光源"
+ },
+ "点击": {
+  "en": "Click",
+  "hk": "點擊"
+ },
+ "点击 click": {
+  "en": "Click click",
+  "hk": "點擊 click"
+ },
+ "点击模板卡片或「应用」按钮将替换当前场景": {
+  "en": "Clicking a template card or the Apply button will replace the current scene",
+  "hk": "點擊模板卡片或「應用」按鈕將替換當前場景"
+ },
+ "点击选择贴图": {
+  "en": "Click to select texture",
+  "hk": "點擊選擇貼圖"
+ },
+ "点线 dotted": {
+  "en": "Dotted",
+  "hk": "點線 dotted"
+ },
+ "版本": {
+  "en": "Version",
+  "hk": "版本"
+ },
+ "特效": {
+  "en": "Effects",
+  "hk": "特效"
+ },
+ "状态图片": {
+  "en": "Status Image",
+  "hk": "狀態圖片"
+ },
+ "状态文本": {
+  "en": "Status Text",
+  "hk": "狀態文本"
+ },
+ "状态映射表": {
+  "en": "State Mapping Table",
+  "hk": "狀態映射表"
+ },
+ "状态条件": {
+  "en": "State Condition",
+  "hk": "狀態條件"
+ },
+ "环境光": {
+  "en": "Ambient Light",
+  "hk": "環境光"
+ },
+ "环境预设": {
+  "en": "Environment Preset",
+  "hk": "環境預設"
+ },
+ "生产中": {
+  "en": "In Production",
+  "hk": "生產中"
+ },
+ "生成方式": {
+  "en": "Generation Mode",
+  "hk": "生成方式"
+ },
+ "用户状态": {
+  "en": "User Status",
+  "hk": "用戶狀態"
+ },
+ "电控": {
+  "en": "Electrical Control",
+  "hk": "電控"
+ },
+ "画布为空，从左侧组件库点击或拖拽添加 3D 对象 / 2D 组件": {
+  "en": "Canvas is empty. Click or drag 3D objects / 2D components from the left component library.",
+  "hk": "畫布爲空，從左側組件庫點擊或拖拽添加 3D 對象 / 2D 組件"
+ },
+ "画布宽度": {
+  "en": "Canvas Width",
+  "hk": "畫布寬度"
+ },
+ "画布高度": {
+  "en": "Canvas Height",
+  "hk": "畫布高度"
+ },
+ "登录": {
+  "en": "Login",
+  "hk": "登錄"
+ },
+ "登录密码": {
+  "en": "Login Password",
+  "hk": "登錄密碼"
+ },
+ "登录按钮": {
+  "en": "Login Button",
+  "hk": "登錄按鈕"
+ },
+ "登录用户名": {
+  "en": "Login Username",
+  "hk": "登錄用戶名"
+ },
+ "登录页": {
+  "en": "Login Page",
+  "hk": "登錄頁"
+ },
+ "登录页已存在，每个应用仅允许一个登录页": {
+  "en": "A login page already exists. Each application allows only one login page.",
+  "hk": "登錄頁已存在，每個應用僅允許一個登錄頁"
+ },
+ "监测点 03": {
+  "en": "Monitoring Point 03",
+  "hk": "監測點 03"
+ },
+ "目标": {
+  "en": "Target",
+  "hk": "目標"
+ },
+ "目标板子": {
+  "en": "Target Board",
+  "hk": "目標板子"
+ },
+ "目标页面": {
+  "en": "Target Page",
+  "hk": "目標頁面"
+ },
+ "直接": {
+  "en": "Direct",
+  "hk": "直接"
+ },
+ "相机": {
+  "en": "Camera",
+  "hk": "相機"
+ },
+ "确定删除页面「{p0}」吗？此操作不可恢复。": {
+  "en": "Delete page \"{p0}\"? This action cannot be undone.",
+  "hk": "確定刪除頁面「{p0}」嗎？此操作不可恢復。"
+ },
+ "礼盒装": {
+  "en": "Gift Box",
+  "hk": "禮盒裝"
+ },
+ "禁用动画": {
+  "en": "Disable Animation",
+  "hk": "禁用動畫"
+ },
+ "离开编辑器": {
+  "en": "Leave Editor",
+  "hk": "離開編輯器"
+ },
+ "离线": {
+  "en": "Offline",
+  "hk": "離線"
+ },
+ "离线瓦片": {
+  "en": "Offline Tiles",
+  "hk": "離線瓦片"
+ },
+ "科技图标": {
+  "en": "Tech Icon",
+  "hk": "科技圖標"
+ },
+ "移入 mouseenter": {
+  "en": "Mouse Enter mouseenter",
+  "hk": "移入 mouseenter"
+ },
+ "移出 mouseleave": {
+  "en": "Mouse Leave mouseleave",
+  "hk": "移出 mouseleave"
+ },
+ "移动": {
+  "en": "Move",
+  "hk": "移動"
+ },
+ "移动 animateMove": {
+  "en": "Move animateMove",
+  "hk": "移動 animateMove"
+ },
+ "移动工具": {
+  "en": "Move Tool",
+  "hk": "移動工具"
+ },
+ "移动模式": {
+  "en": "Move Mode",
+  "hk": "移動模式"
+ },
+ "移动绑定 move": {
+  "en": "Move Binding move",
+  "hk": "移動綁定 move"
+ },
+ "移动选中对象（Shift 加速）": {
+  "en": "Move selected object (Shift to speed up)",
+  "hk": "移動選中對象（Shift 加速）"
+ },
+ "等于": {
+  "en": "Equals",
+  "hk": "等於"
+ },
+ "管道-05": {
+  "en": "Pipe-05",
+  "hk": "管道-05"
+ },
+ "管道半径": {
+  "en": "Pipe Radius",
+  "hk": "管道半徑"
+ },
+ "箭头": {
+  "en": "Arrow",
+  "hk": "箭頭"
+ },
+ "类型": {
+  "en": "Type",
+  "hk": "類型"
+ },
+ "粒子参数": {
+  "en": "Particle Parameters",
+  "hk": "粒子參數"
+ },
+ "粒子大小": {
+  "en": "Particle Size",
+  "hk": "粒子大小"
+ },
+ "粒子数量": {
+  "en": "Particle Count",
+  "hk": "粒子數量"
+ },
+ "粗糙度": {
+  "en": "Roughness",
+  "hk": "粗糙度"
+ },
+ "粘贴": {
+  "en": "Paste",
+  "hk": "粘貼"
+ },
+ "系统图库": {
+  "en": "System Gallery",
+  "hk": "系統圖庫"
+ },
+ "系统图库-{p0}": {
+  "en": "System Gallery-{p0}",
+  "hk": "系統圖庫-{p0}"
+ },
+ "系统模型": {
+  "en": "System Models",
+  "hk": "系統模型"
+ },
+ "系统脚本": {
+  "en": "System Script",
+  "hk": "系統腳本"
+ },
+ "系统脚本 SysScript": {
+  "en": "System Script SysScript",
+  "hk": "系統腳本 SysScript"
+ },
+ "系统视频": {
+  "en": "System Video",
+  "hk": "系統視頻"
+ },
+ "素材": {
+  "en": "Assets",
+  "hk": "素材"
+ },
+ "级别": {
+  "en": "Level",
+  "hk": "級別"
+ },
+ "纯色": {
+  "en": "Solid Color",
+  "hk": "純色"
+ },
+ "线": {
+  "en": "Line",
+  "hk": "線"
+ },
+ "线宽": {
+  "en": "Line Width",
+  "hk": "線寬"
+ },
+ "线框": {
+  "en": "Wireframe",
+  "hk": "線框"
+ },
+ "组件「{p0}」的 JSON 配置无效 ({p1})": {
+  "en": "Component \"{p0}\" has invalid JSON configuration ({p1})",
+  "hk": "組件「{p0}」的 JSON 配置無效 ({p1})"
+ },
+ "组件专属配置": {
+  "en": "Component-Specific Configuration",
+  "hk": "組件專屬配置"
+ },
+ "组件属性：样式 / 数据 / 行为 / 状态 / 动画；未选中组件时显示页面属性": {
+  "en": "Component properties: Style / Data / Behavior / State / Animation; page properties are shown when no component is selected",
+  "hk": "組件屬性：樣式 / 數據 / 行爲 / 狀態 / 動畫；未選中組件時顯示頁面屬性"
+ },
+ "组件库": {
+  "en": "Component Library",
+  "hk": "組件庫"
+ },
+ "组件数：": {
+  "en": "Components:",
+  "hk": "組件數："
+ },
+ "组合": {
+  "en": "Group",
+  "hk": "組合"
+ },
+ "组合框": {
+  "en": "Combo Box",
+  "hk": "組合框"
+ },
+ "绘图图形": {
+  "en": "Drawing Shape",
+  "hk": "繪圖圖形"
+ },
+ "继续保存": {
+  "en": "Continue Saving",
+  "hk": "繼續保存"
+ },
+ "继续编辑": {
+  "en": "Continue Editing",
+  "hk": "繼續編輯"
+ },
+ "编辑 JSON": {
+  "en": "Edit JSON",
+  "hk": "編輯 JSON"
+ },
+ "编辑页面 JSON": {
+  "en": "Edit Page JSON",
+  "hk": "編輯頁面 JSON"
+ },
+ "缩小": {
+  "en": "Zoom Out",
+  "hk": "縮小"
+ },
+ "缩放": {
+  "en": "Scale",
+  "hk": "縮放"
+ },
+ "缩放 Zoom": {
+  "en": "Zoom Zoom",
+  "hk": "縮放 Zoom"
+ },
+ "缩放{p0}": {
+  "en": "Scale {p0}",
+  "hk": "縮放{p0}"
+ },
+ "缩放工具": {
+  "en": "Scale Tool",
+  "hk": "縮放工具"
+ },
+ "缩放模式": {
+  "en": "Scale Mode",
+  "hk": "縮放模式"
+ },
+ "缺少应用标识": {
+  "en": "Missing application identifier",
+  "hk": "缺少應用標識"
+ },
+ "缺少数字孪生应用标识": {
+  "en": "Missing digital twin application identifier",
+  "hk": "缺少數字孿生應用標識"
+ },
+ "网格": {
+  "en": "Grid",
+  "hk": "網格"
+ },
+ "网格设置": {
+  "en": "Grid Settings",
+  "hk": "網格設置"
+ },
+ "网页": {
+  "en": "Web Page",
+  "hk": "網頁"
+ },
+ "网页地址": {
+  "en": "Web Address",
+  "hk": "網頁地址"
+ },
+ "网页嵌入": {
+  "en": "Web Embed",
+  "hk": "網頁嵌入"
+ },
+ "置底": {
+  "en": "Send to Back",
+  "hk": "置底"
+ },
+ "置顶": {
+  "en": "Bring to Front",
+  "hk": "置頂"
+ },
+ "聚光灯": {
+  "en": "Spotlight",
+  "hk": "聚光燈"
+ },
+ "聚焦": {
+  "en": "Focus",
+  "hk": "聚焦"
+ },
+ "聚焦对象": {
+  "en": "Focus Object",
+  "hk": "聚焦對象"
+ },
+ "聚焦选中对象": {
+  "en": "Focus Selected Object",
+  "hk": "聚焦選中對象"
+ },
+ "背景": {
+  "en": "Background",
+  "hk": "背景"
+ },
+ "背景图片 URL": {
+  "en": "Background Image URL",
+  "hk": "背景圖片 URL"
+ },
+ "背景条": {
+  "en": "Background Bar",
+  "hk": "背景條"
+ },
+ "背景模型": {
+  "en": "Background Model",
+  "hk": "背景模型"
+ },
+ "背景色": {
+  "en": "Background Color",
+  "hk": "背景色"
+ },
+ "背景色值(ARGB/HEX)": {
+  "en": "Background Color (ARGB/HEX)",
+  "hk": "背景色值(ARGB/HEX)"
+ },
+ "脚本列表": {
+  "en": "Script List",
+  "hk": "腳本列表"
+ },
+ "脚本无效：{p0}": {
+  "en": "Invalid script: {p0}",
+  "hk": "腳本無效：{p0}"
+ },
+ "脚本语法正确": {
+  "en": "Script syntax is valid",
+  "hk": "腳本語法正確"
+ },
+ "自动关闭": {
+  "en": "Auto Close",
+  "hk": "自動關閉"
+ },
+ "自动写值": {
+  "en": "Auto Write Value",
+  "hk": "自動寫值"
+ },
+ "自动巡览": {
+  "en": "Auto Tour",
+  "hk": "自動巡覽"
+ },
+ "自动播放": {
+  "en": "Autoplay",
+  "hk": "自動播放"
+ },
+ "自发光": {
+  "en": "Emissive",
+  "hk": "自發光"
+ },
+ "自定义": {
+  "en": "Custom",
+  "hk": "自定義"
+ },
+ "自定义 Custom": {
+  "en": "Custom Custom",
+  "hk": "自定義 Custom"
+ },
+ "自定义组件": {
+  "en": "Custom Component",
+  "hk": "自定義組件"
+ },
+ "自旋": {
+  "en": "Spin",
+  "hk": "自旋"
+ },
+ "节点数量": {
+  "en": "Node Count",
+  "hk": "節點數量"
+ },
+ "菜单{p0}": {
+  "en": "Menu {p0}",
+  "hk": "菜單{p0}"
+ },
+ "菜单名称": {
+  "en": "Menu Name",
+  "hk": "菜單名稱"
+ },
+ "菜单页 isMenu": {
+  "en": "Menu Page isMenu",
+  "hk": "菜單頁 isMenu"
+ },
+ "菜单页面 PageList": {
+  "en": "Menu Page PageList",
+  "hk": "菜單頁面 PageList"
+ },
+ "虚线 dashed": {
+  "en": "Dashed",
+  "hk": "虛線 dashed"
+ },
+ "虚线间隔": {
+  "en": "Dash Gap",
+  "hk": "虛線間隔"
+ },
+ "行业": {
+  "en": "Industry",
+  "hk": "行業"
+ },
+ "行为": {
+  "en": "Behavior",
+  "hk": "行爲"
+ },
+ "行为事件": {
+  "en": "Behavior Events",
+  "hk": "行爲事件"
+ },
+ "表达式": {
+  "en": "Expression",
+  "hk": "表達式"
+ },
+ "表达式 isExpression": {
+  "en": "Expression isExpression",
+  "hk": "表達式 isExpression"
+ },
+ "表达式模式": {
+  "en": "Expression Mode",
+  "hk": "表達式模式"
+ },
+ "视图类型": {
+  "en": "View Type",
+  "hk": "視圖類型"
+ },
+ "视角 {p0}": {
+  "en": "View {p0}",
+  "hk": "視角 {p0}"
+ },
+ "视频": {
+  "en": "Video",
+  "hk": "視頻"
+ },
+ "视频列表": {
+  "en": "Video List",
+  "hk": "視頻列表"
+ },
+ "视频加载失败": {
+  "en": "Video load failed",
+  "hk": "視頻加載失敗"
+ },
+ "视频地址": {
+  "en": "Video URL",
+  "hk": "視頻地址"
+ },
+ "视频播放失败": {
+  "en": "Video playback failed",
+  "hk": "視頻播放失敗"
+ },
+ "视频源": {
+  "en": "Video Source",
+  "hk": "視頻源"
+ },
+ "解组": {
+  "en": "Ungroup",
+  "hk": "解組"
+ },
+ "解锁": {
+  "en": "Unlock",
+  "hk": "解鎖"
+ },
+ "解锁全部": {
+  "en": "Unlock All",
+  "hk": "解鎖全部"
+ },
+ "解锁对象": {
+  "en": "Unlock Object",
+  "hk": "解鎖對象"
+ },
+ "设为首页": {
+  "en": "Set as Home Page",
+  "hk": "設爲首頁"
+ },
+ "设为默认": {
+  "en": "Set as Default",
+  "hk": "設爲默認"
+ },
+ "设备": {
+  "en": "Device",
+  "hk": "設備"
+ },
+ "设备{p0}": {
+  "en": "Device {p0}",
+  "hk": "設備{p0}"
+ },
+ "设备实时表格": {
+  "en": "Device Real-time Table",
+  "hk": "設備實時表格"
+ },
+ "设备容器": {
+  "en": "Device Container",
+  "hk": "設備容器"
+ },
+ "设备序列号": {
+  "en": "Device Serial Number",
+  "hk": "設備序列號"
+ },
+ "设备报警列表": {
+  "en": "Device Alarm List",
+  "hk": "設備報警列表"
+ },
+ "设备视图": {
+  "en": "Device View",
+  "hk": "設備視圖"
+ },
+ "设备视图 DeviceView": {
+  "en": "Device View DeviceView",
+  "hk": "設備視圖 DeviceView"
+ },
+ "设置首页失败": {
+  "en": "Failed to set home page",
+  "hk": "設置首頁失敗"
+ },
+ "访问": {
+  "en": "Visits",
+  "hk": "訪問"
+ },
+ "识别画面": {
+  "en": "Detection Screen",
+  "hk": "識別畫面"
+ },
+ "该分类暂无组件": {
+  "en": "No components in this category",
+  "hk": "該分類暫無組件"
+ },
+ "语音提示": {
+  "en": "Voice Prompt",
+  "hk": "語音提示"
+ },
+ "语音状态": {
+  "en": "Voice Status",
+  "hk": "語音狀態"
+ },
+ "请先选中要复制样式的组件": {
+  "en": "Please select the component whose style you want to copy",
+  "hk": "請先選中要複製樣式的組件"
+ },
+ "请在「自定义」中上传或选择 WebComponent 资源": {
+  "en": "Please upload or select a WebComponent asset in \"Custom\"",
+  "hk": "請在「自定義」中上傳或選擇 WebComponent 資源"
+ },
+ "请在场景中依次单击添加管道节点，双击或按 Enter 完成": {
+  "en": "Click in the scene to add pipe nodes one by one, double-click or press Enter to finish",
+  "hk": "請在場景中依次單擊添加管道節點，雙擊或按 Enter 完成"
+ },
+ "请在场景中选择一个对象以编辑属性": {
+  "en": "Please select an object in the scene to edit its properties",
+  "hk": "請在場景中選擇一個對象以編輯屬性"
+ },
+ "请检查模型地址": {
+  "en": "Please check the model URL",
+  "hk": "請檢查模型地址"
+ },
+ "请至少选择两个组件进行组合": {
+  "en": "Please select at least two components to group",
+  "hk": "請至少選擇兩個組件進行組合"
+ },
+ "请输入场景描述": {
+  "en": "Please enter a scene description",
+  "hk": "請輸入場景描述"
+ },
+ "请输入密码": {
+  "en": "Please enter the password",
+  "hk": "請輸入密碼"
+ },
+ "请输入已授权当前应用的用户名": {
+  "en": "Please enter a username authorized for the current application",
+  "hk": "請輸入已授權當前應用的用戶名"
+ },
+ "请输入操作密码": {
+  "en": "Please enter the operation password",
+  "hk": "請輸入操作密碼"
+ },
+ "请输入运行账号和密码": {
+  "en": "Please enter the runtime username and password",
+  "hk": "請輸入運行賬號和密碼"
+ },
+ "请输入运行账号密码": {
+  "en": "Please enter the runtime username and password",
+  "hk": "請輸入運行賬號密碼"
+ },
+ "请输入页面名称": {
+  "en": "Please enter a page name",
+  "hk": "請輸入頁面名稱"
+ },
+ "请选择": {
+  "en": "Please select",
+  "hk": "請選擇"
+ },
+ "请选择一个对象": {
+  "en": "Please select an object",
+  "hk": "請選擇一個對象"
+ },
+ "请选择左侧设备": {
+  "en": "Please select a device on the left",
+  "hk": "請選擇左側設備"
+ },
+ "请选择数据点": {
+  "en": "Please select a data point",
+  "hk": "請選擇數據點"
+ },
+ "请选择要下载的LVGL运行时板子": {
+  "en": "Please select the LVGL runtime board to download to",
+  "hk": "請選擇要下載的LVGL運行時板子"
+ },
+ "请选择要下载的应用": {
+  "en": "Please select the application to download",
+  "hk": "請選擇要下載的應用"
+ },
+ "请选择页面": {
+  "en": "Please select a page",
+  "hk": "請選擇頁面"
+ },
+ "请配置网页地址": {
+  "en": "Please configure the web address",
+  "hk": "請配置網頁地址"
+ },
+ "调整场景光照效果": {
+  "en": "Adjust scene lighting effects",
+  "hk": "調整場景光照效果"
+ },
+ "调整场景环境效果": {
+  "en": "Adjust scene environment effects",
+  "hk": "調整場景環境效果"
+ },
+ "贴图": {
+  "en": "Texture",
+  "hk": "貼圖"
+ },
+ "资源": {
+  "en": "Resources",
+  "hk": "資源"
+ },
+ "轮播": {
+  "en": "Carousel",
+  "hk": "輪播"
+ },
+ "轮播图": {
+  "en": "Carousel",
+  "hk": "輪播圖"
+ },
+ "输入框": {
+  "en": "Input",
+  "hk": "輸入框"
+ },
+ "输出结果": {
+  "en": "Output Result",
+  "hk": "輸出結果"
+ },
+ "边饰 1": {
+  "en": "Border 1",
+  "hk": "邊飾 1"
+ },
+ "边饰 2": {
+  "en": "Border 2",
+  "hk": "邊飾 2"
+ },
+ "边饰 3": {
+  "en": "Border 3",
+  "hk": "邊飾 3"
+ },
+ "运行密码": {
+  "en": "Runtime Password",
+  "hk": "運行密碼"
+ },
+ "运行账号": {
+  "en": "Runtime Account",
+  "hk": "運行賬號"
+ },
+ "返回": {
+  "en": "Back",
+  "hk": "返回"
+ },
+ "返回应用列表": {
+  "en": "Back to Application List",
+  "hk": "返回應用列表"
+ },
+ "返回数字孪生列表": {
+  "en": "Back to Digital Twin List",
+  "hk": "返回數字孿生列表"
+ },
+ "进度": {
+  "en": "Progress",
+  "hk": "進度"
+ },
+ "进度条": {
+  "en": "Progress Bar",
+  "hk": "進度條"
+ },
+ "进水流量": {
+  "en": "Inlet Flow",
+  "hk": "進水流量"
+ },
+ "远程组件": {
+  "en": "Remote Component",
+  "hk": "遠程組件"
+ },
+ "追加到当前页": {
+  "en": "Append to Current Page",
+  "hk": "追加到當前頁"
+ },
+ "退出全屏": {
+  "en": "Exit Fullscreen",
+  "hk": "退出全屏"
+ },
+ "退出登录": {
+  "en": "Log Out",
+  "hk": "退出登錄"
+ },
+ "适应屏幕": {
+  "en": "Fit Screen",
+  "hk": "適應屏幕"
+ },
+ "逆时针": {
+  "en": "Counterclockwise",
+  "hk": "逆時針"
+ },
+ "逆时针旋转": {
+  "en": "Rotate Counterclockwise",
+  "hk": "逆時針旋轉"
+ },
+ "选中": {
+  "en": "Selected",
+  "hk": "選中"
+ },
+ "选中:": {
+  "en": "Selected:",
+  "hk": "選中:"
+ },
+ "选择": {
+  "en": "Select",
+  "hk": "選擇"
+ },
+ "选择动画片段（留空=全部）": {
+  "en": "Select Animation Clips (empty = all)",
+  "hk": "選擇動畫片段（留空=全部）"
+ },
+ "选择图片": {
+  "en": "Select Image",
+  "hk": "選擇圖片"
+ },
+ "选择工具": {
+  "en": "Select Tool",
+  "hk": "選擇工具"
+ },
+ "选择日期": {
+  "en": "Select Date",
+  "hk": "選擇日期"
+ },
+ "选择模型文件": {
+  "en": "Select Model File",
+  "hk": "選擇模型文件"
+ },
+ "选择模式": {
+  "en": "Select Mode",
+  "hk": "選擇模式"
+ },
+ "选择系统视频": {
+  "en": "Select System Video",
+  "hk": "選擇系統視頻"
+ },
+ "选择设备数据点": {
+  "en": "Select Device Data Point",
+  "hk": "選擇設備數據點"
+ },
+ "选项{p0}": {
+  "en": "Option {p0}",
+  "hk": "選項{p0}"
+ },
+ "透明": {
+  "en": "Transparent",
+  "hk": "透明"
+ },
+ "透视": {
+  "en": "Perspective",
+  "hk": "透視"
+ },
+ "速度": {
+  "en": "Speed",
+  "hk": "速度"
+ },
+ "配电柜": {
+  "en": "Distribution Cabinet",
+  "hk": "配電櫃"
+ },
+ "重命名": {
+  "en": "Rename",
+  "hk": "重命名"
+ },
+ "重命名失败": {
+  "en": "Rename failed",
+  "hk": "重命名失敗"
+ },
+ "重命名当前页": {
+  "en": "Rename Current Page",
+  "hk": "重命名當前頁"
+ },
+ "重命名页面": {
+  "en": "Rename Page",
+  "hk": "重命名頁面"
+ },
+ "重新加载": {
+  "en": "Reload",
+  "hk": "重新加載"
+ },
+ "重新搜索": {
+  "en": "Search Again",
+  "hk": "重新搜索"
+ },
+ "重新绘制管道节点": {
+  "en": "Redraw Pipe Nodes",
+  "hk": "重新繪製管道節點"
+ },
+ "重置视角": {
+  "en": "Reset View",
+  "hk": "重置視角"
+ },
+ "重要": {
+  "en": "Important",
+  "hk": "重要"
+ },
+ "重试": {
+  "en": "Retry",
+  "hk": "重試"
+ },
+ "金属度": {
+  "en": "Metallic",
+  "hk": "金屬度"
+ },
+ "链接类型": {
+  "en": "Link Type",
+  "hk": "鏈接類型"
+ },
+ "链接跳转": {
+  "en": "Open Link",
+  "hk": "鏈接跳轉"
+ },
+ "链接配置": {
+  "en": "Link Configuration",
+  "hk": "鏈接配置"
+ },
+ "链接页面选择": {
+  "en": "Select Link Page",
+  "hk": "鏈接頁面選擇"
+ },
+ "锁定": {
+  "en": "Lock",
+  "hk": "鎖定"
+ },
+ "锁定对象": {
+  "en": "Lock Object",
+  "hk": "鎖定對象"
+ },
+ "键盘快捷键": {
+  "en": "Keyboard Shortcuts",
+  "hk": "鍵盤快捷鍵"
+ },
+ "长度": {
+  "en": "Length",
+  "hk": "長度"
+ },
+ "闪烁": {
+  "en": "Blink",
+  "hk": "閃爍"
+ },
+ "闪烁 blink": {
+  "en": "Blink blink",
+  "hk": "閃爍 blink"
+ },
+ "闪烁速度": {
+  "en": "Blink Speed",
+  "hk": "閃爍速度"
+ },
+ "阶段{p0}": {
+  "en": "Stage {p0}",
+  "hk": "階段{p0}"
+ },
+ "隐藏元素": {
+  "en": "Hide Element",
+  "hk": "隱藏元素"
+ },
+ "隐藏对象": {
+  "en": "Hide Object",
+  "hk": "隱藏對象"
+ },
+ "隐藏小地图": {
+  "en": "Hide Minimap",
+  "hk": "隱藏小地圖"
+ },
+ "隐藏连接点": {
+  "en": "Hide Connection Points",
+  "hk": "隱藏連接點"
+ },
+ "静音": {
+  "en": "Mute",
+  "hk": "靜音"
+ },
+ "页面 JSON 已更新": {
+  "en": "Page JSON updated",
+  "hk": "頁面 JSON 已更新"
+ },
+ "页面 {p0}": {
+  "en": "Page {p0}",
+  "hk": "頁面 {p0}"
+ },
+ "页面信息": {
+  "en": "Page Information",
+  "hk": "頁面信息"
+ },
+ "页面元素": {
+  "en": "Page Elements",
+  "hk": "頁面元素"
+ },
+ "页面名称不能为空": {
+  "en": "Page name cannot be empty",
+  "hk": "頁面名稱不能爲空"
+ },
+ "页面容器": {
+  "en": "Page Container",
+  "hk": "頁面容器"
+ },
+ "页面已删除": {
+  "en": "Page deleted",
+  "hk": "頁面已刪除"
+ },
+ "页面已复制": {
+  "en": "Page copied",
+  "hk": "頁面已複製"
+ },
+ "页面已添加": {
+  "en": "Page added",
+  "hk": "頁面已添加"
+ },
+ "页面已重命名": {
+  "en": "Page renamed",
+  "hk": "頁面已重命名"
+ },
+ "页面背景图库": {
+  "en": "Page Background Gallery",
+  "hk": "頁面背景圖庫"
+ },
+ "页面资源": {
+  "en": "Page Resources",
+  "hk": "頁面資源"
+ },
+ "页面选择器...": {
+  "en": "Page selector...",
+  "hk": "頁面選擇器..."
+ },
+ "顶对齐": {
+  "en": "Align Top",
+  "hk": "頂對齊"
+ },
+ "顶视": {
+  "en": "Top View",
+  "hk": "頂視"
+ },
+ "项": {
+  "en": "items",
+  "hk": "項"
+ },
+ "项{p0}": {
+  "en": "Item {p0}",
+  "hk": "項{p0}"
+ },
+ "顺时针": {
+  "en": "Clockwise",
+  "hk": "順時針"
+ },
+ "顺时针旋转": {
+  "en": "Rotate Clockwise",
+  "hk": "順時針旋轉"
+ },
+ "预览": {
+  "en": "Preview",
+  "hk": "預覽"
+ },
+ "预览运行": {
+  "en": "Preview & Run",
+  "hk": "預覽運行"
+ },
+ "预警": {
+  "en": "Warning",
+  "hk": "預警"
+ },
+ "预设": {
+  "en": "Preset",
+  "hk": "預設"
+ },
+ "颜色渐变 millcolorGrad": {
+  "en": "Color Gradient millcolorGrad",
+  "hk": "顏色漸變 millcolorGrad"
+ },
+ "风机频率异常": {
+  "en": "Fan frequency abnormal",
+  "hk": "風機頻率異常"
+ },
+ "风格": {
+  "en": "Style",
+  "hk": "風格"
+ },
+ "首页": {
+  "en": "Home",
+  "hk": "首頁"
+ },
+ "高": {
+  "en": "Height",
+  "hk": "高"
+ },
+ "高亮颜色": {
+  "en": "Highlight Color",
+  "hk": "高亮顏色"
+ },
+ "高德": {
+  "en": "AutoNavi",
+  "hk": "高德"
+ },
+ "高级": {
+  "en": "Advanced",
+  "hk": "高級"
+ },
+ "默认尺寸：": {
+  "en": "Default Size:",
+  "hk": "默認尺寸："
+ },
+ "默认视角": {
+  "en": "Default View",
+  "hk": "默認視角"
+ },
+ "鼠标抬起 (mouseup)": {
+  "en": "Mouse Up (mouseup)",
+  "hk": "鼠標抬起 (mouseup)"
+ },
+ "鼠标按下 (mousedown)": {
+  "en": "Mouse Down (mousedown)",
+  "hk": "鼠標按下 (mousedown)"
+ },
+ "鼠标操作": {
+  "en": "Mouse Operation",
+  "hk": "鼠標操作"
+ },
+ "鼠标移入 (mouseenter)": {
+  "en": "Mouse Enter (mouseenter)",
+  "hk": "鼠標移入 (mouseenter)"
+ },
+ "鼠标移出 (mouseleave)": {
+  "en": "Mouse Leave (mouseleave)",
+  "hk": "鼠標移出 (mouseleave)"
+ },
+ "＋ 参考图": {
+  "en": "+ Reference Image",
+  "hk": "＋ 參考圖"
+ },
+ "＋ 添加动画组": {
+  "en": "+ Add Animation Group",
+  "hk": "＋ 添加動畫組"
+ },
+ "操作确认": {
+  "en": "Operation Confirmation",
+  "hk": "操作確認"
+ },
+ "确认执行该操作吗？": {
+  "en": "Execute this operation?",
+  "hk": "確認執行該操作嗎？"
+ },
+ "请输入 {p0} 的值": {
+  "en": "Please enter the value of {p0}",
+  "hk": "請輸入 {p0} 的值"
+ },
+ "操作密码错误": {
+  "en": "Incorrect operation password",
+  "hk": "操作密碼錯誤"
+ },
+ "操作已执行": {
+  "en": "Operation executed",
+  "hk": "操作已執行"
+ },
+ "动作执行失败": {
+  "en": "Action execution failed",
+  "hk": "動作執行失敗"
+ },
+ "history.query 缺少 property": {
+  "en": "history.query missing property",
+  "hk": "history.query 缺少 property"
+ },
+ "history.query 时间范围无效": {
+  "en": "history.query invalid time range",
+  "hk": "history.query 時間範圍無效"
+ },
+ "history.query limit 无效": {
+  "en": "history.query invalid limit",
+  "hk": "history.query limit 無效"
+ },
+ "当前浏览器不支持 WebGL，无法初始化 3D 场景": {
+  "en": "This browser does not support WebGL; unable to initialize the 3D scene",
+  "hk": "當前瀏覽器不支持 WebGL，無法初始化 3D 場景"
+ },
+ "读取模型文件失败": {
+  "en": "Failed to read model file",
+  "hk": "讀取模型文件失敗"
+ },
+ "读取文件失败": {
+  "en": "Failed to read file",
+  "hk": "讀取文件失敗"
+ },
+ "PolyHaven 请求失败 ({p0})": {
+  "en": "PolyHaven request failed ({p0})",
+  "hk": "PolyHaven 請求失敗 ({p0})"
+ },
+ "{p0}面": {
+  "en": "{p0} faces",
+  "hk": "{p0}面"
+ },
+ "PolyHaven 加载失败": {
+  "en": "PolyHaven load failed",
+  "hk": "PolyHaven 加載失敗"
+ },
+ "该模型暂无可下载的 GLB/GLTF 资源": {
+  "en": "No downloadable GLB/GLTF resources for this model",
+  "hk": "該模型暫無可下載的 GLB/GLTF 資源"
+ },
+ "正在下载模型...": {
+  "en": "Downloading model...",
+  "hk": "正在下載模型..."
+ },
+ "下载失败 ({p0})": {
+  "en": "Download failed ({p0})",
+  "hk": "下載失敗 ({p0})"
+ },
+ "正在上传到系统图库...": {
+  "en": "Uploading to system gallery...",
+  "hk": "正在上傳到系統圖庫..."
+ },
+ "刷新": {
+  "en": "Refresh",
+  "hk": "刷新"
+ },
+ "上一页": {
+  "en": "Previous page",
+  "hk": "上一頁"
+ },
+ "下一页": {
+  "en": "Next page",
+  "hk": "下一頁"
+ },
+ "重置": {
+  "en": "Reset",
+  "hk": "重置"
+ },
+ "加载失败": {
+  "en": "Load failed",
+  "hk": "加載失敗"
+ },
+ "暂无数据": {
+  "en": "No data",
+  "hk": "暫無數據"
+ },
+ "关闭": {
+  "en": "Close",
+  "hk": "關閉"
+ },
+ "打开": {
+  "en": "Open",
+  "hk": "打開"
+ },
+ "虚拟键盘": {
+  "en": "Virtual keyboard",
+  "hk": "虛擬鍵盤"
+ },
+ "确定": {
+  "en": "Confirm",
+  "hk": "確定"
+ },
+ "取消": {
+  "en": "Cancel",
+  "hk": "取消"
+ },
+ "文档查看器": {
+  "en": "Document viewer",
+  "hk": "文檔查看器"
+ },
+ "键盘输入": {
+  "en": "Keyboard input",
+  "hk": "鍵盤輸入"
+ },
+ "删除": {
+  "en": "Delete",
+  "hk": "刪除"
+ },
+ "确认": {
+  "en": "Confirm",
+  "hk": "確認"
+ },
+ "暂无内容": {
+  "en": "No content",
+  "hk": "暫無內容"
+ },
+ "加载文档失败": {
+  "en": "Failed to load document",
+  "hk": "加載文檔失敗"
+ },
+ "文档内容为空": {
+  "en": "Document is empty",
+  "hk": "文檔內容爲空"
+ },
+ "选择文件": {
+  "en": "Select file",
+  "hk": "選擇文件"
+ },
+ "全屏显示": {
+  "en": "Fullscreen",
+  "hk": "全屏顯示"
+ },
+ "页面": {
+  "en": "Page",
+  "hk": "頁面"
+ },
+ "重置缩放": {
+  "en": "Reset zoom",
+  "hk": "重置縮放"
+ },
+ "组件": {
+  "en": "components",
+  "hk": "組件"
+ },
+ "数据绑定": {
+  "en": "Data binding",
+  "hk": "數據綁定"
+ },
+ "图表": {
+  "en": "Chart",
+  "hk": "圖表"
+ },
+ "设备状态": {
+  "en": "Device status",
+  "hk": "設備狀態"
+ },
+ "实时趋势": {
+  "en": "Real-time trend",
+  "hk": "實時趨勢"
+ },
+ "视频监控": {
+  "en": "Video surveillance",
+  "hk": "視頻監控"
+ },
+ "导航": {
+  "en": "Navigation",
+  "hk": "導航"
+ },
+ "表格": {
+  "en": "Table",
+  "hk": "表格"
+ },
+ "控件": {
+  "en": "Controls",
+  "hk": "控件"
+ },
+ "模板亮点": {
+  "en": "Highlights",
+  "hk": "模板亮點"
+ },
+ "画布组件": {
+  "en": "Canvas components",
+  "hk": "畫布組件"
+ },
+ "模板信息": {
+  "en": "Template info",
+  "hk": "模板信息"
+ },
+ "模板预览": {
+  "en": "Template preview",
+  "hk": "模板預覽"
+ },
+ "暂未选择模板": {
+  "en": "Select a template to preview",
+  "hk": "暫未選擇模板"
+ }
+}

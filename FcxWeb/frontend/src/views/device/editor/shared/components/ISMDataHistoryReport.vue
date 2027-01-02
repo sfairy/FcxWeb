@@ -6,27 +6,27 @@
           <div class="data-history-row">
             <div class="data-history-col data-history-col-8">
               <div class="data-history-item">
-                <label class="data-history-label">{{ $t('editor.auto.d1f8bd8360') }}</label>
+                <label class="data-history-label">{{ $t('editor.auto.selectDevice') }}</label>
                 <div class="data-history-control">
                   <div class="data-history-select" :class="{ 'is-placeholder': !deviceValue }">
-                    <span class="data-history-select__value">{{ deviceValue || "选择设备" }}</span>
+                    <span class="data-history-select__value">{{ deviceValue || $t('editor.auto.selectDevice') }}</span>
                   </div>
                 </div>
               </div>
             </div>
             <div class="data-history-col data-history-col-8">
               <div class="data-history-item">
-                <label class="data-history-label">{{ $t('editor.auto.d230e22c32') }}</label>
+                <label class="data-history-label">{{ $t('editor.auto.selectData') }}</label>
                 <div class="data-history-control">
                   <div class="data-history-select" :class="{ 'is-placeholder': !dataValueText }">
-                    <span class="data-history-select__value">{{ dataValueText || "选择数据" }}</span>
+                    <span class="data-history-select__value">{{ dataValueText || $t('editor.auto.selectData') }}</span>
                   </div>
                 </div>
               </div>
             </div>
             <div class="data-history-col data-history-col-8">
               <div class="data-history-item data-history-item--date-type">
-                <label class="data-history-label">{{ $t('editor.auto.6dc7723a8e') }}</label>
+                <label class="data-history-label">{{ $t('editor.auto.dateType') }}</label>
                 <div class="data-history-control">
                   <div class="data-history-radio-group">
                     <label
@@ -52,7 +52,7 @@
           <div class="data-history-row data-history-row--second">
             <div class="data-history-col data-history-col-8">
               <div class="data-history-item">
-                <label class="data-history-label">{{ $t('editor.auto.8be21651e3') }}</label>
+                <label class="data-history-label">{{ $t('editor.auto.selectDate') }}</label>
                 <div class="data-history-control">
                   <input
                     class="data-history-input data-history-date-input"
@@ -67,14 +67,14 @@
             </div>
             <div class="data-history-col data-history-col-8 data-history-col--window">
               <div class="data-history-item data-history-item--window">
-                <label class="data-history-label">{{ $t('editor.auto.c92674eed1') }}</label>
+                <label class="data-history-label">{{ $t('editor.auto.timeWindowS') }}</label>
                 <div class="data-history-control data-history-control--window">
                   <input v-model="timeWindow" class="data-history-input" type="text" />
                 </div>
               </div>
             </div>
             <div class="data-history-col data-history-col-2 data-history-col--action">
-              <button type="button" class="data-history-btn data-history-btn--primary" :disabled="loading" @click="onQuery">{{ $t('editor.auto.0ded0b3729') }}</button>
+              <button type="button" class="data-history-btn data-history-btn--primary" :disabled="loading" @click="onQuery">{{ $t('editor.auto.query') }}</button>
             </div>
             <div class="data-history-col data-history-col-2 data-history-col--action">
               <button
@@ -82,7 +82,7 @@
                 class="data-history-btn data-history-btn--primary data-history-btn--export"
                 :disabled="!rows.length || loading"
                 @click="onExport"
-              >{{ $t('editor.auto.f20f33586f') }}</button>
+              >{{ $t('editor.auto.exportReport') }}</button>
             </div>
           </div>
         </form>
@@ -101,7 +101,7 @@
               </tbody>
             </table>
           </div>
-          <div v-else class="data-history-empty">{{ $t('editor.auto.b246458f20') }}</div>
+          <div v-else class="data-history-empty">{{ $t('editor.auto.noData') }}</div>
         </div>
       </div>
     </div>
@@ -111,6 +111,8 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import type { AnyRec } from "../legacyTypes";
+import { useI18nLocale } from "@/composables/useI18nLocale";
+const { t } = useI18nLocale();
 
 defineOptions({ name: "ISMDataHistoryReport" });
 
@@ -127,10 +129,10 @@ const props = withDefaults(
 type DateType = "Day" | "Weekly" | "Month" | "Diy";
 
 const dateTypeOptions: Array<{ value: DateType; label: string }> = [
-  { value: "Day", label: "日报" },
-  { value: "Weekly", label: "周报" },
-  { value: "Month", label: "月报" },
-  { value: "Diy", label: "自定义" }
+  { value: "Day", get label() { return t('editor.auto.dailyReport'); } },
+  { value: "Weekly", get label() { return t('editor.auto.weeklyReport'); } },
+  { value: "Month", get label() { return t('editor.auto.monthlyReport'); } },
+  { value: "Diy", get label() { return t('editor.auto.custom'); } }
 ];
 
 function formatDate(date: Date, pattern: string): string {
@@ -163,7 +165,7 @@ const timeWindow = ref("30");
 const loading = ref(false);
 
 const datePlaceholder = computed(() => {
-  return dateTypeOptions.find((item) => item.value === dateType.value)?.label || "日报";
+  return dateTypeOptions.find((item) => item.value === dateType.value)?.label || t('editor.auto.dailyReport');
 });
 
 function onDateTypeChange() {
@@ -243,7 +245,7 @@ function onExport() {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = `数据历史查询_${Date.now()}.csv`;
+  link.download = t('editor.auto.dataHistoryExportFileName', { p0: Date.now() });
   link.click();
   URL.revokeObjectURL(url);
 }

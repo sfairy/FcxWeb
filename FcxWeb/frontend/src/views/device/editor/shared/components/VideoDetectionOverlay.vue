@@ -1,9 +1,9 @@
 <template>
-  <div class="ism-detection-overlay" :class="{ 'is-visible': visible && boxes.length > 0 }">
+  <div class="ism-detection-overlay video-detection-overlay detection-overlay" :class="{ 'is-visible': visible && boxes.length > 0 }">
     <div
       v-for="(box, index) in normalizedBoxes"
       :key="`${box.label || 'box'}-${index}`"
-      class="ism-detection-box"
+      class="ism-detection-box video-detection-box detection-box"
       :style="{
         left: `${box.x * 100}%`,
         top: `${box.y * 100}%`,
@@ -13,8 +13,8 @@
         boxShadow: `0 0 8px ${box.color || '#00ff9d'}88`
       }"
     >
-      <span v-if="showLabels" class="ism-detection-label" :style="{ background: box.color || '#00ff9d' }">
-        {{ box.label || '目标' }}{{ box.confidence !== undefined ? ` ${Math.round(Number(box.confidence) * 100)}%` : '' }}
+      <span v-if="showLabels" class="ism-detection-label video-detection-label detection-label" :style="{ background: box.color || '#00ff9d' }">
+        {{ box.label || $t('editor.auto.target') }}{{ box.confidence !== undefined ? ` ${Math.round(Number(box.confidence) * 100)}%` : '' }}
       </span>
     </div>
   </div>

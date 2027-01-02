@@ -12,7 +12,7 @@
     <div v-else class="ism-remote-component__placeholder">
       <span class="ism-remote-component__badge">WebComponent</span>
       <span class="ism-remote-component__name">{{ componentTitle }}</span>
-      <span class="ism-remote-component__hint">{{ $t('editor.auto.e3bb722120') }}</span>
+      <span class="ism-remote-component__hint">{{ $t('editor.auto.webComponentAssetHint') }}</span>
     </div>
   </div>
 </template>
@@ -23,6 +23,8 @@ import type { AnyRec } from "../legacyTypes";
 import type { RuntimeDataStore } from "../runtimeData";
 import { runtimeData } from "../runtimeData";
 import { ensureWebComponentHostBridge, IFRAME_HISTORY_PROXY_SCRIPT } from "../webComponentBridge";
+import { useI18nLocale } from "@/composables/useI18nLocale";
+const { t } = useI18nLocale();
 
 defineOptions({ name: "RemoteComponentFrame" });
 
@@ -97,7 +99,7 @@ function injectBridge(html: string): string {
 }
 
 const frameSrc = computed(() => resolveFrameUrl());
-const componentTitle = computed(() => String(props.detail?.name || props.detail?.identifier || "自定义组件"));
+const componentTitle = computed(() => String(props.detail?.name || props.detail?.identifier || t('editor.auto.customComponent')));
 // 同源资源允许脚本执行；跨域资源不放宽 allow-same-origin 以外权限
 const sandbox = computed(() => {
   const url = frameSrc.value;

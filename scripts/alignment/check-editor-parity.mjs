@@ -273,6 +273,70 @@ const techDebt = JSON.parse(read("docs/alignment/tech-debt.json"));
 check("结构合成壳标记为 0", ["state", "refs", "componentInstance", "slotScope", "mockData"].every((k) => techDebt.summary.totals[k] === 0));
 check("无内联 style 块债务", Array.isArray(techDebt.summary.inlineStyleWithoutCss) && techDebt.summary.inlineStyleWithoutCss.length === 0);
 
+/* ------------------------------ 6. 运行时组件源码分支 ------------------------------ */
+const ism2dTable = readSrc("views/device/editor/shared/components/ISM2DTable.vue");
+const ism2dNode = readSrc("views/device/editor/shared/components/ISM2DNode.vue");
+const ism2dNodeCss = readSrc("styles/views/device/editor/shared/components/ISM2DNode.style2.css");
+const runtimeChunkCss = readSrc("styles/views/device/editor/runtime-chunk.css");
+const renderer3d = readSrc("views/device/editor3d/scene/ISM2DNodeRenderer.vue");
+const detectionOverlay = readSrc("views/device/editor/shared/components/VideoDetectionOverlay.vue");
+const templatePicker = readSrc("views/device/editor2d/dialogs/Template2DPicker.vue");
+const gisMap = readSrc("views/device/editor/shared/components/ISM2DMap.vue");
+const x6Canvas = readSrc("views/device/editor2d/EditorCanvas.vue");
+
+check(
+  "运行时表格分页/滚动容器",
+  ["usr-table-wrapper", "usr-table-scroll", "table-pagination-bar", "goToPage", "prevPage", "nextPage", "pageSizeOptions"].every((k) => ism2dTable.includes(k)) &&
+    runtimeChunkCss.includes(".table-pagination-bar.visible")
+);
+check(
+  "运行时文档查看器 viewer 分支",
+  ism2dNode.includes("renderMode === 'viewer'") &&
+    ["viewer-container", "viewer-canvas", "viewerZoomIn", "viewerZoomOut", "viewerPage", "viewerFullscreen", "viewerDownload", "viewerReload"].every((k) => ism2dNode.includes(k))
+);
+check(
+  "运行时滚动字幕方向/暂停/双循环",
+  ["marquee-container", "barrage-marquee", "barrage-item", "barrage-paused", "barrageDirection", "barragePaused", "barrageTrackStyle"].every((k) => ism2dNode.includes(k)) &&
+    ["barrage-left", "barrage-right", "barrage-top", "barrage-bottom"].filter((k) => runtimeChunkCss.includes(k)).length === 4
+);
+check(
+  "运行时菜单子项/箭头穿行",
+  ["view-menu-panel", "view-menu-scroll", "submenu-title-wrapper", "menu-active", "passby", "passbx", "view-line-arrow"].every((k) => ism2dNode.includes(k) || runtimeChunkCss.includes(k))
+);
+check(
+  "运行时翻页容器",
+  ["pager-graph-container", "pagedContainerCells", "containerPage", "goContainerPage", "containerTotalPages"].every((k) => ism2dNode.includes(k)) && runtimeChunkCss.includes(".pager-graph-container")
+);
+check(
+  "运行时虚拟键盘/候选栏回写",
+  ["simple-keyboard", "hg-candidate-box"].every((k) => ism2dNode.includes(k)) && ism2dNode.includes("writeBound")
+);
+check(
+  "运行时 5 类动画与参数",
+  ["color-animation", "blink-animation", "scale-animation", "rotate-animation", "rotate-anti-animation"].every((k) => ism2dNode.includes(k)) &&
+    ["--startColor", "--stopColor", "--blinkSpeed", "--animateSpinSpeed", "--animateSpeed"].every((k) => ism2dNode.includes(k) || ism2dNodeCss.includes(k))
+);
+check(
+  "X6 边工具与顶点选择器",
+  x6Canvas.includes("resolvedEdges") && runtimeChunkCss.includes(".x6-edge-tool-vertex")
+);
+check(
+  "3D 场景 2D 弹层语义类",
+  ["ism-render", "ism-render-wrapper", "ism-render-wrapper-clickable", "ism-popup-render"].every((k) => renderer3d.includes(k))
+);
+check(
+  "视频 AI 检测框兼容别名",
+  ["video-detection-overlay", "detection-overlay", "video-detection-box", "detection-box", "video-detection-label", "detection-label"].every((k) => detectionOverlay.includes(k))
+);
+check(
+  "2D 模板中心三栏预览/替换确认",
+  ["preview-panel", "preview-panel-left", "preview-panel-main", "preview-panel-right", "tpl-preview-layout", "tpl-preview-count", "tpl-highlights", "tpl-confirm-warning"].every((k) => templatePicker.includes(k))
+);
+check(
+  "GIS 地图三态图层预设",
+  ["amapVector", "amapImage", "amapBoth", "showLayerControl", "activeLayer", "gisLayers"].every((k) => gisMap.includes(k))
+);
+
 if (failures) {
   console.error(`\n${failures} parity check(s) failed`);
   process.exit(1);

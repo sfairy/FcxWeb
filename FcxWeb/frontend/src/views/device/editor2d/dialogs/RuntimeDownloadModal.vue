@@ -1,14 +1,14 @@
 <template>
-  <a-modal :open="open" :title="$t('editor.auto.6696b0f40f')" width="760px" :footer="null" @cancel="close">
+  <a-modal :open="open" :title="$t('editor.auto.downloadToLvglDialogTitle')" width="760px" :footer="null" @cancel="close">
     <div class="runtime-download-modal">
       <div class="prop-grid-2">
-        <div class="prop-row"><label>{{ $t('editor.auto.22e989d963') }}</label><a-input v-model:value="account" size="small" /></div>
-        <div class="prop-row"><label>{{ $t('editor.auto.5f9180978c') }}</label><a-input-password v-model:value="password" size="small" /></div>
+        <div class="prop-row"><label>{{ $t('editor.auto.runtimeAccount') }}</label><a-input v-model:value="account" size="small" /></div>
+        <div class="prop-row"><label>{{ $t('editor.auto.runtimePassword') }}</label><a-input-password v-model:value="password" size="small" /></div>
       </div>
       <div class="runtime-actions">
-        <a-button size="small" :loading="discovering" @click="discover">{{ $t('editor.auto.7e33b59810') }}</a-button>
-        <a-button size="small" type="primary" :disabled="!selectedIds.length" :loading="downloading" @click="download(false)">{{ $t('editor.auto.3cdc8bff19') }}</a-button>
-        <a-button size="small" :disabled="!selectedIds.length" :loading="downloading" @click="download(true)">{{ $t('editor.auto.0d69a41c97') }}</a-button>
+        <a-button size="small" :loading="discovering" @click="discover">{{ $t('editor.auto.searchDevice') }}</a-button>
+        <a-button size="small" type="primary" :disabled="!selectedIds.length" :loading="downloading" @click="download(false)">{{ $t('editor.auto.downloadToSelectedDevice') }}</a-button>
+        <a-button size="small" :disabled="!selectedIds.length" :loading="downloading" @click="download(true)">{{ $t('editor.auto.upgradeSelectedDevice') }}</a-button>
       </div>
       <a-alert v-if="errorText" type="error" :message="errorText" show-icon style="margin: 8px 0" />
       <a-table
@@ -32,6 +32,8 @@
 import { ref } from "vue";
 import * as displayModelApi from "@/api/services/DisplayModelApi";
 import { message } from "@/utils/feedback";
+import { useI18nLocale } from "@/composables/useI18nLocale";
+const { t } = useI18nLocale();
 
 defineOptions({ name: "RuntimeDownloadModal" });
 
@@ -49,10 +51,10 @@ const progress = ref(0);
 const progressText = ref("");
 
 const columns = [
-  { title: "名称", dataIndex: "name", key: "name" },
+  { get title() { return t('editor.auto.name'); }, dataIndex: "name", key: "name" },
   { title: "IP", dataIndex: "ip", key: "ip" },
-  { title: "版本", dataIndex: "version", key: "version" },
-  { title: "类型", dataIndex: "type", key: "type" }
+  { get title() { return t('editor.auto.version'); }, dataIndex: "version", key: "version" },
+  { get title() { return t('editor.auto.type'); }, dataIndex: "type", key: "type" }
 ];
 
 async function discover() {
@@ -62,21 +64,21 @@ async function discover() {
     const res: any = await displayModelApi.discoverLvglRuntimeDevices({ account: account.value, password: password.value });
     const data = res?.data || {};
     if (data.code !== undefined && Number(data.code) < 0) {
-      errorText.value = String(data.msg || "搜索设备失败");
+      errorText.value = String(data.msg || t('editor.auto.failedToSearchDevices'));
       devices.value = [];
       return;
     }
     const raw = data.list || data.devices || data.data || data.rows || [];
     devices.value = (Array.isArray(raw) ? raw : []).map((d: any, i: number) => ({
       id: String(d.id || d.uuid || d.DeviceId || d.ip || i),
-      name: String(d.name || d.Name || d.DeviceName || "LVGL 设备"),
+      name: String(d.name || d.Name || d.DeviceName || t('editor.auto.lvglDevice')),
       ip: String(d.ip || d.IP || d.Address || ""),
       version: String(d.version || d.Version || d.FirmwareVersion || ""),
       type: String(d.type || d.Type || d.DeviceType || "")
     }));
-    if (!devices.value.length) errorText.value = "未发现可用的 LVGL 运行时设备";
+    if (!devices.value.length) errorText.value = t('editor.auto.noLvglDevicesFound');
   } catch (e: any) {
-    errorText.value = e?.response?.data?.msg || e?.message || "搜索设备失败，请检查 LVGL 服务配置";
+    errorText.value = e?.response?.data?.msg || e?.message || t('editor.auto.deviceSearchFailedServiceConfig');
     devices.value = [];
   } finally {
     discovering.value = false;
@@ -86,7 +88,7 @@ async function discover() {
 async function download(upgrade: boolean) {
   downloading.value = true;
   progress.value = 10;
-  progressText.value = upgrade ? "正在下发升级..." : "正在下载运行时...";
+  progressText.value = upgrade ? t('editor.auto.deployingUpgrade') : t('editor.auto.downloadingRuntime');
   try {
     const res: any = await displayModelApi.downloadDisplayModelToRuntime({
       muid: props.modelId,
@@ -99,14 +101,14 @@ async function download(upgrade: boolean) {
     });
     const data = res?.data || {};
     if (data.code !== undefined && Number(data.code) < 0) {
-      throw new Error(String(data.msg || "操作失败"));
+      throw new Error(String(data.msg || t('editor.auto.operationFailed')));
     }
     progress.value = 100;
-    progressText.value = upgrade ? "升级完成" : "下载完成";
+    progressText.value = upgrade ? t('editor.auto.upgradeComplete') : t('editor.auto.downloadComplete');
     message.success(progressText.value);
   } catch (e: any) {
     progress.value = 0;
-    errorText.value = e?.response?.data?.msg || e?.message || "LVGL 运行时服务不可用";
+    errorText.value = e?.response?.data?.msg || e?.message || t('editor.auto.lvglRuntimeUnavailable');
     message.error(errorText.value);
   } finally {
     downloading.value = false;

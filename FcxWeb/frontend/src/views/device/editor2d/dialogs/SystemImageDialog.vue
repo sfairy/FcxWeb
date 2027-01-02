@@ -6,8 +6,8 @@
           <a-tab-pane v-for="g in filteredGroups" :key="g.key" :tab="g.label" />
         </a-tabs>
         <div class="system-image-actions">
-          <a-input v-model:value="keyword" size="small" allow-clear :placeholder="$t('editor.auto.7c97e4265a')" style="width: 160px" />
-          <a-button size="small" @click="triggerUpload">{{ $t('editor.auto.287d6fd3a9') }}</a-button>
+          <a-input v-model:value="keyword" size="small" allow-clear :placeholder="$t('editor.auto.searchAssets')" style="width: 160px" />
+          <a-button size="small" @click="triggerUpload">{{ $t('editor.auto.uploadAsset') }}</a-button>
           <input ref="fileInput" type="file" :accept="accept" hidden @change="onUpload" />
         </div>
       </div>
@@ -26,11 +26,11 @@
           </div>
           <span class="system-image-name" :title="item.name">{{ item.name }}</span>
         </div>
-        <div v-if="!filteredItems.length" class="prop-empty">{{ loading ? "加载中..." : "暂无素材" }}</div>
+        <div v-if="!filteredItems.length" class="prop-empty">{{ loading ? $t('editor.auto.loading') : $t('editor.auto.noAssets') }}</div>
       </div>
       <div class="dialog-footer">
-        <a-button @click="close">{{ $t('editor.auto.4d0b4688c7') }}</a-button>
-        <a-button type="primary" :disabled="!selectedUrl" @click="confirmSelected">{{ $t('editor.auto.f526c89937') }}</a-button>
+        <a-button @click="close">{{ $t('editor.auto.cancel') }}</a-button>
+        <a-button type="primary" :disabled="!selectedUrl" @click="confirmSelected">{{ $t('editor.auto.confirm') }}</a-button>
       </div>
     </div>
   </a-modal>
@@ -43,6 +43,8 @@ import * as request from "@/api/client";
 import * as ROUTES from "@/constants/Routes";
 import { message } from "@/utils/feedback";
 import { createSystemImageGroups } from "@/views/device/editor/shared/componentRegistry";
+import { useI18nLocale } from "@/composables/useI18nLocale";
+const { t } = useI18nLocale();
 
 defineOptions({ name: "SystemImageDialog" });
 
@@ -64,7 +66,7 @@ const systemGroups = createSystemImageGroups();
 const libraryGroups = [
   { key: "all", label: "全部" },
   ...systemGroups.map((g: any) => ({ key: g.key, label: g.key })),
-  { key: "uploaded", label: "上传" }
+  { key: "uploaded", get label() { return t('editor.auto.upload'); } }
 ];
 
 const loading = ref(false);
@@ -75,8 +77,8 @@ const rawItems = ref<any[]>([]);
 const fileInput = ref<HTMLInputElement | null>(null);
 
 const filteredGroups = computed(() => {
-  if (props.mediaType === "video") return [{ key: "all", label: "系统视频" }, { key: "uploaded", label: "上传" }];
-  if (props.mediaType === "model") return [{ key: "all", label: "系统模型" }, { key: "uploaded", label: "本地模型" }];
+  if (props.mediaType === "video") return [{ key: "all", get label() { return t('editor.auto.systemVideo'); } }, { key: "uploaded", get label() { return t('editor.auto.upload'); } }];
+  if (props.mediaType === "model") return [{ key: "all", get label() { return t('editor.auto.systemModels'); } }, { key: "uploaded", get label() { return t('editor.auto.localModels'); } }];
   return libraryGroups;
 });
 
@@ -88,8 +90,8 @@ const accept = computed(() => {
 });
 const title = computed(() => {
   if (props.title) return props.title;
-  const map = { image: "系统图库", page: "页面背景图库", video: "系统视频", model: "3D 模型库" };
-  return map[props.mediaType] || "系统图库";
+  const map = { get image() { return t('editor.auto.systemGallery'); }, get page() { return t('editor.auto.pageBackgroundGallery'); }, get video() { return t('editor.auto.systemVideo'); }, get model() { return t('editor.auto.modelLibrary3d'); } };
+  return map[props.mediaType] || t('editor.auto.systemGallery');
 });
 
 const filteredItems = computed(() => {
@@ -115,7 +117,7 @@ function normalizeList(res: any): any[] {
   const arr = Array.isArray(candidates) ? candidates : [];
   return arr.map((it: any) => {
     const url = String(it.Url || it.url || it.Path || it.path || it.ImageUrl || it.imageUrl || it.filePath || it.src || "");
-    const name = String(it.Name || it.name || it.Title || it.fileName || url.split("/").pop() || "素材");
+    const name = String(it.Name || it.name || it.Title || it.fileName || url.split("/").pop() || t('editor.auto.assets'));
     const group = String(it.Group || it.group || it.Category || it.category || it.type || "uploaded");
     return { ...it, url, name, group };
   });
@@ -156,7 +158,7 @@ async function onUpload(event: Event) {
     form.append("file", file, file.name);
     form.append("type", props.mediaType);
     await request.request(ROUTES.SYSTEMIMAGEUPLOAD, request.httpMethods.POST, form as any);
-    message.success("上传成功");
+    message.success(t('editor.auto.uploadSucceeded'));
     await loadList();
   } catch {
     if (file.type.startsWith("image/")) {
@@ -168,7 +170,7 @@ async function onUpload(event: Event) {
       };
       reader.readAsDataURL(file);
     } else {
-      message.error("上传失败");
+      message.error(t('editor.auto.uploadFailed'));
     }
   } finally {
     input.value = "";

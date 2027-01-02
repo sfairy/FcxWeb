@@ -92,7 +92,7 @@
                 <template v-else-if="tab.key === 'animate'">
                   <AnimatePropertiesTab :item="item" @update="(patch: any) => emit('update', patch)" />
                   <div v-if="item.isExternalModel || item.type === 'gltf'" class="tab-section">
-                    <div class="tab-section-title">{{ $t('editor.auto.b04e42cd73') }}</div>
+                    <div class="tab-section-title">{{ $t('editor.auto.modelAnimation') }}</div>
                     <ModelAnimationPropertiesTab :item="item" @update="(patch: any) => emit('update', patch)" />
                   </div>
                 </template>
@@ -120,7 +120,7 @@
     <template v-else>
       <div class="no-select-tip">
         <i class="fas fa-mouse-pointer"></i>
-        <div>{{ $t('editor.auto.a2e9d914c4') }}</div>
+        <div>{{ $t('editor.auto.selectObjectToEditHint') }}</div>
       </div>
     </template>
   </div>
@@ -136,6 +136,8 @@ import DataPropertiesTab from "./tabs/DataPropertiesTab.vue";
 import AnimatePropertiesTab from "./tabs/AnimatePropertiesTab.vue";
 import ModelAnimationPropertiesTab from "./tabs/ModelAnimationPropertiesTab.vue";
 import ISM2DPropertiesBridge from "./ISM2DPropertiesBridge.vue";
+import { useI18nLocale } from "@/composables/useI18nLocale";
+const { t } = useI18nLocale();
 
 defineOptions({ name: "Editor3DPropertiesPanel" });
 
@@ -161,12 +163,12 @@ const emit = defineEmits<{
 
 const activeTab = ref("style");
 const tabs = [
-  { key: "style", label: "风格" },
-  { key: "behavior", label: "事件" },
-  { key: "material", label: "材质" },
-  { key: "data", label: "数据" },
-  { key: "animate", label: "动画" },
-  { key: "modelAnimation", label: "模型动画", hidden: true }
+  { key: "style", get label() { return t('editor.auto.style'); } },
+  { key: "behavior", get label() { return t('editor.auto.events'); } },
+  { key: "material", get label() { return t('editor.auto.material'); } },
+  { key: "data", get label() { return t('editor.auto.data'); } },
+  { key: "animate", get label() { return t('editor.auto.animation'); } },
+  { key: "modelAnimation", get label() { return t('editor.auto.modelAnimation'); }, hidden: true }
 ];
 
 const visibleTabs = computed(() => tabs.filter((tab: any) => !tab.hidden || tab.key === "modelAnimation"));

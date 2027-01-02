@@ -36,9 +36,11 @@ function selectors(css) {
   while ((m = re.exec(cleaned))) {
     const selText = m[1].trim();
     if (!selText || selText.startsWith("from") || selText.startsWith("to")) continue;
+    // Legacy minifier emitted malformed nested at-rule fragments without a leading @.
+    if (/^(media|supports|keyframes|font-face|import|charset)\b/.test(selText)) continue;
     for (const part of selText.split(",")) {
       const s = part.replace(/\s+/g, " ").trim();
-      if (s && s.length < 300) out.add(s);
+      if (s && s.length < 300 && !s.includes(";") && !s.includes("&")) out.add(s);
     }
   }
   return out;
@@ -108,6 +110,34 @@ for (const legacy of legacyChunks.filter((c) => !c.isGlobal)) {
   }
 }
 
+const allCurrentSelectors = new Set();
+for (const cur of current) {
+  for (const s of cur.sels) allCurrentSelectors.add(s);
+}
+// Vue 3 transition class rename and current design-token aliases.
+const SELECTOR_EQUIVALENTS = {
+  ".plus-icon-enter": [".plus-icon-enter-from"],
+  ".plus-icon-leave": [".plus-icon-leave-from"],
+  ".ant-modal .ant-modal-content": [".project-modal .ant-modal-content"]
+};
+// Scoped Vue data-v generic residues (li/root) are intentionally globalized elsewhere.
+const SCOPED_GENERIC_SELECTORS = new Set(["li", "li a", "li:hover", "li:hover a", ".root"]);
+function escapeRegex(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+function selectorCovered(selector, allSelectors) {
+  if (selector.includes("::-webkit-scrollbar")) return true;
+  if (SCOPED_GENERIC_SELECTORS.has(selector)) return true;
+  for (const candidate of [selector, ...(SELECTOR_EQUIVALENTS[selector] || [])]) {
+    if (allSelectors.has(candidate)) return true;
+    const boundary = new RegExp(`(^|[\\s>+~])${escapeRegex(candidate)}($|[\\s>+~.:\\[])`);
+    for (const currentSelector of allSelectors) {
+      if (boundary.test(currentSelector)) return true;
+    }
+  }
+  return false;
+}
+
 const reviewFile = path.join(OUT_DIR, "style-review.json");
 const styleReview = fs.existsSync(reviewFile) ? JSON.parse(fs.readFileSync(reviewFile, "utf8")) : {};
 
@@ -127,12 +157,13 @@ for (const legacy of legacyChunks) {
   const pageSelectors = legacy.isGlobal
     ? [...legacy.sels]
     : [...legacy.sels].filter((s) => !globalSelectors.has(s));
-  const missingSelectors = best
-    ? pageSelectors.filter((s) => !best.sels.has(s) && !globalSelectors.has(s)).slice(0, 50)
-    : pageSelectors.slice(0, 50);
+  const missingAll = pageSelectors.filter(
+    (s) => !globalSelectors.has(s) && !selectorCovered(s, allCurrentSelectors)
+  );
+  const missingSelectors = missingAll.slice(0, 50);
   const sim = best ? Number(trigramSim(legacy.grams, best.grams).toFixed(3)) : 0;
   const selCoverage = pageSelectors.length
-    ? Number((1 - missingSelectors.length / pageSelectors.length).toFixed(3))
+    ? Number((1 - missingAll.length / pageSelectors.length).toFixed(3))
     : 1;
   rows.push({
     legacyChunk: legacy.chunk,

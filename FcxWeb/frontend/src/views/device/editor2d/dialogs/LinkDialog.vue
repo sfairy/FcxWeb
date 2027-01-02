@@ -1,56 +1,56 @@
 <template>
-  <a-modal :open="open" :title="$t('editor.auto.ccd480c4e2')" width="560px" :footer="null" @cancel="emit('update:open', false)">
+  <a-modal :open="open" :title="$t('editor.auto.selectLinkPage')" width="560px" :footer="null" @cancel="emit('update:open', false)">
     <div v-if="link" class="link-dialog">
       <div class="prop-row">
-        <label>{{ $t('editor.auto.c83c3deee7') }}</label>
+        <label>{{ $t('editor.auto.linkType') }}</label>
         <a-radio-group v-model:value="link.linkType" size="small">
-          <a-radio-button value="Inside">{{ $t('editor.auto.cc6bdb682a') }}</a-radio-button>
-          <a-radio-button value="External">{{ $t('editor.auto.e792646e4a') }}</a-radio-button>
+          <a-radio-button value="Inside">{{ $t('editor.auto.internalPage') }}</a-radio-button>
+          <a-radio-button value="External">{{ $t('editor.auto.externalLink') }}</a-radio-button>
         </a-radio-group>
       </div>
       <template v-if="link.linkType === 'Inside'">
         <div class="prop-row">
-          <label>{{ $t('editor.auto.66b732c0ef') }}</label>
+          <label>{{ $t('editor.auto.targetPage') }}</label>
           <a-select v-model:value="link.Inside.pageUUID" size="small" style="width: 100%">
-            <a-select-option value="">{{ $t('editor.auto.382f4b5559') }}</a-select-option>
+            <a-select-option value="">{{ $t('editor.auto.pleaseSelect') }}</a-select-option>
             <a-select-option v-for="p in pages" :key="p.id" :value="p.id">{{ p.name }}</a-select-option>
           </a-select>
         </div>
         <div class="prop-row">
-          <label>{{ $t('editor.auto.a79b46d7ef') }}</label>
+          <label>{{ $t('editor.auto.applyUuid') }}</label>
           <a-input v-model:value="link.Inside.displayUUID" size="small" />
         </div>
         <div class="prop-row">
-          <label>{{ $t('editor.auto.f8ef8f9c91') }}</label>
+          <label>{{ $t('editor.auto.displayType') }}</label>
           <a-select v-model:value="link.Inside.displayType" size="small">
-            <a-select-option :value="1">{{ $t('editor.auto.febb3ed0ba') }}</a-select-option>
-            <a-select-option :value="2">{{ $t('editor.auto.a18ec9b9df') }}</a-select-option>
+            <a-select-option :value="1">{{ $t('editor.auto.configuration2d') }}</a-select-option>
+            <a-select-option :value="2">{{ $t('editor.auto.digitalTwin3d') }}</a-select-option>
           </a-select>
         </div>
       </template>
       <template v-else>
         <div class="prop-row">
-          <label>{{ $t('editor.auto.7941ee99ca') }}</label>
+          <label>{{ $t('editor.auto.externalAddress') }}</label>
           <a-input v-model:value="link.ExternalSource.Url" size="small" placeholder="https://..." />
         </div>
         <div class="prop-row">
-          <label>{{ $t('editor.auto.b3c3dc49cf') }}</label>
+          <label>{{ $t('editor.auto.openMode') }}</label>
           <a-radio-group v-model:value="link.OpenExternalType" size="small">
-            <a-radio-button value="Current">{{ $t('editor.auto.6fe1e6e343') }}</a-radio-button>
-            <a-radio-button value="New">{{ $t('editor.auto.ad9ce6d5b1') }}</a-radio-button>
+            <a-radio-button value="Current">{{ $t('editor.auto.currentWindow') }}</a-radio-button>
+            <a-radio-button value="New">{{ $t('editor.auto.newWindow') }}</a-radio-button>
           </a-radio-group>
         </div>
       </template>
       <div class="prop-grid-2">
-        <div class="prop-row"><label>{{ $t('editor.auto.bb082cb5bb') }}</label><a-input-number v-model:value="link.width" size="small" /></div>
-        <div class="prop-row"><label>{{ $t('editor.auto.1e72832676') }}</label><a-input-number v-model:value="link.height" size="small" /></div>
-        <div class="prop-row"><label>{{ $t('editor.auto.748d7dc7e3') }}</label><a-input v-model:value="link.title" size="small" /></div>
-        <div class="prop-row"><label>{{ $t('editor.auto.949c237d19') }}</label><a-switch v-model:checked="link.autoClose" size="small" /></div>
+        <div class="prop-row"><label>{{ $t('editor.auto.dialogWidth') }}</label><a-input-number v-model:value="link.width" size="small" /></div>
+        <div class="prop-row"><label>{{ $t('editor.auto.dialogHeight') }}</label><a-input-number v-model:value="link.height" size="small" /></div>
+        <div class="prop-row"><label>{{ $t('editor.auto.title') }}</label><a-input v-model:value="link.title" size="small" /></div>
+        <div class="prop-row"><label>{{ $t('editor.auto.autoClose') }}</label><a-switch v-model:checked="link.autoClose" size="small" /></div>
       </div>
-      <div class="prop-row"><a-checkbox v-model:checked="link.isPopUp">{{ $t('editor.auto.5c27cba2d6') }}</a-checkbox></div>
+      <div class="prop-row"><a-checkbox v-model:checked="link.isPopUp">{{ $t('editor.auto.openInDialogOption') }}</a-checkbox></div>
       <div class="dialog-footer">
-        <a-button @click="emit('update:open', false)">{{ $t('editor.auto.4d0b4688c7') }}</a-button>
-        <a-button type="primary" @click="emit('update:open', false)">{{ $t('editor.auto.f526c89937') }}</a-button>
+        <a-button @click="emit('update:open', false)">{{ $t('editor.auto.cancel') }}</a-button>
+        <a-button type="primary" @click="emit('update:open', false)">{{ $t('editor.auto.confirm') }}</a-button>
       </div>
     </div>
   </a-modal>

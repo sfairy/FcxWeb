@@ -7,6 +7,7 @@ import { STLLoader } from "three/examples/jsm/loaders/STLLoader.js";
 import { PLYLoader } from "three/examples/jsm/loaders/PLYLoader.js";
 import * as ROUTES from "@/constants/Routes";
 import * as request from "@/api/client";
+import { translate } from "@/locales";
 
 export interface LoadedModelResult {
   group: THREE.Group;
@@ -92,7 +93,7 @@ export async function loadExternalModel(url: string, fileNameHint = ""): Promise
 export function loadGltfFromFile(file: File): Promise<{ url: string; isDataUrl: boolean; result: LoadedModelResult }> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
-    reader.onerror = () => reject(new Error("读取模型文件失败"));
+    reader.onerror = () => reject(new Error(translate("editor.auto.failedToReadModelFile")));
     reader.onload = async () => {
       const dataUrl = String(reader.result || "");
       try {
@@ -118,7 +119,7 @@ export async function uploadModelFile(file: File): Promise<{ url: string; dataUr
   const dataUrl = await new Promise<string>((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => resolve(String(reader.result || ""));
-    reader.onerror = () => reject(new Error("读取文件失败"));
+    reader.onerror = () => reject(new Error(translate("editor.auto.failedToReadFile")));
     reader.readAsDataURL(file);
   });
   try {
@@ -204,7 +205,7 @@ export async function fetchPolyHavenModels(reset = true): Promise<PolyHavenAsset
     const url = `https://api.polyhaven.com/assets?t=models&p=${polyHavenState.page}`;
     polyHavenState.lastUrl = url;
     const res = await fetch(url);
-    if (!res.ok) throw new Error(`PolyHaven 请求失败 (${res.status})`);
+    if (!res.ok) throw new Error(translate("editor.auto.polyHavenRequestFailedMessage", { p0: res.status }));
     const data: Record<string, any> = await res.json();
     const entries = Object.entries(data || {}).map(([id, info]: [string, any]) => ({
       id,
@@ -214,7 +215,7 @@ export async function fetchPolyHavenModels(reset = true): Promise<PolyHavenAsset
       title: `${info?.name || id} - ${info?.description || ""}`.replace(/ - $/, ""),
       link: `https://polyhaven.com/a/${id}`,
       meta: (Array.isArray(info?.categories) ? info.categories : []).slice(0, 2).join(" / "),
-      poly: info?.polycount ? `${info.polycount}面` : ""
+      poly: info?.polycount ? translate("editor.auto.faceCountLabel", { p0: info.polycount }) : ""
     }));
     const kw = polyHavenState.keyword.trim().toLowerCase();
     const cat = polyHavenState.category;
@@ -227,7 +228,7 @@ export async function fetchPolyHavenModels(reset = true): Promise<PolyHavenAsset
     polyHavenState.hasMore = entries.length >= 20;
     return polyHavenState.items;
   } catch (error: any) {
-    polyHavenState.error = error?.message || "PolyHaven 加载失败";
+    polyHavenState.error = error?.message || translate("editor.auto.polyHavenLoadFailed");
     polyHavenState.hasMore = false;
     return polyHavenState.items;
   } finally {
@@ -256,13 +257,13 @@ export async function resolvePolyHavenDownload(assetId: string): Promise<{ url: 
 
 export async function downloadPolyHavenModel(assetId: string, onProgress?: (text: string) => void): Promise<{ url: string; dataUrl: string; name: string }> {
   const resolved = await resolvePolyHavenDownload(assetId);
-  if (!resolved) throw new Error("该模型暂无可下载的 GLB/GLTF 资源");
-  onProgress?.("正在下载模型...");
+  if (!resolved) throw new Error(translate("editor.auto.noDownloadableModelResources"));
+  onProgress?.(translate("editor.auto.downloadingModel"));
   const res = await fetch(resolved.url);
-  if (!res.ok) throw new Error(`下载失败 (${res.status})`);
+  if (!res.ok) throw new Error(translate("editor.auto.downloadFailedMessage", { p0: res.status }));
   const blob = await res.blob();
   const file = new File([blob], resolved.fileName, { type: blob.type || "model/gltf-binary" });
-  onProgress?.("正在上传到系统图库...");
+  onProgress?.(translate("editor.auto.uploadingToSystemGallery"));
   const uploaded = await uploadModelFile(file);
   return { url: uploaded.url, dataUrl: uploaded.dataUrl, name: resolved.fileName };
 }

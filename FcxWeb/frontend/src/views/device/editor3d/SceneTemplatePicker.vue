@@ -11,11 +11,11 @@
           </div>
           <div class="tpl-header-title">
             <i class="fas fa-layer-group tpl-header-icon"></i>
-            <span>{{ $t('editor.auto.2ae6c594d5') }}</span>
+            <span>{{ $t('editor.auto.sceneTemplateLibrary') }}</span>
             <span class="tpl-header-badge">{{ templates.length }}</span>
           </div>
           <div class="tpl-header-right">
-            <button type="button" :title="$t('editor.auto.6c14bd7f6f')" class="tpl-close-btn" @click="close">
+            <button type="button" :title="$t('editor.auto.close')" class="tpl-close-btn" @click="close">
               <i class="fas fa-times"></i>
             </button>
           </div>
@@ -23,10 +23,10 @@
         <div class="tpl-toolbar">
           <div class="tpl-search-wrap">
             <i class="fas fa-search tpl-search-icon"></i>
-            <input v-model="keyword" :placeholder="$t('editor.auto.9a49023a95')" autocomplete="off" class="tpl-search" />
+            <input v-model="keyword" :placeholder="$t('editor.auto.searchSceneTemplates')" autocomplete="off" class="tpl-search" />
           </div>
           <div class="tpl-cats">
-            <button type="button" class="tpl-cat-btn" :class="{ active: activeCategory === '全部' }" @click="activeCategory = '全部'">{{ $t('editor.auto.778fc8f994') }}</button>
+            <button type="button" class="tpl-cat-btn" :class="{ active: activeCategory === '全部' }" @click="activeCategory = '全部'">{{ $t('editor.auto.all') }}</button>
             <button
               v-for="cat in categories"
               :key="cat"
@@ -49,7 +49,7 @@
               <div class="tpl-card-preview" :style="{ background: previewBackground(tpl) }">
                 <i class="tpl-card-preview-icon" :class="tpl.icon || 'fas fa-cube'"></i>
                 <div class="tpl-card-count">
-                  <i class="fas fa-cubes" style="margin-right: 4px"></i> {{ templateCount(tpl) }}{{ $t('editor.auto.40d5281049') }}</div>
+                  <i class="fas fa-cubes" style="margin-right: 4px"></i> {{ templateCount(tpl) }}{{ $t('editor.auto.objectCountSuffix') }}</div>
               </div>
               <div class="tpl-card-body">
                 <div class="tpl-card-name">{{ tpl.name }}</div>
@@ -59,17 +59,17 @@
                     <i class="fas fa-tag" style="margin-right: 3px"></i>{{ tpl.category }}
                   </span>
                   <button type="button" class="tpl-card-apply-btn" @click.stop="applyTemplate(tpl.id)">
-                    <i class="fas fa-play" style="margin-right: 4px; font-size: 9px"></i>{{ $t('editor.auto.4562024dde') }}</button>
+                    <i class="fas fa-play" style="margin-right: 4px; font-size: 9px"></i>{{ $t('editor.auto.apply') }}</button>
                 </div>
               </div>
             </div>
-            <div v-if="!filteredTemplates.length" class="tpl-empty">{{ $t('editor.auto.26f430cb6d') }}</div>
+            <div v-if="!filteredTemplates.length" class="tpl-empty">{{ $t('editor.auto.noMatchingTemplates') }}</div>
           </div>
         </div>
         <div class="tpl-footer">
           <span class="tpl-footer-hint">
-            <i class="fas fa-info-circle" style="margin-right: 5px"></i>{{ $t('editor.auto.135ed5e815') }}</span>
-          <span class="tpl-footer-count">{{ filteredTemplates.length }} / {{ templates.length }}{{ $t('editor.auto.8cf9d07d62') }}</span>
+            <i class="fas fa-info-circle" style="margin-right: 5px"></i>{{ $t('editor.auto.templateReplaceHint') }}</span>
+          <span class="tpl-footer-count">{{ filteredTemplates.length }} / {{ templates.length }}{{ $t('editor.auto.templates') }}</span>
         </div>
       </div>
     </div>

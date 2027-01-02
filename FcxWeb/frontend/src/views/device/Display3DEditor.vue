@@ -30,7 +30,7 @@
 
     <div class="editor-main">
       <aside class="editor-left-panels" :class="{ collapsed: leftCollapsed }">
-        <button type="button" class="left-panel-toggle" :title="leftCollapsed ? '展开工具箱' : '收起工具箱'" @click="leftCollapsed = !leftCollapsed">
+        <button type="button" class="left-panel-toggle" :title="leftCollapsed ? $t('editor.auto.expandToolbox') : $t('editor.auto.collapseToolbox')" @click="leftCollapsed = !leftCollapsed">
           <i class="fas" :class="leftCollapsed ? 'fa-chevron-right' : 'fa-chevron-left'"></i>
         </button>
         <div class="left-panel editor-toolbox">
@@ -65,27 +65,21 @@
         <div class="center-panel">
           <div class="canvas-toolbar">
           <button type="button" class="toolbar-btn" :class="{ active: activeCameraView === 'perspective' }" @click="selectCanvasView('perspective')">
-            <i class="fas fa-camera"></i> 透视
-          </button>
+            <i class="fas fa-camera"></i> {{ $t('editor.auto.perspective') }} </button>
           <button type="button" class="toolbar-btn" :class="{ active: activeCameraView === 'top' }" @click="selectCanvasView('top')">
-            <i class="fas fa-arrow-down"></i> 顶视
-          </button>
+            <i class="fas fa-arrow-down"></i> {{ $t('editor.auto.topView') }} </button>
           <button type="button" class="toolbar-btn" :class="{ active: activeCameraView === 'front' }" @click="selectCanvasView('front')">
-            <i class="fas fa-arrow-right"></i> 正视
-          </button>
+            <i class="fas fa-arrow-right"></i> {{ $t('editor.auto.frontView') }} </button>
           <button type="button" class="toolbar-btn" :class="{ active: activeCameraView === 'side' }" @click="selectCanvasView('side')">
-            <i class="fas fa-arrow-left"></i> 侧视
-          </button>
+            <i class="fas fa-arrow-left"></i> {{ $t('editor.auto.sideView') }} </button>
           <div class="toolbar-divider"></div>
           <button type="button" class="toolbar-btn" :disabled="!selectedObject" @click="focusSelected">
-            <i class="fas fa-crosshairs"></i> 聚焦对象
-          </button>
+            <i class="fas fa-crosshairs"></i> {{ $t('editor.auto.focusObject') }} </button>
           <button type="button" class="toolbar-btn" :class="{ active: activeCameraView === 'panorama' }" @click="selectCanvasView('panorama')">
-            <i class="fas fa-compress-arrows-alt"></i> 全景
-          </button>
+            <i class="fas fa-compress-arrows-alt"></i> {{ $t('editor.auto.panorama') }} </button>
           <div class="canvas-info">
-            <span title="帧率">FPS: 60</span>
-            <span title="对象数">对象: {{ currentObjects.length }}</span>
+            <span :title="$t('editor.auto.fps')">FPS: 60</span>
+            <span :title="$t('editor.auto.objectCount')">{{ $t('editor.auto.objectsPrefix') }} {{ currentObjects.length }}</span>
           </div>
         </div>
         <SceneCanvas3D
@@ -97,7 +91,7 @@
           :draw-pipe-mode="drawPipeMode"
           edit-mode
           :runtime-enabled="false"
-          :empty-tip="!loading && currentPage && !currentObjects.length ? '画布为空，从左侧组件库点击或拖拽添加 3D 对象 / 2D 组件' : ''"
+          :empty-tip="!loading && currentPage && !currentObjects.length ? $t('editor.auto.canvasEmptyHint') : ''"
           @select="selectObject"
           @transform-start="onTransformStart"
           @transform-change="onTransformChange"
@@ -111,27 +105,26 @@
 
         <div v-if="loading || modelLoading" class="editor-page-loading-mask">
           <span class="page-spinner"></span>
-          <span>{{ loading ? "正在加载 3D 场景数据..." : "正在处理模型文件..." }}</span>
+          <span>{{ loading ? $t('editor.auto.loading3dSceneData') : $t('editor.auto.processingModelFile') }}</span>
         </div>
 
         <div v-if="drawPipeMode" class="pipe-mode-banner">
-          <span>流动管道绘制模式：点击场景添加节点，双击或 Enter 完成，Esc 取消</span>
-          <button type="button" class="btn small" @click="cancelDrawPipe">取消</button>
+          <span>{{ $t('editor.auto.flowPipeDrawingModeHint') }}</span>
+          <button type="button" class="btn small" @click="cancelDrawPipe">{{ $t('editor.auto.cancel') }}</button>
         </div>
           <div class="canvas-overlay-hint">
-            左键操作 Gizmo · 右键旋转视角 · 滚轮缩放 · W/E/R/S 切换模式 · 右键菜单
-          </div>
+{{ $t('editor.auto.editor3dControlsHint') }} </div>
           <div class="status-bar">
-            <span><i class="fas fa-circle" style="font-size: 7px; color: #13c2c2"></i> {{ selectedObject ? "选中" : "就绪" }}</span>
-            <span v-if="selectedObject">选中: {{ selectedObject.name || selectedObject.type }}</span>
-            <span v-if="selectedObject">位置: ({{ formatAxis(selectedObject.x) }}, {{ formatAxis(selectedObject.y) }}, {{ formatAxis(selectedObject.z) }})</span>
+            <span><i class="fas fa-circle" style="font-size: 7px; color: #13c2c2"></i> {{ selectedObject ? $t('editor.auto.selectedStatus') : $t('editor.auto.ready') }}</span>
+            <span v-if="selectedObject">{{ $t('editor.auto.selectedPositionPrefix') }} {{ selectedObject.name || selectedObject.type }}</span>
+            <span v-if="selectedObject">{{ $t('editor.auto.positionPrefix') }}{{ formatAxis(selectedObject.x) }}, {{ formatAxis(selectedObject.y) }}, {{ formatAxis(selectedObject.z) }})</span>
             <span style="margin-left: auto; opacity: 0.7">{{ toolModeLabel }}</span>
           </div>
         </div>
       </main>
 
       <aside class="editor-right-panels" :class="{ collapsed: rightCollapsed }">
-        <button type="button" class="right-panel-toggle" :title="rightCollapsed ? '展开属性面板' : '收起属性面板'" @click="rightCollapsed = !rightCollapsed">
+        <button type="button" class="right-panel-toggle" :title="rightCollapsed ? $t('editor.auto.expandPropertiesPanel') : $t('editor.auto.collapsePropertiesPanel')" @click="rightCollapsed = !rightCollapsed">
           <i class="fas" :class="rightCollapsed ? 'fa-chevron-left' : 'fa-chevron-right'"></i>
         </button>
         <div class="right-panel editor-properties">
@@ -209,7 +202,7 @@
       <a-input
         ref="pageDialogInput"
         v-model:value="pageDialog.name"
-        placeholder="请输入页面名称"
+        :placeholder="$t('editor.auto.pleaseEnterAPageName')"
         :maxlength="40"
         @press-enter="confirmPageDialog"
       />
@@ -281,6 +274,8 @@ import {
   loadGltfFromFile,
   uploadModelFile
 } from "./editor3d/scene/loaders";
+import { useI18nLocale } from "@/composables/useI18nLocale";
+const { t } = useI18nLocale();
 
 defineOptions({ name: "Display3DEditor" });
 
@@ -323,7 +318,7 @@ const loading = ref(false);
 const saving = ref(false);
 const modelLoading = ref(false);
 const dirty = ref(false);
-const saveStatus = ref("已保存");
+const saveStatus = ref(t('editor.auto.saved'));
 const toolMode = ref<ToolMode>("select");
 const activePanel = ref<PanelKey>("");
 const panelLeft = ref(0);
@@ -375,8 +370,8 @@ const selectedObject = computed<AnyRec | null>(() => {
   return currentObjects.value.find((obj) => obj.id === selectedObjectId.value) || null;
 });
 const toolModeLabel = computed(() => {
-  const map: Record<string, string> = { select: "选择模式", move: "移动模式", rotate: "旋转模式", scale: "缩放模式" };
-  return map[toolMode.value] || "选择模式";
+  const map: Record<string, string> = { get select() { return t('editor.auto.selectMode'); }, get move() { return t('editor.auto.moveMode'); }, get rotate() { return t('editor.auto.rotateMode'); }, get scale() { return t('editor.auto.scaleMode'); } };
+  return map[toolMode.value] || t('editor.auto.selectMode');
 });
 
 function formatAxis(value: any) {
@@ -385,15 +380,15 @@ function formatAxis(value: any) {
 }
 
 const pageDialogTitle = computed(() => {
-  if (pageDialog.mode === "rename") return "重命名页面";
-  return pageDialog.isLogin ? "新建登录页" : "新建页面";
+  if (pageDialog.mode === "rename") return t('editor.auto.renamePage');
+  return pageDialog.isLogin ? t('editor.auto.newLoginPage') : t('editor.auto.newPageLabel');
 });
 
 /* ------------------------------ 状态与历史 ------------------------------ */
 
 function markDirty() {
   dirty.value = true;
-  saveStatus.value = "未保存";
+  saveStatus.value = t('editor.auto.unsaved');
 }
 
 function captureSnapshot(): Snapshot3D {
@@ -472,7 +467,7 @@ async function fetchPages(selectId?: string, preserveCurrent = false, fitView = 
     const name = modelInfo.name || modelInfo.ModelName || modelInfo.Name || modelInfo.title;
     if (name) modelName.value = String(name);
   }
-  if (!modelName.value) modelName.value = String(data.AppName || data.ModelName || data.name || "3D 数字孪生");
+  if (!modelName.value) modelName.value = String(data.AppName || data.ModelName || data.name || t('editor.auto.digitalTwin3d'));
   if (normalized.length) {
     pages.value = normalized;
   } else if (!pages.value.length) {
@@ -490,7 +485,7 @@ async function fetchPages(selectId?: string, preserveCurrent = false, fitView = 
   selectedObjectId.value = "";
   resetHistory();
   dirty.value = false;
-  saveStatus.value = "已保存";
+  saveStatus.value = t('editor.auto.saved');
   await nextTick();
   restoreCameraForCurrentPage(fitView);
 }
@@ -516,7 +511,7 @@ function restoreCameraForCurrentPage(fitView = false) {
 
 async function loadModel() {
   if (!uid.value) {
-    message.error("缺少数字孪生应用标识");
+    message.error(t('editor.auto.missingDigitalTwinId'));
     return;
   }
   loading.value = true;
@@ -529,7 +524,7 @@ async function loadModel() {
   try {
     await fetchPages(undefined, false, true);
   } catch {
-    message.error("加载 3D 场景数据失败");
+    message.error(t('editor.auto.failedToLoad3dSceneData'));
     if (!pages.value.length) {
       const page = normalize3DPayload(createEmpty3DPage(makeId("page"), "主页", true));
       page.isHome = true;
@@ -553,7 +548,7 @@ async function saveCurrentPage(silent = false): Promise<boolean> {
   if (!page || !uid.value) return false;
   if (saving.value) return false;
   saving.value = true;
-  saveStatus.value = "保存中...";
+  saveStatus.value = t('editor.auto.saving');
   try {
     const cameraState = canvasRef.value?.getCameraState?.();
     if (cameraState) {
@@ -583,16 +578,16 @@ async function saveCurrentPage(silent = false): Promise<boolean> {
     const code = Number(data.code);
     if (code === 0 || code === 200 || code === 1000) {
       dirty.value = false;
-      saveStatus.value = "已保存";
-      if (!silent) message.success("保存成功");
+      saveStatus.value = t('editor.auto.saved');
+      if (!silent) message.success(t('editor.auto.savedSuccessfully'));
       return true;
     }
-    saveStatus.value = "保存失败";
-    message.error(data.msg || "保存失败");
+    saveStatus.value = t('editor.auto.saveFailed');
+    message.error(data.msg || t('editor.auto.saveFailed'));
     return false;
   } catch {
-    saveStatus.value = "保存失败";
-    message.error("保存失败，请检查网络连接");
+    saveStatus.value = t('editor.auto.saveFailed');
+    message.error(t('editor.auto.saveFailedNetwork'));
     return false;
   } finally {
     saving.value = false;
@@ -609,7 +604,7 @@ async function switchPage(pageId: string) {
   selectedObjectId.value = "";
   resetHistory();
   dirty.value = false;
-  saveStatus.value = "已保存";
+  saveStatus.value = t('editor.auto.saved');
   await nextTick();
   restoreCameraForCurrentPage(false);
   if (currentPage.value?.scene.objects.length) {
@@ -628,7 +623,7 @@ function openPageDialog(isLogin = false, page?: Display3DPageModel | null) {
     pageDialog.mode = "add";
     pageDialog.isLogin = isLogin;
     pageDialog.pageId = "";
-    pageDialog.name = isLogin ? "登录页" : `页面 ${pages.value.length + 1}`;
+    pageDialog.name = isLogin ? t('editor.auto.loginPage') : t('editor.auto.pageNameWithIndex', { p0: pages.value.length + 1 });
   }
   pageDialog.visible = true;
   nextTick(() => pageDialogInput.value?.focus?.());
@@ -637,7 +632,7 @@ function openPageDialog(isLogin = false, page?: Display3DPageModel | null) {
 async function confirmPageDialog() {
   const name = pageDialog.name.trim();
   if (!name) {
-    message.warning("页面名称不能为空");
+    message.warning(t('editor.auto.pageNameCannotBeEmpty'));
     return;
   }
   const mode = pageDialog.mode;
@@ -646,7 +641,7 @@ async function confirmPageDialog() {
   pageDialog.visible = false;
   if (mode === "add") {
     if (isLogin && pages.value.some((page) => page.isLogin)) {
-      message.warning("登录页已存在，每个应用仅允许一个登录页");
+      message.warning(t('editor.auto.loginPageExistsMessage'));
       return;
     }
     if (dirty.value) await saveCurrentPage(true);
@@ -659,14 +654,14 @@ async function confirmPageDialog() {
       });
       const data = response?.data || {};
       if (Number(data.code) !== 0) {
-        message.error(data.msg || "新增页面失败");
+        message.error(data.msg || t('editor.auto.failedToAddPage'));
         return;
       }
       const newId = String(data.pageId || data.PageId || data.page_id || data.page?.PageId || data.page?.pageId || "");
       await fetchPages(newId || undefined);
-      message.success("页面已添加");
+      message.success(t('editor.auto.pageAdded'));
     } catch {
-      message.error("新增页面失败");
+      message.error(t('editor.auto.failedToAddPage'));
     }
     return;
   }
@@ -675,15 +670,15 @@ async function confirmPageDialog() {
     const response: any = await displayModelApi.displayModelPageEdit({ pageid: targetId, pageName: name });
     const data = response?.data || {};
     if (Number(data.code) !== 0) {
-      message.error(data.msg || "重命名失败");
+      message.error(data.msg || t('editor.auto.renameFailed'));
       return;
     }
     const page = pages.value.find((entry) => entry.id === targetId);
     if (page) page.name = name;
     markDirty();
-    message.success("页面已重命名");
+    message.success(t('editor.auto.pageRenamed'));
   } catch {
-    message.error("重命名失败");
+    message.error(t('editor.auto.renameFailed'));
   }
 }
 
@@ -696,7 +691,7 @@ async function copyCurrentPage() {
     const response: any = await displayModelApi.displayModelPageCopy({ muid: uid.value, pageid: page.id });
     const data = response?.data || {};
     if (Number(data.code) !== 0) {
-      message.error(data.msg || "复制页面失败");
+      message.error(data.msg || t('editor.auto.failedToCopyPage'));
       return;
     }
     const createdId = String(data.pageId || data.PageId || data.page_id || data.page?.PageId || data.page?.pageId || "");
@@ -708,9 +703,9 @@ async function copyCurrentPage() {
       const created = list.find((entry: Display3DPageModel) => !oldIds.has(entry.id));
       await fetchPages(created ? created.id : undefined);
     }
-    message.success("页面已复制");
+    message.success(t('editor.auto.pageCopied'));
   } catch {
-    message.error("复制页面失败");
+    message.error(t('editor.auto.failedToCopyPage'));
   }
 }
 
@@ -721,16 +716,16 @@ async function setCurrentHome() {
     const response: any = await displayModelApi.displayModelPageSetHome({ muid: uid.value, pageid: page.id });
     const data = response?.data || {};
     if (Number(data.code) !== 0) {
-      message.error(data.msg || "设置首页失败");
+      message.error(data.msg || t('editor.auto.failedToSetHomePage'));
       return;
     }
     pages.value.forEach((entry) => {
       entry.isHome = entry.id === page.id;
     });
     markDirty();
-    message.success("已设为首页");
+    message.success(t('editor.auto.setAsHomePageSuccess'));
   } catch {
-    message.error("设置首页失败");
+    message.error(t('editor.auto.failedToSetHomePage'));
   }
 }
 
@@ -738,23 +733,23 @@ function deleteCurrentPage() {
   const page = currentPage.value;
   if (!page || pages.value.length <= 1) return;
   confirm({
-    title: "删除页面",
-    content: `确定删除页面「${page.name}」吗？此操作不可恢复。`,
-    okText: "删除",
-    cancelText: "取消",
+    title: t('editor.auto.deletePage'),
+    content: t('editor.auto.deletePageConfirmMessage', { p0: page.name }),
+    okText: t('editor.auto.delete'),
+    cancelText: t('editor.auto.cancel'),
     okType: "danger",
     onOk: async () => {
       try {
         const response: any = await displayModelApi.displayModelPageDel({ pageid: page.id, muid: uid.value });
         const data = response?.data || {};
         if (Number(data.code) !== 0) {
-          message.error(data.msg || "删除页面失败");
+          message.error(data.msg || t('editor.auto.failedToDeletePage'));
           return;
         }
         await fetchPages();
-        message.success("页面已删除");
+        message.success(t('editor.auto.pageDeleted'));
       } catch {
-        message.error("删除页面失败");
+        message.error(t('editor.auto.failedToDeletePage'));
       }
     }
   });
@@ -811,7 +806,7 @@ function duplicateSelectedObject() {
   pushHistory();
   const copy = deepClone(src) as AnyRec;
   copy.id = makeId("obj");
-  copy.name = uniqueObjectName(`${src.name || src.type} 副本`);
+  copy.name = uniqueObjectName(t('editor.auto.copyNameSuffix', { p0: src.name || src.type }));
   copy.x = Number(src.x || 0) + 1.5;
   copy.z = Number(src.z || 0) + 1.5;
   copy.locked = false;
@@ -841,7 +836,7 @@ function deleteObjectById(id: string) {
 }
 
 function uniqueObjectName(baseName: string): string {
-  const base = String(baseName || "对象").trim() || "对象";
+  const base = String(baseName || t('editor.auto.objectLabel')).trim() || t('editor.auto.objectLabel');
   const names = new Set(currentObjects.value.map((obj: AnyRec) => String(obj.name || "")));
   if (!names.has(base)) return base;
   let idx = 2;
@@ -941,7 +936,7 @@ function addCatalogItem(item: AnyRec) {
   const meta: AnyRec = get3DModelMeta(type) || {};
   const spawn = nextSpawnPosition(page.scene.objects.length);
   const overrides: AnyRec = {
-    name: uniqueObjectName(String(item.label || meta.label || type || "对象")),
+    name: uniqueObjectName(String(item.label || meta.label || type || t('editor.auto.objectLabel'))),
     x: spawn.x,
     y: type === "dtGroundGrid" || type === "dtRoad" || type === "dtPark" ? 0 : 1.2,
     z: spawn.z
@@ -999,7 +994,7 @@ function add2DComponent(item: AnyRec) {
     z: 0
   });
   detail.identifier = object.id;
-  object.typeName = "2D组件";
+  object.typeName = t('editor.auto.component2dTypeName');
   page.scene.objects.push(object);
   selectedObjectId.value = object.id;
   markDirty();
@@ -1079,7 +1074,7 @@ function onInspectAction(action: string) {
         (kf: AnyRec) => kf && typeof kf === "object" && kf.time !== undefined && kf.time !== null && Number.isFinite(Number(kf.time))
       );
     }
-    message.success("已清理无效关键帧");
+    message.success(t('editor.auto.invalidKeyframesCleaned'));
   } else if (action === "cleanInvalidEvents") {
     pushHistory();
     const validActions = new Set(["link", "SetValue", "visible", "SysScript", "DeviceView", "RestApi", "Animation"]);
@@ -1087,7 +1082,7 @@ function onInspectAction(action: string) {
       if (!Array.isArray(obj.action)) continue;
       obj.action = obj.action.filter((act: AnyRec) => act && typeof act === "object" && act.type && validActions.has(String(act.action || "")));
     }
-    message.success("已清理无效事件");
+    message.success(t('editor.auto.invalidEventsCleaned'));
   }
   markDirty();
 }
@@ -1106,42 +1101,42 @@ function selectCanvasView(preset: CameraPreset) {
 function applyCameraView(view: AnyRec) {
   const ok = canvasRef.value?.applyCameraView?.(view);
   if (!ok) {
-    message.warning("无法应用所选相机视角");
+    message.warning(t('editor.auto.applyCameraViewFailed'));
     return;
   }
-  message.success(`已应用视角：${view?.name || "预设"}`);
+  message.success(t('editor.auto.appliedViewMessage', { p0: view?.name || t('editor.auto.preset') }));
 }
 
 function captureCameraView(payload: { name?: string; updateId?: string }) {
   const state = canvasRef.value?.getCameraState?.();
   if (!state) {
-    message.error("当前无法读取相机状态");
+    message.error(t('editor.auto.unableToReadCameraState'));
     return;
   }
   const views = Array.isArray(currentExtras.value.cameraViews) ? deepClone(currentExtras.value.cameraViews) : [];
   if (payload?.updateId) {
     const idx = views.findIndex((entry: AnyRec) => entry.id === payload.updateId);
     if (idx >= 0) {
-      const next = createCameraView(payload.name || views[idx].name || `视角 ${idx + 1}`, state);
+      const next = createCameraView(payload.name || views[idx].name || t('editor.auto.viewNameWithIndex', { p0: idx + 1 }), state);
       views[idx] = { ...views[idx], ...next, id: views[idx].id, name: payload.name || views[idx].name };
       updateSceneExtras({ cameraViews: views });
-      message.success("已更新相机视角");
+      message.success(t('editor.auto.cameraViewUpdated'));
       return;
     }
   }
-  const view = createCameraView(payload?.name || `视角 ${views.length + 1}`, state);
+  const view = createCameraView(payload?.name || t('editor.auto.viewNameWithIndex', { p0: views.length + 1 }), state);
   views.push(view);
   const patch: AnyRec = { cameraViews: views };
   if (!currentExtras.value.defaultCameraId) patch.defaultCameraId = view.id;
   updateSceneExtras(patch);
-  message.success("已保存当前相机视角");
+  message.success(t('editor.auto.currentCameraViewSaved'));
 }
 
 function startDrawPipe() {
   if (!currentPage.value) return;
   activePanel.value = "";
   drawPipeMode.value = true;
-  message.info("请在场景中依次单击添加管道节点，双击或按 Enter 完成");
+  message.info(t('editor.auto.pipeNodeDrawingHelp'));
 }
 
 function cancelDrawPipe() {
@@ -1156,7 +1151,7 @@ function onPipeComplete(points: Array<{ x: number; y: number; z: number }>) {
   pushHistory();
   const first = points[0];
   const object = create3DObject("flowPipe", {
-    name: uniqueObjectName(`流动管道 ${page.scene.objects.length + 1}`),
+    name: uniqueObjectName(t('editor.auto.flowPipeNameWithIndex', { p0: page.scene.objects.length + 1 })),
     x: first.x,
     y: first.y,
     z: first.z,
@@ -1165,7 +1160,7 @@ function onPipeComplete(points: Array<{ x: number; y: number; z: number }>) {
   page.scene.objects.push(object);
   selectedObjectId.value = object.id;
   markDirty();
-  message.success("流动管道创建成功");
+  message.success(t('editor.auto.flowPipeCreated'));
 }
 
 /* ------------------------------ 模板 ------------------------------ */
@@ -1187,7 +1182,7 @@ function applySceneTemplate(templateId: string) {
   page.scene.objectCount = page.scene.objects.length;
   selectedObjectId.value = "";
   markDirty();
-  message.success(templateId === "__blank__" ? "已切换为空白场景" : "场景模板已应用");
+  message.success(templateId === "__blank__" ? t('editor.auto.switchedToBlankScene') : t('editor.auto.sceneTemplateApplied'));
   nextTick(() => {
     if (page.scene.objects.length) canvasRef.value?.applyCameraPreset?.("focus" as CameraPreset);
     else canvasRef.value?.applyCameraPreset?.("panorama" as CameraPreset);
@@ -1225,11 +1220,11 @@ async function handleModelFile(file: File, mode: "add" | "library") {
   const supported = ["gltf", "glb", "fbx", "obj", "stl", "ply"];
   const ext = fileExt(file.name);
   if (!supported.includes(ext)) {
-    message.warning("仅支持 GLTF / GLB / FBX / OBJ / STL / PLY 模型文件");
+    message.warning(t('editor.auto.supportedModelFormatsHint'));
     return;
   }
   if (file.size > 60 * 1024 * 1024) {
-    message.warning("模型文件过大（超过 60MB）");
+    message.warning(t('editor.auto.modelFileIsTooLargeOver60mb'));
     return;
   }
   modelLoading.value = true;
@@ -1256,9 +1251,9 @@ async function handleModelFile(file: File, mode: "add" | "library") {
       if (file.size <= 8 * 1024 * 1024) localModels.value = [entry, ...localModels.value];
     }
     await addExternalModelObject({ name, fileName: file.name, url, clips });
-    message.success(mode === "library" ? "模型已上传并添加到场景" : "模型已加载到场景");
+    message.success(mode === "library" ? t('editor.auto.modelUploadedMessage') : t('editor.auto.modelLoadedIntoTheScene'));
   } catch (error: AnyRec) {
-    message.error(`模型加载失败：${error?.message || "文件格式不正确"}`);
+    message.error(t('editor.auto.modelLoadFailedMessage', { p0: error?.message || t('editor.auto.invalidFileFormat') }));
   } finally {
     modelLoading.value = false;
   }
@@ -1271,8 +1266,8 @@ async function addExternalModelObject(payload: { name: string; fileName?: string
   const index = page.scene.objects.length;
   const spawn = nextSpawnPosition(index);
   const object = create3DObject("gltf", {
-    name: uniqueObjectName(payload.name || "外部模型"),
-    modelName: payload.name || "外部模型",
+    name: uniqueObjectName(payload.name || t('editor.auto.externalModels')),
+    modelName: payload.name || t('editor.auto.externalModels'),
     modelPath: payload.fileName || payload.name || "",
     modelUrl: payload.url,
     isExternalModel: true,
@@ -1322,7 +1317,7 @@ function onGltfAnimations(id: string, clips: string[]) {
 
 function onGltfError(id: string, error: unknown) {
   const text = error instanceof Error ? error.message : String(error || "");
-  if (id) message.warning(`模型加载失败：${text || "请检查模型地址"}`);
+  if (id) message.warning(t('editor.auto.modelLoadFailedMessage', { p0: text || t('editor.auto.pleaseCheckTheModelUrl') }));
 }
 
 function notify(text: string, type = "info") {
@@ -1349,7 +1344,7 @@ async function initLocalModels() {
         .filter((m: AnyRec) => m && m.url)
         .map((m: AnyRec) => ({
           id: String(m.id || makeId("local")),
-          name: String(m.name || "模型"),
+          name: String(m.name || t('editor.auto.model')),
           url: String(m.url),
           format: m.format ? String(m.format) : fileExt(String(m.url)).toUpperCase(),
           source: m.source ? String(m.source) : "local"
@@ -1473,9 +1468,9 @@ function exportScene() {
     link.click();
     document.body.removeChild(link);
     setTimeout(() => URL.revokeObjectURL(url), 1500);
-    message.success("3D 场景已导出");
+    message.success(t('editor.auto.sceneExported3d'));
   } catch {
-    message.error("导出失败");
+    message.error(t('editor.auto.exportFailed'));
   }
 }
 
@@ -1517,9 +1512,9 @@ function onImportFile(event: Event) {
       nextTick(() => {
         if (hasObjects) canvasRef.value?.applyCameraPreset?.("focus" as CameraPreset);
       });
-      message.success("3D 场景已导入");
+      message.success(t('editor.auto.sceneImported3d'));
     } catch {
-      message.error("导入失败：文件格式不正确或已损坏");
+      message.error(t('editor.auto.importInvalidFileMessage'));
     }
   };
   reader.readAsText(file);
@@ -1533,10 +1528,10 @@ function closeActivePanel() {
 }
 
 const PANEL_BUTTON_TITLES: Record<string, string> = {
-  sceneSettings: "场景设置",
-  lightSettings: "灯光设置",
-  inspect: "检查",
-  advanced: "高级"
+  sceneSettings: t('editor.auto.sceneSettings'),
+  lightSettings: t('editor.auto.lightSettings'),
+  inspect: t('editor.auto.inspect'),
+  advanced: t('editor.auto.advanced')
 };
 
 watch(activePanel, async (key) => {
@@ -1635,10 +1630,10 @@ function goBack() {
     return;
   }
   confirm({
-    title: "返回数字孪生列表",
-    content: "当前场景有未保存的修改，确定放弃修改并返回吗？",
-    okText: "放弃并返回",
-    cancelText: "继续编辑",
+    title: t('editor.auto.backToDigitalTwinList'),
+    content: t('editor.auto.sceneUnsavedDiscardConfirm'),
+    okText: t('editor.auto.discardAndGoBack'),
+    cancelText: t('editor.auto.continueEditing'),
     onOk: () => {
       router.push("/DigitalTwin");
     }

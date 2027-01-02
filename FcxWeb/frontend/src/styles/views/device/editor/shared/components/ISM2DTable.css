@@ -55,3 +55,49 @@
   opacity: 0.7;
   border-top: 1px solid rgba(105, 192, 255, 0.18);
 }
+.usr-table-wrapper,
+.usr-table-scroll,
+.usr_table_style,
+.table-pagination-bar {
+  box-sizing: border-box;
+}
+.usr-table-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+.table-pagination-bar.visible {
+  min-height: 18px;
+  height: 24px;
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.table-pagination-bar {
+  opacity: 0;
+  height: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.viewer-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.viewer-canvas {
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  transform-origin: top left;
+}
+.table-pagination-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.ism-2d-table__page-size {
+  height: 20px;
+  font-size: 11px;
+  margin-left: 6px;
+}

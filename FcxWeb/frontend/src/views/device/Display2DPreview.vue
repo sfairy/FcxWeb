@@ -2,8 +2,8 @@
   <div class="d2p-root">
     <header class="d2p-topbar">
       <div class="d2p-topbar-left">
-        <button class="d2p-btn" type="button" @click="goBack">返回</button>
-        <span class="d2p-title">{{ modelName || "2D 组态运行" }}</span>
+        <button class="d2p-btn" type="button" @click="goBack">{{ $t('editor.auto.back') }}</button>
+        <span class="d2p-title">{{ modelName || $t('editor.auto.runtime2dTitle') }}</span>
         <span v-if="currentPage" class="d2p-page-name">/ {{ currentPage.name }}</span>
       </div>
       <div class="d2p-pages">
@@ -20,20 +20,20 @@
       </div>
       <div class="d2p-topbar-right">
         <button class="d2p-btn" type="button" @click="fitMode = fitMode === 'fit' ? 'actual' : 'fit'">
-          {{ fitMode === "fit" ? "适应屏幕" : "100%" }}
+          {{ fitMode === "fit" ? $t('editor.auto.fitScreen') : "100%" }}
         </button>
-        <button class="d2p-btn" type="button" @click="toggleFullscreen">全屏</button>
+        <button class="d2p-btn" type="button" @click="toggleFullscreen">{{ $t('editor.auto.fullscreen') }}</button>
       </div>
     </header>
 
     <div ref="viewportRef" class="d2p-viewport" @mousedown.self="noop">
       <div v-if="loading" class="d2p-center">
         <span class="d2p-spinner"></span>
-        <span>正在加载运行画面...</span>
+        <span>{{ $t('editor.auto.loadingRuntimeScreen') }}</span>
       </div>
       <div v-else-if="errorText" class="d2p-center d2p-error">
         <span>{{ errorText }}</span>
-        <button class="d2p-btn" type="button" @click="loadScene">重新加载</button>
+        <button class="d2p-btn" type="button" @click="loadScene">{{ $t('editor.auto.reload') }}</button>
       </div>
       <div v-else-if="currentPage" class="d2p-stage-holder" :style="holderStyle">
         <div class="d2p-stage-box" :style="stageBoxStyle">
@@ -45,7 +45,7 @@
           />
         </div>
       </div>
-      <div v-else class="d2p-center">暂无可运行页面</div>
+      <div v-else class="d2p-center">{{ $t('editor.auto.noRunnablePage') }}</div>
     </div>
   </div>
 </template>
@@ -63,6 +63,8 @@ import {
 } from "./editor/shared/displayPayload";
 import { runtimeData } from "./editor/shared/runtimeData";
 import type { AnyRec, Display2DPageModel, ISM2DCell } from "./editor/shared/legacyTypes";
+import { useI18nLocale } from "@/composables/useI18nLocale";
+const { t } = useI18nLocale();
 
 defineOptions({ name: "Display2DPreview" });
 
@@ -161,7 +163,7 @@ function readPreviewCache(): Display2DPageModel | null {
     const parsed = JSON.parse(raw);
     if (!parsed || typeof parsed !== "object") return null;
     const pageId = String(parsed.pageId || parsed.sceneId || parsed.PageId || "preview-cache");
-    const pageName = String(parsed.pageName || parsed.sceneName || parsed.PageName || "当前页面");
+    const pageName = String(parsed.pageName || parsed.sceneName || parsed.PageName || t('editor.auto.currentPage'));
     return normalize2DPayload(parsed, { id: pageId, name: pageName });
   } catch {
     return null;
@@ -182,7 +184,7 @@ function applyPreviewCache(list: Display2DPageModel[]): { list: Display2DPageMod
 
 async function loadScene() {
   if (!uid.value) {
-    errorText.value = "缺少应用标识";
+    errorText.value = t('editor.auto.missingApplicationIdentifier');
     loading.value = false;
     return;
   }
@@ -196,7 +198,7 @@ async function loadScene() {
       : await displayModelApi.getDisplayModelLayerData(params as never);
     const data: AnyRec = response?.data || {};
     if (data.code !== undefined && Number(data.code) < 0) {
-      errorText.value = String(data.msg || "加载应用失败");
+      errorText.value = String(data.msg || t('editor.auto.failedToLoadApplication'));
       return;
     }
     let list = extractPageList(data).map((raw: AnyRec) => normalize2DPayload(raw));
@@ -210,7 +212,7 @@ async function loadScene() {
       modelName.value = String(info.name || info.ModelName || info.Name || info.title || "");
     }
     if (!modelName.value) {
-      modelName.value = String(data.AppName || data.ModelName || data.name || "2D 组态运行");
+      modelName.value = String(data.AppName || data.ModelName || data.name || t('editor.auto.runtime2dTitle'));
     }
     const cachedApplied = shareToken.value ? { list, cachedId: "" } : applyPreviewCache(list);
     list = cachedApplied.list;
@@ -231,11 +233,11 @@ async function loadScene() {
     if (cached) {
       pages.value = [cached];
       currentPageId.value = cached.id;
-      modelName.value = modelName.value || "2D 组态运行";
+      modelName.value = modelName.value || t('editor.auto.runtime2dTitle');
       errorText.value = "";
     } else {
-      errorText.value = "加载运行画面失败，请检查网络连接";
-      message.error("加载运行画面失败");
+      errorText.value = t('editor.auto.runtimeScreenLoadFailedNetwork');
+      message.error(t('editor.auto.failedToLoadRuntimeScreen'));
     }
   } finally {
     loading.value = false;
@@ -325,7 +327,7 @@ function noop() {
 }
 
 onMounted(() => {
-  document.title = `ISM 组态监控软件 | ${(route.meta && (route.meta.title as string)) || "2D组态运行"}`;
+  document.title = t('editor.auto.ismMonitoringTitle', { p0: (route.meta && (route.meta.title as string)) || t('editor.auto.runtime2dDocumentTitle') });
   runtimeData.acquire();
   void runtimeData.loadAuxiliary();
   syncRuntimeValues();

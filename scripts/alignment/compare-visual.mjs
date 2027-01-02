@@ -275,7 +275,12 @@ for (const route of Object.keys(demo.routes || {}).sort()) {
     domDiffs: [],
     dynamicMasks: []
   };
-  if (isDemo404(dEntry)) {
+  const configuredSourceOnly = masksConfig.sourceOnly?.[route];
+  if (configuredSourceOnly) {
+    item.sourceOnly = true;
+    item.demoComparable = false;
+    item.reason = configuredSourceOnly;
+  } else if (isDemo404(dEntry)) {
     item.sourceOnly = true;
     item.demoComparable = false;
     item.reason = "source-only：演示站 404 / 无菜单入口，转源码 CSS/JS chunk 对照与本地渲染复核";

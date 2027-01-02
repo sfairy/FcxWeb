@@ -67,6 +67,8 @@ import * as echarts from "echarts";
 import type { AnyRec } from "../legacyTypes";
 import { buildBigScreenChartOption, getBigScreenChartPreset, mergeBigScreenChartOption } from "../bigScreenChartEngine.js";
 import { i18n } from "@/locales";
+import { useI18nLocale } from "@/composables/useI18nLocale";
+const { t } = useI18nLocale();
 
 defineOptions({ name: "ISMChartRenderer" });
 
@@ -460,7 +462,7 @@ function buildGenericOption() {
   }
 
   if (/pie|ring/.test(shape)) {
-    const labels = ["在线", "离线", "告警", "待机"];
+    const labels = [t('editor.auto.online'), t('editor.auto.offline'), t('editor.auto.alarm'), t('editor.auto.standby')];
     return {
       color: palette,
       tooltip: { trigger: "item" },
@@ -472,7 +474,7 @@ function buildGenericOption() {
           center: ["50%", "50%"],
           label: { show: true, color: foreColor, fontSize: 11, formatter: "{b}" },
           labelLine: { length: 6, length2: 4, lineStyle: { color: axisColor } },
-          data: values.slice(0, 4).map((value, index) => ({ value, name: labels[index] || `项${index + 1}` }))
+          data: values.slice(0, 4).map((value, index) => ({ value, name: labels[index] || t('editor.auto.itemNameWithIndex', { p0: index + 1 }) }))
         }
       ]
     };
@@ -482,7 +484,7 @@ function buildGenericOption() {
     return {
       color: palette,
       radar: {
-        indicator: ["指标A", "指标B", "指标C", "指标D", "指标E"].map((name) => ({ name, max: 100 })),
+        indicator: [t('editor.auto.indicatorA'), t('editor.auto.indicatorB'), t('editor.auto.indicatorC'), t('editor.auto.indicatorD'), t('editor.auto.indicatorE')].map((name) => ({ name, max: 100 })),
         axisName: { color: foreColor, fontSize: 11 },
         splitLine: { lineStyle: { color: splitColor } },
         splitArea: { areaStyle: { color: ["rgba(19,194,194,0.05)", "rgba(19,194,194,0.1)"] } },
@@ -492,14 +494,14 @@ function buildGenericOption() {
         {
           type: "radar",
           areaStyle: { opacity: 0.25 },
-          data: [{ value: values.slice(0, 5).map((n) => Math.max(0, Math.min(100, n))), name: "指标" }]
+          data: [{ value: values.slice(0, 5).map((n) => Math.max(0, Math.min(100, n))), get name() { return t('editor.auto.indicator'); } }]
         }
       ]
     };
   }
 
   if (/funnel/.test(shape)) {
-    const labels = ["访问", "点击", "咨询", "下单"];
+    const labels = [t('editor.auto.visitCount'), t('editor.auto.clickCount'), t('editor.auto.consultationCount'), t('editor.auto.orderCount')];
     return {
       color: palette.slice(0, 4),
       series: [
@@ -510,7 +512,7 @@ function buildGenericOption() {
           top: 12,
           bottom: 12,
           label: { color: foreColor, fontSize: 11 },
-          data: values.slice(0, 4).map((value, index) => ({ value, name: labels[index] || `阶段${index + 1}` }))
+          data: values.slice(0, 4).map((value, index) => ({ value, name: labels[index] || t('editor.auto.stageNameWithIndex', { p0: index + 1 }) }))
         }
       ]
     };
@@ -542,7 +544,7 @@ function buildGenericOption() {
           nodeClick: false,
           breadcrumb: { show: false },
           label: { color: "#fff", fontSize: 11 },
-          data: values.slice(0, 5).map((value, index) => ({ name: `区域${index + 1}`, value }))
+          data: values.slice(0, 5).map((value, index) => ({ name: t('editor.auto.regionNameWithIndex', { p0: index + 1 }), value }))
         }
       ]
     };

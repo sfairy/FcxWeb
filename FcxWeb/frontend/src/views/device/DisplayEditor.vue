@@ -30,12 +30,12 @@
           <div class="editor-toolbox-card ant-card ant-card-bordered">
             <div class="ant-card-head">
               <div class="ant-card-head-wrapper">
-                <div class="ant-card-head-title">工具箱</div>
+                <div class="ant-card-head-title">{{ $t('editor.auto.toolbox') }}</div>
                 <div class="ant-card-extra">
                   <button
                     type="button"
                     class="panel-header-toggle ant-btn ant-btn-link"
-                    aria-label="折叠: 工具箱"
+                    :aria-label="$t('editor.auto.collapseToolboxAria')"
                     :aria-expanded="!leftCollapsed"
                     @click="leftCollapsed = true"
                   >
@@ -100,7 +100,7 @@
           <button
             type="button"
             class="panel-edge-toggle panel-edge-toggle-left"
-            aria-label="展开: 工具箱"
+            :aria-label="$t('editor.auto.expandToolboxAria')"
             @click="leftCollapsed = false"
           >
             <RightOutlined />
@@ -130,7 +130,7 @@
               @node-trigger="onNodeTrigger"
               @node-navigate="onNodeNavigate"
             />
-            <div v-if="loading" class="canvas-loading-mask"><span class="spinner"></span><span>正在加载组态数据...</span></div>
+            <div v-if="loading" class="canvas-loading-mask"><span class="spinner"></span><span>{{ $t('editor.auto.loadingConfigurationData') }}</span></div>
           </div>
         </div>
       </main>
@@ -143,12 +143,12 @@
           <div class="editor-properties-card ant-card ant-card-bordered">
             <div class="ant-card-head">
               <div class="ant-card-head-wrapper">
-                <div class="ant-card-head-title">属性</div>
+                <div class="ant-card-head-title">{{ $t('editor.auto.properties') }}</div>
                 <div class="ant-card-extra">
                   <button
                     type="button"
                     class="panel-header-toggle ant-btn ant-btn-link"
-                    aria-label="折叠: 属性"
+                    :aria-label="$t('editor.auto.collapsePropertiesAria')"
                     :aria-expanded="!rightCollapsed"
                     @click="rightCollapsed = true"
                   >
@@ -184,7 +184,7 @@
           <button
             type="button"
             class="panel-edge-toggle panel-edge-toggle-right"
-            aria-label="展开: 属性"
+            :aria-label="$t('editor.auto.expandPropertiesAria')"
             @click="rightCollapsed = false"
           >
             <LeftOutlined />
@@ -194,8 +194,8 @@
     </section>
 
     <!-- 页面名称弹窗 -->
-    <a-modal v-model:open="pageDialog.visible" :title="pageDialog.mode === 'add' ? (pageDialog.isLogin ? '新建登录页' : '新建页面') : '重命名页面'" width="420px" @ok="confirmPageDialog">
-      <a-input ref="pageDialogInput" v-model:value="pageDialog.name" placeholder="请输入页面名称" maxlength="40" @press-enter="confirmPageDialog" />
+    <a-modal v-model:open="pageDialog.visible" :title="pageDialog.mode === 'add' ? (pageDialog.isLogin ? $t('editor.auto.newLoginPage') : $t('editor.auto.newPageLabel')) : $t('editor.auto.renamePage')" width="420px" @ok="confirmPageDialog">
+      <a-input ref="pageDialogInput" v-model:value="pageDialog.name" :placeholder="$t('editor.auto.pleaseEnterAPageName')" maxlength="40" @press-enter="confirmPageDialog" />
     </a-modal>
 
     <SystemImageDialog v-model:open="gallery.open" :media-type="gallery.mediaType" @select="onGallerySelect" />
@@ -203,32 +203,32 @@
     <DeviceDataModelDialog v-model:open="deviceDialog.open" :device-sn="deviceDialog.deviceSN" @update:device-sn="onDeviceSnUpdate" @select="onDevicePointSelect" />
     <LinkDialog v-model:open="linkDialog.open" :link="linkDialog.link" :pages="pages" />
     <AiSceneDialog v-model:open="aiDialog.open" @apply="applyAiScene" />
-    <Template2DPicker v-model:open="templateDialog.open" @apply="applyTemplate" />
+    <Template2DPicker v-model:open="templateDialog.open" :has-components="(currentPage?.cells?.length || 0) > 0" @apply="applyTemplate" />
     <RuntimeDownloadModal v-model:open="lvglDialog.open" :model-id="uid" />
     <CodeEditorDialog v-model:open="codeDialog.open" v-model:model-value="codeDialog.value" :title="codeDialog.title" :mode="codeDialog.mode" @confirm="onCodeConfirm" />
 
-    <a-modal v-model:open="jsonDialog.open" title="当前页面 JSON" width="760px" :footer="null" @cancel="jsonDialog.open = false">
+    <a-modal v-model:open="jsonDialog.open" :title="$t('editor.auto.currentPageJson')" width="760px" :footer="null" @cancel="jsonDialog.open = false">
       <div class="json-viewer">
         <div class="json-viewer-actions">
-          <a-button size="small" @click="jsonDialog.open = false">关闭</a-button>
-          <a-button size="small" @click="openJsonEditor">编辑 JSON</a-button>
-          <a-button size="small" type="primary" @click="copyJson">复制 JSON</a-button>
+          <a-button size="small" @click="jsonDialog.open = false">{{ $t('editor.auto.close') }}</a-button>
+          <a-button size="small" @click="openJsonEditor">{{ $t('editor.auto.editJson') }}</a-button>
+          <a-button size="small" type="primary" @click="copyJson">{{ $t('editor.auto.copyJson') }}</a-button>
         </div>
         <pre class="json-viewer-pre">{{ jsonPreview }}</pre>
       </div>
     </a-modal>
 
-    <a-modal v-model:open="helpDialog.open" title="帮助与关于" width="620px" :footer="null" @cancel="helpDialog.open = false">
+    <a-modal v-model:open="helpDialog.open" :title="$t('editor.auto.helpAndAbout')" width="620px" :footer="null" @cancel="helpDialog.open = false">
       <div class="help-content">
-        <h4>2D 组态编辑器</h4>
-        <p>布局：顶部 36px 标题栏，左侧 430px 工具箱，中间 X6 画布，右侧 430px 属性面板。</p>
+        <h4>{{ $t('editor.auto.configurationEditor2d') }}</h4>
+        <p>{{ $t('editor.auto.editor2dLayoutHelp') }}</p>
         <ul>
-          <li>工具栏：文件 / 素材 / 编辑 / 缩放 / 层级 / 变换 / 对齐 / 选择 / 组合</li>
-          <li>快捷键：Ctrl+S 保存、Ctrl+Z 撤销、Ctrl+Shift+Z/Ctrl+Y 重做、Ctrl+C/V 复制粘贴、Delete 删除、方向键微调、Ctrl+G 组合</li>
-          <li>右键画布或组件打开上下文菜单（复制、粘贴、锁定、组合、对齐、分布、旋转、翻转、参考线、小地图）</li>
-          <li>组件属性：样式 / 数据 / 行为 / 状态 / 动画；未选中组件时显示页面属性</li>
+          <li>{{ $t('editor.auto.editor2dToolbarHelp') }}</li>
+          <li>{{ $t('editor.auto.shortcutsHelp') }}</li>
+          <li>{{ $t('editor.auto.contextMenuHelp') }}</li>
+          <li>{{ $t('editor.auto.componentPropertiesHelp') }}</li>
         </ul>
-        <p class="help-version">本地原生对齐版 · 数据协议与演示站一致</p>
+        <p class="help-version">{{ $t('editor.auto.nativeAlignedEditionNote') }}</p>
       </div>
     </a-modal>
   </section>
@@ -277,6 +277,8 @@ import {
   serialize2DScene
 } from "./editor/shared/displayPayload";
 import type { Display2DPageModel, ISM2DCell } from "./editor/shared/legacyTypes";
+import { useI18nLocale } from "@/composables/useI18nLocale";
+const { t } = useI18nLocale();
 
 defineOptions({ name: "DisplayEditor" });
 
@@ -296,7 +298,7 @@ const modelName = ref("");
 const loading = ref(false);
 const saving = ref(false);
 const dirty = ref(false);
-const saveStatus = ref("已保存");
+const saveStatus = ref(t('editor.auto.saved'));
 const zoom = ref(1);
 const showGrid = ref(true);
 const showGuides = ref(true);
@@ -369,15 +371,15 @@ function menuIconfont(menu: any) {
 }
 
 const MENU_TITLES: Record<string, string> = {
-  ISMResources: "页面资源",
-  ISMToolBox: "组件库",
-  ISMPageCanvas: "页面元素",
-  ISMDiyToolBox: "自定义组件",
-  ISMMESToolBox: "MES 工具箱",
-  ISMBigScreenChartBox: "大屏图表库"
+  ISMResources: t('editor.auto.pageResources'),
+  ISMToolBox: t('editor.auto.componentLibrary'),
+  ISMPageCanvas: t('editor.auto.pageElements'),
+  ISMDiyToolBox: t('editor.auto.customComponent'),
+  ISMMESToolBox: t('editor.auto.mesToolbox'),
+  ISMBigScreenChartBox: t('editor.auto.dashboardChartLibrary')
 };
 function menuTitle(menu: any) {
-  return menu ? MENU_TITLES[menu.key] || menu.key : "组件库";
+  return menu ? MENU_TITLES[menu.key] || menu.key : t('editor.auto.componentLibrary');
 }
 
 const currentPage = computed<Display2DPageModel | null>(() => pages.value.find((p) => p.id === currentPageId.value) || null);
@@ -391,7 +393,7 @@ const jsonPreview = computed(() => {
 
 function markDirty() {
   dirty.value = true;
-  saveStatus.value = "未保存";
+  saveStatus.value = t('editor.auto.unsaved');
 }
 
 /* ------------------------------ 历史 ------------------------------ */
@@ -458,7 +460,7 @@ async function fetchPages(selectId?: string) {
     if (name) modelName.value = String(name);
   }
   if (!modelName.value) {
-    modelName.value = data.AppName || data.ModelName || data.name || "2D 组态应用";
+    modelName.value = data.AppName || data.ModelName || data.name || t('editor.auto.configurationApp2d');
   }
   if (normalized.length) {
     pages.value = normalized;
@@ -475,7 +477,7 @@ async function fetchPages(selectId?: string) {
   selectedIds.value = [];
   resetHistory();
   dirty.value = false;
-  saveStatus.value = "已保存";
+  saveStatus.value = t('editor.auto.saved');
 }
 
 async function loadModel() {
@@ -488,7 +490,7 @@ async function loadModel() {
   try {
     await fetchPages();
   } catch {
-    message.error("加载 2D 组态数据失败");
+    message.error(t('editor.auto.failedToLoad2dConfigData'));
     if (!pages.value.length) {
       const starterPage = createDemoStarterPage();
       pages.value = [starterPage];
@@ -502,7 +504,7 @@ async function loadModel() {
 }
 
 function validateBeforeSave(page: Display2DPageModel): string | null {
-  if (!page.name || !page.name.trim()) return "页面名称不能为空";
+  if (!page.name || !page.name.trim()) return t('editor.auto.pageNameCannotBeEmpty');
   for (const cell of page.cells) {
     const detail = cell.data?.detail;
     if (!detail) continue;
@@ -511,7 +513,7 @@ function validateBeforeSave(page: Display2DPageModel): string | null {
         try {
           JSON.parse(String(field.value || "{}"));
         } catch {
-          return `组件「${detail.name || cell.shape}」的 JSON 配置无效 (${field.key})`;
+          return t('editor.auto.invalidComponentJsonMessage', { p0: detail.name || cell.shape, p1: field.key });
         }
       }
     }
@@ -531,10 +533,10 @@ async function saveCurrentPage(silent = false): Promise<boolean> {
     // 空画布允许通过确认后保存
     const ok = await new Promise<boolean>((resolve) => {
       confirm({
-        title: "保存空页面",
-        content: "当前页面没有任何组件，确定要保存吗？",
-        okText: "继续保存",
-        cancelText: "取消",
+        title: t('editor.auto.saveEmptyPage'),
+        content: t('editor.auto.saveEmptyPageConfirm'),
+        okText: t('editor.auto.continueSaving'),
+        cancelText: t('editor.auto.cancel'),
         onOk: () => resolve(true),
         onCancel: () => resolve(false)
       });
@@ -542,7 +544,7 @@ async function saveCurrentPage(silent = false): Promise<boolean> {
     if (!ok) return false;
   }
   saving.value = true;
-  saveStatus.value = "保存中...";
+  saveStatus.value = t('editor.auto.saving');
   try {
     page.layer.PageName = page.name;
     page.layer.PageId = page.id;
@@ -562,16 +564,16 @@ async function saveCurrentPage(silent = false): Promise<boolean> {
     const code = Number(data.code);
     if (code === 0 || code === 200 || code === 1000) {
       dirty.value = false;
-      saveStatus.value = "已保存";
-      if (!silent) message.success("保存成功");
+      saveStatus.value = t('editor.auto.saved');
+      if (!silent) message.success(t('editor.auto.savedSuccessfully'));
       return true;
     }
-    saveStatus.value = "保存失败";
-    message.error(data.msg || "保存失败");
+    saveStatus.value = t('editor.auto.saveFailed');
+    message.error(data.msg || t('editor.auto.saveFailed'));
     return false;
   } catch {
-    saveStatus.value = "保存失败";
-    message.error("保存失败，请检查网络连接");
+    saveStatus.value = t('editor.auto.saveFailed');
+    message.error(t('editor.auto.saveFailedNetwork'));
     return false;
   } finally {
     saving.value = false;
@@ -588,7 +590,7 @@ async function switchPage(pageId: string) {
   selectedIds.value = [];
   resetHistory();
   dirty.value = false;
-  saveStatus.value = "已保存";
+  saveStatus.value = t('editor.auto.saved');
   await nextTick();
   fitCanvas();
 }
@@ -597,7 +599,7 @@ function openAddPage(isLogin: boolean) {
   pageDialog.mode = "add";
   pageDialog.isLogin = isLogin;
   pageDialog.pageId = "";
-  pageDialog.name = isLogin ? "登录页" : `页面 ${pages.value.length + 1}`;
+  pageDialog.name = isLogin ? t('editor.auto.loginPage') : t('editor.auto.pageNameWithIndex', { p0: pages.value.length + 1 });
   pageDialog.visible = true;
   nextTick(() => pageDialogInput.value?.focus?.());
 }
@@ -613,7 +615,7 @@ function openRenamePage(page: any) {
 async function confirmPageDialog() {
   const name = pageDialog.name.trim();
   if (!name) {
-    message.warning("页面名称不能为空");
+    message.warning(t('editor.auto.pageNameCannotBeEmpty'));
     return;
   }
   const mode = pageDialog.mode;
@@ -622,7 +624,7 @@ async function confirmPageDialog() {
   pageDialog.visible = false;
   if (mode === "add") {
     if (isLogin && pages.value.some((p) => p.isLogin)) {
-      message.warning("登录页已存在，每个应用仅允许一个登录页");
+      message.warning(t('editor.auto.loginPageExistsMessage'));
       return;
     }
     if (dirty.value) await saveCurrentPage(true);
@@ -630,21 +632,21 @@ async function confirmPageDialog() {
       const response: any = await displayModelApi.displayModelPageAdd({ muid: uid.value, pageName: name, pageType: 1, isLogin: isLogin ? 1 : 0 });
       const data = response?.data || {};
       if (Number(data.code) !== 0) {
-        message.error(data.msg || "新增页面失败");
+        message.error(data.msg || t('editor.auto.failedToAddPage'));
         return;
       }
       const newId = String(data.pageId || data.PageId || data.page_id || data.page?.PageId || data.page?.pageId || "");
       await fetchPages(newId || undefined);
-      message.success("页面已添加");
+      message.success(t('editor.auto.pageAdded'));
     } catch {
-      message.error("新增页面失败");
+      message.error(t('editor.auto.failedToAddPage'));
     }
   } else {
     try {
       const response: any = await displayModelApi.displayModelPageEdit({ pageid: targetId, pageName: name });
       const data = response?.data || {};
       if (Number(data.code) !== 0) {
-        message.error(data.msg || "重命名失败");
+        message.error(data.msg || t('editor.auto.renameFailed'));
         return;
       }
       const page = pages.value.find((p) => p.id === targetId);
@@ -653,9 +655,9 @@ async function confirmPageDialog() {
         page.layer.PageName = name;
       }
       if (targetId === currentPageId.value) markDirty();
-      message.success("页面已重命名");
+      message.success(t('editor.auto.pageRenamed'));
     } catch {
-      message.error("重命名失败");
+      message.error(t('editor.auto.renameFailed'));
     }
   }
 }
@@ -669,7 +671,7 @@ async function copyPage(page?: any) {
     const response: any = await displayModelApi.displayModelPageCopy({ muid: uid.value, pageid: target.id });
     const data = response?.data || {};
     if (Number(data.code) !== 0) {
-      message.error(data.msg || "复制页面失败");
+      message.error(data.msg || t('editor.auto.failedToCopyPage'));
       return;
     }
     const createdId = String(data.pageId || data.PageId || data.page_id || "");
@@ -681,9 +683,9 @@ async function copyPage(page?: any) {
       const created = list.find((p: any) => !oldIds.has(p.id));
       await fetchPages(created ? created.id : undefined);
     }
-    message.success("页面已复制");
+    message.success(t('editor.auto.pageCopied'));
   } catch {
-    message.error("复制页面失败");
+    message.error(t('editor.auto.failedToCopyPage'));
   }
 }
 
@@ -694,14 +696,14 @@ async function setHome(page?: any) {
     const response: any = await displayModelApi.displayModelPageSetHome({ muid: uid.value, pageid: target.id });
     const data = response?.data || {};
     if (Number(data.code) !== 0) {
-      message.error(data.msg || "设置首页失败");
+      message.error(data.msg || t('editor.auto.failedToSetHomePage'));
       return;
     }
     pages.value.forEach((p) => (p.isHome = p.id === target.id));
     markDirty();
-    message.success("已设为首页");
+    message.success(t('editor.auto.setAsHomePageSuccess'));
   } catch {
-    message.error("设置首页失败");
+    message.error(t('editor.auto.failedToSetHomePage'));
   }
 }
 
@@ -709,23 +711,23 @@ function deletePage(page?: any) {
   const target = page || currentPage.value;
   if (!target || pages.value.length <= 1) return;
   confirm({
-    title: "删除页面",
-    content: `确定删除页面「${target.name}」吗？此操作不可恢复。`,
-    okText: "删除",
-    cancelText: "取消",
+    title: t('editor.auto.deletePage'),
+    content: t('editor.auto.deletePageConfirmMessage', { p0: target.name }),
+    okText: t('editor.auto.delete'),
+    cancelText: t('editor.auto.cancel'),
     onOk: async () => {
       try {
         const response: any = await displayModelApi.displayModelPageDel({ pageid: target.id, muid: uid.value });
         const data = response?.data || {};
         if (Number(data.code) !== 0) {
-          message.error(data.msg || "删除页面失败");
+          message.error(data.msg || t('editor.auto.failedToDeletePage'));
           return;
         }
         if (target.id === currentPageId.value) currentPageId.value = "";
         await fetchPages();
-        message.success("页面已删除");
+        message.success(t('editor.auto.pageDeleted'));
       } catch {
-        message.error("删除页面失败");
+        message.error(t('editor.auto.failedToDeletePage'));
       }
     }
   });
@@ -972,7 +974,7 @@ function groupSelected() {
   const page = currentPage.value;
   const cells = selectedCells();
   if (!page || cells.length < 2) {
-    message.warning("请至少选择两个组件进行组合");
+    message.warning(t('editor.auto.selectTwoComponentsHint'));
     return;
   }
   pushHistory();
@@ -999,7 +1001,7 @@ function groupSelected() {
     data: {
       locked: false, editMode: true, IsToolBox: false, showDeviceUuid: false, UpdateNodeFlag: 0,
       detail: {
-        identifier: "view-ism-group-node", name: "组合", type: "view-ism-group-node", isCanvas: false,
+        identifier: "view-ism-group-node", get name() { return t('editor.auto.group'); }, type: "view-ism-group-node", isCanvas: false,
         style: {
           position: { x: minX, y: minY, w: maxX - minX, h: maxY - minY }, points: [], visible: 1,
           zIndex: Math.min(...cells.map((c) => Number(c.zIndex ?? 0))), transform: 0, backColor: "transparent",
@@ -1015,7 +1017,7 @@ function groupSelected() {
   page.cells.unshift(groupCell);
   selectedIds.value = [groupId];
   markDirty();
-  message.success("已组合");
+  message.success(t('editor.auto.grouped'));
 }
 
 function ungroupSelected() {
@@ -1034,7 +1036,7 @@ function ungroupSelected() {
   page.cells = page.cells.filter((c) => !groups.has(c.id));
   selectedIds.value = [];
   markDirty();
-  message.success("已解组");
+  message.success(t('editor.auto.ungrouped'));
 }
 
 /* ------------------------------ 工具栏 ------------------------------ */
@@ -1161,12 +1163,12 @@ function toggleFormatPainter() {
   }
   const cell = selectedCells()[0];
   if (!cell) {
-    message.warning("请先选中要复制样式的组件");
+    message.warning(t('editor.auto.formatPainterSelectComponentHint'));
     return;
   }
   formatStyle.value = deepClone(cell.data.detail.style);
   isFormatPainter.value = true;
-  message.info("格式刷已启用，点击目标组件应用样式");
+  message.info(t('editor.auto.formatPainterEnabledToast'));
 }
 
 function applyFormat(targetCell: any) {
@@ -1280,11 +1282,11 @@ function onContextAction(action: string, cell: any) {
       break;
     case "ConnectShow":
       connectVisible.value = true;
-      message.info("已显示连接点");
+      message.info(t('editor.auto.connectionPointsShown'));
       break;
     case "ConnectHide":
       connectVisible.value = false;
-      message.info("已隐藏连接点");
+      message.info(t('editor.auto.connectionPointsHidden'));
       break;
     case "AuxiliaryLine":
       showGuides.value = true;
@@ -1312,7 +1314,7 @@ function onContextAction(action: string, cell: any) {
           target.data.detail.style.points.pop();
         }
         markDirty();
-        message.success("已删除顶点");
+        message.success(t('editor.auto.vertexDeleted'));
       }
       break;
     }
@@ -1360,7 +1362,7 @@ function onVideoSelect({ url, item }: { url: string; item?: any }) {
   if (!currentPage.value) return;
   const cell = create2DCellFromShape("ism-view-base-video", get2DComponentMeta("ism-view-base-video"), { x: 120, y: 120 });
   cell.data.detail.style.diy = cell.data.detail.style.diy || [];
-  const videoUrlField = { key: "VideoUrl", name: "视频地址", type: 8, value: url };
+  const videoUrlField = { key: "VideoUrl", get name() { return t('editor.auto.videoUrl'); }, type: 8, value: url };
   const exist = cell.data.detail.style.diy.find((f: any) => f.key === "VideoUrl");
   if (exist) exist.value = url;
   else cell.data.detail.style.diy.push(videoUrlField);
@@ -1460,7 +1462,7 @@ function applyTemplate({ id, mode }: { id: string; mode: "replace" | "append" })
   }
   selectedIds.value = [];
   markDirty();
-  message.success("模板已应用");
+  message.success(t('editor.auto.templateApplied'));
   templateDialog.open = false;
 }
 
@@ -1486,9 +1488,9 @@ function exportScene() {
     const encrypted = String(encryptSm(JSON.stringify(payload)));
     const safeName = (page.name || "scene").replace(/[\\/:*?"<>|]/g, "_");
     downloadText(`${safeName}.fcx2d.json`, encrypted);
-    message.success("场景已导出");
+    message.success(t('editor.auto.sceneExported'));
   } catch {
-    message.error("导出失败");
+    message.error(t('editor.auto.exportFailed'));
   }
 }
 
@@ -1515,7 +1517,7 @@ function onImportFile(event: Event) {
         PageName: payload.pageName
       });
       if (!normalized.cells.length) {
-        message.warning("导入文件中没有可用的场景数据");
+        message.warning(t('editor.auto.noUsableSceneDataMessage'));
         return;
       }
       pushHistory();
@@ -1529,9 +1531,9 @@ function onImportFile(event: Event) {
       });
       selectedIds.value = [];
       markDirty();
-      message.success("场景已导入");
+      message.success(t('editor.auto.sceneImported'));
     } catch {
-      message.error("导入失败：文件格式不正确或已损坏");
+      message.error(t('editor.auto.importInvalidFileMessage'));
     }
   };
   reader.readAsText(file);
@@ -1561,15 +1563,15 @@ async function previewApp() {
 async function copyJson() {
   try {
     await navigator.clipboard.writeText(jsonPreview.value);
-    message.success("已复制 JSON");
+    message.success(t('editor.auto.jsonCopied'));
   } catch {
-    message.warning("复制失败，请手动选择复制");
+    message.warning(t('editor.auto.copyFailedManualMessage'));
   }
 }
 function openJsonEditor() {
   jsonDialog.open = false;
   codeDialog.context = { kind: "page-json" };
-  codeDialog.title = "编辑页面 JSON";
+  codeDialog.title = t('editor.auto.editPageJson');
   codeDialog.mode = "json";
   codeDialog.value = jsonPreview.value;
   codeDialog.open = true;
@@ -1592,9 +1594,9 @@ function onCodeConfirm(value: string) {
     page.cells = normalized.cells.map((c, idx) => normalize2DCell(c, idx));
     selectedIds.value = [];
     markDirty();
-    message.success("页面 JSON 已更新");
+    message.success(t('editor.auto.pageJsonUpdated'));
   } catch (e: any) {
-    message.error(`JSON 无法应用：${e?.message || e}`);
+    message.error(t('editor.auto.unableToApplyJsonMessage', { p0: e?.message || e }));
   }
 }
 
@@ -1605,10 +1607,10 @@ function goBack() {
     return;
   }
   confirm({
-    title: "返回应用列表",
-    content: "当前页面有未保存的修改，确定放弃修改并返回吗？",
-    okText: "放弃并返回",
-    cancelText: "继续编辑",
+    title: t('editor.auto.backToApplicationList'),
+    content: t('editor.auto.pageUnsavedDiscardBackConfirm'),
+    okText: t('editor.auto.discardAndGoBack'),
+    cancelText: t('editor.auto.continueEditing'),
     onOk: () => router.push("/Application")
   });
 }
@@ -1617,10 +1619,10 @@ onBeforeRouteLeave(async () => {
   if (!dirty.value) return true;
   return await new Promise<boolean>((resolve) => {
     confirm({
-      title: "离开编辑器",
-      content: "当前页面有未保存的修改，确定离开吗？",
-      okText: "放弃并离开",
-      cancelText: "继续编辑",
+      title: t('editor.auto.leaveEditor'),
+      content: t('editor.auto.pageUnsavedLeaveConfirm'),
+      okText: t('editor.auto.discardAndLeave'),
+      cancelText: t('editor.auto.continueEditing'),
       onOk: () => resolve(true),
       onCancel: () => resolve(false)
     });

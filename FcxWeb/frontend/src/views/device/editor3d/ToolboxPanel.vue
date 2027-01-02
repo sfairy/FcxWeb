@@ -1,12 +1,12 @@
 <template>
   <div class="panel-tabs">
     <div class="tab-item" :class="{ active: activeTab === 'model3d' }" @click="activeTab = 'model3d'">
-      <i class="fas fa-th"></i>{{ $t('editor.auto.668c158029') }}</div>
+      <i class="fas fa-th"></i>{{ $t('editor.auto.componentLibrary') }}</div>
     <div class="tab-item" :class="{ active: activeTab === 'component2d' }" @click="activeTab = 'component2d'">
       <i class="fas fa-layer-group"></i> 2D
     </div>
     <div class="tab-item" :class="{ active: activeTab === 'sceneTree' }" @click="activeTab = 'sceneTree'">
-      <i class="fas fa-sitemap"></i>{{ $t('editor.auto.ec42bc997c') }}</div>
+      <i class="fas fa-sitemap"></i>{{ $t('editor.auto.sceneTree') }}</div>
   </div>
 
   <!-- 3D 组件库 -->
@@ -39,10 +39,10 @@
         <div class="local-model-browser">
           <div class="lmb-toolbar">
             <button type="button" class="ant-btn ant-btn-primary ant-btn-sm" @click="emit('upload-model')">
-              <i class="fas fa-folder-open" style="margin-right: 4px"></i><span>{{ $t('editor.auto.6eb8face35') }}</span>
+              <i class="fas fa-folder-open" style="margin-right: 4px"></i><span>{{ $t('editor.auto.selectModelFile') }}</span>
             </button>
             <button type="button" class="ant-btn ant-btn-sm" @click="refreshLocalModels">
-              <i class="fas fa-sync-alt" style="margin-right: 4px"></i><span>{{ $t('editor.auto.bd82e40e45') }}</span>
+              <i class="fas fa-sync-alt" style="margin-right: 4px"></i><span>{{ $t('editor.auto.refreshList') }}</span>
             </button>
             <input type="file" accept=".glb,.gltf" multiple style="display: none" />
           </div>
@@ -55,11 +55,11 @@
             @drop.prevent="onDropLocalFiles"
           >
             <i class="fas fa-cloud-upload-alt" style="font-size: 24px; color: #13c2c2; display: block; margin-bottom: 6px"></i>
-            <div style="font-size: 12px; color: #666">{{ $t('editor.auto.14b6212739') }}</div>
-            <div style="font-size: 11px; color: #999; margin-top: 3px">{{ $t('editor.auto.db062370ce') }}</div>
+            <div style="font-size: 12px; color: #666">{{ $t('editor.auto.dragGlbGltfFilesHere') }}</div>
+            <div style="font-size: 11px; color: #999; margin-top: 3px">{{ $t('editor.auto.uploadModelHint') }}</div>
           </div>
           <template v-if="localModels.length">
-            <div class="lmb-section-title">{{ $t('editor.auto.543d4fdf9f') }}{{ localModels.length }}）</div>
+            <div class="lmb-section-title">{{ $t('editor.auto.savedModelsPrefix') }}{{ localModels.length }}）</div>
             <div class="lmb-grid scrollbar">
               <div
                 v-for="m in localModels"
@@ -80,21 +80,21 @@
 
       <template v-else>
         <div class="component-search">
-          <a-input v-model:value="keyword" size="small" :placeholder="$t('editor.auto.d68c02119f')">
+          <a-input v-model:value="keyword" size="small" :placeholder="$t('editor.auto.search3dComponent')">
             <template #prefix><SearchOutlined style="color: #555588" /></template>
           </a-input>
         </div>
 
         <div class="component-library-collapse ant-collapse ant-collapse-borderless ant-collapse-icon-position-left">
           <template v-if="keyword.trim()">
-            <div class="search-result-count">{{ $t('editor.auto.c7127bb6ee') }}{{ searchResults.length }}{{ $t('editor.auto.29398e6e56') }}</div>
+            <div class="search-result-count">{{ $t('editor.auto.match') }}{{ searchResults.length }}{{ $t('editor.auto.componentCountSuffix') }}</div>
             <div class="search-grid">
               <div
                 v-for="entry in searchResults"
                 :key="`${entry.groupKey}-${entry.item.type}`"
                 class="toolbox-item"
                 :class="`color-${entry.item.color || 'blue'}`"
-                :title="`${entry.item.label}${entry.item.desc ? ' - ' + entry.item.desc : ''} - 单击或拖拽添加`"
+                :title="$t('editor.auto.clickOrDragToAddHint', { p0: entry.item.label, p1: entry.item.desc ? ' - ' + entry.item.desc : '' })"
                 draggable="true"
                 @click="addCatalogItem(entry.item)"
                 @dragstart="onDragStart($event, entry.item)"
@@ -105,7 +105,7 @@
                 </div>
                 <div class="toolbox-item-text">{{ entry.item.label }}</div>
               </div>
-              <div v-if="!searchResults.length" class="catalog-empty">{{ $t('editor.auto.4cc97d57cb') }}</div>
+              <div v-if="!searchResults.length" class="catalog-empty">{{ $t('editor.auto.noMatching3dComponents') }}</div>
             </div>
           </template>
 
@@ -141,7 +141,7 @@
                         :key="item.type"
                         class="toolbox-item"
                         :class="`color-${item.color || 'blue'}`"
-                        :title="`${item.label}${item.desc ? ' - ' + item.desc : ''} - 单击或拖拽添加`"
+                        :title="$t('editor.auto.clickOrDragToAddHint', { p0: item.label, p1: item.desc ? ' - ' + item.desc : '' })"
                         draggable="true"
                         @click="addCatalogItem(item)"
                         @dragstart="onDragStart($event, item)"
@@ -157,7 +157,7 @@
                 </div>
               </div>
             </div>
-            <div v-if="!familyGroups.length" class="catalog-empty">{{ $t('editor.auto.0fc001fde9') }}</div>
+            <div v-if="!familyGroups.length" class="catalog-empty">{{ $t('editor.auto.noComponentsInThisCategory') }}</div>
           </template>
         </div>
       </template>
@@ -194,6 +194,8 @@ import {
 import Editor2DToolboxPanel from "@/views/device/editor2d/ToolboxPanel.vue";
 import SceneTree from "./SceneTree.vue";
 import PolyHavenPanel from "./PolyHavenPanel.vue";
+import { useI18nLocale } from "@/composables/useI18nLocale";
+const { t } = useI18nLocale();
 
 defineOptions({ name: "Editor3DToolboxPanel" });
 
@@ -238,13 +240,13 @@ const collapseItemStyle = {
 };
 
 const families = [
-  { key: "basic", label: "基础", icon: "fas fa-plus" },
-  { key: "industrial", label: "工业", icon: "fas fa-layer-group" },
-  { key: "city", label: "城市", icon: "fas fa-building" },
-  { key: "domain", label: "行业", icon: "fas fa-seedling" },
-  { key: "effect", label: "特效", icon: "fas fa-magic" },
-  { key: "external", label: "外部", icon: "fas fa-download" },
-  { key: "local", label: "本地", icon: "fas fa-hdd" }
+  { key: "basic", get label() { return t('editor.auto.basic'); }, icon: "fas fa-plus" },
+  { key: "industrial", get label() { return t('editor.auto.industrial'); }, icon: "fas fa-layer-group" },
+  { key: "city", get label() { return t('editor.auto.city'); }, icon: "fas fa-building" },
+  { key: "domain", get label() { return t('editor.auto.industry'); }, icon: "fas fa-seedling" },
+  { key: "effect", get label() { return t('editor.auto.effects'); }, icon: "fas fa-magic" },
+  { key: "external", get label() { return t('editor.auto.external'); }, icon: "fas fa-download" },
+  { key: "local", get label() { return t('editor.auto.local'); }, icon: "fas fa-hdd" }
 ];
 
 const familyGroups = computed(() => groupsForFamily(activeFamily.value));
@@ -277,7 +279,7 @@ function addCatalogItem(item: any) {
 }
 
 function refreshLocalModels() {
-  emit("notify", "本地模型列表已刷新", "info");
+  emit("notify", t('editor.auto.localModelListRefreshed'), "info");
 }
 
 function onDropLocalFiles(event: DragEvent) {

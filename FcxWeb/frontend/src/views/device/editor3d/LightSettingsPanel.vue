@@ -2,15 +2,15 @@
   <div class="light-settings-card">
     <div class="light-settings-header">
       <span class="light-settings-title">
-        <i class="fas fa-lightbulb" style="margin-right: 6px; color: rgb(19, 194, 194)"></i>{{ $t('editor.auto.ec29b67f67') }}</span>
-      <i :title="$t('editor.auto.0db1a65de5')" class="far fa-question-circle" style="color: #999; cursor: pointer; font-size: 13px"></i>
+        <i class="fas fa-lightbulb" style="margin-right: 6px; color: rgb(19, 194, 194)"></i>{{ $t('editor.auto.lightSettings') }}</span>
+      <i :title="$t('editor.auto.adjustSceneLightingEffects')" class="far fa-question-circle" style="color: #999; cursor: pointer; font-size: 13px"></i>
     </div>
     <div class="light-settings-body">
       <div class="light-section">
         <div class="light-section-title">
-          <i class="fas fa-globe" style="margin-right: 6px; color: #666"></i>{{ $t('editor.auto.ed982b908e') }}</div>
+          <i class="fas fa-globe" style="margin-right: 6px; color: #666"></i>{{ $t('editor.auto.hdriEnvironment') }}</div>
         <div class="light-row">
-          <span class="light-label">{{ $t('editor.auto.2fa4c75189') }}</span>
+          <span class="light-label">{{ $t('editor.auto.intensity') }}</span>
           <div class="light-slider-wrap">
             <input
               type="range"
@@ -27,9 +27,9 @@
       </div>
       <div class="light-section">
         <div class="light-section-title">
-          <i class="far fa-lightbulb" style="margin-right: 6px; color: #666"></i>{{ $t('editor.auto.97bc3809eb') }}</div>
+          <i class="far fa-lightbulb" style="margin-right: 6px; color: #666"></i>{{ $t('editor.auto.ambientLight') }}</div>
         <div class="light-row">
-          <span class="light-label">{{ $t('editor.auto.8ef4886033') }}</span>
+          <span class="light-label">{{ $t('editor.auto.color') }}</span>
           <div class="light-color-wrap">
             <input
               type="color"
@@ -37,13 +37,13 @@
               :value="safeColor(light.ambientColor, '#ffffff')"
               @input="(e: any) => patchLight({ ambientColor: e.target.value })"
             />
-            <button type="button" :title="$t('editor.auto.7a4defe30a')" class="light-clear-btn" @click="patchLight({ ambientColor: '' })">
+            <button type="button" :title="$t('editor.auto.clearColor')" class="light-clear-btn" @click="patchLight({ ambientColor: '' })">
               <i class="fas fa-times"></i>
             </button>
           </div>
         </div>
         <div class="light-row">
-          <span class="light-label">{{ $t('editor.auto.2fa4c75189') }}</span>
+          <span class="light-label">{{ $t('editor.auto.intensity') }}</span>
           <div class="light-slider-wrap">
             <input
               type="range"
@@ -60,9 +60,9 @@
       </div>
       <div class="light-section">
         <div class="light-section-title">
-          <i class="fas fa-sun" style="margin-right: 6px; color: #666"></i>{{ $t('editor.auto.6c44633568') }}</div>
+          <i class="fas fa-sun" style="margin-right: 6px; color: #666"></i>{{ $t('editor.auto.directionalLight') }}</div>
         <div class="light-row">
-          <span class="light-label">{{ $t('editor.auto.8ef4886033') }}</span>
+          <span class="light-label">{{ $t('editor.auto.color') }}</span>
           <div class="light-color-wrap">
             <input
               type="color"
@@ -70,13 +70,13 @@
               :value="safeColor(light.directionalColor, '#ffffff')"
               @input="(e: any) => patchLight({ directionalColor: e.target.value })"
             />
-            <button type="button" :title="$t('editor.auto.7a4defe30a')" class="light-clear-btn" @click="patchLight({ directionalColor: '' })">
+            <button type="button" :title="$t('editor.auto.clearColor')" class="light-clear-btn" @click="patchLight({ directionalColor: '' })">
               <i class="fas fa-times"></i>
             </button>
           </div>
         </div>
         <div class="light-row">
-          <span class="light-label">{{ $t('editor.auto.2fa4c75189') }}</span>
+          <span class="light-label">{{ $t('editor.auto.intensity') }}</span>
           <div class="light-slider-wrap">
             <input
               type="range"
@@ -92,7 +92,7 @@
         </div>
       </div>
       <div class="light-hint">
-        <i class="fas fa-info-circle" style="margin-right: 4px; color: rgb(19, 194, 194)"></i>{{ $t('editor.auto.d842db7f45') }}</div>
+        <i class="fas fa-info-circle" style="margin-right: 4px; color: rgb(19, 194, 194)"></i>{{ $t('editor.auto.sunIconDragHint') }}</div>
     </div>
   </div>
 </template>

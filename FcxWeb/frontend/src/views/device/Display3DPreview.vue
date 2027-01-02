@@ -18,17 +18,17 @@
 
       <div v-if="loading" class="d3p-center-tip">
         <span class="d3p-spinner"></span>
-        <span>正在加载 3D 数字孪生场景...</span>
+        <span>{{ $t('editor.auto.loading3dDigitalTwinScene') }}</span>
       </div>
 
       <div v-else-if="errorMessage" class="d3p-center-tip error">
         <span>{{ errorMessage }}</span>
-        <button class="d3p-btn" type="button" @click="reload">重新加载</button>
+        <button class="d3p-btn" type="button" @click="reload">{{ $t('editor.auto.reload') }}</button>
       </div>
 
       <header class="d3p-topbar">
         <div class="d3p-topbar-left">
-          <span class="d3p-brand">{{ modelName || "3D 数字孪生" }}</span>
+          <span class="d3p-brand">{{ modelName || $t('editor.auto.digitalTwin3d') }}</span>
           <span v-if="currentPage" class="d3p-page-name">{{ currentPage.name }}</span>
         </div>
         <div class="d3p-topbar-right">
@@ -36,19 +36,19 @@
             v-if="cameraViews.length"
             class="d3p-select"
             :value="activeCameraViewId"
-            title="切换视角"
+            :title="$t('editor.auto.switchView')"
             @change="onCameraViewChange"
           >
-            <option value="">默认视角</option>
+            <option value="">{{ $t('editor.auto.defaultView') }}</option>
             <option v-for="view in cameraViews" :key="viewKey(view)" :value="viewKey(view)">
               {{ view.name || view.title || viewKey(view) }}
             </option>
           </select>
-          <button class="d3p-btn" type="button" @click="resetView">重置视角</button>
+          <button class="d3p-btn" type="button" @click="resetView">{{ $t('editor.auto.resetView') }}</button>
           <button class="d3p-btn" :class="{ active: autoRotate }" type="button" @click="toggleAutoRotate">
-            {{ autoRotate ? "暂停巡览" : "自动巡览" }}
+            {{ autoRotate ? $t('editor.auto.pauseTour') : $t('editor.auto.autoTour') }}
           </button>
-          <button class="d3p-btn" type="button" @click="toggleFullscreen">全屏</button>
+          <button class="d3p-btn" type="button" @click="toggleFullscreen">{{ $t('editor.auto.fullscreen') }}</button>
         </div>
       </header>
 
@@ -66,9 +66,9 @@
       </div>
 
       <div v-if="!loading && !errorMessage && !webglError && currentPage" class="d3p-help">
-        <span>左键旋转视角</span>
-        <span>滚轮缩放</span>
-        <span>右键平移</span>
+        <span>{{ $t('editor.auto.leftDragToRotateView') }}</span>
+        <span>{{ $t('editor.auto.wheelToZoom') }}</span>
+        <span>{{ $t('editor.auto.rightDragToPan') }}</span>
       </div>
     </div>
   </div>
@@ -86,6 +86,8 @@ import {
   normalize3DPayload
 } from "./editor/shared/displayPayload";
 import type { AnyRec, Display3DPageModel } from "./editor/shared/legacyTypes";
+import { useI18nLocale } from "@/composables/useI18nLocale";
+const { t } = useI18nLocale();
 
 defineOptions({ name: "Display3DPreview" });
 
@@ -129,7 +131,7 @@ const cameraViews = computed<AnyRec[]>(() => {
 
 const emptyTip = computed(() =>
   !loading.value && !errorMessage.value && currentPage.value && !currentPage.value.scene.objects.length
-    ? "当前页面暂无 3D 对象"
+    ? t('editor.auto.no3dObjectsOnTheCurrentPage')
     : ""
 );
 
@@ -181,7 +183,7 @@ function onSceneError(id: string, error: unknown) {
     return;
   }
   const err = error as AnyRec | Error | undefined;
-  webglError.value = String((err && (err as AnyRec).message) || "当前浏览器无法创建 WebGL 场景，请确认已开启硬件加速");
+  webglError.value = String((err && (err as AnyRec).message) || t('editor.auto.webglCreateSceneFailed'));
 }
 
 function onObjectEvent(_id: string, _eventName: string) {
@@ -231,7 +233,7 @@ async function fetchPagesData() {
   const response: AnyRec = await displayModelApi.getDisplayModelLayerData(params as never);
   const data: AnyRec = response?.data || {};
   if (data.code !== undefined && Number(data.code) < 0) {
-    throw new Error(String(data.msg || "加载 3D 数字孪生场景失败"));
+    throw new Error(String(data.msg || t('editor.auto.failedToLoad3dTwinScene')));
   }
   const list = extractPageList(data).map((raw: AnyRec) => normalize3DPayload(raw));
   if (!list.length && data.uuid) {
@@ -244,7 +246,7 @@ async function fetchPagesData() {
     if (name) modelName.value = name;
   }
   if (!modelName.value) {
-    modelName.value = String(data.AppName || data.ModelName || data.name || "3D 数字孪生");
+    modelName.value = String(data.AppName || data.ModelName || data.name || t('editor.auto.digitalTwin3d'));
   }
   if (!list.length) {
     const blank = normalize3DPayload(createEmpty3DPage("page-home", "主页", true));
@@ -264,7 +266,7 @@ async function fetchPagesData() {
 async function load() {
   if (!resolvedUid.value) {
     loading.value = false;
-    errorMessage.value = "缺少数字孪生应用标识";
+    errorMessage.value = t('editor.auto.missingDigitalTwinId');
     return;
   }
   loading.value = true;
@@ -273,11 +275,11 @@ async function load() {
   try {
     await fetchPagesData();
     if (!pages.value.length) {
-      errorMessage.value = "未找到该数字孪生应用的页面数据";
+      errorMessage.value = t('editor.auto.digitalTwinPageDataNotFound');
     }
   } catch (error) {
     const err = error as Error;
-    errorMessage.value = err?.message || "加载 3D 数字孪生场景失败";
+    errorMessage.value = err?.message || t('editor.auto.failedToLoad3dTwinScene');
   } finally {
     loading.value = false;
     await nextTick();
@@ -316,7 +318,7 @@ function onKeydown(event: KeyboardEvent) {
 }
 
 onMounted(() => {
-  document.title = `ISM 组态监控软件 | ${(route.meta && (route.meta.title as string)) || "3D场景预览"}`;
+  document.title = t('editor.auto.ismMonitoringTitle', { p0: (route.meta && (route.meta.title as string)) || t('editor.auto.scenePreview3d') });
   void runtimeData.loadAuxiliary();
   window.addEventListener("ism-navigate", onGlobalNavigate);
   window.addEventListener("keydown", onKeydown);

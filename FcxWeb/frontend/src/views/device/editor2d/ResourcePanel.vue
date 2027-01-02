@@ -19,7 +19,7 @@
             <button
               type="button"
               class="resource-add-button"
-              :title="platform.key === 'pc' ? '新建页面' : '新建页面'"
+              :title="platform.key === 'pc' ? $t('editor.auto.newPageLabel') : $t('editor.auto.newPageLabel')"
               @click.stop="addPage(platform.key)"
             >
               <PlusOutlined />
@@ -65,22 +65,22 @@
                         <button
                           type="button"
                           class="icon-wrap"
-                          :title="$t('editor.auto.d07d9fc24c')"
+                          :title="$t('editor.auto.setAsHomePageAction')"
                           :disabled="page.isHome"
                           @click="emit('set-home', page)"
                         >
                           <HomeOutlined />
                         </button>
-                        <button type="button" class="icon-wrap" :title="$t('editor.auto.1cd80fd7a8')" @click="emit('rename-page', page)">
+                        <button type="button" class="icon-wrap" :title="$t('editor.auto.rename')" @click="emit('rename-page', page)">
                           <FormOutlined />
                         </button>
-                        <button type="button" class="icon-wrap" :title="$t('editor.auto.4edd1d0087')" @click="emit('copy-page', page)">
+                        <button type="button" class="icon-wrap" :title="$t('editor.auto.copy')" @click="emit('copy-page', page)">
                           <CopyOutlined />
                         </button>
                         <button
                           type="button"
                           class="icon-wrap is-danger"
-                          :title="$t('editor.auto.3755f56f2f')"
+                          :title="$t('editor.auto.delete')"
                           :disabled="platform.pages.length <= 1"
                           @click="emit('delete-page', page)"
                         >
@@ -103,14 +103,14 @@
           <AppstoreOutlined />
         </span>
         <div class="resource-component-heading">
-          <span class="resource-component-title">{{ $t('editor.auto.7359f06cca') }}</span>
+          <span class="resource-component-title">{{ $t('editor.auto.componentLabel') }}</span>
           <span class="resource-component-page">{{ currentPageName }}</span>
         </div>
         <span class="resource-component-count">{{ filteredCells.length }}</span>
       </div>
       <div class="resource-component-search">
         <SearchOutlined />
-        <input v-model="keyword" type="search" :placeholder="$t('editor.auto.f04090805c')" aria-label="搜索" />
+        <input v-model="keyword" type="search" :placeholder="$t('editor.auto.searchPlaceholder')" :aria-label="$t('editor.auto.searchPlaceholder')" />
       </div>
       <div class="resource-component-list">
         <button
@@ -126,7 +126,7 @@
           </span>
           <span class="resource-component-item-name" :title="cellName(cell)">{{ cellName(cell) }}</span>
         </button>
-        <div v-if="!filteredCells.length" class="resource-component-empty">{{ $t('editor.auto.f3d200f136') }}</div>
+        <div v-if="!filteredCells.length" class="resource-component-empty">{{ $t('editor.auto.noLocatableComponents') }}</div>
       </div>
     </section>
   </div>
@@ -149,6 +149,8 @@ import {
   RightOutlined,
   SearchOutlined
 } from "@ant-design/icons-vue";
+import { useI18nLocale } from "@/composables/useI18nLocale";
+const { t } = useI18nLocale();
 
 defineOptions({ name: "Editor2DResourcePanel" });
 
@@ -189,8 +191,8 @@ function isMobilePage(page: any) {
 const platforms = computed(() => {
   const all = props.pages || [];
   return [
-    { key: "pc", label: "PC端", pages: all.filter((p) => !isMobilePage(p)) },
-    { key: "mobile", label: "手机端", pages: all.filter((p) => isMobilePage(p)) }
+    { key: "pc", get label() { return t('editor.auto.pcPlatform'); }, pages: all.filter((p) => !isMobilePage(p)) },
+    { key: "mobile", get label() { return t('editor.auto.mobilePlatform'); }, pages: all.filter((p) => isMobilePage(p)) }
   ];
 });
 
@@ -206,7 +208,7 @@ const filteredCells = computed(() => {
 });
 
 function cellName(cell: any) {
-  return String(cell.data?.detail?.name || cell.shape || "组件");
+  return String(cell.data?.detail?.name || cell.shape || t('editor.auto.componentLabel'));
 }
 
 function togglePlatform(key: string) {

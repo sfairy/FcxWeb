@@ -12,7 +12,7 @@
       <div class="ism-properties-header">
         <span class="prop-shape-badge">{{ cell.shape }}</span>
         <span class="prop-sel-name">{{ cell.data?.detail?.name || cell.shape }}</span>
-        <span v-if="multiple" class="prop-multi-count">{{ $t('editor.auto.f24ddc2bef') }}{{ selectedCount }}{{ $t('editor.auto.64728a7727') }}</span>
+        <span v-if="multiple" class="prop-multi-count">{{ $t('editor.auto.selectedCountPrefix') }}{{ selectedCount }}{{ $t('editor.auto.selectedCountSuffix') }}</span>
       </div>
       <div class="ism-properties-tabs">
         <button
@@ -77,6 +77,8 @@ import BehaviorPropertiesTab from "./tabs/BehaviorPropertiesTab.vue";
 import ActivePropertiesTab from "./tabs/ActivePropertiesTab.vue";
 import AnimatePropertiesTab from "./tabs/AnimatePropertiesTab.vue";
 import PagePropertiesTab from "./tabs/PagePropertiesTab.vue";
+import { useI18nLocale } from "@/composables/useI18nLocale";
+const { t } = useI18nLocale();
 
 defineOptions({ name: "Editor2DPropertiesPanel" });
 
@@ -108,11 +110,11 @@ const multiple = computed(() => (props.selectedIds || []).length > 1);
 const selectedCount = computed(() => (props.selectedIds || []).length);
 
 const tabs = [
-  { key: "style", label: "样式" },
-  { key: "data", label: "数据" },
-  { key: "behavior", label: "行为" },
-  { key: "active", label: "状态" },
-  { key: "animate", label: "动画" }
+  { key: "style", get label() { return t('editor.auto.styleTab'); } },
+  { key: "data", get label() { return t('editor.auto.data'); } },
+  { key: "behavior", get label() { return t('editor.auto.behavior'); } },
+  { key: "active", get label() { return t('editor.auto.status'); } },
+  { key: "animate", get label() { return t('editor.auto.animation'); } }
 ];
 
 const visibleTabs = computed(() => {

@@ -3,24 +3,24 @@
     <div class="phb-toolbar">
       <span class="phb-search ant-input-affix-wrapper ant-input-affix-wrapper-sm">
         <span class="ant-input-prefix">
-          <i aria-label="图标: search" class="anticon anticon-search" style="color: rgb(85, 85, 136)">
+          <i :aria-label="$t('editor.auto.searchIconLabel')" class="anticon anticon-search" style="color: rgb(85, 85, 136)">
             <SearchOutlined />
           </i>
         </span>
         <input
           v-model="keyword"
-          :placeholder="$t('editor.auto.39ff6b857e')"
+          :placeholder="$t('editor.auto.searchFreeModels')"
           type="text"
           class="ant-input ant-input-sm"
           @keyup.enter="doSearch"
         />
         <span class="ant-input-suffix"></span>
       </span>
-      <a-button type="primary" size="small" :loading="loading" @click="doSearch">{{ $t('editor.auto.04917e44d1') }}</a-button>
+      <a-button type="primary" size="small" :loading="loading" @click="doSearch">{{ $t('editor.auto.search') }}</a-button>
     </div>
 
     <div v-if="!filtered.length" class="phb-empty">
-      {{ loading ? "正在加载 PolyHaven 模型库..." : "暂无匹配模型" }}
+      {{ loading ? $t('editor.auto.loadingPolyHavenModelLibrary') : $t('editor.auto.noMatchingModels') }}
     </div>
     <div v-else class="phb-grid scrollbar">
       <div
@@ -62,6 +62,8 @@ import {
   type PolyHavenAsset
 } from "./scene/loaders";
 import { DEFAULT_POLYHAVEN_MODELS } from "./polyhavenDefaults";
+import { useI18nLocale } from "@/composables/useI18nLocale";
+const { t } = useI18nLocale();
 
 defineOptions({ name: "Editor3DPolyHavenPanel" });
 
@@ -117,9 +119,9 @@ async function download(item: PolyHavenAsset) {
       name: result.name || item.name || item.id,
       source: "polyhaven"
     });
-    emit("notify", `模型 ${result.name || item.name} 下载成功`, "success");
+    emit("notify", t('editor.auto.modelDownloadedMessage', { p0: result.name || item.name }), "success");
   } catch (e: any) {
-    emit("notify", e?.message || "PolyHaven 模型下载失败", "error");
+    emit("notify", e?.message || t('editor.auto.polyHavenDownloadFailed'), "error");
   } finally {
     downloadingId.value = null;
   }

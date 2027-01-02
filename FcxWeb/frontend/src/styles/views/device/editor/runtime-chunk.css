@@ -135,3 +135,57 @@
 .ism-pageview{height:100vh;width:100%}
 .extraImg{margin-top:-60px;text-align:center;width:195px}
 .extraImg img{width:100%}
+/* Runtime parity additions (viewer, barrage, menu, keyboard, pager, 3D popup, animations) */
+.usr_table_style{width:100%;height:calc(100% - 2px);text-align:center;border-collapse:collapse;border:var(--tableBorderColor)}
+.marquee-container{overflow:hidden}
+.svg-el{-webkit-transform-origin:center center;transform-origin:center center}
+.process{position:absolute;top:50%;left:50%;-webkit-transform:translateX(-50%);transform:translateX(-50%);padding:3px 8px;background-color:aquamarine;color:red}
+.view-menu-panel{overflow:hidden;-webkit-box-sizing:border-box;box-sizing:border-box}
+.view-menu-scroll{width:100%;height:100%;overflow-y:auto;scrollbar-gutter:stable;overflow-x:hidden;-webkit-box-sizing:border-box;box-sizing:border-box;-ms-scroll-chaining:none;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:skyblue transparent}
+.view-menu-scroll::-webkit-scrollbar{width:4px;height:4px}
+.view-menu-scroll::-webkit-scrollbar-track{background:transparent;-webkit-box-shadow:none;box-shadow:none}
+.view-menu-scroll::-webkit-scrollbar-thumb{border-radius:10px;background-color:skyblue}
+.submenu-title-wrapper{font-size:var(--fontSize);font-family:var(--fontFamily);font-weight:var(--fontWeight);font-style:var(--fontStyle);color:var(--foreColor);letter-spacing:var(--letterSpacing);-webkit-transition:color .2s ease,text-shadow .2s ease;transition:color .2s ease,text-shadow .2s ease}
+.view-line-arrow{height:100%;width:100%;position:relative;overflow:visible}
+.passby{position:absolute;height:var(--arrowWidth);width:var(--arrowWidth);background:#0cf;border-radius:50%;margin-left:-1px;left:50%;cursor:crosshair}
+.passbx{position:absolute;height:var(--arrowWidth);width:var(--arrowWidth);cursor:move;background:#c20629;border-radius:50%;top:-20px;margin-left:-1px;left:50%;cursor:crosshair}
+.simple-keyboard{position:absolute;bottom:0;left:5%;width:90%;color:#000;z-index:999999999;background:rgba(256,256,256);-webkit-box-shadow:0 4px 0 #b2b2b2,0 7px 16px rgba(0,0,0,.6);box-shadow:0 4px 0 #b2b2b2,0 7px 16px rgba(0,0,0,.6)}
+.simple-keyboard .hg-candidate-box{left:0;top:0;position:relative;font-size:30px;margin-top:0;-webkit-transform:translateY(0);transform:translateY(0);max-width:100%}
+.simple-keyboard-user{bottom:0;left:0;width:600px;color:#000;z-index:999999999}
+.simple-keyboard-passowrd{bottom:0;left:0;width:600px;color:#000;z-index:6000}
+.x6-edge-tool-vertex{display:none!important}
+.x6-node:hover{cursor:var(--NodeMouseStyle,default)}
+.pager-graph-container{position:absolute;height:100%;width:100%;-webkit-box-flex:1;-ms-flex:1;flex:1;overflow:auto}
+.mymenu{padding:2px 0;z-index:100000}
+.mymenu .menu-active{border-radius:0;border-color:transparent}
+.ism-render{position:absolute;transform-origin:0 0 0;-moz-transform-origin:0 0 0;-ms-transform-origin:0 0 0;-webkit-transform-origin:0 0 0;-o-transform-origin:0 0 0}
+.ism-render .ism-render-wrapper{position:absolute}
+.ism-render .ism-render-wrapper-clickable{cursor:pointer}
+.ism-popup-render{transform-origin:0 0 0;-moz-transform-origin:0 0 0;-ms-transform-origin:0 0 0;-webkit-transform-origin:0 0 0;-o-transform-origin:0 0 0}
+.ism-popup-render .ism-render-wrapper{position:absolute}
+.ism-popup-render .ism-render-wrapper-clickable{cursor:pointer}
+.color-animation{-webkit-animation:colorChange var(--animateSpeed) linear infinite;animation:colorChange var(--animateSpeed) linear infinite}
+.blink-animation{-webkit-animation:blink var(--blinkSpeed) linear infinite;animation:blink var(--blinkSpeed) linear infinite}
+.scale-animation{-webkit-animation:pulse .6s infinite;animation:pulse .6s infinite}
+.rotate-animation{-webkit-animation:clockwiseRotate var(--animateSpinSpeed) linear infinite;animation:clockwiseRotate var(--animateSpinSpeed) linear infinite;-webkit-transform-origin:center;transform-origin:center}
+.rotate-anti-animation{-webkit-animation:counterClockwiseRotate var(--animateSpinSpeed) linear infinite;animation:counterClockwiseRotate var(--animateSpinSpeed) linear infinite;-webkit-transform-origin:center;transform-origin:center}
+@-webkit-keyframes barrage-left-7f237f1b{0%{-webkit-transform:translateX(0);transform:translateX(0)}to{-webkit-transform:translateX(-50%);transform:translateX(-50%)}}
+@keyframes barrage-left-7f237f1b{0%{-webkit-transform:translateX(0);transform:translateX(0)}to{-webkit-transform:translateX(-50%);transform:translateX(-50%)}}
+@-webkit-keyframes barrage-right-7f237f1b{0%{-webkit-transform:translateX(-50%);transform:translateX(-50%)}to{-webkit-transform:translateX(0);transform:translateX(0)}}
+@keyframes barrage-right-7f237f1b{0%{-webkit-transform:translateX(-50%);transform:translateX(-50%)}to{-webkit-transform:translateX(0);transform:translateX(0)}}
+@-webkit-keyframes barrage-top-7f237f1b{0%{-webkit-transform:translateY(0);transform:translateY(0)}to{-webkit-transform:translateY(-50%);transform:translateY(-50%)}}
+@keyframes barrage-top-7f237f1b{0%{-webkit-transform:translateY(0);transform:translateY(0)}to{-webkit-transform:translateY(-50%);transform:translateY(-50%)}}
+@-webkit-keyframes barrage-bottom-7f237f1b{0%{-webkit-transform:translateY(-50%);transform:translateY(-50%)}to{-webkit-transform:translateY(0);transform:translateY(0)}}
+@keyframes barrage-bottom-7f237f1b{0%{-webkit-transform:translateY(-50%);transform:translateY(-50%)}to{-webkit-transform:translateY(0);transform:translateY(0)}}
+@-webkit-keyframes colorChange{0%{background-color:var(--startColor)}to{background-color:var(--stopColor)}}
+@keyframes colorChange{0%{background-color:var(--startColor)}to{background-color:var(--stopColor)}}
+@-webkit-keyframes blink{0%,to{opacity:1}50%{opacity:0}}
+@keyframes blink{0%,to{opacity:1}50%{opacity:0}}
+@-webkit-keyframes pulse{0%,to{-webkit-transform:scale(1);transform:scale(1)}50%{-webkit-transform:scale(1.5);transform:scale(1.5)}}
+@keyframes pulse{0%,to{-webkit-transform:scale(1);transform:scale(1)}50%{-webkit-transform:scale(1.5);transform:scale(1.5)}}
+@-webkit-keyframes clockwiseRotate{0%{-webkit-transform:rotate(0deg);transform:rotate(0deg)}to{-webkit-transform:rotate(1turn);transform:rotate(1turn)}}
+@keyframes clockwiseRotate{0%{-webkit-transform:rotate(0deg);transform:rotate(0deg)}to{-webkit-transform:rotate(1turn);transform:rotate(1turn)}}
+@-webkit-keyframes counterClockwiseRotate{0%{-webkit-transform:rotate(0deg);transform:rotate(0deg)}to{-webkit-transform:rotate(-1turn);transform:rotate(-1turn)}}
+@keyframes counterClockwiseRotate{0%{-webkit-transform:rotate(0deg);transform:rotate(0deg)}to{-webkit-transform:rotate(-1turn);transform:rotate(-1turn)}}
+::-webkit-scrollbar{width:5px;height:9px}
+body:-ms-fullscreen{width:100%;height:100%}

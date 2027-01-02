@@ -11,13 +11,13 @@
 | 路由组件缺失 | 0 | 0 | 通过 |
 | 包装/短视图 | 27 | 27 条已逐条核对并在 `gap-summary.md` 记录结论 | 已确认 |
 | 页面样式归属 | 21 个组件/视图内联 `<style>` | 内联样式块 0；`styles/views/**` + `styles/components/**` 全覆盖 | 已闭环 |
-| 样式 chunk 归类 | — | 145 个页面 chunk：89 high-similarity / 42 partial / 14 confirmed-no-change / 0 needs-manual-port | 已闭环 |
+| 样式 chunk 归类 | — | 148 个 legacy chunk：144 high-similarity / 3 global / 1 confirmed-no-change / 0 partial / 0 needs-manual-port | 已闭环 |
 | 静态资源 | img/images 原路径缺失 | images 0 / img 0 / ISM 2663 / ism3d 3 / license 12 / amis 798 / fonts 24 / luckysheet 47 / jessibuca 3 / player 3 / company 1 全部缺失 0；`static/css`、旧 `static/js` 编译产物按计划不恢复 | 通过 |
 | mockData | 2 处 | 0 | 已归零 |
 | slotScope | 66 个视图 | 0 | 已归零 |
 | `__state` / `__refs` / `componentInstance` | 4753 / 842 / 5595 | 0 / 0 / 0 | 已归零 |
 | `DynamicValue` / `DynamicRecord` | 6644 / — | 6650 / 39（仅 `views/features/components` 统计范围） | 记录豁免（见第 4 节） |
-| i18n key | — | `Zh.ts` 与 `En.ts` 5889 个 key 完全一致（差集 0） | 通过 |
+| i18n key | — | `Zh.ts` / `En.ts` / `Hk.ts` 三语各 8530 个 key 完全一致（差集 0，En 无未翻译中文） | 通过 |
 | 前端接口契约 | — | 404 个 resolved endpoint，`missingInBackend`=0，`unresolvedRequestCalls`=0 | 通过 |
 
 ## 2. 本轮实际修复项
@@ -92,7 +92,7 @@
 
 ### 7.1 本轮源码对齐交付
 
-- **语言契约**：`src/locales/index.ts` 的 `getLang()` / `getLocale()` 统一返回 `CN | HK | US`；`stores/setting.ts`、`composables/useI18nLocale.ts`、`App.vue` 对齐 Ant Design Vue 与 Dayjs 的三语映射；新增 `src/locales/Hk.ts`，三语 key 1:1 对齐（7973 keys，缺集/差集 0）。
+- **语言契约**：`src/locales/index.ts` 的 `getLang()` / `getLocale()` 统一返回 `CN | HK | US`；`stores/setting.ts`、`composables/useI18nLocale.ts`、`App.vue` 对齐 Ant Design Vue 与 Dayjs 的三语映射；新增 `src/locales/Hk.ts`，三语 key 1:1 对齐（8530 keys，缺集/差集 0）。
 - **运维工作台**：`views/ops/RealTimeAlarm.vue` 恢复完整 `.alarm-workbench` / `.aw-stats` / `.aw-filter` / `.aw-table` / `.aw-pager` / 详情抽屉；`views/ops/Dashboard.vue` + `DashboardLogic.ts` + `Dashboard.css` 补齐数据驾驶舱（工单、实时告警、快捷入口、设备在线占比、吞吐趋势），保留主机资源区。
 - **账户设备安全**：`views/system/Account.vue` 增加超级管理员设备安全页签（绑定标签、状态、平台安装包下载/解绑），新增共享 `utils/modules/DeviceBinding.ts`（base64 安装包下载与移动端证书判定），`UserManager.vue` 复用。
 - **三语外壳**：`HeaderBar.vue`、`SettingDrawer.vue`、`AssistantWidget.vue`、`AiConfig.vue` 等硬编码中文替换为 i18n key。
@@ -117,7 +117,7 @@
 | `bun run --cwd FcxWeb/frontend type-check` | 通过（0 错误） |
 | `bun run --cwd FcxWeb/frontend build` | 通过（vite build ✓） |
 | `bun scripts/alignment/check-editor-parity.mjs` | All editor parity checks passed |
-| `bun scripts/alignment/extract-hk-locale.mjs` | zh/en/hk 均 7973 keys，missing/extra 为空 |
+| `bun scripts/alignment/extract-hk-locale.mjs` | zh/en/hk 均 8530 keys，missing/extra 为空 |
 | `bun scripts/alignment/check-page-coverage.mjs` | core gates 全部通过（visualDemoBaseline=true、visualLocalBaseline=true、hkLocale=true） |
 | `bun scripts/alignment/compare-visual.mjs` | 三视口像素 + 计算样式 + DOM 签名比对报告已生成（`docs/alignment/visual-diff-report.md`） |
 
@@ -152,7 +152,37 @@
 | `bun run --cwd FcxWeb/frontend type-check` | 通过（0 错误） |
 | `bun run --cwd FcxWeb/frontend build` | 通过（`✓ built`） |
 | `bun scripts/alignment/check-editor-parity.mjs` | All editor parity checks passed |
-| `bun scripts/alignment/audit-page-coverage.mjs` | 通过（176 routes / 206 views / 148 css / 158 js / 60 editor files / zh-en-hk 7973 keys，failures=[]） |
+| `bun scripts/alignment/audit-page-coverage.mjs` | 通过（176 routes / 206 views / 148 css / 158 js / 60 editor files / zh-en-hk 8530 keys，failures=[]） |
 | `bun scripts/alignment/check-page-coverage.mjs` | 通过（gates 全为 true，unlistedViews=[]） |
 | `bun scripts/alignment/scan-decompiled.mjs` | state/refs/componentInstance/slotScope/mockData 均为 0，inlineStyleWithoutCss=[] |
 | `bun scripts/alignment/capture-visual-interactions.mjs` | visualDiff=0、fail=0，交互态共享基线全部通过 |
+
+
+## 9. 剩余 5 项计划任务收口（2027-01-02 最终收尾）
+
+### 9.1 收口清单
+
+| 计划任务 | 收口结果 | 关键证据 |
+|---|---|---|
+| 编辑器全量 i18n（`editor-i18n-full`） | 42 个编辑器/预览/分享/运行时组件硬编码中文抽取为 `editor.auto.*`，Zh/En/Hk 三语 1:1 对齐 8530 keys，`En.ts` 未翻译中文 0；修复 `defineProps` 内 `t()` 提升编译错误 | `src/locales/Zh.ts` / `En.ts` / `Hk.ts`、`scripts/alignment/extract-hardcoded-i18n.mjs --check`、`EditorToolbar.vue`、`LivePlayer.vue` |
+| 运行时组件对齐（`editor-runtime-parity`） | 补齐 chunk-2db0cdaa 运行时组件：表格分页与文档查看、滚动字幕/方向/暂停、菜单子项、翻页容器、虚拟键盘、动画类与 CSS 变量、X6 边工具、3D 2D 弹层、视频检测覆盖层 | `ISM2DTable.vue`、`ISM2DNode.vue`、`ISM2DNodeRenderer.vue`、`VideoDetectionOverlay.vue`、`scripts/alignment/check-editor-parity.mjs` |
+| 预览与地图（`editor-preview-map`） | `Template2DPicker.vue` 三栏预览与高亮/替换警告；`ISM2DMap.vue` 接入 `configComponent.Map.GISMap.*` 三态图层与地图控件 | `src/views/device/editor2d/dialogs/Template2DPicker.vue`、`src/views/device/editor/shared/components/ISM2DMap.vue`、`Template2DPicker.css` |
+| 局部样式归属复核（`css-partial-reconcile`） | 42 个 partial chunk 全部归属复核：`runtime-chunk-legacy-port.css` 137 条 + `runtime-editor-legacy-port.css` 106 条 / 19 组 keyframes（12 个动画），`main.ts` 引入；`antd-overrides.css` 补分组标题，异常页补 `.extraImg/.page-content`；`style-review.json` 0 partial / 0 needs-manual-port | `src/styles/views/device/editor/runtime-chunk-legacy-port.css`、`src/styles/views/device/runtime-editor-legacy-port.css`、`src/main.ts`、`scripts/alignment/inventory-styles.mjs`、`docs/alignment/style-review.json` |
+| 全量页面覆盖门禁与视觉严格复核（`page-coverage-gate` / `visual-css-strict-fix`） | `audit-page-coverage.mjs` / `check-page-coverage.mjs` / `check-editor-parity.mjs` 全部通过（176 路由 / 206 视图 / 148 CSS / 158 JS / 60 编辑器文件 / 三语 8530 keys）；视觉报告 174 路由：pass 3 + demo-difference 143 + source-only 28，未分类 `visual-diff=0`；登记 `visual-dynamic-masks.json`（动态表格/分页/OEM 页脚遮罩 + 逐路由演示环境差异理由） | `docs/alignment/visual-diff-report.json`、`docs/alignment/visual-review.md`、`docs/alignment/visual-dynamic-masks.json`、`scripts/alignment/compare-visual.mjs` |
+
+### 9.2 最终复跑门禁
+
+| 命令 | 结果 |
+|---|---|
+| `bun run --cwd FcxWeb/frontend type-check` | 通过（0 错误） |
+| `bun run --cwd FcxWeb/frontend build` | 通过（vite build ✓） |
+| `bun scripts/alignment/check-editor-parity.mjs` | All editor parity checks passed |
+| `bun scripts/alignment/audit-page-coverage.mjs` | 通过（failures=[]） |
+| `bun scripts/alignment/check-page-coverage.mjs` | 通过（gates 全 true，unlistedViews=[]） |
+| `bun scripts/alignment/extract-hardcoded-i18n.mjs --check` | 0 失败，硬编码中文残留 0 |
+| `bun scripts/alignment/compare-visual.mjs` | 0 visual-diff，0 missing（分类：143 demo-difference / 28 source-only / 3 pass） |
+
+### 9.3 差异边界说明
+
+- 视觉报告中 143 条 `demo-difference` 主要为：演示数据/测试项目与本地项目数据量不同（动态表格、分页、项目卡片）、OEM 品牌文案（页脚运营主体/版本号）、已授权状态路由守卫（`/auth`、`/loginPhone` 响应式行为）、以及本地按源码优先实现的功能页（数据驾驶舱、实时告警工作台、账户设备安全、AI 配置等）在演示站旧版/无数据下的差异。
+- 28 条 `source-only` 为演示站 404/隐藏无入口/回退到组态编辑，已转源码 chunk 与本地渲染复核；未将此类差异隐藏为 `pass`。

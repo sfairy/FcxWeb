@@ -6,7 +6,7 @@
           <span>{{ titleText }}</span>
           <span class="toolbox-count">{{ totalCount }}</span>
         </div>
-        <a-input v-model:value="keyword" size="small" allow-clear :placeholder="$t('editor.auto.1b5ba1c8d0')">
+        <a-input v-model:value="keyword" size="small" allow-clear :placeholder="$t('editor.auto.searchComponentsIconsNames')">
           <template #prefix><span>🔍</span></template>
         </a-input>
       </div>
@@ -21,7 +21,7 @@
               </div>
               <span class="toolbox-item-label">{{ labelOf(entry.item) }}</span>
             </div>
-            <div v-if="!searchResults.length" class="toolbox-empty">{{ $t('editor.auto.a58c719810') }}</div>
+            <div v-if="!searchResults.length" class="toolbox-empty">{{ $t('editor.auto.noMatchingComponents') }}</div>
           </div>
         </template>
         <template v-else>
@@ -54,7 +54,7 @@
                 type="button"
                 class="toolbox-more-btn"
                 @click="openMore(group)"
-              >{{ $t('editor.auto.8122cfa18b') }}{{ group.items.length - 100 }})
+              >{{ $t('editor.auto.morePrefix') }}{{ group.items.length - 100 }})
               </button>
             </div>
           </div>
@@ -71,15 +71,15 @@
         </div>
         <div class="toolbox-preview-meta">
           <div><strong>{{ previewTitle }}</strong></div>
-          <div>{{ $t('editor.auto.8f3e9e1fe7') }}{{ previewItem?.shape || previewItem?.type }}</div>
-          <div v-if="previewItem?.defaultStyle?.position">{{ $t('editor.auto.db619abd54') }}{{ previewItem.defaultStyle.position.w }} × {{ previewItem.defaultStyle.position.h }}
+          <div>{{ $t('editor.auto.typePrefix') }}{{ previewItem?.shape || previewItem?.type }}</div>
+          <div v-if="previewItem?.defaultStyle?.position">{{ $t('editor.auto.defaultSizeLabel') }}{{ previewItem.defaultStyle.position.w }} × {{ previewItem.defaultStyle.position.h }}
           </div>
-          <a-button type="primary" size="small" style="margin-top: 10px" @click="addFromPreview">{{ $t('editor.auto.a88f7dd203') }}</a-button>
+          <a-button type="primary" size="small" style="margin-top: 10px" @click="addFromPreview">{{ $t('editor.auto.addToCanvas') }}</a-button>
         </div>
       </div>
     </a-modal>
 
-    <a-modal v-model:open="moreVisible" :title="`${moreTitle} - 更多组件`" :footer="null" width="720px">
+    <a-modal v-model:open="moreVisible" :title="$t('editor.auto.moreComponentsDialogTitle', { p0: moreTitle })" :footer="null" width="720px">
       <div class="toolbox-more-grid">
         <div
           v-for="(item, idx) in moreItems"
@@ -108,6 +108,8 @@ import {
   createSystemImageGroups,
   PAGE_CANVAS_ITEMS
 } from "@/views/device/editor/shared/componentRegistry";
+import { useI18nLocale } from "@/composables/useI18nLocale";
+const { t } = useI18nLocale();
 
 defineOptions({ name: "Editor2DToolboxPanel" });
 
@@ -134,60 +136,60 @@ const moreTitle = ref("");
 const moreItems = ref<any[]>([]);
 
 const LABELS: Record<string, string> = {
-  "ism-view-pager-container": "页面容器",
-  "view-svg-text": "文本",
-  "view-svg-text-status": "状态文本",
-  "view-svg-image": "图片",
-  "view-svg-image-status": "状态图片",
-  "view-svg-input-text": "输入框",
-  "view-svg-switch": "开关",
-  "view-svg-time": "时间",
-  "view-svg-variable": "变量",
-  "view-svg-voice-status": "语音状态",
-  "view-svg-user-status": "用户状态",
-  "view-svg-sql-query": "SQL 查询",
-  "view-svg-line": "线",
+  "ism-view-pager-container": t('editor.auto.pageContainer'),
+  "view-svg-text": t('editor.auto.text'),
+  "view-svg-text-status": t('editor.auto.statusText'),
+  "view-svg-image": t('editor.auto.image'),
+  "view-svg-image-status": t('editor.auto.statusImage'),
+  "view-svg-input-text": t('editor.auto.input'),
+  "view-svg-switch": t('editor.auto.switch'),
+  "view-svg-time": t('editor.auto.time'),
+  "view-svg-variable": t('editor.auto.variable'),
+  "view-svg-voice-status": t('editor.auto.voiceStatus'),
+  "view-svg-user-status": t('editor.auto.userStatus'),
+  "view-svg-sql-query": t('editor.auto.sqlQuery'),
+  "view-svg-line": t('editor.auto.lineComponent'),
   "view-svg-html": "HTML",
-  "view-svg-button": "按钮",
-  "view-data-table": "数据表格",
-  "view-real-data-table": "实时表格",
-  "view-device-real-data-table": "设备实时表格",
-  "view-progress-bars": "进度条",
-  "view-3d-model": "3D 模型",
-  "view-barrage": "滚动字幕",
+  "view-svg-button": t('editor.auto.button'),
+  "view-data-table": t('editor.auto.dataTable'),
+  "view-real-data-table": t('editor.auto.realTimeTable'),
+  "view-device-real-data-table": t('editor.auto.deviceRealTimeTable'),
+  "view-progress-bars": t('editor.auto.progressBar'),
+  "view-3d-model": t('editor.auto.model3d'),
+  "view-barrage": t('editor.auto.scrollingMarquee'),
   "ism-view-pdf": "PDF",
   "ism-view-docx": "Word",
   "ism-view-xls": "Excel",
-  "ism-view-sql-xls": "SQL 报表",
-  "ism-view-weather": "天气",
-  "ism-view-url": "网页",
-  "view-com-box-status": "组合框",
-  "view-drop-down": "下拉框",
-  "view-menu-nav": "导航菜单",
-  "view-slide": "轮播",
-  "view-slider": "滑块",
-  "ism-view-base-video": "视频",
-  "ism-view-play-video-list": "视频列表",
-  "ism-view-play-history-video-list": "历史视频列表",
-  "ism-view-history-images-list": "历史图片列表",
-  "ism-view-snap-history-video-list": "抓拍历史视频",
-  "view-svg-login-user-name": "登录用户名",
-  "view-svg-login-password": "登录密码",
-  "view-svg-login-button": "登录按钮",
-  "view-svg-login-out-button": "退出登录",
-  "view-svg-map-gis": "GIS 地图",
-  "view-svg-map-indoor": "室内地图",
-  "view-svg-map-1": "2D 地图",
-  "view-svg-map-3d": "3D 地图",
-  "ism-remote-component": "远程组件",
-  "ism-mes-table": "MES 表格"
+  "ism-view-sql-xls": t('editor.auto.sqlReport'),
+  "ism-view-weather": t('editor.auto.weather'),
+  "ism-view-url": t('editor.auto.webPage'),
+  "view-com-box-status": t('editor.auto.comboBox'),
+  "view-drop-down": t('editor.auto.dropdown'),
+  "view-menu-nav": t('editor.auto.navigationMenu'),
+  "view-slide": t('editor.auto.carouselComponent'),
+  "view-slider": t('editor.auto.slider'),
+  "ism-view-base-video": t('editor.auto.video'),
+  "ism-view-play-video-list": t('editor.auto.videoList'),
+  "ism-view-play-history-video-list": t('editor.auto.historyVideoList'),
+  "ism-view-history-images-list": t('editor.auto.historyImageList'),
+  "ism-view-snap-history-video-list": t('editor.auto.capturedHistoryVideo'),
+  "view-svg-login-user-name": t('editor.auto.loginUsername'),
+  "view-svg-login-password": t('editor.auto.loginPassword'),
+  "view-svg-login-button": t('editor.auto.loginButton'),
+  "view-svg-login-out-button": t('editor.auto.logOut'),
+  "view-svg-map-gis": t('editor.auto.gisMap'),
+  "view-svg-map-indoor": t('editor.auto.indoorMap'),
+  "view-svg-map-1": t('editor.auto.map2d'),
+  "view-svg-map-3d": t('editor.auto.map3d'),
+  "ism-remote-component": t('editor.auto.remoteComponent'),
+  "ism-mes-table": t('editor.auto.mesTable')
 };
 
 const mainGroups = computed(() => {
   const groups: any[] = create2DToolboxGroups(false);
   const sys = createSystemImageGroups();
   for (const g of sys) {
-    groups.push({ key: `sys-${g.key}`, titleKey: g.titleKey, items: g.items, title: `系统图库-${g.key}` });
+    groups.push({ key: `sys-${g.key}`, titleKey: g.titleKey, items: g.items, title: t('editor.auto.systemGalleryTabLabel', { p0: g.key }) });
   }
   return groups;
 });
@@ -195,27 +197,27 @@ const mainGroups = computed(() => {
 const groups = computed<any[]>(() => {
   switch (props.menuKey) {
     case "ISMPageCanvas":
-      return [{ key: "pageCanvas", title: "页面元素", items: PAGE_CANVAS_ITEMS }];
+      return [{ key: "pageCanvas", get title() { return t('editor.auto.pageElements'); }, items: PAGE_CANVAS_ITEMS }];
     case "ISMDiyToolBox":
       return [
         {
           key: "userMaterials",
-          title: "本地上传素材",
+          title: t('editor.auto.localUploadedAsset'),
           items: props.userMaterials.length
             ? props.userMaterials
             : pageCanvasFallback()
         },
         {
           key: "webComponentGroup",
-          title: "WebComponent 组件",
+          title: t('editor.auto.webComponent'),
           items: props.webComponents.length
-            ? props.webComponents.map((w: any) => ({ ...w, shape: "ism-remote-component", text: w.name || w.Title || w.title || "远程组件" }))
+            ? props.webComponents.map((w: any) => ({ ...w, shape: "ism-remote-component", text: w.name || w.Title || w.title || t('editor.auto.remoteComponent') }))
             : (create2DToolboxGroups(false).find((g) => g.key === "webComponentGroup")?.items || [])
         }
       ];
     case "ISMMESToolBox": {
       const mes = mainGroups.value.filter((g) => g.key === "MesStandard" || /mes/i.test(g.key));
-      return mes.length ? mes : [{ key: "MesStandard", title: "MES 标准", items: mainGroups.value.flatMap((g) => g.items).slice(0, 30) }];
+      return mes.length ? mes : [{ key: "MesStandard", get title() { return t('editor.auto.mesStandard'); }, items: mainGroups.value.flatMap((g) => g.items).slice(0, 30) }];
     }
     case "ISMBigScreenChartBox":
       return create2DToolboxGroups(true);
@@ -230,13 +232,13 @@ function pageCanvasFallback() {
 
 const titleText = computed(() => {
   const map: Record<string, string> = {
-    ISMToolBox: "组件库",
-    ISMPageCanvas: "页面元素",
-    ISMDiyToolBox: "自定义组件",
-    ISMMESToolBox: "MES 工具箱",
-    ISMBigScreenChartBox: "大屏图表库"
+    ISMToolBox: t('editor.auto.componentLibrary'),
+    ISMPageCanvas: t('editor.auto.pageElements'),
+    ISMDiyToolBox: t('editor.auto.customComponent'),
+    ISMMESToolBox: t('editor.auto.mesToolbox'),
+    ISMBigScreenChartBox: t('editor.auto.dashboardChartLibrary')
   };
-  return map[props.menuKey] || "组件库";
+  return map[props.menuKey] || t('editor.auto.componentLibrary');
 });
 
 const totalCount = computed(() => groups.value.reduce((sum, g) => sum + g.items.length, 0));
@@ -294,30 +296,30 @@ function groupTitle(group: any) {
   if (group.title) return group.title;
   const raw = String(group.titleKey || group.key);
   const keyMap: Record<string, string> = {
-    Base: "标准",
-    Video: "视频",
-    login: "登录",
-    Diagram: "绘图图形",
-    Map: "地图",
-    HistoryCharts: "历史图表",
-    Charts: "常规图表",
-    MesStandard: "MES 标准",
-    Arrows: "箭头",
-    Electric: "电控",
-    "bigScreen.Container": "大屏边框",
-    "bigScreen.Decorate": "大屏装饰",
-    "bigScreen.BackgroundBar": "背景条",
-    "bigScreen.Edging1": "边饰 1",
-    "bigScreen.Edging2": "边饰 2",
-    "bigScreen.Edging3": "边饰 3",
-    "bigScreen.3D_MODEL": "3D 模型",
-    "bigScreen.TeIcon": "科技图标",
-    "bigScreen.Illustration": "插画",
-    "device.Container": "设备容器",
+    Base: t('editor.auto.standard'),
+    Video: t('editor.auto.video'),
+    login: t('editor.auto.login'),
+    Diagram: t('editor.auto.drawingShape'),
+    Map: t('editor.auto.map'),
+    HistoryCharts: t('editor.auto.historyChart'),
+    Charts: t('editor.auto.standardCharts'),
+    MesStandard: t('editor.auto.mesStandard'),
+    Arrows: t('editor.auto.arrow'),
+    Electric: t('editor.auto.electricalControl'),
+    "bigScreen.Container": t('editor.auto.dashboardBorders'),
+    "bigScreen.Decorate": t('editor.auto.dashboardDecorations'),
+    "bigScreen.BackgroundBar": t('editor.auto.backgroundBar'),
+    "bigScreen.Edging1": t('editor.auto.decorationBorder1'),
+    "bigScreen.Edging2": t('editor.auto.decorationBorder2'),
+    "bigScreen.Edging3": t('editor.auto.decorationBorder3'),
+    "bigScreen.3D_MODEL": t('editor.auto.model3d'),
+    "bigScreen.TeIcon": t('editor.auto.techIcon'),
+    "bigScreen.Illustration": t('editor.auto.illustration'),
+    "device.Container": t('editor.auto.deviceContainer'),
     webComponentGroup: "WebComponent",
-    bigScreenCharts: "大屏图表",
-    pageCanvas: "页面元素",
-    userMaterials: "本地上传素材"
+    bigScreenCharts: t('editor.auto.dashboardCharts'),
+    pageCanvas: t('editor.auto.pageElements'),
+    userMaterials: t('editor.auto.localUploadedAsset')
   };
   return keyMap[raw] || keyMap[group.key] || raw.split(".").pop() || raw;
 }

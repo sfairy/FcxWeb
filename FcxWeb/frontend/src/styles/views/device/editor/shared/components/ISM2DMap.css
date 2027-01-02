@@ -168,3 +168,4 @@
   0%, 100% { box-shadow: 0 0 4px var(--marker-color, #ff4d4f); }
   50% { box-shadow: 0 0 16px var(--marker-color, #ff4d4f); }
 }
+#allmap{height:450px;width:100%;margin:10px 0}

@@ -2,7 +2,7 @@
   <div class="inspect-settings-card">
     <div class="light-settings-header">
       <span class="light-settings-title">
-        <i class="fas fa-search" style="margin-right: 6px; color: rgb(19, 194, 194)"></i>{{ $t('editor.auto.40ffb34860') }}</span>
+        <i class="fas fa-search" style="margin-right: 6px; color: rgb(19, 194, 194)"></i>{{ $t('editor.auto.inspect') }}</span>
     </div>
     <div class="inspect-panel-body">
       <div class="metric-grid inspect-metric-grid">
@@ -12,10 +12,10 @@
         </div>
       </div>
       <div class="inspect-actions">
-        <a-button size="small" :disabled="metrics.hiddenObjects <= 0" @click="emit('action', 'showAll')">{{ $t('editor.auto.82f0768052') }}</a-button>
-        <a-button size="small" :disabled="metrics.lockedObjects <= 0" @click="emit('action', 'unlockAll')">{{ $t('editor.auto.5edf3245d8') }}</a-button>
-        <a-button size="small" :disabled="metrics.invalidKeyframes <= 0" @click="emit('action', 'cleanInvalidKeyframes')">{{ $t('editor.auto.ef76e528db') }}</a-button>
-        <a-button size="small" :disabled="metrics.invalidEvents <= 0" @click="emit('action', 'cleanInvalidEvents')">{{ $t('editor.auto.556586bd58') }}</a-button>
+        <a-button size="small" :disabled="metrics.hiddenObjects <= 0" @click="emit('action', 'showAll')">{{ $t('editor.auto.showAll') }}</a-button>
+        <a-button size="small" :disabled="metrics.lockedObjects <= 0" @click="emit('action', 'unlockAll')">{{ $t('editor.auto.unlockAll') }}</a-button>
+        <a-button size="small" :disabled="metrics.invalidKeyframes <= 0" @click="emit('action', 'cleanInvalidKeyframes')">{{ $t('editor.auto.cleanInvalidKeyframes') }}</a-button>
+        <a-button size="small" :disabled="metrics.invalidEvents <= 0" @click="emit('action', 'cleanInvalidEvents')">{{ $t('editor.auto.cleanInvalidEvents') }}</a-button>
       </div>
       <a-alert type="warning" show-icon :message="alertMessage" style="margin-bottom: 6px" />
     </div>
@@ -24,6 +24,8 @@
 
 <script setup lang="ts">
 import { computed } from "vue";
+import { useI18nLocale } from "@/composables/useI18nLocale";
+const { t } = useI18nLocale();
 
 defineOptions({ name: "Editor3DInspectPanel" });
 
@@ -91,23 +93,23 @@ const metrics = computed(() => {
 const metricCards = computed(() => {
   const m = metrics.value;
   return [
-    { key: "totalObjects", label: "对象", value: m.totalObjects },
-    { key: "externalModels", label: "外部模型", value: m.externalModels },
-    { key: "animatedObjects", label: "动画对象", value: m.animatedObjects },
-    { key: "hiddenObjects", label: "隐藏对象", value: m.hiddenObjects },
-    { key: "lockedObjects", label: "锁定对象", value: m.lockedObjects },
-    { key: "invalidKeyframes", label: "失效关键帧", value: m.invalidKeyframes },
-    { key: "invalidEvents", label: "失效事件", value: m.invalidEvents },
-    { key: "resourceLibraryCount", label: "资源", value: m.resourceLibraryCount }
+    { key: "totalObjects", get label() { return t('editor.auto.objectLabel'); }, value: m.totalObjects },
+    { key: "externalModels", get label() { return t('editor.auto.externalModels'); }, value: m.externalModels },
+    { key: "animatedObjects", get label() { return t('editor.auto.animatedObjects'); }, value: m.animatedObjects },
+    { key: "hiddenObjects", get label() { return t('editor.auto.hideObject'); }, value: m.hiddenObjects },
+    { key: "lockedObjects", get label() { return t('editor.auto.lockObject'); }, value: m.lockedObjects },
+    { key: "invalidKeyframes", get label() { return t('editor.auto.invalidKeyframes'); }, value: m.invalidKeyframes },
+    { key: "invalidEvents", get label() { return t('editor.auto.invalidEvents'); }, value: m.invalidEvents },
+    { key: "resourceLibraryCount", get label() { return t('editor.auto.resources'); }, value: m.resourceLibraryCount }
   ];
 });
 
 const alertMessage = computed(() => {
   const m = metrics.value;
   const total = m.totalObjects;
-  if (total === 0) return "当前场景为空，可添加对象或应用模板。";
-  if (total > 500) return "场景对象数量较多，建议拆分页面以提升编辑性能。";
-  return "当前场景复杂度正常。";
+  if (total === 0) return t('editor.auto.emptySceneHint');
+  if (total > 500) return t('editor.auto.sceneComplexityWarning');
+  return t('editor.auto.sceneComplexityIsNormal');
 });
 </script>
 

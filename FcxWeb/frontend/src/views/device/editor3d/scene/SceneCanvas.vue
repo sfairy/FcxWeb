@@ -23,14 +23,14 @@
     >
       <template v-if="item.kind === 'uiLabel'">
         <div class="scene-ui-label" :style="labelStyle(item.object)">
-          {{ item.object.textContent || item.object.name || "UI 标签" }}
+          {{ item.object.textContent || item.object.name || $t('editor.auto.uiLabel') }}
         </div>
       </template>
 
       <template v-else-if="item.kind === 'uiImage'">
         <img v-if="item.object.imageUrl || item.object.mediaUrl" class="scene-ui-image" :src="item.object.imageUrl || item.object.mediaUrl" :alt="item.object.name" draggable="false" />
         <div v-else class="scene-ui-placeholder">
-          <span>{{ item.object.name || "UI 图片" }}</span>
+          <span>{{ item.object.name || $t('editor.auto.uiImage') }}</span>
         </div>
       </template>
 
@@ -40,10 +40,10 @@
           class="scene-web-embed"
           :src="item.object.webUrl || item.object.mediaUrl"
           frameborder="0"
-          :title="item.object.name || '网页嵌入'"
+          :title="item.object.name || $t('editor.auto.webEmbed')"
         ></iframe>
         <div v-else class="scene-ui-placeholder">
-          <span>{{ $t('editor.auto.e704e374a7') }}</span>
+          <span>{{ $t('editor.auto.pleaseConfigureTheWebAddress') }}</span>
         </div>
       </template>
 
@@ -55,7 +55,7 @@
           :loop="item.object.mediaLoop !== false"
           :muted="item.object.mediaMuted !== false"
           :controls="!editMode"
-          :placeholder-text="item.object.name || '实时视频'"
+          :placeholder-text="item.object.name || $t('editor.auto.liveVideoTitle')"
         />
       </template>
 
@@ -71,14 +71,14 @@
 
       <template v-if="editMode && item.object.id === selectedId">
         <span class="scene-overlay-badge">{{ item.title }}</span>
-        <span class="scene-overlay-handle" :title="$t('editor.auto.3ec045e047')" @pointerdown.stop="onResizeStart($event, item)"></span>
+        <span class="scene-overlay-handle" :title="$t('editor.auto.dragToResize')" @pointerdown.stop="onResizeStart($event, item)"></span>
       </template>
     </div>
 
     <!-- 流动管道绘制辅助 -->
     <div v-if="drawPipeMode" class="scene-pipe-tip">
-      <span>{{ $t('editor.auto.12850a0504') }}{{ drawPoints.length }}{{ $t('editor.auto.21c203e47d') }}</span>
-      <span>{{ $t('editor.auto.323773ef46') }}</span>
+      <span>{{ $t('editor.auto.flowPipeNodeAddedPrefix') }}{{ drawPoints.length }}{{ $t('editor.auto.flowPipeNodeAddedSuffix') }}</span>
+      <span>{{ $t('editor.auto.flowPipeFinishHint') }}</span>
     </div>
 
     <div v-if="emptyTip" class="scene-empty-tip">
@@ -106,6 +106,8 @@ import type { TransformToolMode } from "./transformRig";
 import type { CameraPreset } from "./cameraViews";
 import ISM2DNodeRenderer from "./ISM2DNodeRenderer.vue";
 import LivePlayer from "@/views/device/editor/shared/components/LivePlayer.vue";
+import { useI18nLocale } from "@/composables/useI18nLocale";
+const { t } = useI18nLocale();
 
 defineOptions({ name: "SceneCanvas3D" });
 
@@ -194,7 +196,7 @@ const overlayItems = computed(() => {
       object,
       kind,
       style,
-      title: kind === "2d" ? "2D 组件" : kind === "uiLabel" ? "UI 标签" : kind === "uiImage" ? "UI 图片" : kind === "webEmbed" ? "网页嵌入" : "实时视频"
+      title: kind === "2d" ? t('editor.auto.component2d') : kind === "uiLabel" ? t('editor.auto.uiLabel') : kind === "uiImage" ? t('editor.auto.uiImage') : kind === "webEmbed" ? t('editor.auto.webEmbed') : t('editor.auto.liveVideoTitle')
     });
   }
   return list;

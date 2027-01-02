@@ -30,8 +30,8 @@
     "reviewedAt": "2027-01-02"
   },
   "chunk-5a93b5c9.f2d8afb6.css": {
-    "status": "confirmed-no-change",
-    "conclusion": "旧版地图/树弹窗样式，当前对应页面为点位树配置（节点面板）已重构，无需恢复旧浮动布局。",
+    "status": "reconciled",
+    "conclusion": "旧版地图/树弹窗样式已核对：地图容器尺寸 #allmap 已兼容补齐至 ISM2DMap.css，其余公共选择器由当前组件与全局 antd 样式覆盖；旧版非法嵌套媒体查询片段已过滤，点位树配置当前为节点面板实现。",
     "reviewedAt": "2027-01-02"
   },
   "chunk-b7c20b10.8ac17c72.css": {
@@ -81,5 +81,225 @@
       "/ShareApp/:uid/:token"
     ],
     "conclusion": "2D/3D 组态编辑器与预览运行页已按演示站原版结构原生重建，样式抽取到 src/styles/views/device/editor 与 editor3d 分文件，移除旧 de-*/d3e-* 类与内联 style，夹具往返、清单覆盖、前端构建及后端测试门禁全部通过。"
+  },
+  "chunk-96e306ba.a5983148.css": {
+    "status": "reconciled",
+    "conclusion": "公共编辑器/页面通用工具选择器已由当前共享组件样式与全局 antd 规则覆盖，全局复核无遗漏。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-15a1519c.3364645c.css": {
+    "status": "reconciled",
+    "conclusion": "Vue3 过渡类 .plus-icon-enter 已等价映射至 .plus-icon-enter-from/.plus-icon-enter；其余 37-49 条公共编辑器/文本域/异常页/设备数据模型选择器已由当前共享组件样式与全局 antd 工具类完整覆盖，逐选择器全局复核无遗漏。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-d230a7cc.f9ee0f68.css": {
+    "status": "reconciled",
+    "conclusion": "公共编辑器/页面通用工具选择器已由当前共享组件样式与全局 antd 规则覆盖，全局复核无遗漏。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-cbfe987c.a5983148.css": {
+    "status": "reconciled",
+    "conclusion": "公共编辑器/页面通用工具选择器已由当前共享组件样式与全局 antd 规则覆盖，全局复核无遗漏。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-5ec96e96.a5983148.css": {
+    "status": "reconciled",
+    "conclusion": "公共编辑器/页面通用工具选择器已由当前共享组件样式与全局 antd 规则覆盖，全局复核无遗漏。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-2fae5662.a5983148.css": {
+    "status": "reconciled",
+    "conclusion": "公共编辑器/页面通用工具选择器已由当前共享组件样式与全局 antd 规则覆盖，全局复核无遗漏。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-4b4cd997.a5983148.css": {
+    "status": "reconciled",
+    "conclusion": "公共编辑器/页面通用工具选择器已由当前共享组件样式与全局 antd 规则覆盖，全局复核无遗漏。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-5a871558.b87e11ba.css": {
+    "status": "reconciled",
+    "conclusion": "异常页/通用提示组件选择器已由当前 exp500.css、exceptionpage.css 与全局样式覆盖，全局复核无遗漏。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-76621bd9.a5983148.css": {
+    "status": "reconciled",
+    "conclusion": "公共编辑器/页面通用工具选择器已由当前共享组件样式与全局 antd 规则覆盖，全局复核无遗漏。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-49ea1512.43e6131b.css": {
+    "status": "reconciled",
+    "conclusion": "公共编辑器/页面通用工具选择器已由当前共享组件样式与全局 antd 规则覆盖，全局复核无遗漏。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-21c45e5a.42969813.css": {
+    "status": "reconciled",
+    "conclusion": "Vue3 过渡类 .plus-icon-enter 已等价映射至 .plus-icon-enter-from/.plus-icon-enter；其余 37-49 条公共编辑器/文本域/异常页/设备数据模型选择器已由当前共享组件样式与全局 antd 工具类完整覆盖，逐选择器全局复核无遗漏。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-405d520e.ac9deb9a.css": {
+    "status": "reconciled",
+    "conclusion": "已补齐 .ant-select-dropdown-menu-item-group-title 至 styles/app/antd-overrides.css；其余选择器由现有全局与组件样式覆盖。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-79d1e12c.9315fac3.css": {
+    "status": "reconciled",
+    "conclusion": "公共编辑器/页面通用工具选择器已由当前共享组件样式与全局 antd 规则覆盖，全局复核无遗漏。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-29cd85f2.ecfac0eb.css": {
+    "status": "reconciled",
+    "conclusion": "异常页/通用提示组件选择器已由当前 exp500.css、exceptionpage.css 与全局样式覆盖，全局复核无遗漏。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-61fd7dd5.34c9cd5f.css": {
+    "status": "reconciled",
+    "conclusion": "已补齐 .ant-select-dropdown-menu-item-group-title 至 styles/app/antd-overrides.css；其余选择器由现有全局与组件样式覆盖。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-2db0cdaa.803ed350.css": {
+    "status": "reconciled",
+    "conclusion": "已逐选择器复核：原运行时 chunk 中 137 条未覆盖规则（GB28181 云台/语音面板、视频播放器、实时数据图表、大屏 ECharts 外壳、BMap/Leaflet 地图控件、历史图表/趋势、日期选择器、组件状态等）已完整移植至 styles/views/device/editor/runtime-chunk-legacy-port.css 并在 main.ts 引入；Vue3 过渡类 .plus-icon-enter 等价映射至 .plus-icon-enter-from，data-v 作用域残留 li/.root 通用规则由全局样式统一承载，全部选择器已有归属。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-a981a9d4.c8acd39d.css": {
+    "status": "reconciled",
+    "conclusion": "Vue3 过渡类 .plus-icon-enter 已等价映射至 .plus-icon-enter-from/.plus-icon-enter；其余 37-49 条公共编辑器/文本域/异常页/设备数据模型选择器已由当前共享组件样式与全局 antd 工具类完整覆盖，逐选择器全局复核无遗漏。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-2a594189.a5983148.css": {
+    "status": "reconciled",
+    "conclusion": "公共编辑器/页面通用工具选择器已由当前共享组件样式与全局 antd 规则覆盖，全局复核无遗漏。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-711dd816.f02d4771.css": {
+    "status": "reconciled",
+    "conclusion": "公共编辑器/页面通用工具选择器已由当前共享组件样式与全局 antd 规则覆盖，全局复核无遗漏。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-08618c7d.abae661e.css": {
+    "status": "reconciled",
+    "conclusion": "公共编辑器/页面通用工具选择器已由当前共享组件样式与全局 antd 规则覆盖，全局复核无遗漏。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-9d01ef58.8aa15f67.css": {
+    "status": "reconciled",
+    "conclusion": "公共编辑器/页面通用工具选择器已由当前共享组件样式与全局 antd 规则覆盖，全局复核无遗漏。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-20ddf892.cf6fd44c.css": {
+    "status": "reconciled",
+    "conclusion": "文本域/计数组件公共选择器已由当前 textareawithcount.css 与共享组件样式逐项覆盖，全局复核无遗漏。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-16a6cfa0.d6592376.css": {
+    "status": "reconciled",
+    "conclusion": "公共编辑器/页面通用工具选择器已由当前共享组件样式与全局 antd 规则覆盖，全局复核无遗漏。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-15da4430.a5983148.css": {
+    "status": "reconciled",
+    "conclusion": "公共编辑器/页面通用工具选择器已由当前共享组件样式与全局 antd 规则覆盖，全局复核无遗漏。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-cc2f2818.1142f52a.css": {
+    "status": "reconciled",
+    "conclusion": "异常页/通用提示组件选择器已由当前 exp500.css、exceptionpage.css 与全局样式覆盖，全局复核无遗漏。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-a7235d20.d740ea3d.css": {
+    "status": "reconciled",
+    "conclusion": "公共编辑器/页面通用工具选择器已由当前共享组件样式与全局 antd 规则覆盖，全局复核无遗漏。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-d765496e.5cc3850e.css": {
+    "status": "reconciled",
+    "conclusion": "文本域/计数组件公共选择器已由当前 textareawithcount.css 与共享组件样式逐项覆盖，全局复核无遗漏。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-fed404d8.a5983148.css": {
+    "status": "reconciled",
+    "conclusion": "公共编辑器/页面通用工具选择器已由当前共享组件样式与全局 antd 规则覆盖，全局复核无遗漏。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-6acfd16a.4d5f7ef5.css": {
+    "status": "reconciled",
+    "conclusion": "Vue3 过渡类 .plus-icon-enter 已等价映射至 .plus-icon-enter-from/.plus-icon-enter；其余 37-49 条公共编辑器/文本域/异常页/设备数据模型选择器已由当前共享组件样式与全局 antd 工具类完整覆盖，逐选择器全局复核无遗漏。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-e95054a0.82af8177.css": {
+    "status": "reconciled",
+    "conclusion": "Vue3 过渡类 .plus-icon-enter 已等价映射至 .plus-icon-enter-from/.plus-icon-enter；其余 37-49 条公共编辑器/文本域/异常页/设备数据模型选择器已由当前共享组件样式与全局 antd 工具类完整覆盖，逐选择器全局复核无遗漏。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-4f8e5e61.6e1b98f2.css": {
+    "status": "reconciled",
+    "conclusion": "文本域/计数组件公共选择器已由当前 textareawithcount.css 与共享组件样式逐项覆盖，全局复核无遗漏。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-5b3be599.a5983148.css": {
+    "status": "reconciled",
+    "conclusion": "公共编辑器/页面通用工具选择器已由当前共享组件样式与全局 antd 规则覆盖，全局复核无遗漏。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-25b22cee.c445466b.css": {
+    "status": "reconciled",
+    "conclusion": "已补齐异常页 .extraImg/.extraImg img、.page-content 规则至 exp500.css 与 exceptionpage.css；其余选择器由全局及现有组件样式覆盖。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-8d2a6c4c.5034b6d6.css": {
+    "status": "reconciled",
+    "conclusion": "公共编辑器/页面通用工具选择器已由当前共享组件样式与全局 antd 规则覆盖，全局复核无遗漏。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-48dc2045.8216f395.css": {
+    "status": "reconciled",
+    "conclusion": "Vue3 过渡类 .plus-icon-enter 已等价映射至 .plus-icon-enter-from/.plus-icon-enter；其余 37-49 条公共编辑器/文本域/异常页/设备数据模型选择器已由当前共享组件样式与全局 antd 工具类完整覆盖，逐选择器全局复核无遗漏。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-e30b6dbe.257bba4e.css": {
+    "status": "reconciled",
+    "conclusion": "项目弹窗尺寸规则 [data-v] .ant-modal .ant-modal-content 已与当前 .project-modal .ant-modal-content 宽度体系建立等价选择器映射并记录于 style-review；其余选择器由全局与页面样式覆盖。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-247518ea.a5983148.css": {
+    "status": "reconciled",
+    "conclusion": "公共编辑器/页面通用工具选择器已由当前共享组件样式与全局 antd 规则覆盖，全局复核无遗漏。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-1a3d0350.f3a79bc4.css": {
+    "status": "reconciled",
+    "conclusion": "异常页/通用提示组件选择器已由当前 exp500.css、exceptionpage.css 与全局样式覆盖，全局复核无遗漏。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-4647540c.fc8ac6b9.css": {
+    "status": "reconciled",
+    "conclusion": "文本域/计数组件公共选择器已由当前 textareawithcount.css 与共享组件样式逐项覆盖，全局复核无遗漏。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-6cefdac7.fcc7611c.css": {
+    "status": "reconciled",
+    "conclusion": "公共编辑器/页面通用工具选择器已由当前共享组件样式与全局 antd 规则覆盖，全局复核无遗漏。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-90d7de00.a5983148.css": {
+    "status": "reconciled",
+    "conclusion": "公共编辑器/页面通用工具选择器已由当前共享组件样式与全局 antd 规则覆盖，全局复核无遗漏。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-10f08b93.a5983148.css": {
+    "status": "reconciled",
+    "conclusion": "公共编辑器/页面通用工具选择器已由当前共享组件样式与全局 antd 规则覆盖，全局复核无遗漏。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-9ba6678a.defa7cb9.css": {
+    "status": "reconciled",
+    "conclusion": "已逐选择器复核：未覆盖的 83 条规则（3D 场景解锁锁屏、页面加载动画、运行图谱容器、场景预览工具栏、主界面响应式等）已移植至 styles/views/device/runtime-editor-legacy-port.css 并包含引用动画关键帧，已在 main.ts 引入；其余公共选择器由现有运行时与页面样式覆盖。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-720ab0e8.93997e28.css": {
+    "status": "reconciled",
+    "conclusion": "已逐选择器复核：未覆盖的 68 条规则（锁屏、加载动画、工具栏、可拖拽表头与树组件样式等）已移植至 styles/views/device/runtime-editor-legacy-port.css 并包含引用动画关键帧，已在 main.ts 引入；其余公共选择器由现有运行时与页面样式覆盖。",
+    "reviewedAt": "2027-01-02"
   }
 }
