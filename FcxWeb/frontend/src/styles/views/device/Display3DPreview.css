@@ -180,3 +180,24 @@
   z-index: 4;
   pointer-events: none;
 }
+
+.d3p-select {
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(125, 170, 210, 0.35);
+  background: rgba(13, 27, 43, 0.88);
+  color: #dbe7f3;
+  font-size: 12px;
+  outline: none;
+}
+
+.d3p-select:hover,
+.d3p-select:focus {
+  border-color: #36cfc9;
+}
+
+.d3p-root .scene-canvas-root {
+  position: absolute;
+  inset: 0;
+}

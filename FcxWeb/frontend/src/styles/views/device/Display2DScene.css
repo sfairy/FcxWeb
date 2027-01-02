@@ -20,3 +20,15 @@
 .d2-scene-cell.interactive {
   cursor: pointer;
 }
+
+.d2-scene-edges {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.d2-scene-edges svg {
+  display: block;
+  overflow: visible;
+}

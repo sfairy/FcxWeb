@@ -1,0 +1,122 @@
+.editor-header {
+  height: 48px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border-bottom: 1px solid #e8e8e8;
+  z-index: 100;
+  flex-shrink: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.editor-header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex-shrink: 0;
+}
+.header-back-btn {
+  border: 1px solid #d9d9d9;
+  background: #fff;
+  border-radius: 4px;
+  height: 28px;
+  padding: 0 10px;
+  font-size: 12px;
+  color: #333;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.header-back-btn:hover {
+  color: #13c2c2;
+  border-color: #87e8de;
+}
+.header-model-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f2937;
+  white-space: nowrap;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.header-dirty-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fa8c16;
+  flex-shrink: 0;
+}
+.header-save-status {
+  font-size: 12px;
+  color: #8c8c8c;
+  white-space: nowrap;
+}
+.editor-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.header-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-left: 6px;
+  border-left: 1px solid #f0f0f0;
+}
+.header-group:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+.header-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: #333;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+.header-btn:hover:not(:disabled) {
+  background: #e6fffb;
+  border-color: #87e8de;
+  color: #13c2c2;
+}
+.header-btn.primary {
+  background: #13c2c2;
+  border-color: #13c2c2;
+  color: #fff;
+}
+.header-btn.primary:hover:not(:disabled) {
+  background: #36cfc9;
+  border-color: #36cfc9;
+  color: #fff;
+}
+.header-btn.danger:hover:not(:disabled) {
+  background: #fff1f0;
+  border-color: #ffa39e;
+  color: #ff4d4f;
+}
+.header-btn.active {
+  background: #e6fffb;
+  border-color: #13c2c2;
+  color: #13c2c2;
+}
+.header-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+.btn-icon {
+  font-size: 12px;
+  line-height: 1;
+}

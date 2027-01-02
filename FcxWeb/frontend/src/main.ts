@@ -11,6 +11,7 @@ import { message, notification, confirm } from "./utils/feedback";
 import AppIcon from "./components/base/AppIcon.vue";
 import IconFont from "./components/base/IconFont.vue";
 import "ant-design-vue/dist/reset.css";
+import "./styles/fontawesome.css";
 import "./styles/index.scss";
 
 const app: DynamicValue = createApp(App);

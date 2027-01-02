@@ -58,3 +58,32 @@
 - 121 条演示基线路由在本地 dev（`http://127.0.0.1:8082`，账号 `sfairy`）逐条切换核对：标题与演示基线一致（演示 404 路径除外）、面包屑一致、无未捕获 JS 异常。
 - 非演示路径（登录/授权/错误页与动态参数路由）本地巡检可渲染、无未捕获异常。
 - 关键交互页（`/dashboard`、`/Setting/Account`、`/Reporting/DataHistory`、`/DeviceModel/SnmpDetail/1/V1`、`/VideoManager/videoAlarms`、`/Maintenance/MaintenancePlan`、`/Application`、`/Help/SystemAuth` 等）样式抽离后复测无异常。
+
+## 6. 2D / 3D 组态编辑器原生对齐重建（2027-01-02）
+
+### 6.1 交付结论
+
+- 2D 编辑器（`/DisPlayEditor/:uid`）与 3D 编辑器（`/DisPlay3DEditor/:uid`）已从旧 `de-*` / `d3e-*` 简化实现整体替换为 AntD + X6 与 Three.js 原生结构，预览页（`/AppRun/:uid`、`/DisPlay3DPreview/:uid`、`/DisPlay3DRunApp/:uid`、`/ShareApp/:uid/:token`、`/Share3DApp/:uid/:token`）复用同一组件注册表、Three 场景引擎与运行时数据/动作/动画模块。
+- 数据协议按演示站原始 `LayerData.components` 结构读写，支持旧简化 payload 自动迁移；夹具往返（2D/3D）字段无损。
+- 样式已拆分为 `src/styles/views/device/editor/`、`src/styles/views/device/editor3d/` 及 `DisplayEditor.css/.canvas.css/.components.css` 等独立文件；扫描内联 `<style>` 债务为 0，旧 `de-*` / `d3e-*` 类为 0。
+- 基准提取脚本 `scripts/alignment/extract-editor-reference.mjs`、`port-editor-styles.mjs`、`sync-editor-locales.mjs`、`audit-editor-apis.mjs` 及对齐门禁 `scripts/alignment/check-editor-parity.mjs` 已落地并通过。
+
+### 6.2 门禁结果
+
+| 命令 | 结果 |
+|---|---|
+| `bun scripts/alignment/check-editor-parity.mjs` | All editor parity checks passed（夹具往返/迁移、26 工具箱分组、6 系统图库、39 大屏图表、345 3D 模型、17/9 模板、工具栏/右键/属性页签/场景设置全覆盖） |
+| `bun run --cwd FcxWeb/frontend type-check` | 通过（0 错误） |
+| `bun run --cwd FcxWeb/frontend build` | 通过（vite build ✓） |
+| `cd FcxWeb/backend && go test ./...` | 通过 |
+| `bun scripts/alignment/scan-decompiled.mjs` | inlineStyleWithoutCss=0；state/refs/componentInstance/slotScope/mockData 均为 0 |
+| `bun scripts/alignment/inventory-styles.mjs` | 0 needs-manual-port |
+| `bun scripts/alignment/inventory-assets.mjs` | 编辑器相关静态资源缺失 0（旧 css/js 编译产物按计划不恢复） |
+| `bun scripts/alignment/inventory-apis.mjs` | missingInBackend=0 / unresolvedRequestCalls=0 |
+| `bun scripts/alignment/inventory-routes.mjs` | missingComponents=0 |
+
+### 6.3 浏览器回归
+
+- 本地 dev（`http://127.0.0.1:8082`，账号 `sfairy`）打开真实 2D 应用编辑页：顶栏、左右可折叠面板、9 组工具栏、左侧 6 图标菜单、26 主分组 + 6 系统图库、大屏图表库、属性页签与 X6 画布均正常渲染。
+- 打开对应 `/AppRun/:uid` 预览页：页面标题/主页切换/适应屏幕/全屏工具栏正常渲染，无未捕获异常。
+- 路由矩阵中 `DisPlayEditor` / `DisPlay3DEditor` / `DisPlay3DPreview` / `AppRun` / `ShareApp` 状态均为 `aligned`。

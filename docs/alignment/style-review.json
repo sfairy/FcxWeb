@@ -68,5 +68,18 @@
     "status": "confirmed-no-change",
     "conclusion": "遗留单选择器 chunk（.secondary 等通用辅助类），当前页面未引用该类名，已在全局工具类体系内，无需迁移。",
     "reviewedAt": "2027-01-02"
+  },
+  "_editorRebuild": {
+    "status": "aligned",
+    "reviewedAt": "2027-01-02",
+    "pages": [
+      "/DisPlayEditor/:uid",
+      "/DisPlay3DEditor/:uid",
+      "/AppRun/:uid",
+      "/DisPlay3DPreview/:uid",
+      "/DisPlay3DRunApp/:uid",
+      "/ShareApp/:uid/:token"
+    ],
+    "conclusion": "2D/3D 组态编辑器与预览运行页已按演示站原版结构原生重建，样式抽取到 src/styles/views/device/editor 与 editor3d 分文件，移除旧 de-*/d3e-* 类与内联 style，夹具往返、清单覆盖、前端构建及后端测试门禁全部通过。"
   }
 }

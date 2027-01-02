@@ -1,0 +1,96 @@
+/* 2D 画布辅助样式：适配 X6 图容器与缩放/拖拽交互 */
+.editor-canvas-root {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  user-select: none;
+}
+
+.editor-canvas-root .x6-graph-container {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  background: #eef3f7;
+}
+
+.editor-canvas-root .x6-graph-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.editor-canvas-root .x6-node {
+  cursor: move;
+}
+
+.editor-canvas-root .x6-node.locked {
+  cursor: not-allowed;
+}
+
+.editor-canvas-root .x6-edge {
+  cursor: pointer;
+}
+
+.editor-canvas-root.is-format-painter .x6-node {
+  cursor: crosshair;
+}
+
+.editor-canvas-drag-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  border: 2px dashed #14a0c4;
+  background: rgba(20, 160, 196, 0.04);
+}
+
+.editor-canvas-guide-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+}
+
+.editor-canvas-guide {
+  position: absolute;
+  background: #14a0c4;
+  opacity: 0.75;
+}
+
+.editor-canvas-guide.horizontal {
+  left: 0;
+  right: 0;
+  height: 1px;
+}
+
+.editor-canvas-guide.vertical {
+  top: 0;
+  bottom: 0;
+  width: 1px;
+}
+
+.ism-stage-edges {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.ism-stage-edges svg {
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+}
+.ism-stage-edge-path {
+  pointer-events: stroke;
+  cursor: pointer;
+}
+.ism-stage-edge-vertex {
+  pointer-events: all;
+  fill: #ffffff;
+  stroke: #14a0c4;
+  stroke-width: 2;
+  cursor: move;
+}

@@ -1,0 +1,44 @@
+.ism2d-properties-bridge {
+  padding: 10px;
+  font-size: 12px;
+  color: #1c3b52;
+}
+.bridge-3d-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 8px 0;
+}
+.bridge-title {
+  font-weight: 600;
+  color: #14506c;
+}
+.bridge-sub {
+  color: #7a94a8;
+  font-size: 11px;
+}
+.bridge-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.bridge-grid label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.bridge-grid input {
+  width: 100%;
+  padding: 3px 6px;
+  border: 1px solid #cfe0ea;
+  border-radius: 4px;
+}
+.bridge-tabs {
+  display: flex;
+  gap: 4px;
+  margin: 6px 0;
+}
+.bridge-tab-body {
+  max-height: 60vh;
+  overflow: auto;
+}

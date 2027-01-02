@@ -1,7 +1,18 @@
 <template>
-  <div class="d3p-root">
+  <div class="d3p-root" :class="{ 'is-share': !!resolvedShareToken }">
     <div ref="viewportEl" class="d3p-viewport">
-      <canvas ref="canvasEl" class="d3p-canvas"></canvas>
+      <SceneCanvas
+        v-if="!loading && !errorMessage && currentPage"
+        ref="canvasRef"
+        :objects="currentPage.scene.objects"
+        :settings="currentPage.scene.sceneSettings"
+        :edit-mode="false"
+        :runtime-enabled="true"
+        :empty-tip="emptyTip"
+        @ready="onSceneReady"
+        @gltf-error="onSceneError"
+        @object-event="onObjectEvent"
+      />
 
       <div v-if="webglError" class="d3p-center-tip error">{{ webglError }}</div>
 
@@ -15,18 +26,24 @@
         <button class="d3p-btn" type="button" @click="reload">重新加载</button>
       </div>
 
-      <template v-else-if="currentPage && !currentPage.objects.length && !webglError">
-        <div class="d3p-center-tip">
-          <span>当前页面暂无 3D 对象</span>
-        </div>
-      </template>
-
       <header class="d3p-topbar">
         <div class="d3p-topbar-left">
           <span class="d3p-brand">{{ modelName || "3D 数字孪生" }}</span>
           <span v-if="currentPage" class="d3p-page-name">{{ currentPage.name }}</span>
         </div>
         <div class="d3p-topbar-right">
+          <select
+            v-if="cameraViews.length"
+            class="d3p-select"
+            :value="activeCameraViewId"
+            title="切换视角"
+            @change="onCameraViewChange"
+          >
+            <option value="">默认视角</option>
+            <option v-for="view in cameraViews" :key="viewKey(view)" :value="viewKey(view)">
+              {{ view.name || view.title || viewKey(view) }}
+            </option>
+          </select>
           <button class="d3p-btn" type="button" @click="resetView">重置视角</button>
           <button class="d3p-btn" :class="{ active: autoRotate }" type="button" @click="toggleAutoRotate">
             {{ autoRotate ? "暂停巡览" : "自动巡览" }}
@@ -35,7 +52,7 @@
         </div>
       </header>
 
-      <div v-if="!loading && !errorMessage && pages.length > 1" class="d3p-pages">
+      <div v-if="!loading && !errorMessage && !webglError && pages.length > 1" class="d3p-pages">
         <button
           v-for="page in pages"
           :key="page.id"
@@ -48,7 +65,7 @@
         </button>
       </div>
 
-      <div v-if="!loading && !errorMessage && !webglError && currentPage && currentPage.objects.length" class="d3p-help">
+      <div v-if="!loading && !errorMessage && !webglError && currentPage" class="d3p-help">
         <span>左键旋转视角</span>
         <span>滚轮缩放</span>
         <span>右键平移</span>
@@ -60,27 +77,15 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
-import * as THREE from "three";
-import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import * as displayModelApi from "@/api/services/DisplayModelApi";
+import SceneCanvas from "./editor3d/scene/SceneCanvas.vue";
+import { runtimeData } from "./editor/shared/runtimeData";
 import {
-  createObjectGroup,
-  createSceneBackground,
-  createSceneEnvironment,
-  createSceneLightRig,
-  disposeEnvironment,
-  disposeObject3D,
-  fitCameraToObjects,
-  updateSceneLightRig,
-  type SceneEnvironmentGroup,
-  type SceneLightRig
-} from "./threeScene";
-import {
-  default3DSettings,
+  createEmpty3DPage,
   extractPageList,
-  normalize3DPage,
-  type Display3DPage
-} from "./displayScene";
+  normalize3DPayload
+} from "./editor/shared/displayPayload";
+import type { AnyRec, Display3DPageModel } from "./editor/shared/legacyTypes";
 
 defineOptions({ name: "Display3DPreview" });
 
@@ -101,159 +106,110 @@ const route = useRoute();
 const resolvedUid = computed(() => String(props.uid || route.params.uid || route.query.uid || ""));
 const resolvedShareToken = computed(() => String(props.shareToken || route.params.token || route.query.token || ""));
 
-const pages = ref<Display3DPage[]>([]);
+const pages = ref<Display3DPageModel[]>([]);
 const currentPageId = ref("");
 const modelName = ref("");
 const loading = ref(true);
 const errorMessage = ref("");
 const webglError = ref("");
 const autoRotate = ref(false);
-
-const currentPage = computed<Display3DPage | null>(() => pages.value.find((page) => page.id === currentPageId.value) || null);
+const activeCameraViewId = ref("");
+const canvasRef = ref<InstanceType<typeof SceneCanvas> | null>(null);
 const viewportEl = ref<HTMLElement | null>(null);
-const canvasEl = ref<HTMLCanvasElement | null>(null);
 
-let scene: THREE.Scene | null = null;
-let camera: THREE.PerspectiveCamera | null = null;
-let renderer: THREE.WebGLRenderer | null = null;
-let controls: OrbitControls | null = null;
-let objectRoot: THREE.Group | null = null;
-let lightsRig: SceneLightRig | null = null;
-let environmentGroup: SceneEnvironmentGroup | null = null;
-let backgroundTexture: THREE.Texture | null = null;
-let animationId = 0;
-let resizeObserver: ResizeObserver | null = null;
-const objectNodes = new Map<string, THREE.Group>();
+const currentPage = computed<Display3DPageModel | null>(
+  () => pages.value.find((page) => page.id === currentPageId.value) || null
+);
 
-function initThree() {
-  const canvas = canvasEl.value;
-  const container = viewportEl.value;
-  if (!canvas || !container) return;
-  try {
-    scene = new THREE.Scene();
-    scene.background = new THREE.Color("#0b1a2b");
-    camera = new THREE.PerspectiveCamera(45, 1, 0.1, 5000);
-    camera.position.set(34, 16, 42);
-    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
+const cameraViews = computed<AnyRec[]>(() => {
+  const extras = currentPage.value?.scene?.sceneExtras || {};
+  const list = Array.isArray(extras.cameraViews) ? extras.cameraViews : [];
+  return list.filter((view: AnyRec) => view && typeof view === "object");
+});
 
-    controls = new OrbitControls(camera, renderer.domElement);
-    controls.enableDamping = true;
-    controls.dampingFactor = 0.08;
-    controls.screenSpacePanning = true;
-    controls.minDistance = 1;
-    controls.maxDistance = 1800;
-    controls.target.set(0, 0, 0);
-    controls.autoRotateSpeed = 1.2;
-    controls.update();
+const emptyTip = computed(() =>
+  !loading.value && !errorMessage.value && currentPage.value && !currentPage.value.scene.objects.length
+    ? "当前页面暂无 3D 对象"
+    : ""
+);
 
-    objectRoot = new THREE.Group();
-    objectRoot.name = "__objects";
-    scene.add(objectRoot);
-
-    lightsRig = createSceneLightRig(default3DSettings());
-    scene.add(lightsRig.group);
-
-    resizeRenderer();
-    if (typeof ResizeObserver !== "undefined") {
-      resizeObserver = new ResizeObserver(() => resizeRenderer());
-      resizeObserver.observe(container);
-    }
-    animate();
-  } catch (error) {
-    webglError.value = "当前浏览器无法创建 WebGL 场景，请确认已开启硬件加速";
-  }
+function viewKey(view: AnyRec): string {
+  return String(view.id || view.Id || view.viewId || view.name || view.title || "");
 }
 
-function resizeRenderer() {
-  const container = viewportEl.value;
-  if (!container || !renderer || !camera) return;
-  const width = Math.max(1, container.clientWidth);
-  const height = Math.max(1, container.clientHeight);
-  renderer.setSize(width, height, false);
-  camera.aspect = width / height;
-  camera.updateProjectionMatrix();
+function resetAutoRotate() {
+  autoRotate.value = false;
+  canvasRef.value?.setAutoRotate?.(false);
 }
 
-function animate() {
-  animationId = requestAnimationFrame(animate);
-  if (controls) controls.update();
-  if (renderer && scene && camera) renderer.render(scene, camera);
-}
-
-function applySceneEnvironment() {
-  if (!scene) return;
-  if (environmentGroup) {
-    scene.remove(environmentGroup.group);
-    disposeEnvironment(environmentGroup);
-    environmentGroup = null;
-  }
-  if (backgroundTexture) {
-    backgroundTexture.dispose();
-    backgroundTexture = null;
-  }
-  const settings = currentPage.value?.settings || default3DSettings();
-  const background = createSceneBackground(settings);
-  if (background.texture) {
-    backgroundTexture = background.texture;
-    scene.background = backgroundTexture;
-  } else {
-    scene.background = new THREE.Color(settings.backgroundColor || "#0b1a2b");
-  }
-  if (lightsRig) updateSceneLightRig(lightsRig, settings);
-  environmentGroup = createSceneEnvironment(settings);
-  scene.add(environmentGroup.group);
-}
-
-function rebuildObjects() {
-  if (!objectRoot) return;
-  for (const child of [...objectRoot.children]) {
-    objectRoot.remove(child);
-    disposeObject3D(child);
-  }
-  objectNodes.clear();
+function applyDefaultCamera() {
   const page = currentPage.value;
-  if (!page) return;
-  for (const obj of page.objects) {
-    if (obj.visible === false) continue;
-    const node = createObjectGroup(obj);
-    objectRoot.add(node);
-    objectNodes.set(obj.id, node);
+  if (!page || !canvasRef.value) return;
+  const settings: AnyRec = page.scene.sceneSettings || {};
+  resetAutoRotate();
+  activeCameraViewId.value = "";
+  if (settings.cameraPosition && settings.cameraTarget) {
+    const ok = canvasRef.value.applyCameraView?.({
+      position: settings.cameraPosition,
+      target: settings.cameraTarget,
+      fov: settings.cameraFov
+    });
+    if (ok) return;
+  }
+  const extras: AnyRec = page.scene.sceneExtras || {};
+  if (extras.defaultCameraId) {
+    const view = cameraViews.value.find((entry) => viewKey(entry) === String(extras.defaultCameraId));
+    if (view) {
+      activeCameraViewId.value = viewKey(view);
+      if (canvasRef.value.applyCameraView?.(view)) return;
+    }
+  }
+  if (page.scene.objects.length) {
+    canvasRef.value.applyCameraPreset?.("focus");
+  } else {
+    canvasRef.value.applyCameraPreset?.("panorama");
   }
 }
 
-function fitView() {
-  if (!camera || !controls || !objectRoot) return;
-  const settings = currentPage.value?.settings;
-  const nodes = objectRoot.children;
-  if (nodes.length && (currentPage.value?.objects.length || 0) > 0) {
-    fitCameraToObjects(camera, controls.target, objectRoot, null);
-    controls.update();
+function onSceneReady() {
+  nextTick(() => applyDefaultCamera());
+}
+
+function onSceneError(id: string, error: unknown) {
+  if (id) {
+    // 单个模型加载失败不阻塞整个预览
     return;
   }
-  if (settings?.cameraPosition && settings?.cameraTarget) {
-    camera.position.set(settings.cameraPosition.x, settings.cameraPosition.y, settings.cameraPosition.z);
-    controls.target.set(settings.cameraTarget.x, settings.cameraTarget.y, settings.cameraTarget.z);
-    controls.update();
+  const err = error as AnyRec | Error | undefined;
+  webglError.value = String((err && (err as AnyRec).message) || "当前浏览器无法创建 WebGL 场景，请确认已开启硬件加速");
+}
+
+function onObjectEvent(_id: string, _eventName: string) {
+  // 交互动作已由 ThreeSceneEngine.runActionsFor 在运行时引擎内部执行
+}
+
+function onCameraViewChange(event: Event) {
+  const value = (event.target as HTMLSelectElement).value;
+  activeCameraViewId.value = value;
+  resetAutoRotate();
+  if (!value) {
+    applyDefaultCamera();
     return;
   }
-  camera.position.set(34, 16, 42);
-  controls.target.set(0, 0, 0);
-  controls.update();
+  const view = cameraViews.value.find((entry) => viewKey(entry) === value);
+  if (view) canvasRef.value?.applyCameraView?.(view);
 }
 
 function resetView() {
-  autoRotate.value = false;
-  if (controls) controls.autoRotate = false;
-  fitView();
+  applyDefaultCamera();
 }
 
 function toggleAutoRotate() {
   autoRotate.value = !autoRotate.value;
-  if (controls) controls.autoRotate = autoRotate.value;
+  const page = currentPage.value;
+  const extras: AnyRec = page?.scene?.sceneExtras || {};
+  const speed = Number(extras.autoRotateSpeed ?? extras.tourSpeed ?? 1.2) || 1.2;
+  canvasRef.value?.setAutoRotate?.(autoRotate.value, speed);
 }
 
 function toggleFullscreen() {
@@ -267,32 +223,42 @@ function toggleFullscreen() {
 }
 
 async function fetchPagesData() {
-  const params: Record<string, unknown> = {
+  const params: AnyRec = {
     muid: resolvedUid.value,
     pageType: 2
   };
   if (resolvedShareToken.value) params.token = resolvedShareToken.value;
-  const response = await displayModelApi.getDisplayModelLayerData(params as never);
-  const data = response?.data || {};
-  const list = extractPageList(data).map((raw: unknown) => normalize3DPage(raw));
-  if (data.model && typeof data.model === "object") {
-    const info = data.model as Record<string, unknown>;
-    const name = String(info.name || info.ModelName || "");
+  const response: AnyRec = await displayModelApi.getDisplayModelLayerData(params as never);
+  const data: AnyRec = response?.data || {};
+  if (data.code !== undefined && Number(data.code) < 0) {
+    throw new Error(String(data.msg || "加载 3D 数字孪生场景失败"));
+  }
+  const list = extractPageList(data).map((raw: AnyRec) => normalize3DPayload(raw));
+  if (!list.length && data.uuid) {
+    list.push(normalize3DPayload(data));
+  }
+  const modelInfo = data.model || data.Model || data.displayModel;
+  if (modelInfo && typeof modelInfo === "object") {
+    const info = modelInfo as AnyRec;
+    const name = String(info.name || info.ModelName || info.Name || info.title || "");
     if (name) modelName.value = name;
   }
-  pages.value = list;
-  const home = list.find((page) => page.isHome);
-  currentPageId.value = home ? home.id : list[0]?.id || "";
-  objectRoot?.children.forEach((child) => {
-    objectRoot?.remove(child);
-    disposeObject3D(child);
-  });
-  objectNodes.clear();
-  await nextTick();
-  rebuildObjects();
-  applySceneEnvironment();
-  resizeRenderer();
-  fitView();
+  if (!modelName.value) {
+    modelName.value = String(data.AppName || data.ModelName || data.name || "3D 数字孪生");
+  }
+  if (!list.length) {
+    const blank = normalize3DPayload(createEmpty3DPage("page-home", "主页", true));
+    blank.isHome = true;
+    pages.value = [blank];
+  } else {
+    pages.value = list;
+  }
+  const requested = String(route.query.pageId || route.query.pageid || route.query.page || "");
+  const target =
+    pages.value.find((page) => page.id === requested) ||
+    pages.value.find((page) => page.isHome) ||
+    pages.value[0];
+  currentPageId.value = target ? target.id : "";
 }
 
 async function load() {
@@ -303,15 +269,18 @@ async function load() {
   }
   loading.value = true;
   errorMessage.value = "";
+  webglError.value = "";
   try {
     await fetchPagesData();
     if (!pages.value.length) {
       errorMessage.value = "未找到该数字孪生应用的页面数据";
     }
   } catch (error) {
-    errorMessage.value = "加载 3D 数字孪生场景失败";
+    const err = error as Error;
+    errorMessage.value = err?.message || "加载 3D 数字孪生场景失败";
   } finally {
     loading.value = false;
+    await nextTick();
   }
 }
 
@@ -322,50 +291,59 @@ function reload() {
 async function switchPage(pageId: string) {
   if (pageId === currentPageId.value) return;
   if (!pages.value.some((page) => page.id === pageId)) return;
+  resetAutoRotate();
   currentPageId.value = pageId;
-  rebuildObjects();
-  applySceneEnvironment();
+  activeCameraViewId.value = "";
   await nextTick();
-  resizeRenderer();
-  fitView();
+  applyDefaultCamera();
 }
 
-watch(
-  () => [route.params.uid, route.params.token, route.query.uid, route.query.token, props.uid, props.shareToken],
-  () => {
-    load();
+function onGlobalNavigate(event: Event) {
+  const detail = (event as CustomEvent).detail as AnyRec;
+  const targetId = String(detail?.pageId || detail?.PageId || detail?.pageUUID || detail?.id || "");
+  if (targetId && pages.value.some((page) => page.id === targetId)) {
+    switchPage(targetId);
   }
-);
+}
+
+function onKeydown(event: KeyboardEvent) {
+  if (event.key === "Escape" && document.fullscreenElement) {
+    document.exitFullscreen?.().catch(() => undefined);
+  }
+  if (event.key.toLowerCase() === "r" && !event.ctrlKey && !event.metaKey) {
+    resetView();
+  }
+}
 
 onMounted(() => {
-  initThree();
+  document.title = `ISM 3D 组态 | ${(route.meta && (route.meta.title as string)) || "3D场景预览"}`;
+  void runtimeData.loadAuxiliary();
+  window.addEventListener("ism-navigate", onGlobalNavigate);
+  window.addEventListener("keydown", onKeydown);
   load();
 });
 
 onBeforeUnmount(() => {
-  cancelAnimationFrame(animationId);
-  resizeObserver?.disconnect();
-  resizeObserver = null;
-  if (objectRoot) {
-    for (const child of [...objectRoot.children]) {
-      objectRoot.remove(child);
-      disposeObject3D(child);
-    }
-  }
-  objectNodes.clear();
-  if (environmentGroup) disposeEnvironment(environmentGroup);
-  if (backgroundTexture) backgroundTexture.dispose();
-  controls?.dispose();
-  renderer?.dispose();
-  scene = null;
-  camera = null;
-  renderer = null;
-  controls = null;
-  objectRoot = null;
-  lightsRig = null;
-  environmentGroup = null;
-  backgroundTexture = null;
+  resetAutoRotate();
+  window.removeEventListener("ism-navigate", onGlobalNavigate);
+  window.removeEventListener("keydown", onKeydown);
 });
+
+watch(
+  () => route.params.uid,
+  (next, prev) => {
+    if (next && next !== prev) load();
+  }
+);
+
+watch(
+  () => route.query.pageId ?? route.query.pageid,
+  (next) => {
+    if (next) switchPage(String(next));
+  }
+);
+
+defineExpose({ reload, switchPage });
 </script>
 
 <style src="@/styles/views/device/Display3DPreview.css"></style>

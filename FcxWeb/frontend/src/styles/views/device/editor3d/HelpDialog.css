@@ -1,0 +1,23 @@
+.editor3d-help {
+  max-height: 65vh;
+  overflow: auto;
+  color: #23445a;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.editor3d-help h4 {
+  margin: 12px 0 6px;
+  color: #14506c;
+}
+.editor3d-help ul {
+  padding-left: 20px;
+}
+.help-grid {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 6px 12px;
+}
+.help-grid span:nth-child(odd) {
+  font-family: monospace;
+  color: #0f7a9c;
+}

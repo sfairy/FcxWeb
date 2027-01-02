@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2027-01-02T05:09:15.168Z",
+  "generatedAt": "2027-01-02T06:27:07.420Z",
   "exemptions": {
     "DynamicValue": "迁移期动态数据别名（src/types/dynamic.ts）。历史反编译业务逻辑与 API 响应层仍保留该别名；结构性合成壳（__state/__refs/componentInstance/slotScope）已全仓归零，页面业务逻辑不在此次类型收窄范围内。",
     "SharedView": "路由包装/共享视图（见 route-matrix.json wrapperRoutes），为原项目同名路由的等价复用，保留并列出。"
   },
   "summary": {
-    "scannedFiles": 245,
+    "scannedFiles": 293,
     "dirtyFiles": 205,
     "totals": {
       "state": 0,
       "refs": 0,
       "componentInstance": 0,
-      "DynamicValue": 6650,
-      "DynamicRecord": 39,
+      "DynamicValue": 6647,
+      "DynamicRecord": 36,
       "slotScope": 0,
       "SharedView": 28,
       "mockData": 0
@@ -2038,17 +2038,17 @@
     },
     {
       "file": "FcxWeb/frontend/src/views/device/Display3DEditor.vue",
-      "lineCount": 1908,
+      "lineCount": 1702,
       "counts": {
         "state": 0,
         "refs": 0,
         "componentInstance": 0,
-        "DynamicValue": 2,
+        "DynamicValue": 0,
         "DynamicRecord": 0,
         "slotScope": 0,
         "SharedView": 0,
         "mockData": 0,
-        "inlineStyle": 0,
+        "inlineStyle": 1,
         "missingStyleFile": 0
       }
     },
@@ -2065,6 +2065,22 @@
         "SharedView": 0,
         "mockData": 0,
         "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/Display2DCellView.vue",
+      "lineCount": 173,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 0,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 1,
         "missingStyleFile": 0
       }
     },
@@ -2173,22 +2189,6 @@
         "componentInstance": 0,
         "DynamicValue": 33,
         "DynamicRecord": 0,
-        "slotScope": 0,
-        "SharedView": 0,
-        "mockData": 0,
-        "inlineStyle": 0,
-        "missingStyleFile": 0
-      }
-    },
-    {
-      "file": "FcxWeb/frontend/src/views/device/ShareApp.vue",
-      "lineCount": 53,
-      "counts": {
-        "state": 0,
-        "refs": 0,
-        "componentInstance": 0,
-        "DynamicValue": 1,
-        "DynamicRecord": 3,
         "slotScope": 0,
         "SharedView": 0,
         "mockData": 0,

@@ -1,52 +1,32 @@
 <template>
   <div class="fcxweb-pageview share-app-page">
     <div v-if="tokenError" class="share-app-error">{{ tokenError }}</div>
+    <Display2DPreview v-else-if="uid && token" :uid="uid" :share-token="token" />
   </div>
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref, watch } from "vue";
+import { computed, onMounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
-import { message } from "@/utils/feedback";
-import { translate } from "@/locales";
-import * as displayModelApi from "@/api/services/DisplayModelApi";
-import type { DynamicRecord, DynamicValue } from "@/types/dynamic";
+import Display2DPreview from "./Display2DPreview.vue";
 
 defineOptions({ name: "ShareApp" });
 
 const route = useRoute();
+const uid = computed(() => String(route.params.uid || ""));
+const token = computed(() => String(route.params.token || ""));
 const tokenError = ref("");
 
-async function resolveShareApp() {
-  const uid = String(route.params.uid || "");
-  const token = String(route.params.token || "");
-  if (!uid || !token) return;
-  try {
-    const response = (await displayModelApi.getDisplayModelLayerDataByToken({ muid: uid, token, pageType: 0 })) as DynamicRecord;
-    const code = Number((response?.data as DynamicRecord)?.code ?? 0);
-    if (!isSuccessCode(code) && code !== -5) {
-      const text = translate("displayConfig.Properties.NoToken");
-      tokenError.value = text;
-      document.title = text;
-      message.warning(text);
-      return;
-    }
-    if (code === -5) {
-      const text = translate("displayConfig.Properties.NoAuth");
-      tokenError.value = text;
-      document.title = text;
-      message.warning(text);
-    }
-  } catch {
-    const text = translate("displayConfig.Properties.NoToken");
-    tokenError.value = text;
-    document.title = text;
-    message.warning(text);
+function validateParams() {
+  if (!uid.value || !token.value) {
+    tokenError.value = "分享链接无效";
+    return;
   }
+  tokenError.value = "";
 }
 
-onMounted(resolveShareApp);
-watch(() => [route.params.uid, route.params.token], resolveShareApp);
+onMounted(validateParams);
+watch(() => [route.params.uid, route.params.token], validateParams);
 </script>
 
 <style src="@/styles/views/device/ShareApp.css"></style>

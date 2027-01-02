@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2027-01-02T05:08:42.230Z",
+  "generatedAt": "2027-01-02T06:27:09.030Z",
   "summary": {
     "legacyCssFiles": 148,
     "legacyPageChunks": 145,
-    "currentCssFiles": 167,
-    "currentPageCssFiles": 140,
+    "currentCssFiles": 199,
+    "currentPageCssFiles": 172,
     "classifications": {
       "high-similarity": 89,
       "partial": 42,
@@ -577,8 +577,8 @@
       "legacySelectorCount": 1481,
       "legacySize": 309496,
       "isGlobal": false,
-      "currentFile": "FcxWeb/frontend/src/styles/legacy-port.css",
-      "similarity": 0.409,
+      "currentFile": "FcxWeb/frontend/src/styles/views/device/Display3DEditor.css",
+      "similarity": 0.432,
       "selectorCoverage": 0.843,
       "missingSelectors": [
         ".simple-keyboard .hg-candidate-box",
@@ -676,8 +676,8 @@
       "legacySelectorCount": 1363,
       "legacySize": 281836,
       "isGlobal": false,
-      "currentFile": "FcxWeb/frontend/src/styles/legacy-port.css",
-      "similarity": 0.417,
+      "currentFile": "FcxWeb/frontend/src/styles/views/device/Display3DEditor.css",
+      "similarity": 0.419,
       "selectorCoverage": 0.78,
       "missingSelectors": [
         ".usr-table-wrapper",
@@ -906,8 +906,8 @@
       "legacySelectorCount": 1412,
       "legacySize": 299894,
       "isGlobal": false,
-      "currentFile": "FcxWeb/frontend/src/styles/legacy-port.css",
-      "similarity": 0.408,
+      "currentFile": "FcxWeb/frontend/src/styles/views/device/Display3DEditor.css",
+      "similarity": 0.414,
       "selectorCoverage": 0.815,
       "missingSelectors": [
         ".simple-keyboard .hg-candidate-box",
@@ -1124,8 +1124,8 @@
       "legacySelectorCount": 1446,
       "legacySize": 303130,
       "isGlobal": false,
-      "currentFile": "FcxWeb/frontend/src/styles/legacy-port.css",
-      "similarity": 0.411,
+      "currentFile": "FcxWeb/frontend/src/styles/views/device/DisplayEditor.css",
+      "similarity": 0.42,
       "selectorCoverage": 0.827,
       "missingSelectors": [
         ".tree-title",
@@ -1361,8 +1361,8 @@
       "legacySelectorCount": 1938,
       "legacySize": 358352,
       "isGlobal": false,
-      "currentFile": "FcxWeb/frontend/src/styles/legacy-port.css",
-      "similarity": 0.427,
+      "currentFile": "FcxWeb/frontend/src/styles/views/device/Display3DEditor.css",
+      "similarity": 0.614,
       "selectorCoverage": 0.903,
       "missingSelectors": [
         ".editor-header",
@@ -1857,8 +1857,8 @@
       "legacySelectorCount": 1423,
       "legacySize": 289773,
       "isGlobal": false,
-      "currentFile": "FcxWeb/frontend/src/styles/legacy-port.css",
-      "similarity": 0.419,
+      "currentFile": "FcxWeb/frontend/src/styles/views/device/Display3DEditor.css",
+      "similarity": 0.437,
       "selectorCoverage": 0.812,
       "missingSelectors": [
         ".usr-table-wrapper",
@@ -2264,8 +2264,8 @@
       "legacySelectorCount": 1760,
       "legacySize": 362259,
       "isGlobal": false,
-      "currentFile": "FcxWeb/frontend/src/styles/legacy-port.css",
-      "similarity": 0.406,
+      "currentFile": "FcxWeb/frontend/src/styles/views/device/DisplayEditor.css",
+      "similarity": 0.611,
       "selectorCoverage": 0.897,
       "missingSelectors": [
         ".list-content-item span",

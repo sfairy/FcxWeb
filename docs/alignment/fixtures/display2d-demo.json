@@ -1,0 +1,954 @@
+{
+  "uuid": "d0e2577a-0606-c2ff-9d35-e4bd6c82272a",
+  "PageType": 1,
+  "layer": {
+    "width": 1920,
+    "height": 1080,
+    "backColor": "#06162b",
+    "backgroundImage": "",
+    "autoSize": true,
+    "Padding": true,
+    "ComponentAnimate": false,
+    "virtuallyKey": false,
+    "PageId": "page-2d-home",
+    "PageName": "首页",
+    "PageType": 1,
+    "IsLogin": 0,
+    "isHome": 1,
+    "modelId": "d0e2577a-0606-c2ff-9d35-e4bd6c82272a",
+    "AppName": "智慧园区监控"
+  },
+  "components": {
+    "cells": [
+      {
+        "id": "title-bg",
+        "shape": "view-svg-rect",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "size": {
+          "width": 1920,
+          "height": 96
+        },
+        "angle": 0,
+        "zIndex": 0,
+        "attrs": {
+          "body": {
+            "fill": "#0b1e3a"
+          }
+        },
+        "data": {
+          "locked": false,
+          "editMode": true,
+          "IsToolBox": false,
+          "showDeviceUuid": false,
+          "UpdateNodeFlag": 0,
+          "detail": {
+            "identifier": "demo-view-svg-rect",
+            "name": "标题背景",
+            "type": "view-svg-rect",
+            "isCanvas": false,
+            "style": {
+              "position": {
+                "x": 0,
+                "y": 0,
+                "w": 1920,
+                "h": 96
+              },
+              "points": [],
+              "visible": 1,
+              "zIndex": 0,
+              "transform": 0,
+              "backColor": "#0b1e3a",
+              "foreColor": "#ffffff",
+              "borderWidth": 0,
+              "BorderEdges": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "opacity": 1,
+              "borderStyle": "solid",
+              "borderColor": "#ccccff",
+              "textAlign": "center",
+              "fontFamily": "Microsoft YaHei",
+              "fontWeight": 400,
+              "italic": 0,
+              "letterSpacing": 0,
+              "fontSize": 18,
+              "radius": 0,
+              "lineWidth": 1,
+              "setLineDash": 0,
+              "text": "",
+              "imageURL": "",
+              "diy": []
+            },
+            "dataBind": [],
+            "action": [],
+            "active": [],
+            "animate": {
+              "selected": [],
+              "condition": {
+                "deviceSN": "",
+                "selectVideoType": 0,
+                "isBandDevice": false,
+                "bandType": 1,
+                "dataID": "",
+                "dataName": "",
+                "operator": "",
+                "OperatorValue": "",
+                "OperatorMaxValue": ""
+              },
+              "isExpression": false,
+              "animateList": [],
+              "animateElement": []
+            }
+          }
+        }
+      },
+      {
+        "id": "title-text",
+        "shape": "view-svg-text",
+        "position": {
+          "x": 40,
+          "y": 16
+        },
+        "size": {
+          "width": 1840,
+          "height": 64
+        },
+        "angle": 0,
+        "zIndex": 1,
+        "attrs": {
+          "body": {
+            "fill": "transparent"
+          }
+        },
+        "data": {
+          "locked": false,
+          "editMode": true,
+          "IsToolBox": false,
+          "showDeviceUuid": false,
+          "UpdateNodeFlag": 0,
+          "detail": {
+            "identifier": "demo-view-svg-text",
+            "name": "主标题",
+            "type": "view-svg-text",
+            "isCanvas": false,
+            "style": {
+              "position": {
+                "x": 40,
+                "y": 16,
+                "w": 1840,
+                "h": 64
+              },
+              "points": [],
+              "visible": 1,
+              "zIndex": 1,
+              "transform": 0,
+              "backColor": "transparent",
+              "foreColor": "#d6f4ff",
+              "borderWidth": 0,
+              "BorderEdges": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "opacity": 1,
+              "borderStyle": "solid",
+              "borderColor": "#ccccff",
+              "textAlign": "center",
+              "fontFamily": "Microsoft YaHei",
+              "fontWeight": 700,
+              "italic": 0,
+              "letterSpacing": 0,
+              "fontSize": 40,
+              "radius": 0,
+              "lineWidth": 1,
+              "setLineDash": 0,
+              "text": "智慧园区监控中心",
+              "imageURL": "",
+              "diy": []
+            },
+            "dataBind": [],
+            "action": [],
+            "active": [],
+            "animate": {
+              "selected": [],
+              "condition": {
+                "deviceSN": "",
+                "selectVideoType": 0,
+                "isBandDevice": false,
+                "bandType": 1,
+                "dataID": "",
+                "dataName": "",
+                "operator": "",
+                "OperatorValue": "",
+                "OperatorMaxValue": ""
+              },
+              "isExpression": false,
+              "animateList": [],
+              "animateElement": []
+            }
+          }
+        }
+      },
+      {
+        "id": "online-card",
+        "shape": "view-svg-text-status",
+        "position": {
+          "x": 60,
+          "y": 140
+        },
+        "size": {
+          "width": 240,
+          "height": 100
+        },
+        "angle": 0,
+        "zIndex": 1,
+        "attrs": {
+          "body": {
+            "fill": "#102a4a"
+          }
+        },
+        "data": {
+          "locked": false,
+          "editMode": true,
+          "IsToolBox": false,
+          "showDeviceUuid": false,
+          "UpdateNodeFlag": 0,
+          "detail": {
+            "identifier": "demo-view-svg-text-status",
+            "name": "在线设备数",
+            "type": "view-svg-text-status",
+            "isCanvas": false,
+            "style": {
+              "position": {
+                "x": 60,
+                "y": 140,
+                "w": 240,
+                "h": 100
+              },
+              "points": [],
+              "visible": 1,
+              "zIndex": 1,
+              "transform": 0,
+              "backColor": "#102a4a",
+              "foreColor": "#ffffff",
+              "borderWidth": 2,
+              "BorderEdges": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "opacity": 1,
+              "borderStyle": "solid",
+              "borderColor": "#1f6fd0",
+              "textAlign": "center",
+              "fontFamily": "Microsoft YaHei",
+              "fontWeight": 400,
+              "italic": 0,
+              "letterSpacing": 0,
+              "fontSize": 36,
+              "radius": 0,
+              "lineWidth": 1,
+              "setLineDash": 0,
+              "text": "0",
+              "imageURL": "",
+              "diy": []
+            },
+            "dataBind": [
+              {
+                "property": "value",
+                "dataName": "device.online",
+                "dataID": "dp-1",
+                "isBandDevice": true,
+                "deviceSN": "GW-001"
+              }
+            ],
+            "action": [],
+            "active": [
+              {
+                "id": "status-1",
+                "name": "数值映射",
+                "result": "",
+                "isExpression": false,
+                "condition": {
+                  "deviceSN": "GW-001",
+                  "selectVideoType": 0,
+                  "isBandDevice": true,
+                  "bandType": 1,
+                  "dataID": "dp-1",
+                  "dataUnit": "",
+                  "dataName": "device.online",
+                  "operator": ">",
+                  "OperatorValue": "0",
+                  "OperatorMaxValue": "",
+                  "actionAuth": "",
+                  "actionVoice": false,
+                  "SetPassword": "",
+                  "StatusList": [
+                    {
+                      "value": "0",
+                      "text": "0",
+                      "color": "#ff4d4f",
+                      "image": ""
+                    }
+                  ],
+                  "PageList": []
+                }
+              }
+            ],
+            "animate": {
+              "selected": [],
+              "condition": {
+                "deviceSN": "",
+                "selectVideoType": 0,
+                "isBandDevice": false,
+                "bandType": 1,
+                "dataID": "",
+                "dataName": "",
+                "operator": "",
+                "OperatorValue": "",
+                "OperatorMaxValue": ""
+              },
+              "isExpression": false,
+              "animateList": [],
+              "animateElement": []
+            }
+          }
+        }
+      },
+      {
+        "id": "enter-button",
+        "shape": "view-svg-button",
+        "position": {
+          "x": 620,
+          "y": 140
+        },
+        "size": {
+          "width": 160,
+          "height": 48
+        },
+        "angle": 0,
+        "zIndex": 1,
+        "attrs": {
+          "body": {
+            "fill": "#1677ff"
+          }
+        },
+        "data": {
+          "locked": false,
+          "editMode": true,
+          "IsToolBox": false,
+          "showDeviceUuid": false,
+          "UpdateNodeFlag": 0,
+          "detail": {
+            "identifier": "demo-view-svg-button",
+            "name": "进入系统",
+            "type": "view-svg-button",
+            "isCanvas": false,
+            "style": {
+              "position": {
+                "x": 620,
+                "y": 140,
+                "w": 160,
+                "h": 48
+              },
+              "points": [],
+              "visible": 1,
+              "zIndex": 1,
+              "transform": 0,
+              "backColor": "#1677ff",
+              "foreColor": "#ffffff",
+              "borderWidth": 0,
+              "BorderEdges": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "opacity": 1,
+              "borderStyle": "solid",
+              "borderColor": "#ccccff",
+              "textAlign": "center",
+              "fontFamily": "Microsoft YaHei",
+              "fontWeight": 400,
+              "italic": 0,
+              "letterSpacing": 0,
+              "fontSize": 18,
+              "radius": 6,
+              "lineWidth": 1,
+              "setLineDash": 0,
+              "text": "进入系统",
+              "imageURL": "",
+              "diy": []
+            },
+            "dataBind": [],
+            "action": [
+              {
+                "type": "click",
+                "actionAuth": "",
+                "ActionPassword": "",
+                "actionVoice": false,
+                "actionConfirm": false,
+                "SetDelay": 0,
+                "action": "link",
+                "link": {
+                  "linkType": "Inside",
+                  "isPopUp": false,
+                  "width": 1280,
+                  "height": 720,
+                  "title": "",
+                  "autoClose": false,
+                  "External": "",
+                  "ExternalSource": "Url",
+                  "ExternalPage": "",
+                  "OpenExternalType": "NewWindow",
+                  "Inside": {
+                    "displayUUID": "",
+                    "pageUUID": "",
+                    "displayType": 1
+                  }
+                }
+              }
+            ],
+            "active": [],
+            "animate": {
+              "selected": [],
+              "condition": {
+                "deviceSN": "",
+                "selectVideoType": 0,
+                "isBandDevice": false,
+                "bandType": 1,
+                "dataID": "",
+                "dataName": "",
+                "operator": "",
+                "OperatorValue": "",
+                "OperatorMaxValue": ""
+              },
+              "isExpression": false,
+              "animateList": [],
+              "animateElement": []
+            }
+          }
+        }
+      },
+      {
+        "id": "trend-chart",
+        "shape": "ism-view-big-screen-vchart-line",
+        "position": {
+          "x": 60,
+          "y": 300
+        },
+        "size": {
+          "width": 760,
+          "height": 360
+        },
+        "angle": 0,
+        "zIndex": 2,
+        "attrs": {
+          "body": {
+            "fill": "transparent"
+          }
+        },
+        "data": {
+          "locked": false,
+          "editMode": true,
+          "IsToolBox": false,
+          "showDeviceUuid": false,
+          "UpdateNodeFlag": 0,
+          "detail": {
+            "identifier": "demo-ism-view-big-screen-vchart-line",
+            "name": "实时趋势",
+            "type": "ism-view-big-screen-vchart-line",
+            "isCanvas": false,
+            "style": {
+              "position": {
+                "x": 60,
+                "y": 300,
+                "w": 760,
+                "h": 360
+              },
+              "points": [],
+              "visible": 1,
+              "zIndex": 2,
+              "transform": 0,
+              "backColor": "transparent",
+              "foreColor": "#ffffff",
+              "borderWidth": 0,
+              "BorderEdges": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "opacity": 1,
+              "borderStyle": "solid",
+              "borderColor": "#ccccff",
+              "textAlign": "center",
+              "fontFamily": "Microsoft YaHei",
+              "fontWeight": 400,
+              "italic": 0,
+              "letterSpacing": 0,
+              "fontSize": 18,
+              "radius": 0,
+              "lineWidth": 1,
+              "setLineDash": 0,
+              "text": "",
+              "imageURL": "",
+              "diy": []
+            },
+            "dataBind": [
+              {
+                "property": "series",
+                "dataName": "power.trend",
+                "dataID": "dp-2",
+                "isBandDevice": true,
+                "deviceSN": "GW-001"
+              }
+            ],
+            "action": [],
+            "active": [],
+            "animate": {
+              "selected": [],
+              "condition": {
+                "deviceSN": "",
+                "selectVideoType": 0,
+                "isBandDevice": false,
+                "bandType": 1,
+                "dataID": "",
+                "dataName": "",
+                "operator": "",
+                "OperatorValue": "",
+                "OperatorMaxValue": ""
+              },
+              "isExpression": false,
+              "animateList": [],
+              "animateElement": []
+            }
+          }
+        }
+      },
+      {
+        "id": "border-box",
+        "shape": "dv-border-box-12",
+        "position": {
+          "x": 860,
+          "y": 300
+        },
+        "size": {
+          "width": 480,
+          "height": 300
+        },
+        "angle": 0,
+        "zIndex": 1,
+        "attrs": {
+          "body": {
+            "fill": "#0d2440"
+          }
+        },
+        "data": {
+          "locked": false,
+          "editMode": true,
+          "IsToolBox": false,
+          "showDeviceUuid": false,
+          "UpdateNodeFlag": 0,
+          "detail": {
+            "identifier": "demo-dv-border-box-12",
+            "name": "大屏边框",
+            "type": "dv-border-box-12",
+            "isCanvas": false,
+            "style": {
+              "position": {
+                "x": 860,
+                "y": 300,
+                "w": 480,
+                "h": 300
+              },
+              "points": [],
+              "visible": 1,
+              "zIndex": 1,
+              "transform": 0,
+              "backColor": "#0d2440",
+              "foreColor": "#ffffff",
+              "borderWidth": 1,
+              "BorderEdges": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "opacity": 1,
+              "borderStyle": "solid",
+              "borderColor": "#ccccff",
+              "textAlign": "center",
+              "fontFamily": "Microsoft YaHei",
+              "fontWeight": 400,
+              "italic": 0,
+              "letterSpacing": 0,
+              "fontSize": 18,
+              "radius": 0,
+              "lineWidth": 1,
+              "setLineDash": 0,
+              "text": "",
+              "imageURL": "",
+              "diy": []
+            },
+            "dataBind": [],
+            "action": [],
+            "active": [],
+            "animate": {
+              "selected": [],
+              "condition": {
+                "deviceSN": "",
+                "selectVideoType": 0,
+                "isBandDevice": false,
+                "bandType": 1,
+                "dataID": "",
+                "dataName": "",
+                "operator": "",
+                "OperatorValue": "",
+                "OperatorMaxValue": ""
+              },
+              "isExpression": false,
+              "animateList": [],
+              "animateElement": []
+            }
+          }
+        }
+      },
+      {
+        "id": "gis-map",
+        "shape": "view-svg-map-gis",
+        "position": {
+          "x": 1380,
+          "y": 300
+        },
+        "size": {
+          "width": 480,
+          "height": 360
+        },
+        "angle": 0,
+        "zIndex": 1,
+        "attrs": {
+          "body": {
+            "fill": "transparent"
+          }
+        },
+        "data": {
+          "locked": false,
+          "editMode": true,
+          "IsToolBox": false,
+          "showDeviceUuid": false,
+          "UpdateNodeFlag": 0,
+          "detail": {
+            "identifier": "demo-view-svg-map-gis",
+            "name": "园区地图",
+            "type": "view-svg-map-gis",
+            "isCanvas": false,
+            "style": {
+              "position": {
+                "x": 1380,
+                "y": 300,
+                "w": 480,
+                "h": 360
+              },
+              "points": [],
+              "visible": 1,
+              "zIndex": 1,
+              "transform": 0,
+              "backColor": "transparent",
+              "foreColor": "#ffffff",
+              "borderWidth": 0,
+              "BorderEdges": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "opacity": 1,
+              "borderStyle": "solid",
+              "borderColor": "#ccccff",
+              "textAlign": "center",
+              "fontFamily": "Microsoft YaHei",
+              "fontWeight": 400,
+              "italic": 0,
+              "letterSpacing": 0,
+              "fontSize": 18,
+              "radius": 0,
+              "lineWidth": 1,
+              "setLineDash": 0,
+              "text": "",
+              "imageURL": "",
+              "diy": []
+            },
+            "dataBind": [],
+            "action": [],
+            "active": [],
+            "animate": {
+              "selected": [],
+              "condition": {
+                "deviceSN": "",
+                "selectVideoType": 0,
+                "isBandDevice": false,
+                "bandType": 1,
+                "dataID": "",
+                "dataName": "",
+                "operator": "",
+                "OperatorValue": "",
+                "OperatorMaxValue": ""
+              },
+              "isExpression": false,
+              "animateList": [],
+              "animateElement": []
+            }
+          }
+        }
+      },
+      {
+        "id": "group-1",
+        "shape": "view-ism-group-node",
+        "position": {
+          "x": 60,
+          "y": 720
+        },
+        "size": {
+          "width": 420,
+          "height": 220
+        },
+        "angle": 0,
+        "zIndex": 1,
+        "attrs": {
+          "body": {
+            "fill": "transparent"
+          }
+        },
+        "data": {
+          "locked": false,
+          "editMode": true,
+          "IsToolBox": false,
+          "showDeviceUuid": false,
+          "UpdateNodeFlag": 0,
+          "detail": {
+            "identifier": "demo-view-ism-group-node",
+            "name": "组合",
+            "type": "view-ism-group-node",
+            "isCanvas": false,
+            "style": {
+              "position": {
+                "x": 60,
+                "y": 720,
+                "w": 420,
+                "h": 220
+              },
+              "points": [],
+              "visible": 1,
+              "zIndex": 1,
+              "transform": -1099,
+              "backColor": "transparent",
+              "foreColor": "#ffffff",
+              "borderWidth": 0,
+              "BorderEdges": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "opacity": 1,
+              "borderStyle": "solid",
+              "borderColor": "#ccccff",
+              "textAlign": "center",
+              "fontFamily": "Microsoft YaHei",
+              "fontWeight": 400,
+              "italic": 0,
+              "letterSpacing": 0,
+              "fontSize": 18,
+              "radius": 0,
+              "lineWidth": 1,
+              "setLineDash": 0,
+              "text": "",
+              "imageURL": "",
+              "diy": []
+            },
+            "dataBind": [],
+            "action": [],
+            "active": [],
+            "animate": {
+              "selected": [],
+              "condition": {
+                "deviceSN": "",
+                "selectVideoType": 0,
+                "isBandDevice": false,
+                "bandType": 1,
+                "dataID": "",
+                "dataName": "",
+                "operator": "",
+                "OperatorValue": "",
+                "OperatorMaxValue": ""
+              },
+              "isExpression": false,
+              "animateList": [],
+              "animateElement": []
+            }
+          }
+        }
+      },
+      {
+        "id": "remote-component",
+        "shape": "ism-remote-component",
+        "position": {
+          "x": 520,
+          "y": 720
+        },
+        "size": {
+          "width": 320,
+          "height": 200
+        },
+        "angle": 0,
+        "zIndex": 1,
+        "attrs": {
+          "body": {
+            "fill": "transparent"
+          }
+        },
+        "data": {
+          "locked": false,
+          "editMode": true,
+          "IsToolBox": false,
+          "showDeviceUuid": false,
+          "UpdateNodeFlag": 0,
+          "detail": {
+            "identifier": "demo-ism-remote-component",
+            "name": "远程组件",
+            "type": "ism-remote-component",
+            "isCanvas": false,
+            "style": {
+              "position": {
+                "x": 520,
+                "y": 720,
+                "w": 320,
+                "h": 200
+              },
+              "points": [],
+              "visible": 1,
+              "zIndex": 1,
+              "transform": 0,
+              "backColor": "transparent",
+              "foreColor": "#ffffff",
+              "borderWidth": 0,
+              "BorderEdges": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "opacity": 1,
+              "borderStyle": "solid",
+              "borderColor": "#ccccff",
+              "textAlign": "center",
+              "fontFamily": "Microsoft YaHei",
+              "fontWeight": 400,
+              "italic": 0,
+              "letterSpacing": 0,
+              "fontSize": 18,
+              "radius": 0,
+              "lineWidth": 1,
+              "setLineDash": 0,
+              "text": "",
+              "imageURL": "",
+              "diy": []
+            },
+            "dataBind": [
+              {
+                "property": "data",
+                "dataName": "device.status",
+                "dataID": "dp-3",
+                "isBandDevice": true,
+                "deviceSN": "GW-001"
+              }
+            ],
+            "action": [],
+            "active": [],
+            "animate": {
+              "selected": [],
+              "condition": {
+                "deviceSN": "",
+                "selectVideoType": 0,
+                "isBandDevice": false,
+                "bandType": 1,
+                "dataID": "",
+                "dataName": "",
+                "operator": "",
+                "OperatorValue": "",
+                "OperatorMaxValue": ""
+              },
+              "isExpression": false,
+              "animateList": [],
+              "animateElement": []
+            }
+          }
+        }
+      },
+      {
+        "id": "flow-line-1",
+        "shape": "edge",
+        "source": {
+          "cell": "online-card"
+        },
+        "target": {
+          "cell": "trend-chart"
+        },
+        "router": {
+          "name": "manhattan"
+        },
+        "connector": {
+          "name": "rounded"
+        },
+        "vertices": [
+          {
+            "x": 340,
+            "y": 260
+          }
+        ],
+        "data": {
+          "detail": {
+            "identifier": "demo-edge",
+            "name": "流动连接线",
+            "type": "edge",
+            "style": {
+              "position": {
+                "x": 0,
+                "y": 0,
+                "w": 0,
+                "h": 0
+              },
+              "lineWidth": 2,
+              "foreColor": "#13c2c2",
+              "points": [
+                {
+                  "x": 340,
+                  "y": 260
+                }
+              ]
+            },
+            "dataBind": [],
+            "action": [],
+            "active": [],
+            "animate": {
+              "selected": [],
+              "condition": {},
+              "isExpression": false,
+              "animateList": [],
+              "animateElement": []
+            }
+          }
+        }
+      }
+    ]
+  }
+}

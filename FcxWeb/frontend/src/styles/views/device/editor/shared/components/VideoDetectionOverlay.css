@@ -1,0 +1,29 @@
+.ism-detection-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.ism-detection-overlay.is-visible {
+  opacity: 1;
+}
+.ism-detection-box {
+  position: absolute;
+  border: 1.5px solid #00ff9d;
+  box-sizing: border-box;
+  border-radius: 2px;
+}
+.ism-detection-label {
+  position: absolute;
+  left: -1px;
+  top: -18px;
+  display: inline-block;
+  padding: 1px 6px;
+  font-size: 11px;
+  line-height: 16px;
+  color: #041018;
+  white-space: nowrap;
+  border-radius: 2px;
+  font-weight: 600;
+}

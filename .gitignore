@@ -44,3 +44,6 @@ FcxWeb-Store/backend/logs/
 *.log
 *.tmp
 *.tsbuildinfo
+
+# 对齐/编辑器基准提取的本地缓存
+/.cache/

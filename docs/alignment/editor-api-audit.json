@@ -1,0 +1,1338 @@
+{
+  "generatedAt": "2027-01-02T05:58:47.952Z",
+  "summary": {
+    "total": 95,
+    "ok": 93,
+    "missingLocal": 0,
+    "missingBackend": 0,
+    "routeNotDecoded": 0,
+    "externalAsset": 2
+  },
+  "missingLocal": [],
+  "missingBackend": [],
+  "items": [
+    {
+      "constant": "DISPLAYMODELADD",
+      "endpoint": "/displayModelAdd",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "DISPLAYMODELADD",
+          "file": "FcxWeb/frontend/src/constants/routes/device.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "DISPLAYMODELLIST",
+      "endpoint": "/displayModelList",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "DISPLAYMODELLIST",
+          "file": "FcxWeb/frontend/src/constants/routes/device.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "DISPLAYMODELDELETE",
+      "endpoint": "/displayModelDel",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "DISPLAYMODELDELETE",
+          "file": "FcxWeb/frontend/src/constants/routes/device.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "DISPLAYMODELEDIT",
+      "endpoint": "/displayModelEdit",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "DISPLAYMODELEDIT",
+          "file": "FcxWeb/frontend/src/constants/routes/device.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "DISPLAYMODELSINGLE",
+      "endpoint": "/displayModelGet",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "DISPLAYMODELSINGLE",
+          "file": "FcxWeb/frontend/src/constants/routes/device.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "DISPLAYLOGINPAGE",
+      "endpoint": "/DisplayLoginPage",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "DISPLAYLOGINPAGE",
+          "file": "FcxWeb/frontend/src/constants/routes/device.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "GETDISPLAYMODELLAYERDATA",
+      "endpoint": "/getDisplayModelLayerData",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "GETDISPLAYMODELLAYERDATA",
+          "file": "FcxWeb/frontend/src/constants/routes/device.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "GETDISPLAYMODELPAGERLAYERDATA",
+      "endpoint": "/getDisplayModelPagerLayerData",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "GETDISPLAYMODELPAGERLAYERDATA",
+          "file": "FcxWeb/frontend/src/constants/routes/device.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "GETDISPLAYMODELLAYERDATABYTOKEN",
+      "endpoint": "/getDisplayModelLayerDataByToken",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "GETDISPLAYMODELLAYERDATABYTOKEN",
+          "file": "FcxWeb/frontend/src/constants/routes/device.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "SAVEDISPLAYMODELLAYERDATA",
+      "endpoint": "/saveDisplayModelLayerData",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "SAVEDISPLAYMODELLAYERDATA",
+          "file": "FcxWeb/frontend/src/constants/routes/device.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "DISPLAYMODELPAGEADD",
+      "endpoint": "/DisplayModelPageAdd",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "DISPLAYMODELPAGEADD",
+          "file": "FcxWeb/frontend/src/constants/routes/device.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "DISPLAYMODELPAGEDEL",
+      "endpoint": "/DisplayModelPageDel",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "DISPLAYMODELPAGEDEL",
+          "file": "FcxWeb/frontend/src/constants/routes/device.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "DISPLAYMODELPAGEEDIT",
+      "endpoint": "/DisplayModelPageEdit",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "DISPLAYMODELPAGEEDIT",
+          "file": "FcxWeb/frontend/src/constants/routes/device.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "DISPLAYMODELPAGESORT",
+      "endpoint": "/DisplayModelPageSort",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "DISPLAYMODELPAGESORT",
+          "file": "FcxWeb/frontend/src/constants/routes/device.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "DISPLAYMODELPAGESETHOME",
+      "endpoint": "/DisplayModelPageSetHome",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "DISPLAYMODELPAGESETHOME",
+          "file": "FcxWeb/frontend/src/constants/routes/device.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "DISPLAYMODELPAGECOPY",
+      "endpoint": "/DisplayModelPageCopy",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "DISPLAYMODELPAGECOPY",
+          "file": "FcxWeb/frontend/src/constants/routes/device.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "DISPLAYMODELDOWNLOADRUNTIME",
+      "endpoint": "/DownloadDisplayModelToRuntime",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "DISPLAYMODELDOWNLOADRUNTIME",
+          "file": "FcxWeb/frontend/src/constants/routes/device.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "DISCOVERLVGLRUNTIMEDEVICES",
+      "endpoint": "/DiscoverLVGLRuntimeDevices",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "DISCOVERLVGLRUNTIMEDEVICES",
+          "file": "FcxWeb/frontend/src/constants/routes/device.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "DISPLAYTEMPLETELIST",
+      "endpoint": "/DisplayTempleteList",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "DISPLAYTEMPLETELIST",
+          "file": "FcxWeb/frontend/src/constants/routes/device.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "DISPLAYTEMPLETEGET",
+      "endpoint": "/DisplayTempleteGet",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "DISPLAYTEMPLETEGET",
+          "file": "FcxWeb/frontend/src/constants/routes/device.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "DISPLAYIMAGEUPLOAD",
+      "endpoint": "/displayImageUpload",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "DISPLAYIMAGEUPLOAD",
+          "file": "FcxWeb/frontend/src/constants/routes/device.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "GETUSERDISPLAYLIST",
+      "endpoint": "/GetUserDisplayList",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "GETUSERDISPLAYLIST",
+          "file": "FcxWeb/frontend/src/constants/routes/device.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "MODELADDUSER",
+      "endpoint": "/ModelAddUser",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "MODELADDUSER",
+          "file": "FcxWeb/frontend/src/constants/routes/device.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "MODELDELUSER",
+      "endpoint": "/ModelDelUser",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "MODELDELUSER",
+          "file": "FcxWeb/frontend/src/constants/routes/device.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "GETMODELUSERS",
+      "endpoint": "/GetModelUsers",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "GETMODELUSERS",
+          "file": "FcxWeb/frontend/src/constants/routes/misc.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "SYSTEMIMAGEUPLOAD",
+      "endpoint": "/systemImageUpload",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "SYSTEMIMAGEUPLOAD",
+          "file": "FcxWeb/frontend/src/constants/routes/system.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "SYSTEMIMAGELIST",
+      "endpoint": "/systemImageList",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "SYSTEMIMAGELIST",
+          "file": "FcxWeb/frontend/src/constants/routes/system.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "SYSTEMIMAGEDEL",
+      "endpoint": "/systemImageDel",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "SYSTEMIMAGEDEL",
+          "file": "FcxWeb/frontend/src/constants/routes/system.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "DIYPICUPLOAD",
+      "endpoint": "/DiyUpload",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "DIYPICUPLOAD",
+          "file": "FcxWeb/frontend/src/constants/routes/device.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "AUTHUPLOAD",
+      "endpoint": "/AuthUpload",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "AUTHUPLOAD",
+          "file": "FcxWeb/frontend/src/constants/routes/auth.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "SQLUPLOAD",
+      "endpoint": "/BackupUpload",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "SQLUPLOAD",
+          "file": "FcxWeb/frontend/src/constants/routes/reporting.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "API_WEB_COMPONENTS",
+      "endpoint": "/WebComponents",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "API_WEB_COMPONENTS",
+          "file": "FcxWeb/frontend/src/constants/routes/device.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "API_WEB_COMPONENT_UPLOAD",
+      "endpoint": "/WebComponents/upload",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "API_WEB_COMPONENT_UPLOAD",
+          "file": "FcxWeb/frontend/src/constants/routes/device.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "API_WEB_COMPONENT_ASSET",
+      "endpoint": "/WebComponents/asset",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "API_WEB_COMPONENT_ASSET",
+          "file": "FcxWeb/frontend/src/constants/routes/device.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "GETSTATICDATALIST",
+      "endpoint": "/GetStaticDataList",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "GETSTATICDATALIST",
+          "file": "FcxWeb/frontend/src/constants/routes/device.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "ADDSTATICDATA",
+      "endpoint": "/AddStaticData",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "ADDSTATICDATA",
+          "file": "FcxWeb/frontend/src/constants/routes/device.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "EDITSTATICDATA",
+      "endpoint": "/EditStaticData",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "EDITSTATICDATA",
+          "file": "FcxWeb/frontend/src/constants/routes/device.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "DELSTATICDATA",
+      "endpoint": "/DelStaticData",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "DELSTATICDATA",
+          "file": "FcxWeb/frontend/src/constants/routes/device.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "GETSYSTEMDATAMODEL",
+      "endpoint": "/GetSystemData",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "GETSYSTEMDATAMODEL",
+          "file": "FcxWeb/frontend/src/constants/routes/system.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "GETDATAMODELDATA",
+      "endpoint": "/getDataModelData",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "GETDATAMODELDATA",
+          "file": "FcxWeb/frontend/src/constants/routes/device.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "GETDEVICEMODELDATALIST",
+      "endpoint": "/GetDeviceModelDataList",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "GETDEVICEMODELDATALIST",
+          "file": "FcxWeb/frontend/src/constants/routes/device.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "MODELDATAEDIT",
+      "endpoint": "/modelDataEdit",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "MODELDATAEDIT",
+          "file": "FcxWeb/frontend/src/constants/routes/device.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "MONITORTREE",
+      "endpoint": "/monitortree",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "MONITORTREE",
+          "file": "FcxWeb/frontend/src/constants/routes/device.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "GETDEVICEINFO",
+      "endpoint": "/GetSystemDeviceInfo",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "GETDEVICEINFO",
+          "file": "FcxWeb/frontend/src/constants/routes/device.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "SUPPORTDEVICELIST",
+      "endpoint": "/supportDevice",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "SUPPORTDEVICELIST",
+          "file": "FcxWeb/frontend/src/constants/routes/device.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "GETMEMDATA",
+      "endpoint": "/GetMemData",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "GETMEMDATA",
+          "file": "FcxWeb/frontend/src/constants/routes/device.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "SETMEMDATA",
+      "endpoint": "/SetMemData",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "SETMEMDATA",
+          "file": "FcxWeb/frontend/src/constants/routes/device.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "SAVESYSTEMPARAMS",
+      "endpoint": "/SaveSystemWebData",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "SAVESYSTEMPARAMS",
+          "file": "FcxWeb/frontend/src/constants/routes/system.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "SCRIPTLIST",
+      "endpoint": "/GetScriptList",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "SCRIPTLIST",
+          "file": "FcxWeb/frontend/src/constants/routes/ops.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "ADDSCRIPT",
+      "endpoint": "/AddScript",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "ADDSCRIPT",
+          "file": "FcxWeb/frontend/src/constants/routes/ops.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "EDITSCRIPT",
+      "endpoint": "/EditScript",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "EDITSCRIPT",
+          "file": "FcxWeb/frontend/src/constants/routes/ops.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "DELSCRIPT",
+      "endpoint": "/DelScript",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "DELSCRIPT",
+          "file": "FcxWeb/frontend/src/constants/routes/ops.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "CHECKSCRIPT",
+      "endpoint": "/CheckScript",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "CHECKSCRIPT",
+          "file": "FcxWeb/frontend/src/constants/routes/ops.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "EXECSYSTEMSCRIPT",
+      "endpoint": "/ExecSysScript",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "EXECSYSTEMSCRIPT",
+          "file": "FcxWeb/frontend/src/constants/routes/ops.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "ADDSQLREPORTTEMPLETE",
+      "endpoint": "/AddSQLReportTemplete",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "ADDSQLREPORTTEMPLETE",
+          "file": "FcxWeb/frontend/src/constants/routes/reporting.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "EDITSQLREPORTTEMPLETE",
+      "endpoint": "/EditSQLReportTemplete",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "EDITSQLREPORTTEMPLETE",
+          "file": "FcxWeb/frontend/src/constants/routes/reporting.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "DelSQLREPORTTEMPLETE",
+      "endpoint": "/DelSQLReportTemplete",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "DelSQLREPORTTEMPLETE",
+          "file": "FcxWeb/frontend/src/constants/routes/reporting.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "GETSQLREPORTTEMPLETE",
+      "endpoint": "/GetSQLReportTemplete",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "GETSQLREPORTTEMPLETE",
+          "file": "FcxWeb/frontend/src/constants/routes/reporting.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "EXPORTSQLREPORTTEMPLETE",
+      "endpoint": "/ExportSQLTemplate",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "EXPORTSQLREPORTTEMPLETE",
+          "file": "FcxWeb/frontend/src/constants/routes/reporting.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "VIEWSQLREPORTTEMPLETE",
+      "endpoint": "/SQLCreateAndView",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "VIEWSQLREPORTTEMPLETE",
+          "file": "FcxWeb/frontend/src/constants/routes/reporting.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "GETHISTORYDATALIST",
+      "endpoint": "/GetDataHistoryList",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "GETHISTORYDATALIST",
+          "file": "FcxWeb/frontend/src/constants/routes/reporting.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "GETHISTORYALARMLIST",
+      "endpoint": "/GetAlarmHistoryList",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "GETHISTORYALARMLIST",
+          "file": "FcxWeb/frontend/src/constants/routes/ops.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "GETCHARTHISTORYDATALIST",
+      "endpoint": "/GetChartDataHistoryList",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "GETCHARTHISTORYDATALIST",
+          "file": "FcxWeb/frontend/src/constants/routes/reporting.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "GETCHARTHISTORYTRENDDATALIST",
+      "endpoint": "/GetTrendChartData",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "GETCHARTHISTORYTRENDDATALIST",
+          "file": "FcxWeb/frontend/src/constants/routes/reporting.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "GETCHARTHISTORYTRENDDATABYDATE",
+      "endpoint": "/GetTrendChartDataByDate",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "GETCHARTHISTORYTRENDDATABYDATE",
+          "file": "FcxWeb/frontend/src/constants/routes/reporting.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "GETDIYHISTORYDATALIST",
+      "endpoint": "/GetDiyDataHistoryList",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "GETDIYHISTORYDATALIST",
+          "file": "FcxWeb/frontend/src/constants/routes/reporting.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "HISTORYVIDEOLIST",
+      "endpoint": "/GetMonibucaHistoryVideoList",
+      "inLocal": true,
+      "localMatches": [],
+      "inBackend": true,
+      "note": "本地路由别名 /GetGB28181HistoryVideoList",
+      "status": "ok"
+    },
+    {
+      "constant": "HISTORYIMAGESLIST",
+      "endpoint": "/GetSnapTree",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "HISTORYIMAGESLIST",
+          "file": "FcxWeb/frontend/src/constants/routes/video.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "SNAPHISTORYIMAGESLIST",
+      "endpoint": "/GetSnapVideoTree",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "SNAPHISTORYIMAGESLIST",
+          "file": "FcxWeb/frontend/src/constants/routes/video.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "VIDEOANALYSISMODELLIST",
+      "endpoint": "/videoAnalysisModelList",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "VIDEOANALYSISMODELLIST",
+          "file": "FcxWeb/frontend/src/constants/routes/video.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "VIDEOANALYSISMODELUPLOAD",
+      "endpoint": "/videoAnalysisModelUpload",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "VIDEOANALYSISMODELUPLOAD",
+          "file": "FcxWeb/frontend/src/constants/routes/video.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "VIDEOANALYSISMODELENABLE",
+      "endpoint": "/videoAnalysisModelEnable",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "VIDEOANALYSISMODELENABLE",
+          "file": "FcxWeb/frontend/src/constants/routes/video.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "VIDEOANALYSISMODELSETTINGS",
+      "endpoint": "/videoAnalysisModelSettings",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "VIDEOANALYSISMODELSETTINGS",
+          "file": "FcxWeb/frontend/src/constants/routes/video.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "VIDEOANALYSISMODELDELETE",
+      "endpoint": "/videoAnalysisModelDelete",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "VIDEOANALYSISMODELDELETE",
+          "file": "FcxWeb/frontend/src/constants/routes/video.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "VIDEOANALYSISCHANNELMODELS",
+      "endpoint": "/videoAnalysisChannelModels",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "VIDEOANALYSISCHANNELMODELS",
+          "file": "FcxWeb/frontend/src/constants/routes/video.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "SYSTEMROLESLIST",
+      "endpoint": "/SystemRolesList",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "SYSTEMROLESLIST",
+          "file": "FcxWeb/frontend/src/constants/routes/system.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "SYSTEMDISPLAYUSERLIST",
+      "endpoint": "/SystemDisplayUserList",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "SYSTEMDISPLAYUSERLIST",
+          "file": "FcxWeb/frontend/src/constants/routes/device.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "AI2DGENERATEIMAGE",
+      "endpoint": "/Ai2DGenerate",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "AI2DGENERATEIMAGE",
+          "file": "FcxWeb/frontend/src/constants/routes/ai.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "AI3DGENERATEIMAGE",
+      "endpoint": "/Ai3DGenerate",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "AI3DGENERATEIMAGE",
+          "file": "FcxWeb/frontend/src/constants/routes/ai.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "AIFLOWGENERATE",
+      "endpoint": "/AiFlowGenerate",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "AIFLOWGENERATE",
+          "file": "FcxWeb/frontend/src/constants/routes/ai.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "AISCRIPTGENERATE",
+      "endpoint": "/AiScriptGenerate",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "AISCRIPTGENERATE",
+          "file": "FcxWeb/frontend/src/constants/routes/ai.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "AISCRIPTRUN",
+      "endpoint": "/AiScriptRun",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "AISCRIPTRUN",
+          "file": "FcxWeb/frontend/src/constants/routes/ai.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "AISCRIPTDATASOURCES",
+      "endpoint": "/AiScriptDataSources",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "AISCRIPTDATASOURCES",
+          "file": "FcxWeb/frontend/src/constants/routes/ai.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "GETAICONFIG",
+      "endpoint": "/GetAIConfig",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "GETAICONFIG",
+          "file": "FcxWeb/frontend/src/constants/routes/ai.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "GETAIMODELS",
+      "endpoint": "/GetAIModels",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "GETAIMODELS",
+          "file": "FcxWeb/frontend/src/constants/routes/ai.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "SAVEAICONFIG",
+      "endpoint": "/SaveAIConfig",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "SAVEAICONFIG",
+          "file": "FcxWeb/frontend/src/constants/routes/ai.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "AIHELPCHAT",
+      "endpoint": "/AiHelpChat",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "AIHELPCHAT",
+          "file": "FcxWeb/frontend/src/constants/routes/ai.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "AIREPORTGENERATE",
+      "endpoint": "/AiReportGenerate",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "AIREPORTGENERATE",
+          "file": "FcxWeb/frontend/src/constants/routes/ai.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "(inline)",
+      "endpoint": "/SSEPushData",
+      "note": "实时推送 SSE（共享运行时）",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "inline",
+          "file": "FcxWeb/frontend/src/views/device/editor/shared/runtimeData.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "(inline)",
+      "endpoint": "/setData",
+      "note": "设备点位写值（共享运行时）",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "SETDATA",
+          "file": "FcxWeb/frontend/src/constants/routes/misc.ts"
+        },
+        {
+          "source": "inline",
+          "file": "FcxWeb/frontend/src/views/device/editor/shared/runtimeData.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "(inline)",
+      "endpoint": "/webrtcstream",
+      "note": "WebRTC 视频流地址（视频组件）",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "WEBRTCSTREAM",
+          "file": "FcxWeb/frontend/src/constants/routes/misc.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "(inline)",
+      "endpoint": "/getDataModelData",
+      "note": "数据点模型实时值",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "GETDATAMODELDATA",
+          "file": "FcxWeb/frontend/src/constants/routes/device.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "(inline)",
+      "endpoint": "/GetDeviceModelDataList",
+      "note": "设备数据点列表",
+      "inLocal": true,
+      "localMatches": [
+        {
+          "source": "route-constant",
+          "constant": "GETDEVICEMODELDATALIST",
+          "file": "FcxWeb/frontend/src/constants/routes/device.ts"
+        }
+      ],
+      "inBackend": true,
+      "status": "ok"
+    },
+    {
+      "constant": "(inline)",
+      "endpoint": "/models",
+      "note": "模型静态资源/清单（演示站可 404）",
+      "inLocal": false,
+      "localMatches": [],
+      "inBackend": true,
+      "status": "external-asset"
+    },
+    {
+      "constant": "(inline)",
+      "endpoint": "/static/materials/ambientcg",
+      "note": "材质静态资源（保持空列表降级）",
+      "inLocal": false,
+      "localMatches": [],
+      "inBackend": false,
+      "status": "external-asset"
+    }
+  ]
+}

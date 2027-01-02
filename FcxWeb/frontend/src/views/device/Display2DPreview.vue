@@ -13,7 +13,7 @@
           class="d2p-page-btn"
           :class="{ active: page.id === currentPageId }"
           type="button"
-          @click="currentPageId = page.id"
+          @click="switchPage(page.id)"
         >
           {{ page.name }}
         </button>
@@ -37,7 +37,12 @@
       </div>
       <div v-else-if="currentPage" class="d2p-stage-holder" :style="holderStyle">
         <div class="d2p-stage-box" :style="stageBoxStyle">
-          <Display2DScene :layer="currentPage.layer" :cells="currentPage.cells" :runtime-values="runtimeValues" @cell-click="onCellClick" />
+          <Display2DScene
+            :layer="currentPage.layer"
+            :cells="currentPage.cells"
+            @cell-click="onCellClick"
+            @cell-navigate="onCellNavigate"
+          />
         </div>
       </div>
       <div v-else class="d2p-center">暂无可运行页面</div>
@@ -51,27 +56,43 @@ import { useRoute, useRouter } from "vue-router";
 import { message } from "@/utils/feedback";
 import * as displayModelApi from "@/api/services/DisplayModelApi";
 import Display2DScene from "./Display2DScene.vue";
-import { extractPageList, normalize2DPage, type Display2DCell, type Display2DPage } from "./displayScene";
+import {
+  createEmpty2DPage,
+  extractPageList,
+  normalize2DPayload
+} from "./editor/shared/displayPayload";
+import { runtimeData } from "./editor/shared/runtimeData";
+import type { AnyRec, Display2DPageModel, ISM2DCell } from "./editor/shared/legacyTypes";
 
 defineOptions({ name: "Display2DPreview" });
 
+const props = withDefaults(
+  defineProps<{
+    uid?: string;
+    shareToken?: string;
+  }>(),
+  { uid: "", shareToken: "" }
+);
+
 const route = useRoute();
 const router = useRouter();
-const uid = computed(() => String(route.params.uid || ""));
+const uid = computed(() => String(props.uid || route.params.uid || route.query.uid || ""));
+const shareToken = computed(() => String(props.shareToken || route.params.token || route.query.token || ""));
 
 const loading = ref(true);
 const errorText = ref("");
 const modelName = ref("");
-const pages = ref<Display2DPage[]>([]);
+const pages = ref<Display2DPageModel[]>([]);
 const currentPageId = ref("");
 const fitMode = ref<"fit" | "actual">("fit");
 const viewportRef = ref<HTMLElement | null>(null);
 const scale = ref(1);
-const runtimeValues = ref<Record<string, unknown>>({});
 let resizeObserver: ResizeObserver | null = null;
 let runtimeTimer: number | null = null;
 
-const currentPage = computed<Display2DPage | null>(() => pages.value.find((page) => page.id === currentPageId.value) || pages.value[0] || null);
+const currentPage = computed<Display2DPageModel | null>(
+  () => pages.value.find((page) => page.id === currentPageId.value) || pages.value[0] || null
+);
 
 const holderStyle = computed(() => {
   const page = currentPage.value;
@@ -106,11 +127,57 @@ function refreshScale() {
   scale.value = Math.max(0.05, Math.min(availableWidth / page.layer.width, availableHeight / page.layer.height, 2));
 }
 
-function loadRuntimeValues() {
+function syncRuntimeValues() {
   const globalBag = (window as unknown as Record<string, unknown>).__FCXWEB_RUNTIME_VALUES__;
-  if (globalBag && typeof globalBag === "object") {
-    runtimeValues.value = { ...(globalBag as Record<string, unknown>) };
+  if (!globalBag || typeof globalBag !== "object") return;
+  Object.entries(globalBag as Record<string, unknown>).forEach(([key, value]) => {
+    runtimeData.setVariable(key, value, "global");
+  });
+}
+
+function switchPage(pageId: string) {
+  if (!pageId || !pages.value.some((page) => page.id === pageId)) return;
+  currentPageId.value = pageId;
+  nextTick(refreshScale);
+}
+
+function resolveRequestedPageId(): string {
+  return String(route.query.pageId || route.query.pageid || route.query.page || "");
+}
+
+function selectInitialPage() {
+  const requested = resolveRequestedPageId();
+  const target =
+    pages.value.find((page) => page.id === requested) ||
+    pages.value.find((page) => page.isHome) ||
+    pages.value[0];
+  currentPageId.value = target ? target.id : "";
+}
+
+function readPreviewCache(): Display2DPageModel | null {
+  try {
+    const raw = window.localStorage.getItem(`ism:2d-preview:${uid.value}`);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object") return null;
+    const pageId = String(parsed.pageId || parsed.sceneId || parsed.PageId || "preview-cache");
+    const pageName = String(parsed.pageName || parsed.sceneName || parsed.PageName || "当前页面");
+    return normalize2DPayload(parsed, { id: pageId, name: pageName });
+  } catch {
+    return null;
   }
+}
+
+function applyPreviewCache(list: Display2DPageModel[]): { list: Display2DPageModel[]; cachedId: string } {
+  const cached = readPreviewCache();
+  if (!cached) return { list, cachedId: "" };
+  const index = list.findIndex((page) => page.id === cached.id);
+  if (index >= 0) {
+    const merged = list.slice();
+    merged[index] = { ...cached, isHome: cached.isHome || list[index].isHome };
+    return { list: merged, cachedId: cached.id };
+  }
+  return { list: [cached, ...list], cachedId: cached.id };
 }
 
 async function loadScene() {
@@ -122,27 +189,54 @@ async function loadScene() {
   loading.value = true;
   errorText.value = "";
   try {
-    const response = await displayModelApi.getDisplayModelLayerData({ muid: uid.value, pageType: 1 });
-    const data = response?.data || {};
+    const params: AnyRec = { muid: uid.value, pageType: 1 };
+    if (shareToken.value) params.token = shareToken.value;
+    const response: AnyRec = shareToken.value
+      ? await displayModelApi.getDisplayModelLayerDataByToken(params as never)
+      : await displayModelApi.getDisplayModelLayerData(params as never);
+    const data: AnyRec = response?.data || {};
     if (data.code !== undefined && Number(data.code) < 0) {
       errorText.value = String(data.msg || "加载应用失败");
       return;
     }
-    const list = extractPageList(data).map((raw: unknown) => normalize2DPage(raw));
+    let list = extractPageList(data).map((raw: AnyRec) => normalize2DPayload(raw));
+    if (!list.length && data.uuid) {
+      // 兼容单页直接返回 layer/components 的 payload
+      list.push(normalize2DPayload(data));
+    }
+    const modelInfo = data.model || data.Model || data.displayModel;
+    if (modelInfo && typeof modelInfo === "object") {
+      const info = modelInfo as AnyRec;
+      modelName.value = String(info.name || info.ModelName || info.Name || info.title || "");
+    }
+    if (!modelName.value) {
+      modelName.value = String(data.AppName || data.ModelName || data.name || "2D 组态运行");
+    }
+    const cachedApplied = shareToken.value ? { list, cachedId: "" } : applyPreviewCache(list);
+    list = cachedApplied.list;
     pages.value = list;
-    if (data.model && typeof data.model === "object") {
-      const info = data.model as Record<string, unknown>;
-      modelName.value = String(info.name || info.ModelName || "2D 组态运行");
+    selectInitialPage();
+    if (cachedApplied.cachedId && !resolveRequestedPageId()) {
+      const cachedPage = pages.value.find((page) => page.id === cachedApplied.cachedId);
+      if (cachedPage) currentPageId.value = cachedPage.id;
     }
-    const queryPageId = String(route.query.pageid || route.query.pageId || "");
-    const target = list.find((page) => page.id === queryPageId) || list.find((page) => page.isHome) || list[0];
-    currentPageId.value = target ? target.id : "";
     if (!list.length) {
-      errorText.value = "暂无可运行页面";
+      const blank = normalize2DPayload(createEmpty2DPage("page-home", "主页", true));
+      blank.isHome = true;
+      pages.value = [blank];
+      currentPageId.value = blank.id;
     }
-  } catch (error) {
-    errorText.value = "加载运行画面失败，请检查网络连接";
-    message.error("加载运行画面失败");
+  } catch {
+    const cached = shareToken.value ? null : readPreviewCache();
+    if (cached) {
+      pages.value = [cached];
+      currentPageId.value = cached.id;
+      modelName.value = modelName.value || "2D 组态运行";
+      errorText.value = "";
+    } else {
+      errorText.value = "加载运行画面失败，请检查网络连接";
+      message.error("加载运行画面失败");
+    }
   } finally {
     loading.value = false;
     await nextTick();
@@ -150,28 +244,62 @@ async function loadScene() {
   }
 }
 
-function onCellClick(cell: Display2DCell) {
+function pageIdFromPayload(payload: AnyRec | undefined): string {
+  if (!payload) return "";
+  return String(
+    payload.pageId ||
+      payload.PageId ||
+      payload.pageUUID ||
+      payload.PageUUID ||
+      payload.pageUuid ||
+      payload.id ||
+      payload.value ||
+      ""
+  );
+}
+
+function onCellNavigate(cell: ISM2DCell, payload: AnyRec) {
+  const targetId = pageIdFromPayload(payload);
+  if (targetId && pages.value.some((page) => page.id === targetId)) {
+    switchPage(targetId);
+    return;
+  }
+  const targetName = String(payload?.name || payload?.PageName || payload?.label || payload?.title || "");
+  if (targetName) {
+    const page = pages.value.find((entry) => entry.name === targetName);
+    if (page) {
+      switchPage(page.id);
+      return;
+    }
+  }
+  onCellClick(cell, payload);
+}
+
+function onCellClick(cell: ISM2DCell, payload?: AnyRec | MouseEvent) {
   const page = currentPage.value;
   if (!page) return;
-  const shape = String(cell.shape || cell.type || "");
-  const targetPageId = String((cell as Record<string, unknown>).pageId || (cell as Record<string, unknown>).targetPageId || (cell as Record<string, unknown>).linkPageId || "");
-  if (targetPageId && pages.value.some((entry) => entry.id === targetPageId)) {
-    currentPageId.value = targetPageId;
-    nextTick(refreshScale);
+  const raw = cell as AnyRec;
+  const detail = cell.data?.detail as AnyRec | undefined;
+  const targetId = String(
+    raw.pageId ||
+      raw.targetPageId ||
+      raw.linkPageId ||
+      detail?.pageId ||
+      detail?.linkPageId ||
+      (payload && !(payload instanceof MouseEvent) ? pageIdFromPayload(payload) : "") ||
+      ""
+  );
+  if (targetId && pages.value.some((entry) => entry.id === targetId)) {
+    switchPage(targetId);
     return;
   }
-  if (shape === "switch" && cell.dataBinding) {
-    runtimeValues.value = {
-      ...runtimeValues.value,
-      [cell.dataBinding]: !Boolean(runtimeValues.value[cell.dataBinding])
-    };
-    return;
-  }
-  if (shape === "button" && cell.dataBinding) {
-    runtimeValues.value = {
-      ...runtimeValues.value,
-      [cell.dataBinding]: !Boolean(runtimeValues.value[cell.dataBinding])
-    };
+}
+
+function onGlobalNavigate(event: Event) {
+  const detail = (event as CustomEvent).detail as AnyRec;
+  const targetId = pageIdFromPayload(detail);
+  if (targetId && pages.value.some((page) => page.id === targetId)) {
+    switchPage(targetId);
   }
 }
 
@@ -198,9 +326,12 @@ function noop() {
 
 onMounted(() => {
   document.title = `ISM 组态监控软件 | ${(route.meta && (route.meta.title as string)) || "2D组态运行"}`;
-  loadRuntimeValues();
+  runtimeData.acquire();
+  void runtimeData.loadAuxiliary();
+  syncRuntimeValues();
   loadScene();
-  runtimeTimer = window.setInterval(loadRuntimeValues, 1000);
+  runtimeTimer = window.setInterval(syncRuntimeValues, 1000);
+  window.addEventListener("ism-navigate", onGlobalNavigate);
   if (typeof ResizeObserver !== "undefined" && viewportRef.value) {
     resizeObserver = new ResizeObserver(() => refreshScale());
     resizeObserver.observe(viewportRef.value);
@@ -210,12 +341,26 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   if (runtimeTimer !== null) window.clearInterval(runtimeTimer);
+  window.removeEventListener("ism-navigate", onGlobalNavigate);
   resizeObserver?.disconnect();
   resizeObserver = null;
   window.removeEventListener("resize", refreshScale);
+  runtimeData.release();
 });
 
 watch(fitMode, () => nextTick(refreshScale));
+watch(
+  () => route.query.pageId ?? route.query.pageid,
+  () => {
+    const requested = resolveRequestedPageId();
+    if (requested) {
+      switchPage(requested);
+      return;
+    }
+    selectInitialPage();
+    nextTick(refreshScale);
+  }
+);
 watch(
   () => route.params.uid,
   (next, prev) => {

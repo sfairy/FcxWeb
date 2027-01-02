@@ -1,0 +1,46 @@
+.ism-remote-component {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  background: rgba(8, 20, 34, 0.55);
+}
+.ism-remote-component__frame {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  background: transparent;
+}
+.ism-remote-component__placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #9fb8c9;
+  font-size: 12px;
+  border: 1px dashed rgba(105, 192, 255, 0.35);
+  border-radius: 4px;
+  box-sizing: border-box;
+  padding: 8px;
+  text-align: center;
+}
+.ism-remote-component__badge {
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: rgba(19, 194, 194, 0.18);
+  color: #13c2c2;
+  letter-spacing: 0.4px;
+}
+.ism-remote-component__name {
+  color: #d9f4ff;
+  font-weight: 600;
+}
+.ism-remote-component__hint {
+  opacity: 0.7;
+  font-size: 11px;
+}

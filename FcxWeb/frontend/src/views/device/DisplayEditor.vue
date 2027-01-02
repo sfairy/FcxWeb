@@ -1,652 +1,395 @@
 <template>
-  <div class="de-root">
-    <header class="de-topbar">
-      <div class="de-topbar-left">
-        <button class="de-btn de-back" type="button" title="返回应用列表" @click="goBack">返回</button>
-        <div class="de-title-wrap">
-          <span class="de-title">{{ modelName || "2D 组态应用" }}</span>
-          <span class="de-divider-dot"></span>
-          <span class="de-subtitle">{{ currentPage ? currentPage.name : "加载中..." }}</span>
-          <span v-if="dirty" class="de-dirty-dot" title="有未保存的修改"></span>
+  <section class="ism-editor-page ant-layout">
+    <header class="ant-layout-header ism-editor-header">
+      <div id="toolbox">
+        <input ref="importInput" type="file" accept=".json,.fcx2d.json,application/json,text/plain" hidden @change="onImportFile" />
+        <div class="editor-toolbar-card ant-card ant-card-bordered">
+          <div class="ant-card-body" style="padding: 0; border: 0">
+            <Editor2DToolbar
+              :zoom-percent="zoomPercent"
+              :dirty="dirty"
+              :save-status="saveStatus"
+              :has-selection="selectedIds.length > 0"
+              :has-undo="undoStack.length > 0"
+              :has-redo="redoStack.length > 0"
+              :can-delete="selectedIds.length > 0"
+              :active-action="isFormatPainter ? 'formatPainter' : ''"
+              @action="onToolbarAction"
+            />
+          </div>
         </div>
-      </div>
-
-      <div class="de-topbar-center">
-        <div class="de-tool-group">
-          <button class="de-btn de-btn-primary" type="button" :disabled="saving || !currentPage" @click="saveCurrentPage()">
-            {{ saving ? "保存中..." : "保存" }}
-          </button>
-          <button class="de-btn" type="button" :disabled="!currentPage || saving" @click="previewApp">预览</button>
-        </div>
-        <div class="de-tool-group">
-          <button class="de-btn" type="button" @click="triggerImport" title="导入加密场景文件">导入</button>
-          <button class="de-btn" type="button" :disabled="!currentPage" @click="exportScene" title="导出加密场景文件">导出</button>
-          <input ref="importFileInput" class="de-hidden-input" type="file" accept=".json,application/json,text/plain" @change="onImportFile" />
-        </div>
-        <div class="de-tool-group">
-          <button class="de-btn" type="button" :disabled="!undoStack.length" @click="undo">撤销</button>
-          <button class="de-btn" type="button" :disabled="!redoStack.length" @click="redo">重做</button>
-        </div>
-        <div class="de-tool-group">
-          <button class="de-btn de-btn-icon" type="button" title="缩小" @click="zoomBy(-0.1)">-</button>
-          <input class="de-zoom-input" type="number" :value="zoomPercent" min="10" max="300" @change="onZoomInput" />
-          <span class="de-zoom-unit">%</span>
-          <button class="de-btn de-btn-icon" type="button" title="放大" @click="zoomBy(0.1)">+</button>
-          <button class="de-btn" type="button" @click="fitCanvas">适应</button>
-        </div>
-        <div class="de-tool-group">
-          <button class="de-toggle-btn" :class="{ active: showGrid }" type="button" @click="showGrid = !showGrid">网格</button>
-          <button class="de-toggle-btn" :class="{ active: snapEnabled }" type="button" @click="snapEnabled = !snapEnabled">吸附</button>
-        </div>
-      </div>
-
-      <div class="de-topbar-right">
-        <span class="de-save-status">{{ saveStatus }}</span>
       </div>
     </header>
 
-    <div class="de-body">
-      <aside class="de-left">
-        <div class="de-panel-title">
-          <span>组件库</span>
-          <span class="de-panel-sub">{{ paletteCount }} 个组件</span>
-        </div>
-        <div class="de-search-box">
-          <input v-model="paletteKeyword" class="de-input" type="text" placeholder="搜索组件名称..." />
-          <button v-if="paletteKeyword" class="de-search-clear" type="button" @click="paletteKeyword = ''">×</button>
-        </div>
-        <div class="de-palette-scroll">
-          <template v-if="!paletteKeyword.trim()">
-            <div v-for="group in paletteGroups" :key="group.key" class="de-palette-group">
-              <button class="de-group-header" type="button" @click="toggleGroup(group.key)">
-                <span class="de-group-arrow" :class="{ collapsed: collapsedGroups[group.key] }"></span>
-                <span class="de-group-name">{{ group.name }}</span>
-                <span class="de-group-count">{{ group.items.length }}</span>
-              </button>
-              <div v-show="!collapsedGroups[group.key]" class="de-palette-grid">
-                <button
-                  v-for="item in group.items"
-                  :key="item.shape"
-                  class="de-palette-item"
-                  type="button"
-                  draggable="true"
-                  :title="item.name"
-                  @click="addWidget(item)"
-                  @dragstart="onPaletteDragStart($event, item)"
-                >
-                  <span class="de-palette-thumb">
-                    <Display2DCellView :cell="palettePreviewCells[item.shape]" />
-                  </span>
-                  <span class="de-palette-name">{{ item.name }}</span>
-                </button>
+    <section class="ism-editor-main-layout ant-layout ant-layout-has-sider">
+      <aside
+        class="ant-layout-sider ant-layout-sider-dark"
+        :style="leftCollapsed ? hiddenSiderStyle : leftSiderStyle"
+      >
+        <div class="ant-layout-sider-children">
+          <div class="editor-toolbox-card ant-card ant-card-bordered">
+            <div class="ant-card-head">
+              <div class="ant-card-head-wrapper">
+                <div class="ant-card-head-title">工具箱</div>
+                <div class="ant-card-extra">
+                  <button
+                    type="button"
+                    class="panel-header-toggle ant-btn ant-btn-link"
+                    aria-label="折叠: 工具箱"
+                    :aria-expanded="!leftCollapsed"
+                    @click="leftCollapsed = true"
+                  >
+                    <LeftOutlined />
+                  </button>
+                </div>
               </div>
             </div>
-          </template>
-          <div v-else class="de-palette-grid de-palette-search-result">
-            <button
-              v-for="item in filteredPaletteItems"
-              :key="item.shape"
-              class="de-palette-item"
-              type="button"
-              draggable="true"
-              :title="item.name"
-              @click="addWidget(item)"
-              @dragstart="onPaletteDragStart($event, item)"
-            >
-              <span class="de-palette-thumb">
-                <Display2DCellView :cell="palettePreviewCells[item.shape]" />
-              </span>
-              <span class="de-palette-name">{{ item.name }}</span>
-            </button>
-            <div v-if="!filteredPaletteItems.length" class="de-empty-tip">未找到匹配的组件</div>
+            <div class="ant-card-body">
+              <section class="ism-editor-toolbox-layout ant-layout ant-layout-has-sider">
+                <aside class="editor-toolbox-rail ant-layout-sider ant-layout-sider-dark">
+                  <div class="ant-layout-sider-children">
+                    <ul role="menu" class="editor-toolbox-menu ant-menu ant-menu-inline ant-menu-root ant-menu-light">
+                      <li
+                        v-for="menu in leftMenus"
+                        :key="menu.key"
+                        role="menuitem"
+                        class="ant-menu-item"
+                        :class="{ 'ant-menu-item-selected': activeMenu === menu.key }"
+                        :title="menuTitle(menu)"
+                        :aria-label="menuTitle(menu)"
+                        @click="selectMenu(menu.key)"
+                      >
+                        <i class="anticon" style="font-size: 20px">
+                          <IconFont :type="menuIconfont(menu)" />
+                        </i>
+                      </li>
+                    </ul>
+                  </div>
+                </aside>
+                <main class="ism-editor-toolbox-content ant-layout-content">
+                  <ResourcePanel
+                    v-if="activeMenu === 'ISMResources'"
+                    :pages="pages"
+                    :current-page-id="currentPageId"
+                    :current-page-name="currentPage?.name || ''"
+                    :cells="currentPage?.cells || []"
+                    :selected-ids="selectedIds"
+                    @select-page="switchPage"
+                    @add-page="openAddPage(false)"
+                    @add-login-page="openAddPage(true)"
+                    @rename-page="openRenamePage"
+                    @copy-page="copyPage"
+                    @set-home="setHome"
+                    @delete-page="deletePage"
+                    @sort-pages="sortPages"
+                    @select-cell="locateCell"
+                  />
+                  <ToolboxPanel v-else :menu-key="activeMenu" :web-components="webComponents" :user-materials="userMaterials" @add="addFromPaletteClick" />
+                </main>
+              </section>
+            </div>
           </div>
-        </div>
-        <div class="de-left-footer">
-          <button class="de-btn de-btn-block" type="button" @click="triggerImageUpload">上传图片 / 图库</button>
-          <button class="de-btn de-btn-block" type="button" @click="addWebWidget">添加 Web 组件</button>
-          <input ref="imageFileInput" class="de-hidden-input" type="file" accept="image/*" @change="onImageFileChange" />
         </div>
       </aside>
 
-      <main class="de-center">
-        <div ref="canvasScrollRef" class="de-canvas-scroll" @dragover.prevent @drop="onCanvasDrop" @mousedown.self="clearSelection" @wheel="onWheel">
-          <div v-if="currentPage" class="de-canvas-wrapper" :style="canvasWrapperStyle">
-            <div ref="stageRef" class="de-stage" :style="stageStyle" @mousedown.self="clearSelection" @dragover.prevent @drop="onCanvasDrop">
-              <div v-if="showGrid" class="de-stage-grid"></div>
-              <div
-                v-for="cell in renderCells"
-                :key="cell.id"
-                class="de-cell"
-                :class="{ selected: cell.id === selectedId, hidden: cell.visible === false }"
-                :style="cellEditorStyle(cell)"
-                @mousedown.stop="startMove($event, cell)"
-                @click.stop="selectCell(cell.id)"
-                @dblclick.stop="focusCell(cell)"
-              >
-                <Display2DCellView :cell="cell" />
-                <template v-if="cell.id === selectedId">
-                  <span
-                    v-for="handle in resizeHandles"
-                    :key="handle"
-                    class="de-handle"
-                    :class="'de-handle-' + handle"
-                    @mousedown.stop.prevent="startResize($event, cell, handle)"
-                  ></span>
-                </template>
-              </div>
-              <div v-if="currentPage && !currentPage.cells.length" class="de-empty-canvas">
-                <div class="de-empty-canvas-title">画布为空</div>
-                <div class="de-empty-canvas-desc">从左侧组件库点击或拖拽组件到画布，开始设计你的组态画面</div>
-              </div>
+      <aside
+        v-show="leftCollapsed"
+        class="panel-edge-anchor panel-edge-anchor-left ant-layout-sider ant-layout-sider-dark ant-layout-sider-zero-width"
+      >
+        <div class="ant-layout-sider-children">
+          <button
+            type="button"
+            class="panel-edge-toggle panel-edge-toggle-left"
+            aria-label="展开: 工具箱"
+            @click="leftCollapsed = false"
+          >
+            <RightOutlined />
+          </button>
+        </div>
+      </aside>
+
+      <main class="ISMCanvas ant-layout-content" style="background: #fff; height: 100%">
+        <div class="ant-spin-nested-loading" style="height: 100%">
+          <div class="ant-spin-container" style="height: 100%; position: relative">
+            <EditorCanvas
+              ref="canvasRef"
+              :page="currentPage"
+              :selected-ids="selectedIds"
+              :zoom="zoom"
+              :show-grid="showGrid"
+              :show-guides="showGuides"
+              :show-minimap="showMinimap"
+              :snap="snapEnabled"
+              :is-format-painter="isFormatPainter"
+              @select="onSelectCells"
+              @before-change="pushHistory"
+              @change="markDirty"
+              @drop-component="onDropComponent"
+              @cell-dblclick="onCellDblClick"
+              @context-action="onContextAction"
+              @node-trigger="onNodeTrigger"
+              @node-navigate="onNodeNavigate"
+            />
+            <div v-if="loading" class="canvas-loading-mask"><span class="spinner"></span><span>正在加载组态数据...</span></div>
+            <div v-if="!loading && currentPage && !currentPage.cells.length" class="canvas-empty-tip">
+              <div>画布为空</div>
+              <div>从左侧组件库点击或拖拽组件到画布，或使用 2D 模板快速创建画面</div>
             </div>
-          </div>
-          <div v-if="loading" class="de-loading-mask">
-            <span class="de-spinner"></span>
-            <span>正在加载应用数据...</span>
           </div>
         </div>
-
-        <footer class="de-pages-bar">
-          <div class="de-pages-tabs">
-            <div
-              v-for="page in pages"
-              :key="page.id"
-              class="de-page-tab"
-              :class="{ active: page.id === currentPageId }"
-              @click="switchPage(page.id)"
-            >
-              <span v-if="page.isHome" class="de-page-home">首页</span>
-              <span class="de-page-name">{{ page.name }}</span>
-              <button
-                v-if="page.id === currentPageId"
-                class="de-page-edit"
-                type="button"
-                title="重命名页面"
-                @click.stop="openRenamePage(page)"
-              >
-                改名
-              </button>
-            </div>
-          </div>
-          <div class="de-pages-actions">
-            <button class="de-btn de-btn-small" type="button" @click="openAddPage">+ 新增页面</button>
-            <button class="de-btn de-btn-small" type="button" :disabled="!currentPage" @click="copyCurrentPage">复制页面</button>
-            <button class="de-btn de-btn-small" type="button" :disabled="!currentPage || currentPage.isHome" @click="setCurrentHome">设为首页</button>
-            <button class="de-btn de-btn-small" type="button" :disabled="pageIndex <= 0" title="左移页面" @click="movePage(-1)">&lt;</button>
-            <button class="de-btn de-btn-small" type="button" :disabled="pageIndex < 0 || pageIndex >= pages.length - 1" title="右移页面" @click="movePage(1)">&gt;</button>
-            <button class="de-btn de-btn-small de-btn-danger" type="button" :disabled="pages.length <= 1 || !currentPage" @click="deleteCurrentPage">删除页面</button>
-          </div>
-        </footer>
       </main>
 
-      <aside class="de-right">
-        <div class="de-right-tabs">
-          <button class="de-right-tab" :class="{ active: rightTab === 'page' || !selectedCell }" type="button" @click="rightTab = 'page'">
-            页面属性
-          </button>
-          <button class="de-right-tab" :class="{ active: rightTab === 'component' && !!selectedCell }" type="button" :disabled="!selectedCell" @click="rightTab = 'component'">
-            组件属性
-          </button>
-        </div>
-
-        <div class="de-right-scroll">
-          <template v-if="currentPage && (rightTab === 'page' || !selectedCell)">
-            <div class="de-section">
-              <div class="de-section-title">页面设置</div>
-              <div class="de-field">
-                <label>页面名称</label>
-                <input v-model="currentPage.name" class="de-input" type="text" @input="markDirty" />
-              </div>
-              <div class="de-field-row">
-                <div class="de-field">
-                  <label>页面背景色</label>
-                  <div class="de-color-row">
-                    <input v-model="currentPage.layer.backColor" class="de-color-input" type="color" @input="markDirty" />
-                    <input v-model="currentPage.layer.backColor" class="de-input" type="text" @input="markDirty" />
-                  </div>
-                </div>
-              </div>
-              <div class="de-field">
-                <label>页面背景图 URL</label>
-                <input v-model="currentPage.layer.backImage" class="de-input" type="text" placeholder="https://... 或 /upload/..." @input="markDirty" />
-              </div>
-              <div class="de-field-grid-2">
-                <div class="de-field">
-                  <label>页面宽度</label>
-                  <input v-model.number="currentPage.layer.width" class="de-input" type="number" min="64" step="1" @change="normalizePageLayer" />
-                </div>
-                <div class="de-field">
-                  <label>页面高度</label>
-                  <input v-model.number="currentPage.layer.height" class="de-input" type="number" min="64" step="1" @change="normalizePageLayer" />
-                </div>
-              </div>
-              <label class="de-check-row">
-                <input v-model="currentPage.layer.autoFit" type="checkbox" @change="markDirty" />
-                <span>自动适应屏幕</span>
-              </label>
-              <label class="de-check-row">
-                <input v-model="showGrid" type="checkbox" />
-                <span>显示网格</span>
-              </label>
-              <label class="de-check-row">
-                <input v-model="snapEnabled" type="checkbox" />
-                <span>移动/缩放吸附网格</span>
-              </label>
-              <div class="de-field">
-                <label>页面状态</label>
-                <div class="de-info-box">
-                  <span>组件数量：{{ currentPage.cells.length }}</span>
-                  <span>当前缩放：{{ zoomPercent }}%</span>
-                  <span>页面 ID：{{ currentPage.id }}</span>
+      <aside
+        class="ant-layout-sider ant-layout-sider-dark"
+        :style="rightCollapsed ? hiddenSiderStyle : rightSiderStyle"
+      >
+        <div class="ant-layout-sider-children">
+          <div class="editor-properties-card ant-card ant-card-bordered">
+            <div class="ant-card-head">
+              <div class="ant-card-head-wrapper">
+                <div class="ant-card-head-title">属性</div>
+                <div class="ant-card-extra">
+                  <button
+                    type="button"
+                    class="panel-header-toggle ant-btn ant-btn-link"
+                    aria-label="折叠: 属性"
+                    :aria-expanded="!rightCollapsed"
+                    @click="rightCollapsed = true"
+                  >
+                    <RightOutlined />
+                  </button>
                 </div>
               </div>
             </div>
-            <div class="de-section">
-              <div class="de-section-title">快捷操作</div>
-              <div class="de-quick-actions">
-                <button class="de-btn" type="button" @click="addTextQuick">添加标题</button>
-                <button class="de-btn" type="button" @click="addValueQuick">添加数值卡片</button>
-                <button class="de-btn" type="button" @click="addChartQuick">添加折线图</button>
-                <button class="de-btn" type="button" @click="addPumpQuick">添加水泵</button>
+            <div class="ant-card-body">
+              <div class="ism-properties-panel editor-properties-content">
+                <PropertiesPanel
+                  :page="currentPage"
+                  :selected-ids="selectedIds"
+                  :pages="pages"
+                  :scripts="scripts"
+                  :sql-reports="sqlReports"
+                  @change="markDirty"
+                  @open-gallery="openGalleryFor"
+                  @open-device-data="openDeviceDataDialog"
+                  @open-link-dialog="openLinkDialog"
+                />
               </div>
             </div>
-          </template>
-
-          <template v-else-if="selectedCell">
-            <div class="de-section">
-              <div class="de-section-title">
-                <span>组件属性</span>
-                <span class="de-shape-badge">{{ selectedCell.shape || selectedCell.type }}</span>
-              </div>
-              <div class="de-field">
-                <label>组件名称</label>
-                <input v-model="selectedCell.name" class="de-input" type="text" @input="markDirty" />
-              </div>
-              <div class="de-field">
-                <label>显示文本</label>
-                <textarea v-model="selectedCell.text" class="de-textarea" rows="2" @input="markDirty"></textarea>
-              </div>
-            </div>
-
-            <div class="de-section">
-              <div class="de-section-title">布局与位置</div>
-              <div class="de-field-grid-2">
-                <div class="de-field">
-                  <label>X 坐标</label>
-                  <input v-model.number="selectedCell.x" class="de-input" type="number" @change="normalizeSelectedCell" />
-                </div>
-                <div class="de-field">
-                  <label>Y 坐标</label>
-                  <input v-model.number="selectedCell.y" class="de-input" type="number" @change="normalizeSelectedCell" />
-                </div>
-                <div class="de-field">
-                  <label>宽度</label>
-                  <input v-model.number="selectedCell.width" class="de-input" type="number" min="8" @change="normalizeSelectedCell" />
-                </div>
-                <div class="de-field">
-                  <label>高度</label>
-                  <input v-model.number="selectedCell.height" class="de-input" type="number" min="8" @change="normalizeSelectedCell" />
-                </div>
-                <div class="de-field">
-                  <label>旋转角度</label>
-                  <input v-model.number="selectedCell.rotation" class="de-input" type="number" step="1" @change="normalizeSelectedCell" />
-                </div>
-                <div class="de-field">
-                  <label>不透明度</label>
-                  <input v-model.number="selectedCell.opacity" class="de-input" type="number" min="0.05" max="1" step="0.05" @change="normalizeSelectedCell" />
-                </div>
-              </div>
-              <div class="de-align-row">
-                <button class="de-btn de-btn-small" type="button" @click="alignSelected('left')">左对齐</button>
-                <button class="de-btn de-btn-small" type="button" @click="alignSelected('hcenter')">水平居中</button>
-                <button class="de-btn de-btn-small" type="button" @click="alignSelected('right')">右对齐</button>
-                <button class="de-btn de-btn-small" type="button" @click="alignSelected('top')">顶对齐</button>
-                <button class="de-btn de-btn-small" type="button" @click="alignSelected('vcenter')">垂直居中</button>
-                <button class="de-btn de-btn-small" type="button" @click="alignSelected('bottom')">底对齐</button>
-              </div>
-            </div>
-
-            <div class="de-section">
-              <div class="de-section-title">样式</div>
-              <div class="de-field">
-                <label>文字颜色</label>
-                <div class="de-color-row">
-                  <input v-model="selectedCell.color" class="de-color-input" type="color" @input="markDirty" />
-                  <input v-model="selectedCell.color" class="de-input" type="text" @input="markDirty" />
-                </div>
-              </div>
-              <div class="de-field">
-                <label>背景颜色</label>
-                <div class="de-color-row">
-                  <input v-model="selectedCell.bgColor" class="de-color-input" type="color" @input="markDirty" />
-                  <input v-model="selectedCell.bgColor" class="de-input" type="text" placeholder="transparent" @input="markDirty" />
-                  <button class="de-btn de-btn-small" type="button" @click="selectedCell.bgColor = 'transparent'; markDirty()">透明</button>
-                </div>
-              </div>
-              <div class="de-field-grid-2">
-                <div class="de-field">
-                  <label>字号 (px)</label>
-                  <input v-model.number="selectedCell.fontSize" class="de-input" type="number" min="8" max="200" @change="normalizeSelectedCell" />
-                </div>
-                <div class="de-field">
-                  <label>圆角 (px)</label>
-                  <input v-model.number="selectedCell.borderRadius" class="de-input" type="number" min="0" @change="normalizeSelectedCell" />
-                </div>
-              </div>
-              <div class="de-field">
-                <label>边框颜色</label>
-                <div class="de-color-row">
-                  <input v-model="selectedCell.borderColor" class="de-color-input" type="color" @input="markDirty" />
-                  <input v-model="selectedCell.borderColor" class="de-input" type="text" @input="markDirty" />
-                </div>
-              </div>
-              <div class="de-field-grid-2">
-                <div class="de-field">
-                  <label>边框宽度 (px)</label>
-                  <input v-model.number="selectedCell.borderWidth" class="de-input" type="number" min="0" max="30" @change="normalizeSelectedCell" />
-                </div>
-                <div class="de-field">
-                  <label>小数位数</label>
-                  <input v-model.number="selectedCell.decimals" class="de-input" type="number" min="0" max="6" @change="normalizeSelectedCell" />
-                </div>
-              </div>
-              <div class="de-field">
-                <label>图片地址</label>
-                <input v-model="selectedCell.imageUrl" class="de-input" type="text" placeholder="图片 URL 或上传的 dataURL" @input="markDirty" />
-              </div>
-            </div>
-
-            <div class="de-section">
-              <div class="de-section-title">数据绑定</div>
-              <div class="de-field">
-                <label>变量标识</label>
-                <input v-model="selectedCell.dataBinding" class="de-input" type="text" placeholder="例如 device.temperature" @input="markDirty" />
-              </div>
-              <div class="de-field">
-                <label>单位</label>
-                <input v-model="selectedCell.unit" class="de-input" type="text" placeholder="例如 ℃ / MPa / %" @input="markDirty" />
-              </div>
-              <label class="de-check-row">
-                <input v-model="selectedCell.visible" type="checkbox" @change="markDirty" />
-                <span>在运行画面中显示该组件</span>
-              </label>
-            </div>
-
-            <div class="de-section">
-              <div class="de-section-title">层级与操作</div>
-              <div class="de-quick-actions">
-                <button class="de-btn" type="button" @click="bringFront">置顶</button>
-                <button class="de-btn" type="button" @click="sendBack">置底</button>
-                <button class="de-btn" type="button" @click="duplicateSelected">复制组件</button>
-                <button class="de-btn de-btn-danger" type="button" @click="deleteSelected">删除组件</button>
-              </div>
-            </div>
-          </template>
+          </div>
         </div>
       </aside>
-    </div>
 
-    <div v-if="pageDialog.visible" class="de-modal-mask" @click.self="closePageDialog">
-      <div class="de-modal">
-        <div class="de-modal-title">{{ pageDialog.mode === "add" ? "新增页面" : "重命名页面" }}</div>
-        <input
-          ref="pageDialogInput"
-          v-model="pageDialog.name"
-          class="de-input de-modal-input"
-          type="text"
-          maxlength="40"
-          placeholder="请输入页面名称"
-          @keyup.enter="confirmPageDialog"
-          @keyup.esc="closePageDialog"
-        />
-        <div class="de-modal-actions">
-          <button class="de-btn" type="button" @click="closePageDialog">取消</button>
-          <button class="de-btn de-btn-primary" type="button" @click="confirmPageDialog">确定</button>
+      <aside
+        v-show="rightCollapsed"
+        class="panel-edge-anchor panel-edge-anchor-right ant-layout-sider ant-layout-sider-dark ant-layout-sider-zero-width"
+      >
+        <div class="ant-layout-sider-children">
+          <button
+            type="button"
+            class="panel-edge-toggle panel-edge-toggle-right"
+            aria-label="展开: 属性"
+            @click="rightCollapsed = false"
+          >
+            <LeftOutlined />
+          </button>
         </div>
+      </aside>
+    </section>
+
+    <!-- 页面名称弹窗 -->
+    <a-modal v-model:open="pageDialog.visible" :title="pageDialog.mode === 'add' ? (pageDialog.isLogin ? '新建登录页' : '新建页面') : '重命名页面'" width="420px" @ok="confirmPageDialog">
+      <a-input ref="pageDialogInput" v-model:value="pageDialog.name" placeholder="请输入页面名称" maxlength="40" @press-enter="confirmPageDialog" />
+    </a-modal>
+
+    <SystemImageDialog v-model:open="gallery.open" :media-type="gallery.mediaType" @select="onGallerySelect" />
+    <SystemVideoDialog v-model:open="videoDialog.open" @select="onVideoSelect" />
+    <DeviceDataModelDialog v-model:open="deviceDialog.open" :device-sn="deviceDialog.deviceSN" @update:device-sn="onDeviceSnUpdate" @select="onDevicePointSelect" />
+    <LinkDialog v-model:open="linkDialog.open" :link="linkDialog.link" :pages="pages" />
+    <AiSceneDialog v-model:open="aiDialog.open" @apply="applyAiScene" />
+    <Template2DPicker v-model:open="templateDialog.open" @apply="applyTemplate" />
+    <RuntimeDownloadModal v-model:open="lvglDialog.open" :model-id="uid" />
+    <CodeEditorDialog v-model:open="codeDialog.open" v-model:model-value="codeDialog.value" :title="codeDialog.title" :mode="codeDialog.mode" @confirm="onCodeConfirm" />
+
+    <a-modal v-model:open="jsonDialog.open" title="当前页面 JSON" width="760px" :footer="null" @cancel="jsonDialog.open = false">
+      <div class="json-viewer">
+        <div class="json-viewer-actions">
+          <a-button size="small" @click="jsonDialog.open = false">关闭</a-button>
+          <a-button size="small" @click="openJsonEditor">编辑 JSON</a-button>
+          <a-button size="small" type="primary" @click="copyJson">复制 JSON</a-button>
+        </div>
+        <pre class="json-viewer-pre">{{ jsonPreview }}</pre>
       </div>
-    </div>
-  </div>
+    </a-modal>
+
+    <a-modal v-model:open="helpDialog.open" title="帮助与关于" width="620px" :footer="null" @cancel="helpDialog.open = false">
+      <div class="help-content">
+        <h4>2D 组态编辑器</h4>
+        <p>布局：顶部 36px 标题栏，左侧 430px 工具箱，中间 X6 画布，右侧 430px 属性面板。</p>
+        <ul>
+          <li>工具栏：文件 / 素材 / 编辑 / 缩放 / 层级 / 变换 / 对齐 / 选择 / 组合</li>
+          <li>快捷键：Ctrl+S 保存、Ctrl+Z 撤销、Ctrl+Shift+Z/Ctrl+Y 重做、Ctrl+C/V 复制粘贴、Delete 删除、方向键微调、Ctrl+G 组合</li>
+          <li>右键画布或组件打开上下文菜单（复制、粘贴、锁定、组合、对齐、分布、旋转、翻转、参考线、小地图）</li>
+          <li>组件属性：样式 / 数据 / 行为 / 状态 / 动画；未选中组件时显示页面属性</li>
+        </ul>
+        <p class="help-version">本地原生对齐版 · 数据协议与演示站一致</p>
+      </div>
+    </a-modal>
+  </section>
 </template>
 
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from "vue";
-import { useRoute, useRouter } from "vue-router";
-import { message, confirm } from "@/utils/feedback";
+import { onBeforeRouteLeave, useRoute, useRouter } from "vue-router";
+import { LeftOutlined, RightOutlined } from "@ant-design/icons-vue";
+import { confirm, message } from "@/utils/feedback";
 import * as displayModelApi from "@/api/services/DisplayModelApi";
+import * as ScriptApi from "@/api/services/ScriptApi";
+import * as SqlReportApi from "@/api/services/SqlReportApi";
 import { encryptSm, decryptSm } from "@/utils/modules/Sm4Crypto";
-import Display2DCellView from "./Display2DCellView.vue";
+import Editor2DToolbar from "./editor2d/EditorToolbar.vue";
+import ToolboxPanel from "./editor2d/ToolboxPanel.vue";
+import ResourcePanel from "./editor2d/ResourcePanel.vue";
+import EditorCanvas from "./editor2d/EditorCanvas.vue";
+import PropertiesPanel from "./editor2d/PropertiesPanel.vue";
+import SystemImageDialog from "./editor2d/dialogs/SystemImageDialog.vue";
+import SystemVideoDialog from "./editor2d/dialogs/SystemVideoDialog.vue";
+import DeviceDataModelDialog from "./editor2d/dialogs/DeviceDataModelDialog.vue";
+import LinkDialog from "./editor2d/dialogs/LinkDialog.vue";
+import AiSceneDialog from "./editor2d/dialogs/AiSceneDialog.vue";
+import Template2DPicker from "./editor2d/dialogs/Template2DPicker.vue";
+import RuntimeDownloadModal from "./editor2d/dialogs/RuntimeDownloadModal.vue";
+import CodeEditorDialog from "./editor2d/dialogs/CodeEditorDialog.vue";
 import {
-  cellOuterStyle,
+  EDITOR_REFERENCE,
+  build2DTemplateScene,
+  create2DToolboxGroups,
+  get2DComponentMeta
+} from "./editor/shared/componentRegistry";
+import {
+  cellBounds,
+  clone2DCell,
+  create2DCellFromShape,
+  createEmpty2DPage,
   deepClone,
-  default2DLayer,
   extractPageList,
   makeId,
   normalize2DCell,
-  normalize2DPage,
-  type Display2DCell,
-  type Display2DLayer,
-  type Display2DPage
-} from "./displayScene";
+  normalize2DPayload,
+  parseMaybeJson,
+  serialize2DScene
+} from "./editor/shared/displayPayload";
+import type { Display2DPageModel, ISM2DCell } from "./editor/shared/legacyTypes";
 
 defineOptions({ name: "DisplayEditor" });
 
-interface PaletteItem {
-  shape: string;
-  name: string;
-  width: number;
-  height: number;
-  text?: string;
-  fontSize?: number;
-  color?: string;
-  bgColor?: string;
-  borderColor?: string;
-  borderWidth?: number;
-  borderRadius?: number;
-}
-
-interface PaletteGroup {
-  key: string;
-  name: string;
-  items: PaletteItem[];
-}
-
 interface Snapshot2D {
-  layer: Display2DLayer;
-  cells: Display2DCell[];
-}
-
-interface DragState2D {
-  mode: "move" | "resize";
-  dir: string;
-  startClientX: number;
-  startClientY: number;
-  origX: number;
-  origY: number;
-  origW: number;
-  origH: number;
-  cellId: string;
-  snapshot: Snapshot2D;
-  moved: boolean;
+  layer: any;
+  cells: ISM2DCell[];
 }
 
 const route = useRoute();
 const router = useRouter();
 const uid = computed(() => String(route.params.uid || ""));
-const GRID_SIZE = 8;
 
-const paletteGroups: PaletteGroup[] = [
-  {
-    key: "basic",
-    name: "基本组件",
-    items: [
-      { shape: "text", name: "文本", width: 160, height: 40, text: "文本标签", fontSize: 16, color: "#d9f4ff", bgColor: "transparent", borderWidth: 0 },
-      { shape: "value", name: "数值", width: 170, height: 54, text: "--", fontSize: 26, color: "#36cfc9", bgColor: "transparent", borderWidth: 0 },
-      { shape: "button", name: "按钮", width: 130, height: 42, text: "按钮", fontSize: 15, color: "#ffffff", bgColor: "#1677ff", borderColor: "#1677ff", borderWidth: 1, borderRadius: 6 },
-      { shape: "input", name: "输入框", width: 190, height: 38, text: "请输入", fontSize: 14, color: "#9fb8c9", bgColor: "#0b1b2b", borderColor: "#2f6d92", borderWidth: 1, borderRadius: 4 },
-      { shape: "lamp", name: "指示灯", width: 86, height: 82, text: "运行", fontSize: 13, color: "#d9f4ff", bgColor: "transparent", borderWidth: 0 },
-      { shape: "switch", name: "开关", width: 90, height: 68, text: "开关", fontSize: 13, color: "#d9f4ff", bgColor: "transparent", borderWidth: 0 },
-      { shape: "progress", name: "进度条", width: 180, height: 56, text: "65%", fontSize: 13, color: "#d9f4ff", bgColor: "#0d2238", borderColor: "#2f6d92", borderWidth: 1, borderRadius: 8 },
-      { shape: "image", name: "图片", width: 320, height: 200, text: "图片", fontSize: 14, color: "#d9f4ff", bgColor: "#0b1b2b", borderColor: "#1f4b6e", borderWidth: 1, borderRadius: 4 }
-    ]
-  },
-  {
-    key: "shape",
-    name: "图形",
-    items: [
-      { shape: "rect", name: "矩形", width: 140, height: 100, text: "", bgColor: "#1677ff", borderColor: "#69c0ff", borderWidth: 1, borderRadius: 4 },
-      { shape: "circle", name: "圆形", width: 100, height: 100, text: "", bgColor: "#36cfc9", borderColor: "#b5f5ec", borderWidth: 1 },
-      { shape: "ellipse", name: "椭圆", width: 140, height: 80, text: "", bgColor: "#13c2c2", borderColor: "#87e8de", borderWidth: 1 },
-      { shape: "triangle", name: "三角形", width: 100, height: 100, text: "", bgColor: "#faad14", borderWidth: 0 },
-      { shape: "diamond", name: "菱形", width: 100, height: 100, text: "", bgColor: "#9254de", borderWidth: 0 },
-      { shape: "arrow", name: "箭头", width: 160, height: 48, text: "", color: "#69c0ff", bgColor: "transparent", borderWidth: 0 }
-    ]
-  },
-  {
-    key: "chart",
-    name: "图表",
-    items: [
-      { shape: "lineChart", name: "折线图", width: 360, height: 220, text: "折线图", fontSize: 14, color: "#36cfc9", bgColor: "#0d2238", borderColor: "#1f4b6e", borderWidth: 1, borderRadius: 6 },
-      { shape: "historyCurve", name: "历史曲线", width: 360, height: 220, text: "历史曲线", fontSize: 14, color: "#36cfc9", bgColor: "#0d2238", borderColor: "#1f4b6e", borderWidth: 1, borderRadius: 6 },
-      { shape: "barChart", name: "柱状图", width: 320, height: 220, text: "柱状图", fontSize: 14, color: "#d9f4ff", bgColor: "#0d2238", borderColor: "#1f4b6e", borderWidth: 1, borderRadius: 6 },
-      { shape: "pieChart", name: "饼图", width: 260, height: 220, text: "饼图", fontSize: 14, color: "#d9f4ff", bgColor: "#0d2238", borderColor: "#1f4b6e", borderWidth: 1, borderRadius: 6 },
-      { shape: "gaugeChart", name: "仪表盘", width: 240, height: 190, text: "38.6℃", fontSize: 14, color: "#36cfc9", bgColor: "#0d2238", borderColor: "#1f4b6e", borderWidth: 1, borderRadius: 6 },
-      { shape: "scatterChart", name: "散点图", width: 320, height: 220, text: "散点图", fontSize: 14, color: "#1677ff", bgColor: "#0d2238", borderColor: "#1f4b6e", borderWidth: 1, borderRadius: 6 },
-      { shape: "relationChart", name: "关系图", width: 320, height: 220, text: "关系图", fontSize: 14, color: "#36cfc9", bgColor: "#0d2238", borderColor: "#1f4b6e", borderWidth: 1, borderRadius: 6 }
-    ]
-  },
-  {
-    key: "industrial",
-    name: "工业设备",
-    items: [
-      { shape: "motor", name: "电机", width: 100, height: 100, text: "电机", color: "#9fe8ff", bgColor: "transparent", borderWidth: 0 },
-      { shape: "pump", name: "水泵", width: 100, height: 100, text: "水泵", color: "#9fe8ff", bgColor: "transparent", borderWidth: 0 },
-      { shape: "fan", name: "风机", width: 100, height: 100, text: "风机", color: "#9fe8ff", bgColor: "transparent", borderWidth: 0 },
-      { shape: "valve", name: "阀门", width: 100, height: 100, text: "阀门", color: "#9fe8ff", bgColor: "transparent", borderWidth: 0 },
-      { shape: "pipe", name: "管道", width: 160, height: 70, text: "管道", color: "#9fe8ff", bgColor: "transparent", borderWidth: 0 },
-      { shape: "tank", name: "储罐", width: 100, height: 120, text: "储罐", color: "#9fe8ff", bgColor: "transparent", borderWidth: 0 },
-      { shape: "mixer", name: "搅拌机", width: 100, height: 120, text: "搅拌机", color: "#9fe8ff", bgColor: "transparent", borderWidth: 0 },
-      { shape: "hvac", name: "暖通", width: 100, height: 100, text: "暖通", color: "#9fe8ff", bgColor: "transparent", borderWidth: 0 },
-      { shape: "electric", name: "电力", width: 90, height: 90, text: "电力", color: "#ffd666", bgColor: "transparent", borderWidth: 0 },
-      { shape: "boiler", name: "锅炉", width: 120, height: 120, text: "锅炉", color: "#9fe8ff", bgColor: "transparent", borderWidth: 0 },
-      { shape: "coolingTower", name: "冷却塔", width: 100, height: 120, text: "冷却塔", color: "#9fe8ff", bgColor: "transparent", borderWidth: 0 },
-      { shape: "compressor", name: "压缩机", width: 110, height: 100, text: "压缩机", color: "#9fe8ff", bgColor: "transparent", borderWidth: 0 }
-    ]
-  },
-  {
-    key: "other",
-    name: "视频 / 地图 / Web",
-    items: [
-      { shape: "video", name: "视频", width: 320, height: 200, text: "视频", fontSize: 14, color: "#9fe8ff", bgColor: "#050c14", borderColor: "#1f4b6e", borderWidth: 1, borderRadius: 4 },
-      { shape: "map", name: "地图", width: 360, height: 240, text: "地图", fontSize: 13, color: "#d9f4ff", bgColor: "#0a1a2b", borderColor: "#1f4b6e", borderWidth: 1, borderRadius: 4 },
-      { shape: "web", name: "Web 组件", width: 360, height: 220, text: "Web 组件", fontSize: 14, color: "#9fe8ff", bgColor: "#0d2238", borderColor: "#1f4b6e", borderWidth: 1, borderRadius: 4 }
-    ]
-  }
-];
-
-const resizeHandles = ["nw", "n", "ne", "e", "se", "s", "sw", "w"] as const;
-
+const pages = ref<Display2DPageModel[]>([]);
+const currentPageId = ref("");
+const selectedIds = ref<string[]>([]);
+const modelName = ref("");
 const loading = ref(false);
 const saving = ref(false);
 const dirty = ref(false);
-const saveStatus = ref("");
-const modelName = ref("");
-const pages = ref<Display2DPage[]>([]);
-const currentPageId = ref("");
-const selectedId = ref("");
-const rightTab = ref<"page" | "component">("page");
+const saveStatus = ref("已保存");
 const zoom = ref(0.75);
 const showGrid = ref(true);
+const showGuides = ref(true);
+const showMinimap = ref(true);
 const snapEnabled = ref(true);
-const paletteKeyword = ref("");
-const collapsedGroups = reactive<Record<string, boolean>>({});
+const leftCollapsed = ref(false);
+const rightCollapsed = ref(typeof window !== "undefined" ? window.innerWidth < 1280 : false);
+const activeMenu = ref("ISMResources");
+const PANEL_WIDTH = 430;
+const leftSiderStyle = {
+  flex: `0 0 ${PANEL_WIDTH}px`,
+  maxWidth: `${PANEL_WIDTH}px`,
+  minWidth: `${PANEL_WIDTH}px`,
+  width: `${PANEL_WIDTH}px`,
+  background: "#fff",
+  position: "relative" as const
+};
+const rightSiderStyle = { ...leftSiderStyle };
+const hiddenSiderStyle = { display: "none" };
 const undoStack = ref<Snapshot2D[]>([]);
 const redoStack = ref<Snapshot2D[]>([]);
-const canvasScrollRef = ref<HTMLElement | null>(null);
-const stageRef = ref<HTMLElement | null>(null);
-const importFileInput = ref<HTMLInputElement | null>(null);
-const imageFileInput = ref<HTMLInputElement | null>(null);
-const pageDialogInput = ref<HTMLInputElement | null>(null);
-const pageDialog = reactive({
-  visible: false,
-  mode: "add" as "add" | "rename",
-  pageId: "",
-  name: ""
+const isFormatPainter = ref(false);
+const formatStyle = ref<any>(null);
+const clipboardCell = ref<ISM2DCell | null>(null);
+const scripts = ref<any[]>([]);
+const sqlReports = ref<any[]>([]);
+const webComponents = ref<any[]>([]);
+const userMaterials = ref<any[]>([]);
+const connectVisible = ref(false);
+const canvasRef = ref<any>(null);
+const importInput = ref<HTMLInputElement | null>(null);
+const pageDialogInput = ref<any>(null);
+
+const pageDialog = reactive({ visible: false, mode: "add" as "add" | "rename", isLogin: false, pageId: "", name: "" });
+const gallery = reactive<{ open: boolean; mediaType: "image" | "page"; target: "page" | "cell" }>({ open: false, mediaType: "image", target: "page" });
+const videoDialog = reactive({ open: false });
+const deviceDialog = reactive<{ open: boolean; deviceSN: string; context: any }>({ open: false, deviceSN: "", context: null });
+const linkDialog = reactive<{ open: boolean; link: any }>({ open: false, link: null });
+const aiDialog = reactive({ open: false });
+const templateDialog = reactive({ open: false });
+const lvglDialog = reactive({ open: false });
+const jsonDialog = reactive({ open: false });
+const helpDialog = reactive({ open: false });
+const codeDialog = reactive<{ open: boolean; value: string; title: string; mode: "json" | "javascript" | "sql"; context: any }>({
+  open: false,
+  value: "",
+  title: "",
+  mode: "json",
+  context: null
 });
 
-let dragState: DragState2D | null = null;
-let dragPaletteItem: PaletteItem | null = null;
-let dragSnapshotPushed = false;
+const leftMenus: any[] = EDITOR_REFERENCE?.editor2d?.leftMenus || [
+  { key: "ISMResources", titleKey: "PageIcoTitle", icon: "icon-iconset0335" },
+  { key: "ISMToolBox", titleKey: "ToolIcoTitle", icon: "icon-zuhe" },
+  { key: "ISMPageCanvas", titleKey: "ToolIcoPageCanvasTitle", icon: "icon-pingmu" },
+  { key: "ISMDiyToolBox", titleKey: "ToolIcoDiyTitle", icon: "icon-diy" },
+  { key: "ISMMESToolBox", titleKey: "ToolIcoMESTitle", icon: "icon-mes" },
+  { key: "ISMBigScreenChartBox", titleKey: "ToolIcoBigScreenChartTitle", icon: "icon-chart-big-screen" }
+];
+const MENU_ICON_OVERRIDES: Record<string, string> = {
+  ISMResources: "icon-iconset0335",
+  ISMToolBox: "icon-zujianku",
+  ISMPageCanvas: "icon-yemianyuansu",
+  ISMDiyToolBox: "icon-zu",
+  ISMMESToolBox: "icon-MES",
+  ISMBigScreenChartBox: "icon-dapingzujian-dapingzujian"
+};
+function menuIconfont(menu: any) {
+  return MENU_ICON_OVERRIDES[menu?.key] || menu?.icon || "icon-zuhe";
+}
 
-const currentPage = computed<Display2DPage | null>(() => pages.value.find((page) => page.id === currentPageId.value) || null);
-const selectedCell = computed<Display2DCell | null>(() => {
-  const page = currentPage.value;
-  if (!page || !selectedId.value) return null;
-  return page.cells.find((cell) => cell.id === selectedId.value) || null;
-});
-const pageIndex = computed(() => pages.value.findIndex((page) => page.id === currentPageId.value));
-const renderCells = computed(() => {
-  const page = currentPage.value;
-  if (!page) return [];
-  return [...page.cells].sort((a, b) => Number(a.zIndex ?? 0) - Number(b.zIndex ?? 0));
-});
+const MENU_TITLES: Record<string, string> = {
+  ISMResources: "页面资源",
+  ISMToolBox: "组件库",
+  ISMPageCanvas: "页面元素",
+  ISMDiyToolBox: "自定义组件",
+  ISMMESToolBox: "MES 工具箱",
+  ISMBigScreenChartBox: "大屏图表库"
+};
+function menuTitle(menu: any) {
+  return menu ? MENU_TITLES[menu.key] || menu.key : "组件库";
+}
+
+const currentPage = computed<Display2DPageModel | null>(() => pages.value.find((p) => p.id === currentPageId.value) || null);
 const zoomPercent = computed(() => Math.round(zoom.value * 100));
-const paletteCount = computed(() => paletteGroups.reduce((total, group) => total + group.items.length, 0));
-const filteredPaletteItems = computed(() => {
-  const keyword = paletteKeyword.value.trim().toLowerCase();
-  if (!keyword) return [];
-  return paletteGroups
-    .flatMap((group) => group.items.map((item) => ({ ...item, groupName: group.name })))
-    .filter((item) => `${item.name} ${item.shape} ${item.groupName}`.toLowerCase().includes(keyword));
-});
-const palettePreviewCells = computed<Record<string, Display2DCell>>(() => {
-  const map: Record<string, Display2DCell> = {};
-  for (const group of paletteGroups) {
-    for (const item of group.items) {
-      map[item.shape] = normalize2DCell(
-        {
-          id: `preview_${item.shape}`,
-          shape: item.shape,
-          name: item.name,
-          text: item.text || "",
-          width: 46,
-          height: 34,
-          fontSize: 10,
-          color: item.color || "#d9f4ff",
-          bgColor: item.bgColor || "transparent",
-          borderColor: item.borderColor || "transparent",
-          borderWidth: item.borderWidth ?? 0,
-          borderRadius: item.borderRadius ?? 0
-        },
-        0
-      );
-    }
-  }
-  return map;
-});
-const canvasWrapperStyle = computed(() => {
-  const page = currentPage.value;
-  if (!page) return {};
-  return {
-    width: `${Math.round(page.layer.width * zoom.value)}px`,
-    height: `${Math.round(page.layer.height * zoom.value)}px`
-  };
-});
-const stageStyle = computed(() => {
-  const page = currentPage.value;
-  if (!page) return {};
-  const style: Record<string, string | number> = {
-    width: `${page.layer.width}px`,
-    height: `${page.layer.height}px`,
-    backgroundColor: page.layer.backColor || "#061321",
-    transform: `scale(${zoom.value})`,
-    transformOrigin: "top left"
-  };
-  if (page.layer.backImage) {
-    style.backgroundImage = `url(${page.layer.backImage})`;
-    style.backgroundSize = "100% 100%";
-    style.backgroundRepeat = "no-repeat";
-  }
-  return style;
+
+const jsonPreview = computed(() => {
+  if (!currentPage.value) return "{}";
+  const scene = serialize2DScene(currentPage.value.layer, currentPage.value.cells);
+  return JSON.stringify({ pageId: currentPage.value.id, pageName: currentPage.value.name, ...scene }, null, 2);
 });
 
 function markDirty() {
@@ -654,519 +397,154 @@ function markDirty() {
   saveStatus.value = "未保存";
 }
 
-function toggleGroup(key: string) {
-  collapsedGroups[key] = !collapsedGroups[key];
-}
-
+/* ------------------------------ 历史 ------------------------------ */
 function captureSnapshot(): Snapshot2D {
   const page = currentPage.value;
-  if (!page) return { layer: default2DLayer(), cells: [] };
-  return {
-    layer: deepClone(page.layer),
-    cells: deepClone(page.cells)
-  };
+  if (!page) return { layer: {}, cells: [] };
+  return { layer: deepClone(page.layer), cells: deepClone(page.cells) };
 }
-
-function recordSnapshot(snapshot: Snapshot2D) {
+function pushHistory() {
+  const snapshot = captureSnapshot();
   undoStack.value.push(snapshot);
-  if (undoStack.value.length > 60) undoStack.value.shift();
+  if (undoStack.value.length > 80) undoStack.value.shift();
   redoStack.value = [];
 }
-
-function pushHistory() {
-  recordSnapshot(captureSnapshot());
-}
-
 function restoreSnapshot(snapshot: Snapshot2D) {
   const page = currentPage.value;
   if (!page) return;
   page.layer = deepClone(snapshot.layer);
-  page.cells = deepClone(snapshot.cells).map((cell, index) => normalize2DCell(cell, index));
-  if (selectedId.value && !page.cells.some((cell) => cell.id === selectedId.value)) {
-    selectedId.value = "";
-    rightTab.value = "page";
-  }
+  page.cells = deepClone(snapshot.cells).map((c, idx) => normalize2DCell(c, idx));
+  selectedIds.value = selectedIds.value.filter((id) => page.cells.some((c) => c.id === id));
   markDirty();
 }
-
 function undo() {
-  const page = currentPage.value;
-  if (!page || !undoStack.value.length) return;
+  if (!undoStack.value.length || !currentPage.value) return;
   redoStack.value.push(captureSnapshot());
-  const snapshot = undoStack.value.pop() as Snapshot2D;
-  restoreSnapshot(snapshot);
+  restoreSnapshot(undoStack.value.pop() as Snapshot2D);
 }
-
 function redo() {
-  const page = currentPage.value;
-  if (!page || !redoStack.value.length) return;
+  if (!redoStack.value.length || !currentPage.value) return;
   undoStack.value.push(captureSnapshot());
-  const snapshot = redoStack.value.pop() as Snapshot2D;
-  restoreSnapshot(snapshot);
+  restoreSnapshot(redoStack.value.pop() as Snapshot2D);
 }
-
 function resetHistory() {
   undoStack.value = [];
   redoStack.value = [];
 }
 
-function snapValue(value: number) {
-  return snapEnabled.value ? Math.round(value / GRID_SIZE) * GRID_SIZE : Math.round(value);
-}
-
-function clamp(value: number, min: number, max: number) {
-  if (max < min) return min;
-  return Math.min(max, Math.max(min, value));
-}
-
-function selectCell(cellId: string) {
-  selectedId.value = cellId;
-  rightTab.value = "component";
-}
-
-function clearSelection() {
-  selectedId.value = "";
-  rightTab.value = "page";
-}
-
-function focusCell(cell: Display2DCell) {
-  selectCell(cell.id);
-  rightTab.value = "component";
-}
-
-function cellEditorStyle(cell: Display2DCell) {
-  const style = cellOuterStyle(cell);
-  if (cell.visible === false) style.opacity = 0.28;
-  return style;
-}
-
-function uniqueCellName(baseName: string): string {
-  const page = currentPage.value;
-  if (!page) return baseName;
-  let count = 0;
-  for (const cell of page.cells) {
-    if (cell.name && cell.name.startsWith(baseName)) count += 1;
+/* ------------------------------ 加载与保存 ------------------------------ */
+async function fetchPages(selectId?: string) {
+  const response: any = await displayModelApi.getDisplayModelLayerData({ muid: uid.value, pageType: 1 });
+  const data = response?.data || {};
+  const rawList = extractPageList(data);
+  const normalized = rawList.map((raw: any) => normalize2DPayload(raw));
+  const model = data.model || data.Model || data.displayModel;
+  if (model && typeof model === "object") {
+    const name = model.name || model.ModelName || model.Name || model.title;
+    if (name) modelName.value = String(name);
   }
-  return count ? `${baseName} ${count + 1}` : baseName;
-}
-
-function createCellFromPalette(item: PaletteItem, x: number, y: number): Display2DCell | null {
-  const page = currentPage.value;
-  if (!page) return null;
-  const canvasWidth = page.layer.width;
-  const canvasHeight = page.layer.height;
-  const width = Math.min(item.width, canvasWidth);
-  const height = Math.min(item.height, canvasHeight);
-  const snappedX = snapValue(x);
-  const snappedY = snapValue(y);
-  return normalize2DCell(
-    {
-      ...item,
-      id: makeId("cell"),
-      shape: item.shape,
-      type: item.shape,
-      name: uniqueCellName(item.name),
-      text: item.text ?? item.name,
-      x: clamp(snappedX, 0, Math.max(0, canvasWidth - width)),
-      y: clamp(snappedY, 0, Math.max(0, canvasHeight - height)),
-      width,
-      height,
-      zIndex: page.cells.length
-    },
-    page.cells.length
-  );
-}
-
-function appendWidget(item: PaletteItem, x: number, y: number) {
-  const page = currentPage.value;
-  if (!page) return;
-  pushHistory();
-  const cell = createCellFromPalette(item, x, y);
-  if (!cell) return;
-  page.cells.push(cell);
-  page.cells.forEach((entry, index) => {
-    entry.zIndex = index;
-  });
-  selectCell(cell.id);
-  markDirty();
-}
-
-function addWidget(item: PaletteItem) {
-  const page = currentPage.value;
-  if (!page) return;
-  const offset = page.cells.length % 8;
-  appendWidget(item, 80 + offset * 28, 80 + offset * 24);
-}
-
-function onPaletteDragStart(event: DragEvent, item: PaletteItem) {
-  dragPaletteItem = item;
-  if (event.dataTransfer) {
-    event.dataTransfer.effectAllowed = "copy";
-    event.dataTransfer.setData("text/plain", item.shape);
+  if (!modelName.value) {
+    modelName.value = data.AppName || data.ModelName || data.name || "2D 组态应用";
   }
-}
-
-function onCanvasDrop(event: DragEvent) {
-  event.preventDefault();
-  const stage = stageRef.value;
-  const page = currentPage.value;
-  if (!stage || !page) return;
-  let item = dragPaletteItem;
-  if (!item) {
-    const shape = event.dataTransfer?.getData("text/plain") || "";
-    item = paletteGroups.flatMap((group) => group.items).find((entry) => entry.shape === shape) || null;
-  }
-  if (!item) return;
-  const rect = stage.getBoundingClientRect();
-  const x = (event.clientX - rect.left) / zoom.value - item.width / 2;
-  const y = (event.clientY - rect.top) / zoom.value - item.height / 2;
-  appendWidget(item, x, y);
-  dragPaletteItem = null;
-}
-
-function onDragMove(event: MouseEvent) {
-  const state = dragState;
-  const page = currentPage.value;
-  if (!state || !page) return;
-  const cell = page.cells.find((entry) => entry.id === state.cellId);
-  if (!cell) return;
-  const dx = (event.clientX - state.startClientX) / zoom.value;
-  const dy = (event.clientY - state.startClientY) / zoom.value;
-  if (!state.moved && (Math.abs(dx) >= 0.5 || Math.abs(dy) >= 0.5)) {
-    if (!dragSnapshotPushed) {
-      recordSnapshot(state.snapshot);
-      dragSnapshotPushed = true;
-    }
-    state.moved = true;
-  }
-  if (!state.moved) return;
-  const canvasWidth = page.layer.width;
-  const canvasHeight = page.layer.height;
-  if (state.mode === "move") {
-    const nextX = snapEnabled.value ? Math.round((state.origX + dx) / GRID_SIZE) * GRID_SIZE : Math.round(state.origX + dx);
-    const nextY = snapEnabled.value ? Math.round((state.origY + dy) / GRID_SIZE) * GRID_SIZE : Math.round(state.origY + dy);
-    cell.x = clamp(nextX, 0, Math.max(0, canvasWidth - cell.width));
-    cell.y = clamp(nextY, 0, Math.max(0, canvasHeight - cell.height));
+  if (normalized.length) {
+    pages.value = normalized;
+  } else if (!pages.value.length) {
+    pages.value = [normalize2DPayload(createEmpty2DPage(makeId("page"), "主页", true))];
+    pages.value[0].isHome = true;
   } else {
-    const dir = state.dir;
-    let x = state.origX;
-    let y = state.origY;
-    let width = state.origW;
-    let height = state.origH;
-    if (dir.includes("e")) width = state.origW + dx;
-    if (dir.includes("s")) height = state.origH + dy;
-    if (dir.includes("w")) {
-      width = state.origW - dx;
-      x = state.origX + dx;
-    }
-    if (dir.includes("n")) {
-      height = state.origH - dy;
-      y = state.origY + dy;
-    }
-    const roundedWidth = snapEnabled.value ? Math.round(width / GRID_SIZE) * GRID_SIZE : Math.round(width);
-    const roundedHeight = snapEnabled.value ? Math.round(height / GRID_SIZE) * GRID_SIZE : Math.round(height);
-    width = Math.max(16, roundedWidth);
-    height = Math.max(16, roundedHeight);
-    if (dir.includes("w")) {
-      x = clamp(state.origX + state.origW - width, 0, canvasWidth - 16);
-      width = Math.min(width, state.origX + state.origW);
-    } else {
-      width = Math.min(width, canvasWidth - x);
-    }
-    if (dir.includes("n")) {
-      y = clamp(state.origY + state.origH - height, 0, canvasHeight - 16);
-      height = Math.min(height, state.origY + state.origH);
-    } else {
-      height = Math.min(height, canvasHeight - y);
-    }
-    if (snapEnabled.value) {
-      x = Math.round(x / GRID_SIZE) * GRID_SIZE;
-      y = Math.round(y / GRID_SIZE) * GRID_SIZE;
-    }
-    cell.x = clamp(Math.round(x), 0, Math.max(0, canvasWidth - 16));
-    cell.y = clamp(Math.round(y), 0, Math.max(0, canvasHeight - 16));
-    cell.width = Math.max(16, Math.round(width));
-    cell.height = Math.max(16, Math.round(height));
+    return;
   }
-  markDirty();
+  let nextId = "";
+  if (selectId && pages.value.some((p) => p.id === selectId)) nextId = selectId;
+  if (!nextId && currentPageId.value && pages.value.some((p) => p.id === currentPageId.value)) nextId = currentPageId.value;
+  if (!nextId) nextId = (pages.value.find((p) => p.isHome) || pages.value[0]).id;
+  currentPageId.value = nextId;
+  selectedIds.value = [];
+  resetHistory();
+  dirty.value = false;
+  saveStatus.value = "已保存";
 }
 
-function stopDragListeners() {
-  window.removeEventListener("mousemove", onDragMove);
-  window.removeEventListener("mouseup", onDragEnd);
+async function loadModel() {
+  if (!uid.value) return;
+  loading.value = true;
+  pages.value = [];
+  currentPageId.value = "";
+  resetHistory();
+  dirty.value = false;
+  try {
+    await fetchPages();
+  } catch {
+    message.error("加载 2D 组态数据失败");
+    if (!pages.value.length) {
+      const blank = normalize2DPayload(createEmpty2DPage("page-home", "主页", true));
+      blank.isHome = true;
+      pages.value = [blank];
+      currentPageId.value = blank.id;
+    }
+  } finally {
+    loading.value = false;
+    await nextTick();
+    fitCanvas();
+  }
 }
 
-function onDragEnd() {
-  stopDragListeners();
-  dragState = null;
-  dragSnapshotPushed = false;
-}
-
-function startMove(event: MouseEvent, cell: Display2DCell) {
-  if (event.button !== 0) return;
-  selectCell(cell.id);
-  dragState = {
-    mode: "move",
-    dir: "",
-    startClientX: event.clientX,
-    startClientY: event.clientY,
-    origX: cell.x,
-    origY: cell.y,
-    origW: cell.width,
-    origH: cell.height,
-    cellId: cell.id,
-    snapshot: captureSnapshot(),
-    moved: false
-  };
-  dragSnapshotPushed = false;
-  stopDragListeners();
-  window.addEventListener("mousemove", onDragMove);
-  window.addEventListener("mouseup", onDragEnd);
-}
-
-function startResize(event: MouseEvent, cell: Display2DCell, dir: string) {
-  if (event.button !== 0) return;
-  selectCell(cell.id);
-  dragState = {
-    mode: "resize",
-    dir,
-    startClientX: event.clientX,
-    startClientY: event.clientY,
-    origX: cell.x,
-    origY: cell.y,
-    origW: cell.width,
-    origH: cell.height,
-    cellId: cell.id,
-    snapshot: captureSnapshot(),
-    moved: false
-  };
-  dragSnapshotPushed = false;
-  stopDragListeners();
-  window.addEventListener("mousemove", onDragMove);
-  window.addEventListener("mouseup", onDragEnd);
-}
-
-function normalizeSelectedCell() {
-  const cell = selectedCell.value;
-  const page = currentPage.value;
-  if (!cell || !page) return;
-  cell.width = Math.max(8, Math.min(page.layer.width, Number(cell.width) || 8));
-  cell.height = Math.max(8, Math.min(page.layer.height, Number(cell.height) || 8));
-  cell.x = clamp(Number(cell.x) || 0, 0, Math.max(0, page.layer.width - cell.width));
-  cell.y = clamp(Number(cell.y) || 0, 0, Math.max(0, page.layer.height - cell.height));
-  cell.fontSize = Math.max(8, Number(cell.fontSize) || 12);
-  cell.borderRadius = Math.max(0, Number(cell.borderRadius) || 0);
-  cell.borderWidth = clamp(Number(cell.borderWidth) || 0, 0, 30);
-  cell.rotation = Number(cell.rotation) || 0;
-  cell.opacity = clamp(Number(cell.opacity) || 1, 0.05, 1);
-  cell.decimals = clamp(Math.round(Number(cell.decimals) || 0), 0, 6);
-  markDirty();
-}
-
-function normalizePageLayer() {
-  const page = currentPage.value;
-  if (!page) return;
-  page.layer.width = Math.max(64, Math.round(Number(page.layer.width) || 1920));
-  page.layer.height = Math.max(64, Math.round(Number(page.layer.height) || 1080));
+function validateBeforeSave(page: Display2DPageModel): string | null {
+  if (!page.name || !page.name.trim()) return "页面名称不能为空";
   for (const cell of page.cells) {
-    cell.width = Math.min(cell.width, page.layer.width);
-    cell.height = Math.min(cell.height, page.layer.height);
-    cell.x = clamp(cell.x, 0, Math.max(0, page.layer.width - cell.width));
-    cell.y = clamp(cell.y, 0, Math.max(0, page.layer.height - cell.height));
+    const detail = cell.data?.detail;
+    if (!detail) continue;
+    for (const field of detail.style?.diy || []) {
+      if (Number(field.type) === 14) {
+        try {
+          JSON.parse(String(field.value || "{}"));
+        } catch {
+          return `组件「${detail.name || cell.shape}」的 JSON 配置无效 (${field.key})`;
+        }
+      }
+    }
   }
-  markDirty();
-  nextTick(fitCanvas);
-}
-
-function deleteSelected() {
-  const page = currentPage.value;
-  const cell = selectedCell.value;
-  if (!page || !cell) return;
-  pushHistory();
-  page.cells = page.cells.filter((entry) => entry.id !== cell.id);
-  page.cells.forEach((entry, index) => {
-    entry.zIndex = index;
-  });
-  selectedId.value = "";
-  rightTab.value = "page";
-  markDirty();
-}
-
-function duplicateSelected() {
-  const page = currentPage.value;
-  const cell = selectedCell.value;
-  if (!page || !cell) return;
-  pushHistory();
-  const copy = deepClone(cell);
-  copy.id = makeId("cell");
-  copy.name = `${cell.name || cell.shape} 副本`;
-  copy.x = clamp(cell.x + 24, 0, Math.max(0, page.layer.width - cell.width));
-  copy.y = clamp(cell.y + 24, 0, Math.max(0, page.layer.height - cell.height));
-  copy.zIndex = page.cells.length;
-  page.cells.push(copy);
-  selectCell(copy.id);
-  markDirty();
-}
-
-function bringFront() {
-  const page = currentPage.value;
-  const cell = selectedCell.value;
-  if (!page || !cell) return;
-  pushHistory();
-  page.cells = page.cells.filter((entry) => entry.id !== cell.id).concat([cell]);
-  page.cells.forEach((entry, index) => {
-    entry.zIndex = index;
-  });
-  markDirty();
-}
-
-function sendBack() {
-  const page = currentPage.value;
-  const cell = selectedCell.value;
-  if (!page || !cell) return;
-  pushHistory();
-  page.cells = [cell].concat(page.cells.filter((entry) => entry.id !== cell.id));
-  page.cells.forEach((entry, index) => {
-    entry.zIndex = index;
-  });
-  markDirty();
-}
-
-function alignSelected(mode: "left" | "hcenter" | "right" | "top" | "vcenter" | "bottom") {
-  const page = currentPage.value;
-  const cell = selectedCell.value;
-  if (!page || !cell) return;
-  pushHistory();
-  if (mode === "left") cell.x = 0;
-  if (mode === "hcenter") cell.x = Math.round((page.layer.width - cell.width) / 2);
-  if (mode === "right") cell.x = Math.max(0, page.layer.width - cell.width);
-  if (mode === "top") cell.y = 0;
-  if (mode === "vcenter") cell.y = Math.round((page.layer.height - cell.height) / 2);
-  if (mode === "bottom") cell.y = Math.max(0, page.layer.height - cell.height);
-  markDirty();
-}
-
-function addTextQuick() {
-  const item = paletteGroups[0].items.find((entry) => entry.shape === "text");
-  if (item) addWidget(item);
-}
-
-function addValueQuick() {
-  const item = paletteGroups[0].items.find((entry) => entry.shape === "value");
-  if (item) addWidget(item);
-}
-
-function addChartQuick() {
-  const item = paletteGroups[2].items.find((entry) => entry.shape === "lineChart");
-  if (item) addWidget(item);
-}
-
-function addPumpQuick() {
-  const item = paletteGroups[3].items.find((entry) => entry.shape === "pump");
-  if (item) addWidget(item);
-}
-
-function addWebWidget() {
-  const item = paletteGroups[4].items.find((entry) => entry.shape === "web");
-  if (item) addWidget({ ...item, text: "https://example.com", name: "Web 组件" });
-}
-
-function triggerImageUpload() {
-  imageFileInput.value?.click();
-}
-
-function onImageFileChange(event: Event) {
-  const input = event.target as HTMLInputElement;
-  const file = input.files && input.files[0];
-  if (!file) return;
-  if (!file.type.startsWith("image/")) {
-    message.warning("请选择图片文件");
-    input.value = "";
-    return;
-  }
-  if (file.size > 4 * 1024 * 1024) {
-    message.warning("图片大小不能超过 4MB");
-    input.value = "";
-    return;
-  }
-  const reader = new FileReader();
-  reader.onload = () => {
-    const page = currentPage.value;
-    if (!page) return;
-    const imageItem: PaletteItem = {
-      shape: "image",
-      name: file.name.replace(/\.[^.]+$/, "") || "图片",
-      width: 320,
-      height: 200,
-      text: file.name,
-      bgColor: "#0b1b2b",
-      borderColor: "#1f4b6e",
-      borderWidth: 1,
-      borderRadius: 4
-    };
-    pushHistory();
-    const cell = createCellFromPalette(imageItem, 120, 100);
-    if (!cell) return;
-    cell.imageUrl = String(reader.result || "");
-    page.cells.push(cell);
-    page.cells.forEach((entry, index) => {
-      entry.zIndex = index;
-    });
-    selectCell(cell.id);
-    markDirty();
-  };
-  reader.readAsDataURL(file);
-  input.value = "";
-}
-
-function setZoom(value: number) {
-  zoom.value = clamp(Number.isFinite(value) ? value : 0.75, 0.1, 3);
-}
-
-function zoomBy(delta: number) {
-  setZoom(zoom.value + delta);
-}
-
-function onZoomInput(event: Event) {
-  const input = event.target as HTMLInputElement;
-  const value = Number(input.value);
-  if (Number.isFinite(value)) setZoom(value / 100);
-}
-
-function onWheel(event: WheelEvent) {
-  if (!event.ctrlKey && !event.metaKey) return;
-  event.preventDefault();
-  zoomBy(event.deltaY < 0 ? 0.08 : -0.08);
-}
-
-function fitCanvas() {
-  const container = canvasScrollRef.value;
-  const page = currentPage.value;
-  if (!container || !page) return;
-  const width = container.clientWidth - 48;
-  const height = container.clientHeight - 48;
-  if (width <= 0 || height <= 0) return;
-  const scale = Math.min(width / page.layer.width, height / page.layer.height, 2);
-  setZoom(Math.max(0.1, scale));
+  return null;
 }
 
 async function saveCurrentPage(silent = false): Promise<boolean> {
   const page = currentPage.value;
-  if (!page || !uid.value) return false;
-  if (saving.value) return false;
+  if (!page || !uid.value || saving.value) return false;
+  const err = validateBeforeSave(page);
+  if (err) {
+    message.error(err);
+    return false;
+  }
+  if (!page.cells.length && !silent) {
+    // 空画布允许通过确认后保存
+    const ok = await new Promise<boolean>((resolve) => {
+      confirm({
+        title: "保存空页面",
+        content: "当前页面没有任何组件，确定要保存吗？",
+        okText: "继续保存",
+        cancelText: "取消",
+        onOk: () => resolve(true),
+        onCancel: () => resolve(false)
+      });
+    });
+    if (!ok) return false;
+  }
   saving.value = true;
   saveStatus.value = "保存中...";
   try {
-    const response = await displayModelApi.saveDisplayModelLayerData({
+    page.layer.PageName = page.name;
+    page.layer.PageId = page.id;
+    const scene = serialize2DScene(page.layer, page.cells);
+    const layerData = { ...scene };
+    const response: any = await displayModelApi.saveDisplayModelLayerData({
+      uuid: uid.value,
       muid: uid.value,
       pageid: page.id,
       pageName: page.name,
       pageType: 1,
       isHome: page.isHome ? 1 : 0,
-      saveData: {
-        layer: deepClone(page.layer),
-        components: { cells: deepClone(page.cells) }
-      }
+      LayerData: layerData,
+      saveData: scene
     });
     const data = response?.data || {};
     const code = Number(data.code);
@@ -1179,7 +557,7 @@ async function saveCurrentPage(silent = false): Promise<boolean> {
     saveStatus.value = "保存失败";
     message.error(data.msg || "保存失败");
     return false;
-  } catch (error) {
+  } catch {
     saveStatus.value = "保存失败";
     message.error("保存失败，请检查网络连接");
     return false;
@@ -1188,43 +566,14 @@ async function saveCurrentPage(silent = false): Promise<boolean> {
   }
 }
 
-async function fetchPages(selectId?: string, preserveCurrent = false) {
-  const response = await displayModelApi.getDisplayModelLayerData({ muid: uid.value, pageType: 1 });
-  const data = response?.data || {};
-  const rawList = extractPageList(data);
-  const normalized = rawList.map((raw: unknown) => normalize2DPage(raw));
-  if (data.model && typeof data.model === "object") {
-    const modelInfo = data.model as Record<string, unknown>;
-    const resolvedName = String(modelInfo.name || modelInfo.ModelName || "");
-    if (resolvedName) modelName.value = resolvedName;
-  }
-  if (normalized.length) {
-    pages.value = normalized;
-  } else if (!pages.value.length) {
-    pages.value = [
-      {
-        id: makeId("page"),
-        name: "主页",
-        isHome: true,
-        isLogin: false,
-        sortOrder: 0,
-        layer: default2DLayer(),
-        cells: []
-      }
-    ];
-  } else {
-    return;
-  }
-  let nextId = "";
-  if (selectId && pages.value.some((page) => page.id === selectId)) nextId = selectId;
-  if (!nextId && preserveCurrent && pages.value.some((page) => page.id === currentPageId.value)) nextId = currentPageId.value;
-  if (!nextId) {
-    const home = pages.value.find((page) => page.isHome);
-    nextId = home ? home.id : pages.value[0].id;
-  }
-  currentPageId.value = nextId;
-  selectedId.value = "";
-  rightTab.value = "page";
+/* ------------------------------ 页面 CRUD ------------------------------ */
+async function switchPage(pageId: string) {
+  if (pageId === currentPageId.value) return;
+  if (dirty.value) await saveCurrentPage(true);
+  if (!pages.value.some((p) => p.id === pageId)) return;
+  currentPageId.value = pageId;
+  selectedIds.value = [];
+  selectedIds.value = [];
   resetHistory();
   dirty.value = false;
   saveStatus.value = "已保存";
@@ -1232,80 +581,21 @@ async function fetchPages(selectId?: string, preserveCurrent = false) {
   fitCanvas();
 }
 
-async function loadModel() {
-  if (!uid.value) {
-    message.error("缺少应用标识");
-    return;
-  }
-  loading.value = true;
-  modelName.value = "";
-  pages.value = [];
-  currentPageId.value = "";
-  resetHistory();
-  dirty.value = false;
-  try {
-    await fetchPages();
-  } catch (error) {
-    message.error("加载应用数据失败");
-    if (!pages.value.length) {
-      pages.value = [
-        {
-          id: makeId("page"),
-          name: "主页",
-          isHome: true,
-          isLogin: false,
-          sortOrder: 0,
-          layer: default2DLayer(),
-          cells: []
-        }
-      ];
-      currentPageId.value = pages.value[0].id;
-    }
-  } finally {
-    loading.value = false;
-    await nextTick();
-    fitCanvas();
-  }
-}
-
-async function switchPage(pageId: string) {
-  if (pageId === currentPageId.value) return;
-  if (dirty.value) await saveCurrentPage(true);
-  const target = pages.value.find((page) => page.id === pageId);
-  if (!target) return;
-  currentPageId.value = pageId;
-  selectedId.value = "";
-  rightTab.value = "page";
-  resetHistory();
-  dirty.value = false;
-  saveStatus.value = "已保存";
-  await nextTick();
-}
-
-function openAddPage() {
+function openAddPage(isLogin: boolean) {
   pageDialog.mode = "add";
+  pageDialog.isLogin = isLogin;
   pageDialog.pageId = "";
-  pageDialog.name = `页面 ${pages.value.length + 1}`;
+  pageDialog.name = isLogin ? "登录页" : `页面 ${pages.value.length + 1}`;
   pageDialog.visible = true;
-  nextTick(() => {
-    pageDialogInput.value?.focus();
-    pageDialogInput.value?.select();
-  });
+  nextTick(() => pageDialogInput.value?.focus?.());
 }
-
-function openRenamePage(page: Display2DPage) {
+function openRenamePage(page: any) {
   pageDialog.mode = "rename";
+  pageDialog.isLogin = false;
   pageDialog.pageId = page.id;
   pageDialog.name = page.name;
   pageDialog.visible = true;
-  nextTick(() => {
-    pageDialogInput.value?.focus();
-    pageDialogInput.value?.select();
-  });
-}
-
-function closePageDialog() {
-  pageDialog.visible = false;
+  nextTick(() => pageDialogInput.value?.focus?.());
 }
 
 async function confirmPageDialog() {
@@ -1315,151 +605,854 @@ async function confirmPageDialog() {
     return;
   }
   const mode = pageDialog.mode;
+  const isLogin = pageDialog.isLogin;
   const targetId = pageDialog.pageId;
   pageDialog.visible = false;
   if (mode === "add") {
-    await createPage(name);
+    if (isLogin && pages.value.some((p) => p.isLogin)) {
+      message.warning("登录页已存在，每个应用仅允许一个登录页");
+      return;
+    }
+    if (dirty.value) await saveCurrentPage(true);
+    try {
+      const response: any = await displayModelApi.displayModelPageAdd({ muid: uid.value, pageName: name, pageType: 1, isLogin: isLogin ? 1 : 0 });
+      const data = response?.data || {};
+      if (Number(data.code) !== 0) {
+        message.error(data.msg || "新增页面失败");
+        return;
+      }
+      const newId = String(data.pageId || data.PageId || data.page_id || data.page?.PageId || data.page?.pageId || "");
+      await fetchPages(newId || undefined);
+      message.success("页面已添加");
+    } catch {
+      message.error("新增页面失败");
+    }
   } else {
-    await renamePage(targetId, name);
-  }
-}
-
-async function createPage(name: string) {
-  if (!uid.value) return;
-  if (dirty.value) await saveCurrentPage(true);
-  try {
-    const response = await displayModelApi.displayModelPageAdd({ muid: uid.value, pageName: name, pageType: 1 });
-    const data = response?.data || {};
-    if (Number(data.code) !== 0) {
-      message.error(data.msg || "新增页面失败");
-      return;
+    try {
+      const response: any = await displayModelApi.displayModelPageEdit({ pageid: targetId, pageName: name });
+      const data = response?.data || {};
+      if (Number(data.code) !== 0) {
+        message.error(data.msg || "重命名失败");
+        return;
+      }
+      const page = pages.value.find((p) => p.id === targetId);
+      if (page) {
+        page.name = name;
+        page.layer.PageName = name;
+      }
+      if (targetId === currentPageId.value) markDirty();
+      message.success("页面已重命名");
+    } catch {
+      message.error("重命名失败");
     }
-    const newId = String(data.pageId || data.PageId || data.page_id || data.page?.PageId || data.page?.pageId || data.data?.PageId || "");
-    await fetchPages(newId || undefined);
-    message.success("页面已添加");
-  } catch (error) {
-    message.error("新增页面失败");
   }
 }
 
-async function renamePage(pageId: string, name: string) {
-  if (!pageId) return;
-  try {
-    const response = await displayModelApi.displayModelPageEdit({ pageid: pageId, pageName: name });
-    const data = response?.data || {};
-    if (Number(data.code) !== 0) {
-      message.error(data.msg || "重命名失败");
-      return;
-    }
-    const page = pages.value.find((entry) => entry.id === pageId);
-    if (page) page.name = name;
-    if (pageId === currentPageId.value) markDirty();
-    message.success("页面已重命名");
-  } catch (error) {
-    message.error("重命名失败");
-  }
-}
-
-async function copyCurrentPage() {
-  const page = currentPage.value;
-  if (!page || !uid.value) return;
+async function copyPage(page?: any) {
+  const target = page || currentPage.value;
+  if (!target) return;
   if (dirty.value) await saveCurrentPage(true);
-  const oldIds = new Set(pages.value.map((entry) => entry.id));
+  const oldIds = new Set(pages.value.map((p) => p.id));
   try {
-    const response = await displayModelApi.displayModelPageCopy({ muid: uid.value, pageid: page.id });
+    const response: any = await displayModelApi.displayModelPageCopy({ muid: uid.value, pageid: target.id });
     const data = response?.data || {};
     if (Number(data.code) !== 0) {
       message.error(data.msg || "复制页面失败");
       return;
     }
-    const createdId = String(data.pageId || data.PageId || data.page_id || data.page?.PageId || data.page?.pageId || "");
+    const createdId = String(data.pageId || data.PageId || data.page_id || "");
     if (createdId && !oldIds.has(createdId)) {
       await fetchPages(createdId);
     } else {
-      const listResponse = await displayModelApi.getDisplayModelLayerData({ muid: uid.value, pageType: 1 });
-      const listData = listResponse?.data || {};
-      const list = extractPageList(listData).map((raw: unknown) => normalize2DPage(raw));
-      const created = list.find((entry: Display2DPage) => !oldIds.has(entry.id));
+      const listResponse: any = await displayModelApi.getDisplayModelLayerData({ muid: uid.value, pageType: 1 });
+      const list = extractPageList(listResponse?.data || {}).map((raw: any) => normalize2DPayload(raw));
+      const created = list.find((p: any) => !oldIds.has(p.id));
       await fetchPages(created ? created.id : undefined);
     }
     message.success("页面已复制");
-  } catch (error) {
+  } catch {
     message.error("复制页面失败");
   }
 }
 
-async function setCurrentHome() {
-  const page = currentPage.value;
-  if (!page || page.isHome || !uid.value) return;
+async function setHome(page?: any) {
+  const target = page || currentPage.value;
+  if (!target || target.isHome || !uid.value) return;
   try {
-    const response = await displayModelApi.displayModelPageSetHome({ muid: uid.value, pageid: page.id });
+    const response: any = await displayModelApi.displayModelPageSetHome({ muid: uid.value, pageid: target.id });
     const data = response?.data || {};
     if (Number(data.code) !== 0) {
       message.error(data.msg || "设置首页失败");
       return;
     }
-    pages.value.forEach((entry) => {
-      entry.isHome = entry.id === page.id;
-    });
+    pages.value.forEach((p) => (p.isHome = p.id === target.id));
     markDirty();
     message.success("已设为首页");
-  } catch (error) {
+  } catch {
     message.error("设置首页失败");
   }
 }
 
-function deleteCurrentPage() {
-  const page = currentPage.value;
-  if (!page || pages.value.length <= 1) return;
+function deletePage(page?: any) {
+  const target = page || currentPage.value;
+  if (!target || pages.value.length <= 1) return;
   confirm({
     title: "删除页面",
-    content: `确定删除页面「${page.name}」吗？此操作不可恢复。`,
+    content: `确定删除页面「${target.name}」吗？此操作不可恢复。`,
     okText: "删除",
     cancelText: "取消",
-    okType: "danger",
     onOk: async () => {
       try {
-        const response = await displayModelApi.displayModelPageDel({ pageid: page.id, muid: uid.value });
+        const response: any = await displayModelApi.displayModelPageDel({ pageid: target.id, muid: uid.value });
         const data = response?.data || {};
         if (Number(data.code) !== 0) {
           message.error(data.msg || "删除页面失败");
           return;
         }
+        if (target.id === currentPageId.value) currentPageId.value = "";
         await fetchPages();
         message.success("页面已删除");
-      } catch (error) {
+      } catch {
         message.error("删除页面失败");
       }
     }
   });
 }
 
-async function movePage(direction: number) {
-  const index = pageIndex.value;
-  const targetIndex = index + direction;
-  if (index < 0 || targetIndex < 0 || targetIndex >= pages.value.length) return;
+async function sortPages(from: number, to: number) {
   const list = [...pages.value];
-  const temp = list[index];
-  list[index] = list[targetIndex];
-  list[targetIndex] = temp;
-  list.forEach((page, order) => {
-    page.sortOrder = order;
-  });
+  if (from < 0 || to < 0 || from >= list.length || to >= list.length) return;
+  const [moved] = list.splice(from, 1);
+  list.splice(to, 0, moved);
+  list.forEach((p, idx) => (p.sortOrder = idx));
   pages.value = list;
+  markDirty();
   try {
     await displayModelApi.displayModelPageSort({
       muid: uid.value,
-      pages: list.map((page, order) => ({ page_id: page.id, sort_order: order }))
+      pages: list.map((p, idx) => ({ page_id: p.id, page_id_str: p.id, pageId: p.id, sort_order: idx, sortOrder: idx }))
     });
-  } catch (error) {
-    // 本地排序已生效，远端排序失败时下次刷新页面会恢复服务端顺序。
+  } catch {
+    // 本地已排序
   }
 }
 
-function triggerImport() {
-  importFileInput.value?.click();
+/* ------------------------------ 选择与组件操作 ------------------------------ */
+function onSelectCells(ids: string[]) {
+  selectedIds.value = ids;
 }
 
+function addCellFromItem(item: any, x?: number, y?: number) {
+  const page = currentPage.value;
+  if (!page) return;
+  const shape = item.shape || item.type || "view-svg-rect";
+  const meta = item.label || item.imageURL ? item : { ...get2DComponentMeta(shape), ...item };
+  let cell = create2DCellFromShape(shape, meta, { x: x ?? 80 + (page.cells.length % 8) * 28, y: y ?? 80 + (page.cells.length % 8) * 24 });
+  cell = normalize2DCell(cell, page.cells.length);
+  cell.data.detail.name = item.label || item.name || item.text || cell.data.detail.name;
+  cell.data.detail.style.position.zIndex = page.cells.reduce((max, c) => Math.max(max, Number(c.zIndex ?? 0)), 0) + 1;
+  cell.zIndex = cell.data.detail.style.position.zIndex;
+  const maxW = Number(page.layer.width) || 1920;
+  const maxH = Number(page.layer.height) || 1080;
+  const pos = cell.data.detail.style.position;
+  pos.x = Math.max(0, Math.min(maxW - pos.w, pos.x));
+  pos.y = Math.max(0, Math.min(maxH - pos.h, pos.y));
+  cell.position = { x: pos.x, y: pos.y };
+  cell.size = { width: pos.w, height: pos.h };
+  pushHistory();
+  page.cells.push(cell);
+  selectedIds.value = [cell.id];
+  markDirty();
+}
+
+function addFromPaletteClick(item: any) {
+  addCellFromItem(item);
+}
+
+function onDropComponent({ item, x, y }: { item: any; x: number; y: number }) {
+  const shape = item.shape || "view-svg-rect";
+  const meta = get2DComponentMeta(shape) || {};
+  const defaultPos = meta.defaultStyle?.position || { w: 160, h: 100 };
+  addCellFromItem(item, Math.round(x - (defaultPos.w || 160) / 2), Math.round(y - (defaultPos.h || 100) / 2));
+}
+
+function onCellDblClick(cell: any) {
+  const detail = cell.data?.detail;
+  if (!detail) return;
+  if (detail.type === "ism-remote-component") {
+    activeMenu.value = "ISMToolBox";
+  }
+  selectedIds.value = [cell.id];
+}
+
+function selectedCells() {
+  const page = currentPage.value;
+  if (!page) return [];
+  const set = new Set(selectedIds.value);
+  return page.cells.filter((c) => set.has(c.id));
+}
+
+function deleteSelected() {
+  const page = currentPage.value;
+  if (!page || !selectedIds.value.length) return;
+  pushHistory();
+  page.cells = page.cells.filter((c) => !selectedIds.value.includes(c.id));
+  selectedIds.value = [];
+  markDirty();
+}
+
+function copySelected() {
+  const cell = selectedCells()[0];
+  if (cell) clipboardCell.value = deepClone(cell);
+}
+function pasteClipboard() {
+  const page = currentPage.value;
+  const src = clipboardCell.value;
+  if (!page || !src) return;
+  pushHistory();
+  const copy = clone2DCell(src, 32);
+  const pos = copy.data.detail.style.position;
+  pos.x = Math.min(Number(page.layer.width) - pos.w, Math.max(0, pos.x));
+  pos.y = Math.min(Number(page.layer.height) - pos.h, Math.max(0, pos.y));
+  copy.position = { x: pos.x, y: pos.y };
+  copy.zIndex = page.cells.reduce((m, c) => Math.max(m, Number(c.zIndex ?? 0)), 0) + 1;
+  copy.data.detail.style.zIndex = copy.zIndex;
+  page.cells.push(copy);
+  selectedIds.value = [copy.id];
+  markDirty();
+}
+function duplicateSelected() {
+  copySelected();
+  pasteClipboard();
+}
+
+function reorder(direction: "up" | "down" | "front" | "back") {
+  const page = currentPage.value;
+  const cell = selectedCells()[0];
+  if (!page || !cell) return;
+  pushHistory();
+  const sorted = [...page.cells].sort((a, b) => Number(a.zIndex ?? 0) - Number(b.zIndex ?? 0));
+  const idx = sorted.findIndex((c) => c.id === cell.id);
+  if (idx < 0) return;
+  let target = idx;
+  if (direction === "up") target = Math.min(sorted.length - 1, idx + 1);
+  if (direction === "down") target = Math.max(0, idx - 1);
+  if (direction === "front") target = sorted.length - 1;
+  if (direction === "back") target = 0;
+  sorted.splice(idx, 1);
+  sorted.splice(target, 0, cell);
+  sorted.forEach((c, i) => {
+    c.zIndex = i + 1;
+    if (c.data?.detail?.style) c.data.detail.style.zIndex = i + 1;
+  });
+  page.cells = sorted;
+  markDirty();
+}
+
+function mutateSelectedTransform(fn: (cells: any[], page: any) => void) {
+  const page = currentPage.value;
+  const cells = selectedCells();
+  if (!page || !cells.length) return;
+  pushHistory();
+  fn(cells, page);
+  afterLayoutChange();
+}
+
+function afterLayoutChange() {
+  for (const cell of selectedCells()) {
+    const pos = cell.data.detail.style.position;
+    cell.position = { x: pos.x, y: pos.y };
+    cell.size = { width: pos.w, height: pos.h };
+  }
+  markDirty();
+}
+
+function rotateSelected(delta: number) {
+  mutateSelectedTransform((cells) => {
+    for (const cell of cells) {
+      const style = cell.data.detail.style;
+      if (Number(style.transform) === -1099 || Number(style.transform) === -1098) continue;
+      style.transform = (Number(style.transform) || 0) + delta;
+    }
+  });
+}
+
+function flipSelected(axis: "h" | "v") {
+  mutateSelectedTransform((cells) => {
+    for (const cell of cells) {
+      const style = cell.data.detail.style;
+      const sentinel = axis === "h" ? -1099 : -1098;
+      style.transform = Number(style.transform) === sentinel ? 0 : sentinel;
+    }
+  });
+}
+
+function alignSelected(mode: "top" | "bottom" | "left" | "right" | "distributeH" | "distributeV") {
+  const page = currentPage.value;
+  const cells = selectedCells();
+  if (!page || !cells.length) return;
+  pushHistory();
+  const W = Number(page.layer.width) || 1920;
+  const H = Number(page.layer.height) || 1080;
+  if (["top", "bottom", "left", "right"].includes(mode)) {
+    const ref = cells.length > 1 ? null : { x: 0, y: 0, w: W, h: H };
+    for (const cell of cells) {
+      const pos = cell.data.detail.style.position;
+      if (mode === "left") pos.x = ref ? 0 : Math.min(...cells.map((c) => c.data.detail.style.position.x));
+      if (mode === "right") pos.x = ref ? W - pos.w : Math.max(...cells.map((c) => c.data.detail.style.position.x + c.data.detail.style.position.w - pos.w));
+      if (mode === "top") pos.y = ref ? 0 : Math.min(...cells.map((c) => c.data.detail.style.position.y));
+      if (mode === "bottom") pos.y = ref ? H - pos.h : Math.max(...cells.map((c) => c.data.detail.style.position.y + c.data.detail.style.position.h - pos.h));
+    }
+  } else if (cells.length > 2) {
+    const horizontal = mode === "distributeH";
+    const sorted = [...cells].sort((a, b) => {
+      const pa = a.data.detail.style.position;
+      const pb = b.data.detail.style.position;
+      return horizontal ? pa.x - pb.x : pa.y - pb.y;
+    });
+    const first = sorted[0].data.detail.style.position;
+    const last = sorted[sorted.length - 1].data.detail.style.position;
+    const totalSize = sorted.reduce((s, c) => s + (horizontal ? c.data.detail.style.position.w : c.data.detail.style.position.h), 0);
+    const span = horizontal ? last.x + last.w - first.x : last.y + last.h - first.y;
+    const gap = (span - totalSize) / (sorted.length - 1);
+    let cursor = horizontal ? first.x : first.y;
+    for (const cell of sorted) {
+      const pos = cell.data.detail.style.position;
+      if (horizontal) {
+        pos.x = Math.round(cursor);
+        cursor += pos.w + gap;
+      } else {
+        pos.y = Math.round(cursor);
+        cursor += pos.h + gap;
+      }
+    }
+  }
+  afterLayoutChange();
+}
+
+function lockSelected(lock: boolean) {
+  const cells = selectedCells();
+  if (!cells.length) return;
+  pushHistory();
+  for (const cell of cells) {
+    if (cell.data) cell.data.locked = lock;
+  }
+  markDirty();
+}
+
+function unlockAll() {
+  const page = currentPage.value;
+  if (!page) return;
+  pushHistory();
+  for (const cell of page.cells) {
+    if (cell.data) cell.data.locked = false;
+  }
+  markDirty();
+}
+
+function selectAll() {
+  const page = currentPage.value;
+  if (!page) return;
+  selectedIds.value = page.cells.filter((c) => !c.data?.locked && c.shape !== "edge").map((c) => c.id);
+}
+
+function groupSelected() {
+  const page = currentPage.value;
+  const cells = selectedCells();
+  if (!page || cells.length < 2) {
+    message.warning("请至少选择两个组件进行组合");
+    return;
+  }
+  pushHistory();
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  for (const cell of cells) {
+    const b = cellBounds(cell);
+    minX = Math.min(minX, b.x);
+    minY = Math.min(minY, b.y);
+    maxX = Math.max(maxX, b.x + b.w);
+    maxY = Math.max(maxY, b.y + b.h);
+  }
+  const groupId = makeId("group");
+  for (const cell of cells) {
+    cell.data.groupId = groupId;
+    if (cell.parent === undefined) cell.parent = undefined;
+  }
+  const groupCell: any = {
+    id: groupId,
+    shape: "view-ism-group-node",
+    position: { x: minX, y: minY },
+    size: { width: maxX - minX, height: maxY - minY },
+    zIndex: Math.min(...cells.map((c) => Number(c.zIndex ?? 0))),
+    attrs: { body: { fill: "transparent" } },
+    data: {
+      locked: false, editMode: true, IsToolBox: false, showDeviceUuid: false, UpdateNodeFlag: 0,
+      detail: {
+        identifier: "view-ism-group-node", name: "组合", type: "view-ism-group-node", isCanvas: false,
+        style: {
+          position: { x: minX, y: minY, w: maxX - minX, h: maxY - minY }, points: [], visible: 1,
+          zIndex: Math.min(...cells.map((c) => Number(c.zIndex ?? 0))), transform: 0, backColor: "transparent",
+          foreColor: "#000000", borderWidth: 1, BorderEdges: [1, 1, 1, 1], opacity: 1, borderStyle: "dashed",
+          borderColor: "#13c2c2", textAlign: "center", fontFamily: "Microsoft YaHei", fontWeight: 400, italic: 0,
+          letterSpacing: 0, fontSize: 12, radius: 0, lineWidth: 1, setLineDash: 0, text: "", imageURL: "", diy: []
+        },
+        dataBind: [], action: [], active: [],
+        animate: { selected: [], condition: {}, isExpression: false, animateList: [], animateElement: [] }
+      }
+    }
+  };
+  page.cells.unshift(groupCell);
+  selectedIds.value = [groupId];
+  markDirty();
+  message.success("已组合");
+}
+
+function ungroupSelected() {
+  const page = currentPage.value;
+  if (!page) return;
+  const groupCells = selectedCells().filter((c) => c.shape === "view-ism-group-node");
+  const groups = new Set<string>(groupCells.map((c) => c.id));
+  for (const cell of page.cells) {
+    if (cell.data?.groupId) groups.add(cell.data.groupId);
+  }
+  if (!groups.size) return;
+  pushHistory();
+  page.cells.forEach((cell) => {
+    if (cell.data?.groupId && groups.has(cell.data.groupId)) delete cell.data.groupId;
+  });
+  page.cells = page.cells.filter((c) => !groups.has(c.id));
+  selectedIds.value = [];
+  markDirty();
+  message.success("已解组");
+}
+
+/* ------------------------------ 工具栏 ------------------------------ */
+function onToolbarAction(action: string, payload?: any) {
+  switch (action) {
+    case "import":
+      importInput.value?.click();
+      break;
+    case "export":
+      exportScene();
+      break;
+    case "save":
+      saveCurrentPage();
+      break;
+    case "lvgl":
+      lvglDialog.open = true;
+      break;
+    case "gallery":
+      openGallery("image");
+      break;
+    case "template2d":
+      templateDialog.open = true;
+      break;
+    case "preview":
+      previewApp();
+      break;
+    case "aiScene":
+      aiDialog.open = true;
+      break;
+    case "delete":
+      deleteSelected();
+      break;
+    case "formatPainter":
+      toggleFormatPainter();
+      break;
+    case "undo":
+      undo();
+      break;
+    case "redo":
+      redo();
+      break;
+    case "zoomOut":
+      setZoom(zoom.value - 0.1);
+      break;
+    case "zoomIn":
+      setZoom(zoom.value + 0.1);
+      break;
+    case "zoom":
+      if (payload) setZoom(Number(payload) / 100);
+      break;
+    case "moveUp":
+      reorder("up");
+      break;
+    case "moveDown":
+      reorder("down");
+      break;
+    case "moveFront":
+      reorder("front");
+      break;
+    case "moveBack":
+      reorder("back");
+      break;
+    case "rotateCw":
+      rotateSelected(90);
+      break;
+    case "rotateCcw":
+      rotateSelected(-90);
+      break;
+    case "flipVertical":
+      flipSelected("v");
+      break;
+    case "flipHorizontal":
+      flipSelected("h");
+      break;
+    case "distributeVertical":
+      alignSelected("distributeV");
+      break;
+    case "distributeHorizontal":
+      alignSelected("distributeH");
+      break;
+    case "alignTop":
+      alignSelected("top");
+      break;
+    case "alignBottom":
+      alignSelected("bottom");
+      break;
+    case "alignLeft":
+      alignSelected("left");
+      break;
+    case "alignRight":
+      alignSelected("right");
+      break;
+    case "selectAll":
+      selectAll();
+      break;
+    case "lock":
+      lockSelected(true);
+      break;
+    case "unlockAll":
+      unlockAll();
+      break;
+    case "group":
+      groupSelected();
+      break;
+    case "ungroup":
+      ungroupSelected();
+      break;
+    case "help":
+      helpDialog.open = true;
+      break;
+    case "json":
+      jsonDialog.open = true;
+      break;
+    default:
+      break;
+  }
+}
+
+function toggleFormatPainter() {
+  if (isFormatPainter.value) {
+    isFormatPainter.value = false;
+    formatStyle.value = null;
+    return;
+  }
+  const cell = selectedCells()[0];
+  if (!cell) {
+    message.warning("请先选中要复制样式的组件");
+    return;
+  }
+  formatStyle.value = deepClone(cell.data.detail.style);
+  isFormatPainter.value = true;
+  message.info("格式刷已启用，点击目标组件应用样式");
+}
+
+function applyFormat(targetCell: any) {
+  if (!formatStyle.value || !targetCell?.data?.detail) return;
+  pushHistory();
+  const style = deepClone(formatStyle.value);
+  // 保留目标位置/尺寸
+  const targetPos = deepClone(props(targetCell));
+  style.position = targetPos;
+  targetCell.data.detail.style = { ...targetCell.data.detail.style, ...style, position: targetPos };
+  isFormatPainter.value = false;
+  formatStyle.value = null;
+  markDirty();
+}
+function props(cell: any) {
+  return cell.data?.detail?.style?.position || { x: 0, y: 0, w: 100, h: 100 };
+}
+
+function setZoom(v: number) {
+  zoom.value = Math.max(0.1, Math.min(3, Number.isFinite(v) ? v : 1));
+}
+function fitCanvas() {
+  const page = currentPage.value;
+  const el = document.querySelector(".editor-canvas-container") as HTMLElement | null;
+  if (!page || !el) return;
+  const w = Math.max(200, el.clientWidth - 60);
+  const h = Math.max(200, el.clientHeight - 60);
+  const scale = Math.min(w / (Number(page.layer.width) || 1920), h / (Number(page.layer.height) || 1080), 1.5);
+  setZoom(Math.max(0.1, scale));
+}
+
+function locateCell(id: string) {
+  const page = currentPage.value;
+  const cell = page?.cells.find((c) => c.id === id);
+  if (!cell) return;
+  selectedIds.value = [id];
+  canvasRef.value?.scrollToCell?.(cell);
+}
+
+/* ------------------------------ 右键菜单动作 ------------------------------ */
+function onContextAction(action: string, cell: any) {
+  switch (action) {
+    case "Paste":
+      pasteClipboard();
+      break;
+    case "Copy":
+      copySelected();
+      break;
+    case "Delete":
+      deleteSelected();
+      break;
+    case "Lock":
+      if (cell) {
+        if (selectedIds.value.includes(cell.id)) lockSelected(true);
+        else {
+          pushHistory();
+          if (cell.data) cell.data.locked = true;
+          markDirty();
+        }
+      }
+      break;
+    case "UnLock":
+      if (cell) {
+        pushHistory();
+        if (cell.data) cell.data.locked = false;
+        markDirty();
+      }
+      break;
+    case "PageAttr":
+      selectedIds.value = [];
+      break;
+    case "Group":
+    case "GroupTogether":
+      groupSelected();
+      break;
+    case "UnGroup":
+      ungroupSelected();
+      break;
+    case "AllSelect":
+      selectAll();
+      break;
+    case "topAlign":
+      alignSelected("top");
+      break;
+    case "bottomAlign":
+      alignSelected("bottom");
+      break;
+    case "leftAlign":
+      alignSelected("left");
+      break;
+    case "rightAlign":
+      alignSelected("right");
+      break;
+    case "VerticalEquidistant":
+      alignSelected("distributeV");
+      break;
+    case "HorizontalEquidistant":
+      alignSelected("distributeH");
+      break;
+    case "Revolve":
+      rotateSelected(90);
+      break;
+    case "Reverse":
+      rotateSelected(-90);
+      break;
+    case "FlipVertical":
+      flipSelected("v");
+      break;
+    case "FlipHorizontally":
+      flipSelected("h");
+      break;
+    case "ConnectShow":
+      connectVisible.value = true;
+      message.info("已显示连接点");
+      break;
+    case "ConnectHide":
+      connectVisible.value = false;
+      message.info("已隐藏连接点");
+      break;
+    case "AuxiliaryLine":
+      showGuides.value = true;
+      break;
+    case "AuxiliaryLineClose":
+      showGuides.value = false;
+      break;
+    case "ShowMinMap":
+      showMinimap.value = true;
+      break;
+    case "HideMinMap":
+      showMinimap.value = false;
+      break;
+    case "apply-format":
+      applyFormat(cell);
+      break;
+    case "DeleteVertex": {
+      const target = cell || selectedCells()[0];
+      if (!target) break;
+      const handles = Array.isArray(target.vertices) ? target.vertices : target.data?.detail?.style?.points;
+      if (Array.isArray(handles) && handles.length) {
+        pushHistory();
+        handles.pop();
+        if (Array.isArray(target.data?.detail?.style?.points) && target.data.detail.style.points !== handles) {
+          target.data.detail.style.points.pop();
+        }
+        markDirty();
+        message.success("已删除顶点");
+      }
+      break;
+    }
+    case "zoomIn":
+      setZoom(zoom.value + 0.1);
+      break;
+    case "zoomOut":
+      setZoom(zoom.value - 0.1);
+      break;
+    default:
+      break;
+  }
+}
+
+function onNodeTrigger(cell: any, payload: any) {
+  // 编辑态仅选中组件，不执行运行动作
+  if (payload) selectedIds.value = [cell.id];
+}
+function onNodeNavigate(cell: any, _payload: any) {
+  selectedIds.value = [cell.id];
+}
+
+/* ------------------------------ 对话框回调 ------------------------------ */
+function openGallery(mediaType: "image" | "page", target: "page" | "cell" = "page") {
+  gallery.mediaType = mediaType;
+  gallery.target = target;
+  gallery.open = true;
+}
+function openGalleryFor(dir: string) {
+  openGallery(dir === "page" ? "page" : "image", dir === "page" ? "page" : "cell");
+}
+function onGallerySelect({ url }: { url: string }) {
+  const page = currentPage.value;
+  if (!page) return;
+  pushHistory();
+  if (gallery.target === "page") {
+    page.layer.backgroundImage = url;
+  } else {
+    const cell = selectedCells()[0];
+    if (cell) cell.data.detail.style.imageURL = url;
+  }
+  markDirty();
+}
+function onVideoSelect({ url, item }: { url: string; item?: any }) {
+  if (!currentPage.value) return;
+  const cell = create2DCellFromShape("ism-view-base-video", get2DComponentMeta("ism-view-base-video"), { x: 120, y: 120 });
+  cell.data.detail.style.diy = cell.data.detail.style.diy || [];
+  const videoUrlField = { key: "VideoUrl", name: "视频地址", type: 8, value: url };
+  const exist = cell.data.detail.style.diy.find((f: any) => f.key === "VideoUrl");
+  if (exist) exist.value = url;
+  else cell.data.detail.style.diy.push(videoUrlField);
+  cell.data.detail.style.imageURL = url;
+  cell.data.detail.raw = item;
+  pushHistory();
+  currentPage.value.cells.push(cell);
+  selectedIds.value = [cell.id];
+  markDirty();
+  videoDialog.open = false;
+}
+
+function openDeviceDataDialog(payload: any) {
+  deviceDialog.context = payload;
+  deviceDialog.deviceSN = payload?.bind?.deviceSN || payload?.condition?.deviceSN || "";
+  deviceDialog.open = true;
+}
+function onDeviceSnUpdate(sn: string) {
+  deviceDialog.deviceSN = sn;
+}
+function onDevicePointSelect(point: any) {
+  const ctx = deviceDialog.context || {};
+  if (ctx.bind) {
+    ctx.bind.dataID = point.dataID;
+    ctx.bind.dataName = point.dataName;
+    ctx.bind.deviceSN = point.deviceSN;
+    ctx.bind.isBandDevice = !!point.deviceSN;
+  }
+  if (ctx.condition) {
+    ctx.condition.dataID = point.dataID;
+    ctx.condition.dataName = point.dataName;
+    ctx.condition.deviceSN = point.deviceSN;
+    ctx.condition.isBandDevice = !!point.deviceSN;
+    if (ctx.condition.dataUnit === undefined) ctx.condition.dataUnit = point.dataUnit;
+  }
+  markDirty();
+}
+
+function openLinkDialog(act: any) {
+  if (!act.link) {
+    act.link = {
+      linkType: "Inside",
+      isPopUp: false,
+      width: 800,
+      height: 600,
+      title: "",
+      autoClose: false,
+      External: "",
+      ExternalSource: { Url: "", Page: "" },
+      OpenExternalType: "Current",
+      Inside: { displayUUID: "", pageUUID: "", displayType: 1 }
+    };
+  }
+  if (!act.link.Inside) act.link.Inside = { displayUUID: "", pageUUID: "", displayType: 1 };
+  if (!act.link.ExternalSource) act.link.ExternalSource = { Url: act.link.External || "", Page: "" };
+  linkDialog.link = act.link;
+  linkDialog.open = true;
+}
+
+async function applyAiScene({ cells, layer, mode }: { cells: any[]; layer?: any; mode: "replace" | "append" }) {
+  const page = currentPage.value;
+  if (!page) return;
+  pushHistory();
+  const normalized = cells.map((c, idx) => normalize2DCell(c, idx));
+  if (mode === "replace") {
+    page.cells = normalized;
+    if (layer) page.layer = { ...page.layer, ...layer };
+  } else {
+    const base = page.cells.reduce((m, c) => Math.max(m, Number(c.zIndex ?? 0)), 0);
+    normalized.forEach((c, idx) => {
+      c.id = makeId("cell");
+      c.zIndex = base + idx + 1;
+      if (c.data?.detail?.style) c.data.detail.style.zIndex = c.zIndex;
+      page.cells.push(c);
+    });
+  }
+  selectedIds.value = [];
+  markDirty();
+}
+
+function applyTemplate({ id, mode }: { id: string; mode: "replace" | "append" }) {
+  const page = currentPage.value;
+  if (!page) return;
+  pushHistory();
+  const scene = build2DTemplateScene(id, Number(page.layer.width) || 1920, Number(page.layer.height) || 1080);
+  const cells = (scene.components.cells || []).map((c, idx) => normalize2DCell(c, idx));
+  if (mode === "replace") {
+    page.cells = cells;
+    page.layer = { ...page.layer, ...scene.layer, PageName: page.name, PageId: page.id };
+  } else {
+    const base = page.cells.reduce((m, c) => Math.max(m, Number(c.zIndex ?? 0)), 0);
+    cells.forEach((c, idx) => {
+      c.id = makeId("cell");
+      c.zIndex = base + idx + 1;
+      page.cells.push(c);
+    });
+  }
+  selectedIds.value = [];
+  markDirty();
+  message.success("模板已应用");
+  templateDialog.open = false;
+}
+
+/* ------------------------------ 文件与预览 ------------------------------ */
 function downloadText(filename: string, content: string) {
   const blob = new Blob([content], { type: "application/json;charset=utf-8" });
   const url = URL.createObjectURL(blob);
@@ -1476,40 +1469,56 @@ function exportScene() {
   const page = currentPage.value;
   if (!page) return;
   try {
-    const payload = {
-      version: 1,
-      pageName: page.name,
-      layer: deepClone(page.layer),
-      components: { cells: deepClone(page.cells) }
-    };
+    const scene = serialize2DScene(page.layer, page.cells);
+    const payload = { version: 1, pageName: page.name, pageId: page.id, ...scene };
     const encrypted = String(encryptSm(JSON.stringify(payload)));
     const safeName = (page.name || "scene").replace(/[\\/:*?"<>|]/g, "_");
     downloadText(`${safeName}.fcx2d.json`, encrypted);
     message.success("场景已导出");
-  } catch (error) {
+  } catch {
     message.error("导出失败");
   }
 }
 
 function onImportFile(event: Event) {
   const input = event.target as HTMLInputElement;
-  const file = input.files && input.files[0];
+  const file = input.files?.[0];
   if (!file) return;
   const reader = new FileReader();
   reader.onload = () => {
     try {
       const text = String(reader.result || "").trim();
-      let payload: unknown = null;
+      let payload: any;
       try {
-        const decrypted = String(decryptSm(text));
-        payload = JSON.parse(decrypted);
+        payload = JSON.parse(String(decryptSm(text)));
       } catch {
         payload = JSON.parse(text);
       }
-      const record = payload && typeof payload === "object" ? (payload as Record<string, unknown>) : {};
-      const source = record.saveData && typeof record.saveData === "object" ? (record.saveData as Record<string, unknown>) : record;
-      thisApplyImportedScene(source, record);
-    } catch (error) {
+      const page = currentPage.value;
+      if (!page) return;
+      const source = payload?.saveData && typeof payload.saveData === "object" ? payload.saveData : payload;
+      const normalized = normalize2DPayload({
+        Layer: source.layer || payload.layer,
+        Components: source.components || payload.components || source,
+        PageName: payload.pageName
+      });
+      if (!normalized.cells.length) {
+        message.warning("导入文件中没有可用的场景数据");
+        return;
+      }
+      pushHistory();
+      if (source.layer || payload.layer) page.layer = { ...page.layer, ...normalized.layer, PageName: page.name, PageId: page.id };
+      page.cells = normalized.cells.map((c, idx) => {
+        const next = deepClone(c);
+        next.id = makeId("cell");
+        next.zIndex = idx + 1;
+        if (next.data?.detail?.style) next.data.detail.style.zIndex = idx + 1;
+        return next;
+      });
+      selectedIds.value = [];
+      markDirty();
+      message.success("场景已导入");
+    } catch {
       message.error("导入失败：文件格式不正确或已损坏");
     }
   };
@@ -1517,42 +1526,67 @@ function onImportFile(event: Event) {
   input.value = "";
 }
 
-function thisApplyImportedScene(source: Record<string, unknown>, rootRecord: Record<string, unknown>) {
-  const page = currentPage.value;
-  if (!page) return;
-  const normalized = normalize2DPage({
-    Layer: source.layer || rootRecord.layer,
-    Components: source.components || rootRecord.components || source,
-    PageName: rootRecord.pageName
-  });
-  if (!normalized.cells.length && !Array.isArray((source.components as Record<string, unknown> | undefined)?.cells)) {
-    message.warning("导入文件中没有可用的场景数据");
-    return;
-  }
-  pushHistory();
-  page.layer = normalized.layer;
-  page.cells = normalized.cells.map((cell, index) => {
-    const nextCell = deepClone(cell);
-    nextCell.id = makeId("cell");
-    nextCell.zIndex = index;
-    return nextCell;
-  });
-  selectedId.value = "";
-  rightTab.value = "page";
-  markDirty();
-  nextTick(fitCanvas);
-  message.success("场景已导入");
-}
-
 async function previewApp() {
+  if (!currentPage.value) return;
   if (dirty.value) {
     const saved = await saveCurrentPage(true);
     if (!saved) return;
+  }
+  try {
+    const scene = serialize2DScene(currentPage.value.layer, currentPage.value.cells);
+    localStorage.setItem(
+      `ism:2d-preview:${uid.value}`,
+      JSON.stringify({ pageId: currentPage.value.id, pageName: currentPage.value.name, sceneId: currentPage.value.id, sceneName: currentPage.value.name, ...scene })
+    );
+  } catch {
+    // localStorage 不可用时仍走后端加载
   }
   const resolved = router.resolve(`/AppRun/${uid.value}`);
   window.open(resolved.href, "_blank");
 }
 
+/* ------------------------------ JSON 与代码 ------------------------------ */
+async function copyJson() {
+  try {
+    await navigator.clipboard.writeText(jsonPreview.value);
+    message.success("已复制 JSON");
+  } catch {
+    message.warning("复制失败，请手动选择复制");
+  }
+}
+function openJsonEditor() {
+  jsonDialog.open = false;
+  codeDialog.context = { kind: "page-json" };
+  codeDialog.title = "编辑页面 JSON";
+  codeDialog.mode = "json";
+  codeDialog.value = jsonPreview.value;
+  codeDialog.open = true;
+}
+function onCodeConfirm(value: string) {
+  if (codeDialog.context?.kind !== "page-json") return;
+  const page = currentPage.value;
+  if (!page) return;
+  try {
+    const parsed = JSON.parse(value || "{}");
+    pushHistory();
+    const normalized = normalize2DPayload({
+      ...parsed,
+      Layer: parsed.layer || page.layer,
+      Components: parsed.components || { cells: parsed.cells || page.cells },
+      PageId: page.id,
+      PageName: page.name
+    });
+    page.layer = { ...page.layer, ...normalized.layer };
+    page.cells = normalized.cells.map((c, idx) => normalize2DCell(c, idx));
+    selectedIds.value = [];
+    markDirty();
+    message.success("页面 JSON 已更新");
+  } catch (e: any) {
+    message.error(`JSON 无法应用：${e?.message || e}`);
+  }
+}
+
+/* ------------------------------ 页面离开 ------------------------------ */
 function goBack() {
   if (!dirty.value) {
     router.push("/Application");
@@ -1563,23 +1597,42 @@ function goBack() {
     content: "当前页面有未保存的修改，确定放弃修改并返回吗？",
     okText: "放弃并返回",
     cancelText: "继续编辑",
-    onOk: () => {
-      router.push("/Application");
-    }
+    onOk: () => router.push("/Application")
   });
 }
 
+onBeforeRouteLeave(async () => {
+  if (!dirty.value) return true;
+  return await new Promise<boolean>((resolve) => {
+    confirm({
+      title: "离开编辑器",
+      content: "当前页面有未保存的修改，确定离开吗？",
+      okText: "放弃并离开",
+      cancelText: "继续编辑",
+      onOk: () => resolve(true),
+      onCancel: () => resolve(false)
+    });
+  });
+});
+
+function onBeforeUnload(event: BeforeUnloadEvent) {
+  if (!dirty.value) return;
+  event.preventDefault();
+  event.returnValue = "";
+}
+
+/* ------------------------------ 键盘 ------------------------------ */
 function onKeyDown(event: KeyboardEvent) {
   const target = event.target as HTMLElement | null;
-  const tagName = target?.tagName ? target.tagName.toLowerCase() : "";
-  const editing = tagName === "input" || tagName === "textarea" || tagName === "select" || Boolean(target?.isContentEditable);
+  const tag = target?.tagName?.toLowerCase() || "";
+  const editing = ["input", "textarea", "select"].includes(tag) || Boolean(target?.isContentEditable);
   const ctrl = event.ctrlKey || event.metaKey;
   if (ctrl && event.key.toLowerCase() === "s") {
     event.preventDefault();
     saveCurrentPage();
     return;
   }
-  if (editing || pageDialog.visible) return;
+  if (editing || pageDialog.visible || codeDialog.open) return;
   if (ctrl && event.key.toLowerCase() === "z") {
     event.preventDefault();
     if (event.shiftKey) redo();
@@ -1591,60 +1644,89 @@ function onKeyDown(event: KeyboardEvent) {
     redo();
     return;
   }
+  if (ctrl && event.key.toLowerCase() === "c") {
+    event.preventDefault();
+    copySelected();
+    return;
+  }
+  if (ctrl && event.key.toLowerCase() === "v") {
+    event.preventDefault();
+    pasteClipboard();
+    return;
+  }
   if (ctrl && event.key.toLowerCase() === "d") {
     event.preventDefault();
     duplicateSelected();
     return;
   }
-  if (event.key === "Escape") {
-    clearSelection();
+  if (ctrl && event.key.toLowerCase() === "g") {
+    event.preventDefault();
+    groupSelected();
     return;
   }
-  if ((event.key === "Delete" || event.key === "Backspace") && selectedCell.value) {
+  if (event.key === "Escape") {
+    isFormatPainter.value = false;
+    selectedIds.value = [];
+    return;
+  }
+  if ((event.key === "Delete" || event.key === "Backspace") && selectedIds.value.length) {
     event.preventDefault();
     deleteSelected();
     return;
   }
-  if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key) && selectedCell.value && currentPage.value) {
+  if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key) && selectedIds.value.length && currentPage.value) {
     event.preventDefault();
-    const page = currentPage.value;
-    const cell = selectedCell.value;
     const step = event.shiftKey ? 10 : 1;
+    const cells = selectedCells();
     pushHistory();
-    if (event.key === "ArrowLeft") cell.x = clamp(cell.x - step, 0, Math.max(0, page.layer.width - cell.width));
-    if (event.key === "ArrowRight") cell.x = clamp(cell.x + step, 0, Math.max(0, page.layer.width - cell.width));
-    if (event.key === "ArrowUp") cell.y = clamp(cell.y - step, 0, Math.max(0, page.layer.height - cell.height));
-    if (event.key === "ArrowDown") cell.y = clamp(cell.y + step, 0, Math.max(0, page.layer.height - cell.height));
+    const page = currentPage.value;
+    for (const cell of cells) {
+      if (cell.data?.locked) continue;
+      const pos = cell.data.detail.style.position;
+      if (event.key === "ArrowLeft") pos.x = Math.max(0, pos.x - step);
+      if (event.key === "ArrowRight") pos.x = Math.min((page.layer.width || 1920) - pos.w, pos.x + step);
+      if (event.key === "ArrowUp") pos.y = Math.max(0, pos.y - step);
+      if (event.key === "ArrowDown") pos.y = Math.min((page.layer.height || 1080) - pos.h, pos.y + step);
+      cell.position = { x: pos.x, y: pos.y };
+    }
     markDirty();
   }
 }
 
-let resizeObserver: ResizeObserver | null = null;
-
-onMounted(() => {
-  window.addEventListener("keydown", onKeyDown);
-  if (typeof ResizeObserver !== "undefined" && canvasScrollRef.value) {
-    resizeObserver = new ResizeObserver(() => {
-      // 容器尺寸变化时仅调整可视区域，不强制改变用户缩放。
-    });
-    resizeObserver.observe(canvasScrollRef.value);
+async function loadAuxiliary() {
+  try {
+    const res: any = await (ScriptApi as any).getScriptList();
+    const data = res?.data || {};
+    const list = data.list || data.data || data.Scripts || data.scripts || [];
+    scripts.value = Array.isArray(list) ? list : [];
+  } catch {
+    scripts.value = [];
   }
-  loadModel();
+  try {
+    const res: any = await (SqlReportApi as any).getSQLReportTemplete?.();
+    const data = res?.data || {};
+    sqlReports.value = data.list || data.data || [];
+  } catch {
+    sqlReports.value = [];
+  }
+}
+
+onMounted(async () => {
+  window.addEventListener("keydown", onKeyDown);
+  window.addEventListener("beforeunload", onBeforeUnload);
+  loadAuxiliary();
+  await loadModel();
 });
 
 onBeforeUnmount(() => {
   window.removeEventListener("keydown", onKeyDown);
-  stopDragListeners();
-  resizeObserver?.disconnect();
-  resizeObserver = null;
+  window.removeEventListener("beforeunload", onBeforeUnload);
 });
 
 watch(
   () => route.params.uid,
   (next, prev) => {
-    if (next && next !== prev) {
-      loadModel();
-    }
+    if (next && next !== prev) loadModel();
   }
 );
 
@@ -1652,3 +1734,5 @@ defineExpose({ loadModel, saveCurrentPage, fitCanvas });
 </script>
 
 <style src="@/styles/views/device/DisplayEditor.css"></style>
+<style src="@/styles/views/device/DisplayEditor.canvas.css"></style>
+<style src="@/styles/views/device/DisplayEditor.components.css"></style>

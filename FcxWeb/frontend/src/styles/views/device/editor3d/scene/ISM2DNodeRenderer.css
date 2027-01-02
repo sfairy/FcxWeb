@@ -1,0 +1,9 @@
+.ism2d-node-renderer {
+  position: relative;
+  overflow: hidden;
+  pointer-events: auto;
+}
+.ism2d-node-renderer :deep(.ism-2d-node) {
+  width: 100% !important;
+  height: 100% !important;
+}
