@@ -25,6 +25,15 @@
       @component-event="onRemoteComponentEvent"
     />
 
+    <!-- 数据历史报表（设备历史查询卡片） -->
+    <ISMDataHistoryReport
+      v-else-if="renderMode === 'historyReport'"
+      :shape="shape"
+      :detail="detail"
+      :data-value="firstRawValue"
+      :edit-mode="editMode"
+    />
+
     <!-- 图表 -->
     <ISMChartRenderer
       v-else-if="renderMode === 'chart'"
@@ -302,6 +311,7 @@ import { actionEngineContext, runNodeAction } from "../nodeRuntimeHelpers";
 import { animationEngine } from "../animationEngine";
 import { resolveActiveState } from "../stateEngine";
 import ISMChartRenderer from "./ISMChartRenderer.vue";
+import ISMDataHistoryReport from "./ISMDataHistoryReport.vue";
 import ISM2DTable from "./ISM2DTable.vue";
 import ISM2DMap from "./ISM2DMap.vue";
 import ISMSvgGraphic from "./ISMSvgGraphic.vue";
@@ -421,7 +431,9 @@ const lowerShape = computed(() => String(props.shape || "").toLowerCase());
 const renderMode = computed<string>(() => {
   const s = lowerShape.value;
   if (s.includes("remote-component") || s.includes("webcomponent")) return "remote";
-  if (/^ism-view-chart-|^ism-view-big-screen-vchart-|^ism-view-real-data-(line|bar|pie|gauge|radar|funnel|scatter|treemap)/.test(s)) return "chart";
+  if (s.includes("datahistoryreport")) return "historyReport";
+  if (/^ism-view-big-screen-/.test(s)) return "chart";
+  if (/^ism-view-chart-|^ism-view-real-data-(line|bar|pie|gauge|radar|funnel|scatter|treemap)/.test(s)) return "chart";
   if (s.includes("table") || s.includes("mes-")) return "table";
   if (/map-gis|map-indoor|map-3d|device-map|svg-map/.test(s)) return "map";
   if (/ai-|detect|recognition|detection/.test(s)) return "detection";

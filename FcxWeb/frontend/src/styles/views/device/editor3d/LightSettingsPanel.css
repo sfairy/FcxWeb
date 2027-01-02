@@ -1,101 +1,51 @@
-.light-settings-panel {
-  width: 340px;
-  max-height: 78vh;
-  display: flex;
-  flex-direction: column;
-  background: #fff;
-  border: 1px solid #d7e6ee;
-  border-radius: 10px;
-  box-shadow: 0 12px 32px rgba(15, 60, 90, 0.18);
+.light-settings-card {
+  width: 280px;
   overflow: hidden;
+  font-size: 13px;
+  color: #333;
 }
-.panel-head {
+
+.light-slider-wrap {
+  flex: 1;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 10px 12px;
-  background: linear-gradient(180deg, #f3fbfe, #ffffff);
-  border-bottom: 1px solid #e6eff4;
 }
-.panel-title {
-  font-size: 13px;
-  font-weight: 600;
-  color: #14506c;
-}
-.panel-close {
-  border: none;
-  background: transparent;
-  cursor: pointer;
-  color: #7a94a8;
-  font-size: 13px;
-}
-.light-body {
-  padding: 10px 12px;
-  overflow-y: auto;
-}
-.field-row {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin-bottom: 10px;
-}
-.field-row > label {
-  display: flex;
-  justify-content: space-between;
-  font-size: 12px;
-  color: #5a7a8c;
-}
-.val {
-  color: #0f7a9c;
-  font-weight: 600;
-}
-.field-grid-2 {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-.color-input {
+
+.light-slider {
   width: 100%;
-  height: 30px;
-  border: 1px solid #d9e4ea;
-  border-radius: 4px;
-  padding: 2px;
-  background: #fff;
+  height: 4px;
+  border-radius: 2px;
+  background: #e8e8e8;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
 }
-.preset-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-.preset-btn {
-  border: 1px solid #d7e6ee;
-  background: #fff;
-  color: #33546a;
-  font-size: 12px;
-  padding: 4px 10px;
-  border-radius: 6px;
+
+.light-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #13c2c2;
   cursor: pointer;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
 }
-.preset-btn.active {
-  border-color: #0f7a9c;
-  background: #e3f5fb;
-  color: #0f7a9c;
-  font-weight: 600;
-}
-.vector-row {
-  display: flex;
-  gap: 4px;
-  margin-bottom: 8px;
-}
-.hint-box {
+
+.light-value {
+  width: 32px;
+  text-align: right;
   font-size: 12px;
-  color: #6b8597;
-  background: #f2f8fb;
-  border-radius: 6px;
-  padding: 8px;
-  line-height: 1.6;
+  color: #666;
+  flex-shrink: 0;
 }
-.quick-row {
-  display: flex;
-  gap: 8px;
+
+.light-hint {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #f0f0f0;
+  font-size: 11px;
+  color: #999;
+  line-height: 1.5;
 }

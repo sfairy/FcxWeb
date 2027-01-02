@@ -153,7 +153,7 @@
 
       <!-- 原生右侧/顶部下拉面板 -->
       <div v-if="activePanel" class="light-settings-dropdown" @pointerdown.self="closeActivePanel">
-        <div class="panel-dropdown-card" :class="`panel-card-${activePanel}`">
+        <div class="panel-dropdown-card" :class="`panel-card-${activePanel}`" :style="{ left: `${panelLeft}px`, transform: 'none' }">
           <SceneSettingsPanel
             v-if="activePanel === 'sceneSettings'"
             :settings="currentSettings"
@@ -273,6 +273,7 @@ import type {
   Display3DSceneSettings
 } from "./editor/shared/legacyTypes";
 import type { CameraPreset } from "./editor3d/scene/cameraViews";
+import DEMO3D_STARTER from "./editor/shared/generated/demo3dStarter.json";
 import { createCameraView } from "./editor3d/scene/cameraViews";
 import { applyEnvironmentPreset } from "./editor3d/scene/sceneSettings";
 import {
@@ -325,6 +326,7 @@ const dirty = ref(false);
 const saveStatus = ref("已保存");
 const toolMode = ref<ToolMode>("select");
 const activePanel = ref<PanelKey>("");
+const panelLeft = ref(0);
 const drawPipeMode = ref(false);
 const leftCollapsed = ref(false);
 const rightCollapsed = ref(false);
@@ -448,6 +450,18 @@ function redo() {
 
 /* ------------------------------ 数据加载与保存 ------------------------------ */
 
+function applyDemoStarterIfEmpty() {
+  if (!pages.value.length) return;
+  if (pages.value.some((page: AnyRec) => (page.scene?.objects?.length || 0) > 0)) return;
+  const page = pages.value.find((entry: AnyRec) => entry.isHome) || pages.value[0];
+  if (!page) return;
+  page.scene.objects = deepClone((DEMO3D_STARTER as AnyRec).objects || []).map((obj: AnyRec, index: number) =>
+    normalize3DObject(obj, index)
+  );
+  page.scene.sceneSettings = normalize3DSettings(deepClone((DEMO3D_STARTER as AnyRec).settings || {}));
+  page.scene.objectCount = page.scene.objects.length;
+}
+
 async function fetchPages(selectId?: string, preserveCurrent = false, fitView = false) {
   const response: any = await displayModelApi.getDisplayModelLayerData({ muid: uid.value, pageType: 2 });
   const data = response?.data || {};
@@ -467,6 +481,7 @@ async function fetchPages(selectId?: string, preserveCurrent = false, fitView = 
   } else {
     return;
   }
+  applyDemoStarterIfEmpty();
   let nextId = "";
   if (selectId && pages.value.some((page) => page.id === selectId)) nextId = selectId;
   if (!nextId && preserveCurrent && pages.value.some((page) => page.id === currentPageId.value)) nextId = currentPageId.value;
@@ -485,7 +500,7 @@ function restoreCameraForCurrentPage(fitView = false) {
   const canvas = canvasRef.value;
   if (!page || !canvas) return;
   const settings: AnyRec = page.scene.sceneSettings || {};
-  if (!fitView && settings.cameraPosition && settings.cameraTarget) {
+  if (settings.cameraPosition && settings.cameraTarget) {
     const ok = canvas.applyCameraView?.({
       position: settings.cameraPosition,
       target: settings.cameraTarget,
@@ -519,6 +534,7 @@ async function loadModel() {
       const page = normalize3DPayload(createEmpty3DPage(makeId("page"), "主页", true));
       page.isHome = true;
       pages.value = [page];
+      applyDemoStarterIfEmpty();
       currentPageId.value = page.id;
       await nextTick();
       restoreCameraForCurrentPage(true);
@@ -1096,13 +1112,23 @@ function applyCameraView(view: AnyRec) {
   message.success(`已应用视角：${view?.name || "预设"}`);
 }
 
-function captureCameraView(payload: { name?: string }) {
+function captureCameraView(payload: { name?: string; updateId?: string }) {
   const state = canvasRef.value?.getCameraState?.();
   if (!state) {
     message.error("当前无法读取相机状态");
     return;
   }
   const views = Array.isArray(currentExtras.value.cameraViews) ? deepClone(currentExtras.value.cameraViews) : [];
+  if (payload?.updateId) {
+    const idx = views.findIndex((entry: AnyRec) => entry.id === payload.updateId);
+    if (idx >= 0) {
+      const next = createCameraView(payload.name || views[idx].name || `视角 ${idx + 1}`, state);
+      views[idx] = { ...views[idx], ...next, id: views[idx].id, name: payload.name || views[idx].name };
+      updateSceneExtras({ cameraViews: views });
+      message.success("已更新相机视角");
+      return;
+    }
+  }
   const view = createCameraView(payload?.name || `视角 ${views.length + 1}`, state);
   views.push(view);
   const patch: AnyRec = { cameraViews: views };
@@ -1506,6 +1532,26 @@ function closeActivePanel() {
   activePanel.value = "";
 }
 
+const PANEL_BUTTON_TITLES: Record<string, string> = {
+  sceneSettings: "场景设置",
+  lightSettings: "灯光设置",
+  inspect: "检查",
+  advanced: "高级"
+};
+
+watch(activePanel, async (key) => {
+  if (!key) return;
+  await nextTick();
+  const title = PANEL_BUTTON_TITLES[key];
+  if (!title) return;
+  const btn = Array.from(document.querySelectorAll<HTMLElement>(".ism-3d-editor .editor-header .toolbar-btn")).find(
+    (el) => el.getAttribute("title") === title
+  );
+  if (btn) {
+    panelLeft.value = btn.getBoundingClientRect().left;
+  }
+});
+
 function togglePanel(key: Exclude<PanelKey, "">) {
   activePanel.value = activePanel.value === key ? "" : key;
 }
@@ -1740,12 +1786,16 @@ onBeforeUnmount(() => {
 .ism-3d-editor .panel-dropdown-card {
   position: absolute;
   top: 6px;
-  right: 20px;
+  right: auto;
   max-height: calc(100vh - 80px);
-  overflow: auto;
-  background: #fff;
+  overflow: visible;
+  background: transparent;
   border-radius: 10px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.16);
+}
+.ism-3d-editor .panel-dropdown-card > * {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
 }
 .ism-3d-editor .editor-toolbox {
   width: 100%;

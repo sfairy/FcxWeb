@@ -1,0 +1,6274 @@
+{
+ "page": {
+  "PageId": "a65e29de-9342-b32c-fdc0-15435059dc92",
+  "PageName": "demo",
+  "PageType": 1,
+  "IsHome": false,
+  "IsLogin": false,
+  "SortOrder": 1,
+  "AppName": "test"
+ },
+ "layer": {
+  "backColor": "#eee",
+  "backgroundImage": "",
+  "height": 1080,
+  "width": 1920,
+  "widthHeightRatio": ""
+ },
+ "components": {
+  "cells": [
+   {
+    "attrs": {
+     "body": {
+      "fill": "#1890ff",
+      "opacity": 1
+     }
+    },
+    "data": {
+     "locked": false,
+     "UpdateNodeFlag": true,
+     "editMode": true,
+     "showDeviceUuid": "",
+     "IsToolBox": false,
+     "detail": {
+      "identifier": "26c9ca60-d4f9-11f1-a83d-07c45f5ec2f7",
+      "name": "view-3d-model",
+      "type": "view-3d-model",
+      "action": [],
+      "active": [],
+      "animate": {
+       "animateElement": [
+        {
+         "elementList": [
+          {
+           "key": "blinkSpeed",
+           "min": 0.1,
+           "name": "component.public.animateSpeed",
+           "type": 7,
+           "value": 1
+          }
+         ],
+         "id": "blink"
+        },
+        {
+         "elementList": [
+          {
+           "key": "startColor",
+           "name": "component.public.startColor",
+           "type": 2,
+           "value": "#74f808"
+          },
+          {
+           "key": "stopColor",
+           "name": "component.public.stopColor",
+           "type": 2,
+           "value": "#f30b0b"
+          },
+          {
+           "key": "animateSpeed",
+           "min": 0.1,
+           "name": "component.public.animateSpeed",
+           "type": 7,
+           "value": 1
+          }
+         ],
+         "id": "millcolorGrad"
+        },
+        {
+         "elementList": [
+          {
+           "key": "spinSpeed",
+           "min": 0.1,
+           "name": "component.public.animateSpinSpeed",
+           "type": 7,
+           "value": 1
+          },
+          {
+           "enumList": [
+            {
+             "option": "configComponent.bigScreen.border.border89DirectionForward",
+             "value": 0
+            },
+            {
+             "option": "configComponent.bigScreen.border.border89DirectionNegative",
+             "value": 1
+            }
+           ],
+           "key": "spinDirection",
+           "min": 1,
+           "name": "configComponent.bigScreen.border.border89Direction",
+           "type": 6,
+           "value": 0
+          }
+         ],
+         "id": "animateSpin"
+        }
+       ],
+       "animateList": [
+        {
+         "id": "blink",
+         "name": "component.public.animateBlink"
+        },
+        {
+         "id": "Zoom",
+         "name": "component.public.Zoom"
+        },
+        {
+         "id": "animateSpin",
+         "name": "component.public.animateSpin"
+        }
+       ],
+       "condition": {
+        "deviceSN": "",
+        "selectVideoType": 0,
+        "isBandDevice": false,
+        "bandType": 1,
+        "dataID": "",
+        "dataName": "",
+        "operator": "",
+        "OperatorValue": "",
+        "OperatorMaxValue": "",
+        "AutoSet": [],
+        "PageList": [],
+        "StatusList": []
+       },
+       "isExpression": false,
+       "move": {
+        "x": {
+         "deviceSN": "",
+         "selectVideoType": 0,
+         "isBandDevice": false,
+         "bandType": 1,
+         "dataID": "",
+         "dataName": "",
+         "operator": "",
+         "OperatorValue": "",
+         "OperatorMaxValue": "",
+         "AutoSet": [],
+         "PageList": [],
+         "StatusList": []
+        },
+        "y": {
+         "deviceSN": "",
+         "selectVideoType": 0,
+         "isBandDevice": false,
+         "bandType": 1,
+         "dataID": "",
+         "dataName": "",
+         "operator": "",
+         "OperatorValue": "",
+         "OperatorMaxValue": "",
+         "AutoSet": [],
+         "PageList": [],
+         "StatusList": []
+        }
+       },
+       "selected": []
+      },
+      "dataBind": [],
+      "style": {
+       "visible": 1,
+       "backColor": "transparent",
+       "foreColor": "#000000",
+       "fontWeight": 400,
+       "transform": 0,
+       "textAlign": "center",
+       "fontSize": 30,
+       "fontFamily": "Arial",
+       "letterSpacing": 0,
+       "italic": 0,
+       "borderWidth": 0,
+       "BorderEdges": 0,
+       "opacity": 1,
+       "borderStyle": "solid",
+       "borderColor": "#ccccff",
+       "diy": [
+        {
+         "key": "ModelFile",
+         "name": "configComponent.View3DModel.ModelFile",
+         "type": 10,
+         "value": "/models/gltf/DamagedHelmet.gltf"
+        },
+        {
+         "key": "ModelTml",
+         "name": "configComponent.View3DModel.ModelTml",
+         "type": 10,
+         "value": ""
+        },
+        {
+         "enumList": [
+          {
+           "option": "True",
+           "value": 1
+          },
+          {
+           "option": "False",
+           "value": 0
+          }
+         ],
+         "key": "Rotation",
+         "name": "configComponent.View3DModel.Rotation",
+         "type": 6,
+         "value": 0
+        },
+        {
+         "enumList": [
+          {
+           "option": "X轴",
+           "value": 1
+          },
+          {
+           "option": "Y轴",
+           "value": 0
+          },
+          {
+           "option": "Z轴",
+           "value": 2
+          }
+         ],
+         "key": "RotationPostion",
+         "name": "configComponent.View3DModel.RotationPostion",
+         "type": 6,
+         "value": 0
+        },
+        {
+         "key": "CameraPositionX",
+         "name": "configComponent.View3DModel.CameraPositionX",
+         "type": 7,
+         "value": 0
+        },
+        {
+         "key": "CameraPositionY",
+         "name": "configComponent.View3DModel.CameraPositionY",
+         "type": 7,
+         "value": 0
+        },
+        {
+         "key": "CameraPositionZ",
+         "name": "configComponent.View3DModel.CameraPositionZ",
+         "type": 7,
+         "value": 0
+        }
+       ],
+       "position": {
+        "h": 100,
+        "w": 100,
+        "x": 112,
+        "y": 300
+       },
+       "text": "Test",
+       "zIndex": -1
+      }
+     }
+    },
+    "height": 100,
+    "id": "ce69dc6d-548d-46db-a140-b3dcaf5a2261",
+    "ports": {
+     "groups": {
+      "bottom": {
+       "attrs": {
+        "circle": {
+         "fill": "#fff",
+         "magnet": true,
+         "r": 4,
+         "stroke": "#5F95FF",
+         "strokeWidth": 1,
+         "style": {
+          "visibility": "hidden"
+         }
+        }
+       },
+       "position": "bottom"
+      },
+      "left": {
+       "attrs": {
+        "circle": {
+         "fill": "#fff",
+         "magnet": true,
+         "r": 4,
+         "stroke": "#5F95FF",
+         "strokeWidth": 1,
+         "style": {
+          "visibility": "hidden"
+         }
+        }
+       },
+       "position": "left"
+      },
+      "right": {
+       "attrs": {
+        "circle": {
+         "fill": "#fff",
+         "magnet": true,
+         "r": 4,
+         "stroke": "#5F95FF",
+         "strokeWidth": 1,
+         "style": {
+          "visibility": "hidden"
+         }
+        }
+       },
+       "position": "right"
+      },
+      "top": {
+       "attrs": {
+        "circle": {
+         "fill": "#fff",
+         "magnet": true,
+         "r": 4,
+         "stroke": "#5F95FF",
+         "strokeWidth": 1,
+         "style": {
+          "visibility": "hidden"
+         }
+        }
+       },
+       "position": "top"
+      }
+     },
+     "items": [
+      {
+       "group": "top",
+       "id": "9e6a4a37-76aa-4599-952f-8130074d9309"
+      },
+      {
+       "group": "right",
+       "id": "f771dfae-fd08-4ea4-857a-1e2ce3b1aab3"
+      },
+      {
+       "group": "bottom",
+       "id": "a4aee702-a169-4368-86a7-31cb83448fe6"
+      },
+      {
+       "group": "left",
+       "id": "ae77d066-0f40-4c76-b7bf-e243def0cb9c"
+      }
+     ]
+    },
+    "position": {
+     "x": 112,
+     "y": 300
+    },
+    "shape": "view-3d-model",
+    "size": {
+     "width": 100,
+     "height": 100
+    },
+    "view": "vue-shape-view",
+    "visible": true,
+    "width": 100,
+    "x": 112,
+    "y": 300,
+    "zIndex": -1
+   },
+   {
+    "attrs": {
+     "body": {
+      "fill": "#1890ff",
+      "opacity": 1
+     }
+    },
+    "data": {
+     "locked": false,
+     "UpdateNodeFlag": true,
+     "editMode": true,
+     "showDeviceUuid": "",
+     "IsToolBox": false,
+     "detail": {
+      "identifier": "3f9dafc0-d4f9-11f1-a83d-07c45f5ec2f7",
+      "name": "DataHistoryReportComponents",
+      "type": "DataHistoryReportComponents",
+      "action": [],
+      "active": [],
+      "animate": {
+       "animateElement": [
+        {
+         "elementList": [
+          {
+           "key": "blinkSpeed",
+           "min": 0.1,
+           "name": "component.public.animateSpeed",
+           "type": 7,
+           "value": 1
+          }
+         ],
+         "id": "blink"
+        },
+        {
+         "elementList": [
+          {
+           "key": "startColor",
+           "name": "component.public.startColor",
+           "type": 2,
+           "value": "#74f808"
+          },
+          {
+           "key": "stopColor",
+           "name": "component.public.stopColor",
+           "type": 2,
+           "value": "#f30b0b"
+          },
+          {
+           "key": "animateSpeed",
+           "min": 0.1,
+           "name": "component.public.animateSpeed",
+           "type": 7,
+           "value": 1
+          }
+         ],
+         "id": "millcolorGrad"
+        },
+        {
+         "elementList": [
+          {
+           "key": "spinSpeed",
+           "min": 0.1,
+           "name": "component.public.animateSpinSpeed",
+           "type": 7,
+           "value": 1
+          },
+          {
+           "enumList": [
+            {
+             "option": "configComponent.bigScreen.border.border89DirectionForward",
+             "value": 0
+            },
+            {
+             "option": "configComponent.bigScreen.border.border89DirectionNegative",
+             "value": 1
+            }
+           ],
+           "key": "spinDirection",
+           "min": 1,
+           "name": "configComponent.bigScreen.border.border89Direction",
+           "type": 6,
+           "value": 0
+          }
+         ],
+         "id": "animateSpin"
+        }
+       ],
+       "animateList": [
+        {
+         "id": "Forbidden",
+         "name": "component.public.Forbidden"
+        },
+        {
+         "id": "blink",
+         "name": "component.public.animateBlink"
+        },
+        {
+         "id": "Zoom",
+         "name": "component.public.Zoom"
+        },
+        {
+         "id": "animateSpin",
+         "name": "component.public.animateSpin"
+        }
+       ],
+       "condition": {
+        "deviceSN": "",
+        "selectVideoType": 0,
+        "isBandDevice": false,
+        "bandType": 1,
+        "dataID": "",
+        "dataName": "",
+        "operator": "",
+        "OperatorValue": "",
+        "OperatorMaxValue": "",
+        "AutoSet": [],
+        "PageList": [],
+        "StatusList": []
+       },
+       "isExpression": false,
+       "move": {
+        "x": {
+         "deviceSN": "",
+         "selectVideoType": 0,
+         "isBandDevice": false,
+         "bandType": 1,
+         "dataID": "",
+         "dataName": "",
+         "operator": "",
+         "OperatorValue": "",
+         "OperatorMaxValue": "",
+         "AutoSet": [],
+         "PageList": [],
+         "StatusList": []
+        },
+        "y": {
+         "deviceSN": "",
+         "selectVideoType": 0,
+         "isBandDevice": false,
+         "bandType": 1,
+         "dataID": "",
+         "dataName": "",
+         "operator": "",
+         "OperatorValue": "",
+         "OperatorMaxValue": "",
+         "AutoSet": [],
+         "PageList": [],
+         "StatusList": []
+        }
+       },
+       "selected": []
+      },
+      "dataBind": [],
+      "style": {
+       "visible": 1,
+       "backColor": "#ffffff",
+       "foreColor": "#000000",
+       "fontWeight": 400,
+       "transform": 0,
+       "textAlign": "center",
+       "fontSize": 18,
+       "fontFamily": "Arial",
+       "letterSpacing": 0,
+       "italic": 0,
+       "borderWidth": 0,
+       "BorderEdges": 0,
+       "opacity": 1,
+       "borderStyle": "solid",
+       "borderColor": "#ccccff",
+       "diy": [],
+       "position": {
+        "h": 400,
+        "w": 600,
+        "x": 470,
+        "y": 290
+       },
+       "zIndex": -1
+      }
+     }
+    },
+    "height": 400,
+    "id": "23de7a7e-570f-46d5-8b23-cb30be421346",
+    "ports": {
+     "groups": {
+      "bottom": {
+       "attrs": {
+        "circle": {
+         "fill": "#fff",
+         "magnet": true,
+         "r": 4,
+         "stroke": "#5F95FF",
+         "strokeWidth": 1,
+         "style": {
+          "visibility": "hidden"
+         }
+        }
+       },
+       "position": "bottom"
+      },
+      "left": {
+       "attrs": {
+        "circle": {
+         "fill": "#fff",
+         "magnet": true,
+         "r": 4,
+         "stroke": "#5F95FF",
+         "strokeWidth": 1,
+         "style": {
+          "visibility": "hidden"
+         }
+        }
+       },
+       "position": "left"
+      },
+      "right": {
+       "attrs": {
+        "circle": {
+         "fill": "#fff",
+         "magnet": true,
+         "r": 4,
+         "stroke": "#5F95FF",
+         "strokeWidth": 1,
+         "style": {
+          "visibility": "hidden"
+         }
+        }
+       },
+       "position": "right"
+      },
+      "top": {
+       "attrs": {
+        "circle": {
+         "fill": "#fff",
+         "magnet": true,
+         "r": 4,
+         "stroke": "#5F95FF",
+         "strokeWidth": 1,
+         "style": {
+          "visibility": "hidden"
+         }
+        }
+       },
+       "position": "top"
+      }
+     },
+     "items": [
+      {
+       "group": "top",
+       "id": "8c9c5796-4493-4375-9770-c9c9f2ca51d0"
+      },
+      {
+       "group": "right",
+       "id": "2e3a5385-7775-4154-8905-ac9f223640dc"
+      },
+      {
+       "group": "bottom",
+       "id": "001e176c-9158-4f4d-a7a9-f309c6a1753a"
+      },
+      {
+       "group": "left",
+       "id": "a7580894-feb0-4876-a4f1-e1e894a01faf"
+      }
+     ]
+    },
+    "position": {
+     "x": 470,
+     "y": 290
+    },
+    "shape": "DataHistoryReportComponents",
+    "size": {
+     "width": 600,
+     "height": 400
+    },
+    "view": "vue-shape-view",
+    "visible": true,
+    "width": 600,
+    "x": 470,
+    "y": 290,
+    "zIndex": -1
+   },
+   {
+    "attrs": {
+     "body": {
+      "fill": "#1890ff",
+      "opacity": 1
+     }
+    },
+    "data": {
+     "locked": false,
+     "UpdateNodeFlag": true,
+     "editMode": true,
+     "showDeviceUuid": "",
+     "IsToolBox": false,
+     "detail": {
+      "identifier": "283e4980-d78c-11f1-8d85-f1df36be4b66",
+      "name": "ism-view-big-screen-vchart-area",
+      "type": "ism-view-big-screen-vchart-area",
+      "action": [],
+      "active": [
+       {
+        "condition": {
+         "deviceSN": "",
+         "selectVideoType": 0,
+         "isBandDevice": false,
+         "bandType": 1,
+         "dataID": "",
+         "dataName": "",
+         "operator": "",
+         "OperatorValue": "",
+         "OperatorMaxValue": "",
+         "AutoSet": [],
+         "DeviceName": "",
+         "PageList": [],
+         "StatusList": [],
+         "dataUnit": ""
+        },
+        "id": "series-1",
+        "isExpression": false,
+        "name": "displayConfig.Properties.ComponentBandData",
+        "result": ""
+       }
+      ],
+      "animate": {
+       "animateElement": [],
+       "animateList": [],
+       "condition": {
+        "deviceSN": "",
+        "selectVideoType": 0,
+        "isBandDevice": false,
+        "bandType": 1,
+        "dataID": "",
+        "dataName": "",
+        "operator": "",
+        "OperatorValue": "",
+        "OperatorMaxValue": "",
+        "AutoSet": [],
+        "DeviceName": "",
+        "PageList": [],
+        "StatusList": [],
+        "dataUnit": ""
+       },
+       "isExpression": false,
+       "move": {
+        "x": {
+         "deviceSN": "",
+         "selectVideoType": 0,
+         "isBandDevice": false,
+         "bandType": 1,
+         "dataID": "",
+         "dataName": "",
+         "operator": "",
+         "OperatorValue": "",
+         "OperatorMaxValue": "",
+         "AutoSet": [],
+         "PageList": [],
+         "StatusList": []
+        },
+        "y": {
+         "deviceSN": "",
+         "selectVideoType": 0,
+         "isBandDevice": false,
+         "bandType": 1,
+         "dataID": "",
+         "dataName": "",
+         "operator": "",
+         "OperatorValue": "",
+         "OperatorMaxValue": "",
+         "AutoSet": [],
+         "PageList": [],
+         "StatusList": []
+        }
+       },
+       "selected": []
+      },
+      "chart": {
+       "presetId": "vchart-area",
+       "version": 2
+      },
+      "dataBind": [],
+      "style": {
+       "visible": 1,
+       "backColor": "transparent",
+       "foreColor": "#dcecff",
+       "fontWeight": 400,
+       "transform": 0,
+       "textAlign": "center",
+       "fontSize": 14,
+       "fontFamily": "Arial",
+       "letterSpacing": 0,
+       "italic": 0,
+       "borderWidth": 0,
+       "BorderEdges": 0,
+       "opacity": 1,
+       "borderStyle": "solid",
+       "borderColor": "#ccccff",
+       "diy": [
+        {
+         "key": "BigScreenContentSection",
+         "name": "configComponent.BigScreenChart.ContentSection",
+         "type": 15,
+         "value": ""
+        },
+        {
+         "key": "ChartTitle",
+         "name": "configComponent.ChartPublic.ChartTitle",
+         "type": 4,
+         "value": ""
+        },
+        {
+         "key": "ChartSubtitle",
+         "name": "configComponent.BigScreenChart.Subtitle",
+         "type": 4,
+         "value": ""
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.PositionLeft",
+           "value": "left"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionCenter",
+           "value": "center"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionRight",
+           "value": "right"
+          }
+         ],
+         "key": "ChartTitlePosition",
+         "name": "configComponent.BigScreenChart.TitlePosition",
+         "type": 6,
+         "value": "left"
+        },
+        {
+         "key": "ChartTitleFontSize",
+         "max": 80,
+         "min": 8,
+         "name": "configComponent.BigScreenChart.TitleFontSize",
+         "type": 1,
+         "value": 18
+        },
+        {
+         "key": "ChartCategoryNames",
+         "name": "configComponent.BigScreenChart.CategoryNames",
+         "rows": 4,
+         "type": 9,
+         "value": ""
+        },
+        {
+         "key": "ChartSeriesNames",
+         "name": "configComponent.BigScreenChart.SeriesNames",
+         "rows": 3,
+         "type": 9,
+         "value": ""
+        },
+        {
+         "key": "ChartStaticValues",
+         "name": "configComponent.BigScreenChart.StaticValues",
+         "rows": 4,
+         "type": 9,
+         "value": ""
+        },
+        {
+         "key": "ChartUnitSuffix",
+         "name": "configComponent.BigScreenChart.UnitSuffix",
+         "type": 4,
+         "value": ""
+        },
+        {
+         "key": "BigScreenDisplaySection",
+         "name": "configComponent.BigScreenChart.DisplaySection",
+         "type": 15,
+         "value": ""
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Show",
+           "value": "show"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Hide",
+           "value": "hide"
+          }
+         ],
+         "key": "ChartShowTooltip",
+         "name": "configComponent.BigScreenChart.ShowTooltip",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Show",
+           "value": "show"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Hide",
+           "value": "hide"
+          }
+         ],
+         "key": "ChartShowLegend",
+         "name": "configComponent.BigScreenChart.ShowLegend",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionTop",
+           "value": "top"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionBottom",
+           "value": "bottom"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionLeft",
+           "value": "left"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionRight",
+           "value": "right"
+          }
+         ],
+         "key": "ChartLegendPosition",
+         "name": "configComponent.BigScreenChart.LegendPosition",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "key": "ChartLegendFontSize",
+         "max": 60,
+         "min": 8,
+         "name": "configComponent.BigScreenChart.LegendFontSize",
+         "type": 1,
+         "value": 14
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Show",
+           "value": "show"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Hide",
+           "value": "hide"
+          }
+         ],
+         "key": "ChartShowDataLabel",
+         "name": "configComponent.BigScreenChart.ShowDataLabel",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionTop",
+           "value": "top"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionRight",
+           "value": "right"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionInside",
+           "value": "inside"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionOutside",
+           "value": "outside"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionCenter",
+           "value": "center"
+          }
+         ],
+         "key": "ChartDataLabelPosition",
+         "name": "configComponent.BigScreenChart.DataLabelPosition",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ContentValue",
+           "value": "value"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ContentName",
+           "value": "name"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ContentNameValue",
+           "value": "nameValue"
+          }
+         ],
+         "key": "ChartDataLabelContent",
+         "name": "configComponent.BigScreenChart.DataLabelContent",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "key": "ChartLabelFontSize",
+         "max": 60,
+         "min": 8,
+         "name": "configComponent.BigScreenChart.LabelFontSize",
+         "type": 1,
+         "value": 12
+        },
+        {
+         "key": "BigScreenAxisSection",
+         "name": "configComponent.BigScreenChart.AxisSection",
+         "type": 15,
+         "value": ""
+        },
+        {
+         "key": "ChartXAxisName",
+         "name": "configComponent.BigScreenChart.XAxisName",
+         "type": 4,
+         "value": ""
+        },
+        {
+         "key": "ChartYAxisName",
+         "name": "configComponent.BigScreenChart.YAxisName",
+         "type": 4,
+         "value": ""
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Show",
+           "value": "show"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Hide",
+           "value": "hide"
+          }
+         ],
+         "key": "ChartShowXAxisLabel",
+         "name": "configComponent.BigScreenChart.ShowXAxisLabel",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Show",
+           "value": "show"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Hide",
+           "value": "hide"
+          }
+         ],
+         "key": "ChartShowYAxisLabel",
+         "name": "configComponent.BigScreenChart.ShowYAxisLabel",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "key": "ChartXAxisRotate",
+         "max": 90,
+         "min": -90,
+         "name": "configComponent.BigScreenChart.XAxisRotate",
+         "type": 1,
+         "value": 0
+        },
+        {
+         "key": "ChartAxisFontSize",
+         "max": 60,
+         "min": 8,
+         "name": "configComponent.BigScreenChart.AxisFontSize",
+         "type": 1,
+         "value": 12
+        },
+        {
+         "key": "BigScreenRuntimeSection",
+         "name": "configComponent.BigScreenChart.RuntimeSection",
+         "type": 15,
+         "value": ""
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.ModeStatic",
+           "value": "static"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ModeRealtimeSnapshot",
+           "value": "realtimeSnapshot"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ModeRealtimeTrend",
+           "value": "realtimeTrend"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ModeHistory",
+           "value": "history"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ModeHistoryRealtime",
+           "value": "historyRealtime"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ModeHistoryAggregate",
+           "value": "historyAggregate"
+          }
+         ],
+         "key": "BigScreenDataMode",
+         "name": "configComponent.BigScreenChart.DataMode",
+         "type": 6,
+         "value": "historyRealtime"
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.ThemeDark",
+           "value": "dark"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeDefault",
+           "value": "default"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeMacarons",
+           "value": "macarons"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeWalden",
+           "value": "walden"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemePurplePassion",
+           "value": "purple-passion"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeVintage",
+           "value": "vintage"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeChalk",
+           "value": "chalk"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeWesteros",
+           "value": "westeros"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeWonderland",
+           "value": "wonderland"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeEssos",
+           "value": "essos"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeShine",
+           "value": "shine"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeRoma",
+           "value": "roma"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeInfographic",
+           "value": "infographic"
+          }
+         ],
+         "key": "BigScreenTheme",
+         "name": "configComponent.BigScreenChart.Theme",
+         "type": 6,
+         "value": "dark"
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.ChartPublic.PeriodList.oneHour",
+           "value": 0
+          },
+          {
+           "option": "configComponent.ChartPublic.PeriodList.FiveHour",
+           "value": 1
+          },
+          {
+           "option": "configComponent.ChartPublic.PeriodList.FivethHour",
+           "value": 2
+          },
+          {
+           "option": "configComponent.ChartPublic.PeriodList.oneDay",
+           "value": 3
+          },
+          {
+           "option": "configComponent.ChartPublic.PeriodList.threeDay",
+           "value": 4
+          },
+          {
+           "option": "configComponent.ChartPublic.PeriodList.sevenDay",
+           "value": 5
+          },
+          {
+           "option": "configComponent.ChartPublic.PeriodList.fivethDay",
+           "value": 6
+          },
+          {
+           "option": "configComponent.ChartPublic.PeriodList.onemonth",
+           "value": 7
+          }
+         ],
+         "key": "ChartRange",
+         "name": "configComponent.ChartPublic.ChartRange",
+         "showWhen": {
+          "key": "BigScreenDataMode",
+          "value": [
+           "history",
+           "historyRealtime",
+           "historyAggregate"
+          ]
+         },
+         "type": 6,
+         "value": 3
+        },
+        {
+         "key": "TimeInterval",
+         "min": 1,
+         "name": "configComponent.ChartPublic.TimeInterval",
+         "showWhen": {
+          "key": "BigScreenDataMode",
+          "value": [
+           "history",
+           "historyRealtime",
+           "historyAggregate"
+          ]
+         },
+         "type": 1,
+         "value": 5
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.ChartPublic.ValueList.raw",
+           "value": 0
+          },
+          {
+           "option": "configComponent.ChartPublic.ValueList.max",
+           "value": 1
+          },
+          {
+           "option": "configComponent.ChartPublic.ValueList.min",
+           "value": 2
+          },
+          {
+           "option": "configComponent.ChartPublic.ValueList.diff",
+           "value": 3
+          },
+          {
+           "option": "configComponent.ChartPublic.ValueList.sum",
+           "value": 4
+          },
+          {
+           "option": "configComponent.ChartPublic.ValueList.average",
+           "value": 5
+          }
+         ],
+         "key": "ValueType",
+         "name": "configComponent.ChartPublic.ValueType",
+         "showWhen": {
+          "key": "BigScreenDataMode",
+          "value": [
+           "history",
+           "historyRealtime",
+           "historyAggregate"
+          ]
+         },
+         "type": 6,
+         "value": 5
+        },
+        {
+         "key": "HistoryRefreshMinutes",
+         "min": 1,
+         "name": "configComponent.ChartPublic.TimelyRefresh",
+         "showWhen": {
+          "key": "BigScreenDataMode",
+          "value": [
+           "history",
+           "historyRealtime",
+           "historyAggregate"
+          ]
+         },
+         "type": 1,
+         "value": 5
+        },
+        {
+         "key": "RealtimeSampleSeconds",
+         "min": 0.1,
+         "name": "configComponent.BigScreenChart.SampleSeconds",
+         "showWhen": {
+          "key": "BigScreenDataMode",
+          "value": [
+           "realtimeTrend",
+           "historyRealtime"
+          ]
+         },
+         "type": 7,
+         "value": 1
+        },
+        {
+         "key": "MaxPoints",
+         "min": 10,
+         "name": "configComponent.BigScreenChart.MaxPoints",
+         "showWhen": {
+          "key": "BigScreenDataMode",
+          "value": [
+           "realtimeTrend",
+           "history",
+           "historyRealtime"
+          ]
+         },
+         "type": 1,
+         "value": 500
+        },
+        {
+         "key": "ChartMaxValue",
+         "min": 1,
+         "name": "configComponent.ChartPublic.ChartMaxValue",
+         "type": 1,
+         "value": 100
+        },
+        {
+         "key": "BigScreenAdvancedSection",
+         "name": "configComponent.BigScreenChart.AdvancedSection",
+         "type": 15,
+         "value": ""
+        },
+        {
+         "key": "BigScreenOptionPatch",
+         "name": "configComponent.BigScreenChart.OptionPatch",
+         "type": 14,
+         "value": "{}"
+        }
+       ],
+       "position": {
+        "h": 320,
+        "w": 560,
+        "x": 58,
+        "y": 98
+       },
+       "zIndex": 1
+      }
+     }
+    },
+    "height": 320,
+    "id": "71bcad8c-f922-4ec8-8b88-32de83443177",
+    "ports": {
+     "groups": {
+      "bottom": {
+       "attrs": {
+        "circle": {
+         "fill": "#fff",
+         "magnet": true,
+         "r": 4,
+         "stroke": "#5F95FF",
+         "strokeWidth": 1,
+         "style": {
+          "visibility": "hidden"
+         }
+        }
+       },
+       "position": "bottom"
+      },
+      "left": {
+       "attrs": {
+        "circle": {
+         "fill": "#fff",
+         "magnet": true,
+         "r": 4,
+         "stroke": "#5F95FF",
+         "strokeWidth": 1,
+         "style": {
+          "visibility": "hidden"
+         }
+        }
+       },
+       "position": "left"
+      },
+      "right": {
+       "attrs": {
+        "circle": {
+         "fill": "#fff",
+         "magnet": true,
+         "r": 4,
+         "stroke": "#5F95FF",
+         "strokeWidth": 1,
+         "style": {
+          "visibility": "hidden"
+         }
+        }
+       },
+       "position": "right"
+      },
+      "top": {
+       "attrs": {
+        "circle": {
+         "fill": "#fff",
+         "magnet": true,
+         "r": 4,
+         "stroke": "#5F95FF",
+         "strokeWidth": 1,
+         "style": {
+          "visibility": "hidden"
+         }
+        }
+       },
+       "position": "top"
+      }
+     },
+     "items": [
+      {
+       "group": "top",
+       "id": "fdb92161-c3b6-49e1-9663-9d8af50c5912"
+      },
+      {
+       "group": "right",
+       "id": "cf33cbfd-38ce-4794-8f55-ce2edc05d1a3"
+      },
+      {
+       "group": "bottom",
+       "id": "340ae4ab-f2be-42b4-9d80-d4a20d28b530"
+      },
+      {
+       "group": "left",
+       "id": "59d3a952-969d-47dc-b936-71f42bbee7fa"
+      }
+     ]
+    },
+    "position": {
+     "x": 58,
+     "y": 98
+    },
+    "shape": "ism-view-big-screen-vchart-area",
+    "size": {
+     "width": 560,
+     "height": 320
+    },
+    "view": "vue-shape-view",
+    "visible": true,
+    "width": 560,
+    "x": 58,
+    "y": 98,
+    "zIndex": 1
+   },
+   {
+    "attrs": {
+     "body": {
+      "fill": "#1890ff",
+      "opacity": 1
+     }
+    },
+    "data": {
+     "locked": false,
+     "UpdateNodeFlag": true,
+     "editMode": true,
+     "showDeviceUuid": "",
+     "IsToolBox": false,
+     "detail": {
+      "identifier": "2d023a30-d78c-11f1-8d85-f1df36be4b66",
+      "name": "ism-view-big-screen-gauge",
+      "type": "ism-view-big-screen-gauge",
+      "action": [],
+      "active": [
+       {
+        "condition": {
+         "deviceSN": "",
+         "selectVideoType": 0,
+         "isBandDevice": false,
+         "bandType": 1,
+         "dataID": "",
+         "dataName": "",
+         "operator": "",
+         "OperatorValue": "",
+         "OperatorMaxValue": "",
+         "AutoSet": [],
+         "DeviceName": "",
+         "PageList": [],
+         "StatusList": [],
+         "dataUnit": ""
+        },
+        "id": "series-1",
+        "isExpression": false,
+        "name": "displayConfig.Properties.ComponentBandData",
+        "result": ""
+       }
+      ],
+      "animate": {
+       "animateElement": [],
+       "animateList": [],
+       "condition": {
+        "deviceSN": "",
+        "selectVideoType": 0,
+        "isBandDevice": false,
+        "bandType": 1,
+        "dataID": "",
+        "dataName": "",
+        "operator": "",
+        "OperatorValue": "",
+        "OperatorMaxValue": "",
+        "AutoSet": [],
+        "DeviceName": "",
+        "PageList": [],
+        "StatusList": [],
+        "dataUnit": ""
+       },
+       "isExpression": false,
+       "move": {
+        "x": {
+         "deviceSN": "",
+         "selectVideoType": 0,
+         "isBandDevice": false,
+         "bandType": 1,
+         "dataID": "",
+         "dataName": "",
+         "operator": "",
+         "OperatorValue": "",
+         "OperatorMaxValue": "",
+         "AutoSet": [],
+         "PageList": [],
+         "StatusList": []
+        },
+        "y": {
+         "deviceSN": "",
+         "selectVideoType": 0,
+         "isBandDevice": false,
+         "bandType": 1,
+         "dataID": "",
+         "dataName": "",
+         "operator": "",
+         "OperatorValue": "",
+         "OperatorMaxValue": "",
+         "AutoSet": [],
+         "PageList": [],
+         "StatusList": []
+        }
+       },
+       "selected": []
+      },
+      "chart": {
+       "presetId": "gauge",
+       "version": 2
+      },
+      "dataBind": [],
+      "style": {
+       "visible": 1,
+       "backColor": "transparent",
+       "foreColor": "#dcecff",
+       "fontWeight": 400,
+       "transform": 0,
+       "textAlign": "center",
+       "fontSize": 14,
+       "fontFamily": "Arial",
+       "letterSpacing": 0,
+       "italic": 0,
+       "borderWidth": 0,
+       "BorderEdges": 0,
+       "opacity": 1,
+       "borderStyle": "solid",
+       "borderColor": "#ccccff",
+       "diy": [
+        {
+         "key": "BigScreenContentSection",
+         "name": "configComponent.BigScreenChart.ContentSection",
+         "type": 15,
+         "value": ""
+        },
+        {
+         "key": "ChartTitle",
+         "name": "configComponent.ChartPublic.ChartTitle",
+         "type": 4,
+         "value": ""
+        },
+        {
+         "key": "ChartSubtitle",
+         "name": "configComponent.BigScreenChart.Subtitle",
+         "type": 4,
+         "value": ""
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.PositionLeft",
+           "value": "left"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionCenter",
+           "value": "center"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionRight",
+           "value": "right"
+          }
+         ],
+         "key": "ChartTitlePosition",
+         "name": "configComponent.BigScreenChart.TitlePosition",
+         "type": 6,
+         "value": "left"
+        },
+        {
+         "key": "ChartTitleFontSize",
+         "max": 80,
+         "min": 8,
+         "name": "configComponent.BigScreenChart.TitleFontSize",
+         "type": 1,
+         "value": 18
+        },
+        {
+         "key": "ChartCategoryNames",
+         "name": "configComponent.BigScreenChart.CategoryNames",
+         "rows": 4,
+         "type": 9,
+         "value": ""
+        },
+        {
+         "key": "ChartSeriesNames",
+         "name": "configComponent.BigScreenChart.SeriesNames",
+         "rows": 3,
+         "type": 9,
+         "value": ""
+        },
+        {
+         "key": "ChartStaticValues",
+         "name": "configComponent.BigScreenChart.StaticValues",
+         "rows": 4,
+         "type": 9,
+         "value": ""
+        },
+        {
+         "key": "ChartUnitSuffix",
+         "name": "configComponent.BigScreenChart.UnitSuffix",
+         "type": 4,
+         "value": ""
+        },
+        {
+         "key": "BigScreenDisplaySection",
+         "name": "configComponent.BigScreenChart.DisplaySection",
+         "type": 15,
+         "value": ""
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Show",
+           "value": "show"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Hide",
+           "value": "hide"
+          }
+         ],
+         "key": "ChartShowTooltip",
+         "name": "configComponent.BigScreenChart.ShowTooltip",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Show",
+           "value": "show"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Hide",
+           "value": "hide"
+          }
+         ],
+         "key": "ChartShowLegend",
+         "name": "configComponent.BigScreenChart.ShowLegend",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionTop",
+           "value": "top"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionBottom",
+           "value": "bottom"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionLeft",
+           "value": "left"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionRight",
+           "value": "right"
+          }
+         ],
+         "key": "ChartLegendPosition",
+         "name": "configComponent.BigScreenChart.LegendPosition",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "key": "ChartLegendFontSize",
+         "max": 60,
+         "min": 8,
+         "name": "configComponent.BigScreenChart.LegendFontSize",
+         "type": 1,
+         "value": 14
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Show",
+           "value": "show"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Hide",
+           "value": "hide"
+          }
+         ],
+         "key": "ChartShowDataLabel",
+         "name": "configComponent.BigScreenChart.ShowDataLabel",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionTop",
+           "value": "top"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionRight",
+           "value": "right"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionInside",
+           "value": "inside"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionOutside",
+           "value": "outside"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionCenter",
+           "value": "center"
+          }
+         ],
+         "key": "ChartDataLabelPosition",
+         "name": "configComponent.BigScreenChart.DataLabelPosition",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ContentValue",
+           "value": "value"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ContentName",
+           "value": "name"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ContentNameValue",
+           "value": "nameValue"
+          }
+         ],
+         "key": "ChartDataLabelContent",
+         "name": "configComponent.BigScreenChart.DataLabelContent",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "key": "ChartLabelFontSize",
+         "max": 60,
+         "min": 8,
+         "name": "configComponent.BigScreenChart.LabelFontSize",
+         "type": 1,
+         "value": 28
+        },
+        {
+         "key": "BigScreenAxisSection",
+         "name": "configComponent.BigScreenChart.AxisSection",
+         "type": 15,
+         "value": ""
+        },
+        {
+         "key": "ChartXAxisName",
+         "name": "configComponent.BigScreenChart.XAxisName",
+         "type": 4,
+         "value": ""
+        },
+        {
+         "key": "ChartYAxisName",
+         "name": "configComponent.BigScreenChart.YAxisName",
+         "type": 4,
+         "value": ""
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Show",
+           "value": "show"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Hide",
+           "value": "hide"
+          }
+         ],
+         "key": "ChartShowXAxisLabel",
+         "name": "configComponent.BigScreenChart.ShowXAxisLabel",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Show",
+           "value": "show"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Hide",
+           "value": "hide"
+          }
+         ],
+         "key": "ChartShowYAxisLabel",
+         "name": "configComponent.BigScreenChart.ShowYAxisLabel",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "key": "ChartXAxisRotate",
+         "max": 90,
+         "min": -90,
+         "name": "configComponent.BigScreenChart.XAxisRotate",
+         "type": 1,
+         "value": 0
+        },
+        {
+         "key": "ChartAxisFontSize",
+         "max": 60,
+         "min": 8,
+         "name": "configComponent.BigScreenChart.AxisFontSize",
+         "type": 1,
+         "value": 12
+        },
+        {
+         "key": "BigScreenRuntimeSection",
+         "name": "configComponent.BigScreenChart.RuntimeSection",
+         "type": 15,
+         "value": ""
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.ModeStatic",
+           "value": "static"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ModeRealtimeSnapshot",
+           "value": "realtimeSnapshot"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ModeRealtimeTrend",
+           "value": "realtimeTrend"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ModeHistory",
+           "value": "history"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ModeHistoryRealtime",
+           "value": "historyRealtime"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ModeHistoryAggregate",
+           "value": "historyAggregate"
+          }
+         ],
+         "key": "BigScreenDataMode",
+         "name": "configComponent.BigScreenChart.DataMode",
+         "type": 6,
+         "value": "realtimeSnapshot"
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.ThemeDark",
+           "value": "dark"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeDefault",
+           "value": "default"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeMacarons",
+           "value": "macarons"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeWalden",
+           "value": "walden"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemePurplePassion",
+           "value": "purple-passion"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeVintage",
+           "value": "vintage"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeChalk",
+           "value": "chalk"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeWesteros",
+           "value": "westeros"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeWonderland",
+           "value": "wonderland"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeEssos",
+           "value": "essos"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeShine",
+           "value": "shine"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeRoma",
+           "value": "roma"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeInfographic",
+           "value": "infographic"
+          }
+         ],
+         "key": "BigScreenTheme",
+         "name": "configComponent.BigScreenChart.Theme",
+         "type": 6,
+         "value": "dark"
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.ChartPublic.PeriodList.oneHour",
+           "value": 0
+          },
+          {
+           "option": "configComponent.ChartPublic.PeriodList.FiveHour",
+           "value": 1
+          },
+          {
+           "option": "configComponent.ChartPublic.PeriodList.FivethHour",
+           "value": 2
+          },
+          {
+           "option": "configComponent.ChartPublic.PeriodList.oneDay",
+           "value": 3
+          },
+          {
+           "option": "configComponent.ChartPublic.PeriodList.threeDay",
+           "value": 4
+          },
+          {
+           "option": "configComponent.ChartPublic.PeriodList.sevenDay",
+           "value": 5
+          },
+          {
+           "option": "configComponent.ChartPublic.PeriodList.fivethDay",
+           "value": 6
+          },
+          {
+           "option": "configComponent.ChartPublic.PeriodList.onemonth",
+           "value": 7
+          }
+         ],
+         "key": "ChartRange",
+         "name": "configComponent.ChartPublic.ChartRange",
+         "showWhen": {
+          "key": "BigScreenDataMode",
+          "value": [
+           "history",
+           "historyRealtime",
+           "historyAggregate"
+          ]
+         },
+         "type": 6,
+         "value": 3
+        },
+        {
+         "key": "TimeInterval",
+         "min": 1,
+         "name": "configComponent.ChartPublic.TimeInterval",
+         "showWhen": {
+          "key": "BigScreenDataMode",
+          "value": [
+           "history",
+           "historyRealtime",
+           "historyAggregate"
+          ]
+         },
+         "type": 1,
+         "value": 5
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.ChartPublic.ValueList.raw",
+           "value": 0
+          },
+          {
+           "option": "configComponent.ChartPublic.ValueList.max",
+           "value": 1
+          },
+          {
+           "option": "configComponent.ChartPublic.ValueList.min",
+           "value": 2
+          },
+          {
+           "option": "configComponent.ChartPublic.ValueList.diff",
+           "value": 3
+          },
+          {
+           "option": "configComponent.ChartPublic.ValueList.sum",
+           "value": 4
+          },
+          {
+           "option": "configComponent.ChartPublic.ValueList.average",
+           "value": 5
+          }
+         ],
+         "key": "ValueType",
+         "name": "configComponent.ChartPublic.ValueType",
+         "showWhen": {
+          "key": "BigScreenDataMode",
+          "value": [
+           "history",
+           "historyRealtime",
+           "historyAggregate"
+          ]
+         },
+         "type": 6,
+         "value": 5
+        },
+        {
+         "key": "HistoryRefreshMinutes",
+         "min": 1,
+         "name": "configComponent.ChartPublic.TimelyRefresh",
+         "showWhen": {
+          "key": "BigScreenDataMode",
+          "value": [
+           "history",
+           "historyRealtime",
+           "historyAggregate"
+          ]
+         },
+         "type": 1,
+         "value": 5
+        },
+        {
+         "key": "RealtimeSampleSeconds",
+         "min": 0.1,
+         "name": "configComponent.BigScreenChart.SampleSeconds",
+         "showWhen": {
+          "key": "BigScreenDataMode",
+          "value": [
+           "realtimeTrend",
+           "historyRealtime"
+          ]
+         },
+         "type": 7,
+         "value": 1
+        },
+        {
+         "key": "MaxPoints",
+         "min": 10,
+         "name": "configComponent.BigScreenChart.MaxPoints",
+         "showWhen": {
+          "key": "BigScreenDataMode",
+          "value": [
+           "realtimeTrend",
+           "history",
+           "historyRealtime"
+          ]
+         },
+         "type": 1,
+         "value": 500
+        },
+        {
+         "key": "ChartMaxValue",
+         "min": 1,
+         "name": "configComponent.ChartPublic.ChartMaxValue",
+         "type": 1,
+         "value": 100
+        },
+        {
+         "key": "BigScreenAdvancedSection",
+         "name": "configComponent.BigScreenChart.AdvancedSection",
+         "type": 15,
+         "value": ""
+        },
+        {
+         "key": "BigScreenOptionPatch",
+         "name": "configComponent.BigScreenChart.OptionPatch",
+         "type": 14,
+         "value": "{}"
+        }
+       ],
+       "position": {
+        "h": 300,
+        "w": 340,
+        "x": 46,
+        "y": 450
+       },
+       "zIndex": 1
+      }
+     }
+    },
+    "height": 300,
+    "id": "f2de29af-6662-4389-8f87-3d3eb247c73b",
+    "ports": {
+     "groups": {
+      "bottom": {
+       "attrs": {
+        "circle": {
+         "fill": "#fff",
+         "magnet": true,
+         "r": 4,
+         "stroke": "#5F95FF",
+         "strokeWidth": 1,
+         "style": {
+          "visibility": "hidden"
+         }
+        }
+       },
+       "position": "bottom"
+      },
+      "left": {
+       "attrs": {
+        "circle": {
+         "fill": "#fff",
+         "magnet": true,
+         "r": 4,
+         "stroke": "#5F95FF",
+         "strokeWidth": 1,
+         "style": {
+          "visibility": "hidden"
+         }
+        }
+       },
+       "position": "left"
+      },
+      "right": {
+       "attrs": {
+        "circle": {
+         "fill": "#fff",
+         "magnet": true,
+         "r": 4,
+         "stroke": "#5F95FF",
+         "strokeWidth": 1,
+         "style": {
+          "visibility": "hidden"
+         }
+        }
+       },
+       "position": "right"
+      },
+      "top": {
+       "attrs": {
+        "circle": {
+         "fill": "#fff",
+         "magnet": true,
+         "r": 4,
+         "stroke": "#5F95FF",
+         "strokeWidth": 1,
+         "style": {
+          "visibility": "hidden"
+         }
+        }
+       },
+       "position": "top"
+      }
+     },
+     "items": [
+      {
+       "group": "top",
+       "id": "787f23f6-9533-45be-9c93-ae76136c9437"
+      },
+      {
+       "group": "right",
+       "id": "695e801a-8b2e-4170-921e-2085d0cec753"
+      },
+      {
+       "group": "bottom",
+       "id": "03415433-01e9-4495-b16b-aa22d74689bf"
+      },
+      {
+       "group": "left",
+       "id": "b531f746-b58b-442b-a281-a80739f15054"
+      }
+     ]
+    },
+    "position": {
+     "x": 46,
+     "y": 450
+    },
+    "shape": "ism-view-big-screen-gauge",
+    "size": {
+     "width": 340,
+     "height": 300
+    },
+    "view": "vue-shape-view",
+    "visible": true,
+    "width": 340,
+    "x": 46,
+    "y": 450,
+    "zIndex": 1
+   },
+   {
+    "attrs": {
+     "body": {
+      "fill": "#1890ff",
+      "opacity": 1
+     }
+    },
+    "data": {
+     "locked": false,
+     "UpdateNodeFlag": true,
+     "editMode": true,
+     "showDeviceUuid": "",
+     "IsToolBox": false,
+     "detail": {
+      "identifier": "2e199da0-d78c-11f1-8d85-f1df36be4b66",
+      "name": "ism-view-big-screen-liquid-fill",
+      "type": "ism-view-big-screen-liquid-fill",
+      "action": [],
+      "active": [
+       {
+        "condition": {
+         "deviceSN": "",
+         "selectVideoType": 0,
+         "isBandDevice": false,
+         "bandType": 1,
+         "dataID": "",
+         "dataName": "",
+         "operator": "",
+         "OperatorValue": "",
+         "OperatorMaxValue": "",
+         "AutoSet": [],
+         "DeviceName": "",
+         "PageList": [],
+         "StatusList": [],
+         "dataUnit": ""
+        },
+        "id": "series-1",
+        "isExpression": false,
+        "name": "displayConfig.Properties.ComponentBandData",
+        "result": ""
+       }
+      ],
+      "animate": {
+       "animateElement": [],
+       "animateList": [],
+       "condition": {
+        "deviceSN": "",
+        "selectVideoType": 0,
+        "isBandDevice": false,
+        "bandType": 1,
+        "dataID": "",
+        "dataName": "",
+        "operator": "",
+        "OperatorValue": "",
+        "OperatorMaxValue": "",
+        "AutoSet": [],
+        "DeviceName": "",
+        "PageList": [],
+        "StatusList": [],
+        "dataUnit": ""
+       },
+       "isExpression": false,
+       "move": {
+        "x": {
+         "deviceSN": "",
+         "selectVideoType": 0,
+         "isBandDevice": false,
+         "bandType": 1,
+         "dataID": "",
+         "dataName": "",
+         "operator": "",
+         "OperatorValue": "",
+         "OperatorMaxValue": "",
+         "AutoSet": [],
+         "PageList": [],
+         "StatusList": []
+        },
+        "y": {
+         "deviceSN": "",
+         "selectVideoType": 0,
+         "isBandDevice": false,
+         "bandType": 1,
+         "dataID": "",
+         "dataName": "",
+         "operator": "",
+         "OperatorValue": "",
+         "OperatorMaxValue": "",
+         "AutoSet": [],
+         "PageList": [],
+         "StatusList": []
+        }
+       },
+       "selected": []
+      },
+      "chart": {
+       "presetId": "liquid-fill",
+       "version": 2
+      },
+      "dataBind": [],
+      "style": {
+       "visible": 1,
+       "backColor": "transparent",
+       "foreColor": "#dcecff",
+       "fontWeight": 400,
+       "transform": 0,
+       "textAlign": "center",
+       "fontSize": 14,
+       "fontFamily": "Arial",
+       "letterSpacing": 0,
+       "italic": 0,
+       "borderWidth": 0,
+       "BorderEdges": 0,
+       "opacity": 1,
+       "borderStyle": "solid",
+       "borderColor": "#ccccff",
+       "diy": [
+        {
+         "key": "BigScreenContentSection",
+         "name": "configComponent.BigScreenChart.ContentSection",
+         "type": 15,
+         "value": ""
+        },
+        {
+         "key": "ChartTitle",
+         "name": "configComponent.ChartPublic.ChartTitle",
+         "type": 4,
+         "value": ""
+        },
+        {
+         "key": "ChartSubtitle",
+         "name": "configComponent.BigScreenChart.Subtitle",
+         "type": 4,
+         "value": ""
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.PositionLeft",
+           "value": "left"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionCenter",
+           "value": "center"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionRight",
+           "value": "right"
+          }
+         ],
+         "key": "ChartTitlePosition",
+         "name": "configComponent.BigScreenChart.TitlePosition",
+         "type": 6,
+         "value": "left"
+        },
+        {
+         "key": "ChartTitleFontSize",
+         "max": 80,
+         "min": 8,
+         "name": "configComponent.BigScreenChart.TitleFontSize",
+         "type": 1,
+         "value": 18
+        },
+        {
+         "key": "ChartCategoryNames",
+         "name": "configComponent.BigScreenChart.CategoryNames",
+         "rows": 4,
+         "type": 9,
+         "value": ""
+        },
+        {
+         "key": "ChartSeriesNames",
+         "name": "configComponent.BigScreenChart.SeriesNames",
+         "rows": 3,
+         "type": 9,
+         "value": ""
+        },
+        {
+         "key": "ChartStaticValues",
+         "name": "configComponent.BigScreenChart.StaticValues",
+         "rows": 4,
+         "type": 9,
+         "value": ""
+        },
+        {
+         "key": "ChartUnitSuffix",
+         "name": "configComponent.BigScreenChart.UnitSuffix",
+         "type": 4,
+         "value": ""
+        },
+        {
+         "key": "BigScreenDisplaySection",
+         "name": "configComponent.BigScreenChart.DisplaySection",
+         "type": 15,
+         "value": ""
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Show",
+           "value": "show"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Hide",
+           "value": "hide"
+          }
+         ],
+         "key": "ChartShowTooltip",
+         "name": "configComponent.BigScreenChart.ShowTooltip",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Show",
+           "value": "show"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Hide",
+           "value": "hide"
+          }
+         ],
+         "key": "ChartShowLegend",
+         "name": "configComponent.BigScreenChart.ShowLegend",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionTop",
+           "value": "top"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionBottom",
+           "value": "bottom"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionLeft",
+           "value": "left"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionRight",
+           "value": "right"
+          }
+         ],
+         "key": "ChartLegendPosition",
+         "name": "configComponent.BigScreenChart.LegendPosition",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "key": "ChartLegendFontSize",
+         "max": 60,
+         "min": 8,
+         "name": "configComponent.BigScreenChart.LegendFontSize",
+         "type": 1,
+         "value": 14
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Show",
+           "value": "show"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Hide",
+           "value": "hide"
+          }
+         ],
+         "key": "ChartShowDataLabel",
+         "name": "configComponent.BigScreenChart.ShowDataLabel",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionTop",
+           "value": "top"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionRight",
+           "value": "right"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionInside",
+           "value": "inside"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionOutside",
+           "value": "outside"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionCenter",
+           "value": "center"
+          }
+         ],
+         "key": "ChartDataLabelPosition",
+         "name": "configComponent.BigScreenChart.DataLabelPosition",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ContentValue",
+           "value": "value"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ContentName",
+           "value": "name"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ContentNameValue",
+           "value": "nameValue"
+          }
+         ],
+         "key": "ChartDataLabelContent",
+         "name": "configComponent.BigScreenChart.DataLabelContent",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "key": "ChartLabelFontSize",
+         "max": 60,
+         "min": 8,
+         "name": "configComponent.BigScreenChart.LabelFontSize",
+         "type": 1,
+         "value": 50
+        },
+        {
+         "key": "BigScreenAxisSection",
+         "name": "configComponent.BigScreenChart.AxisSection",
+         "type": 15,
+         "value": ""
+        },
+        {
+         "key": "ChartXAxisName",
+         "name": "configComponent.BigScreenChart.XAxisName",
+         "type": 4,
+         "value": ""
+        },
+        {
+         "key": "ChartYAxisName",
+         "name": "configComponent.BigScreenChart.YAxisName",
+         "type": 4,
+         "value": ""
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Show",
+           "value": "show"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Hide",
+           "value": "hide"
+          }
+         ],
+         "key": "ChartShowXAxisLabel",
+         "name": "configComponent.BigScreenChart.ShowXAxisLabel",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Show",
+           "value": "show"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Hide",
+           "value": "hide"
+          }
+         ],
+         "key": "ChartShowYAxisLabel",
+         "name": "configComponent.BigScreenChart.ShowYAxisLabel",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "key": "ChartXAxisRotate",
+         "max": 90,
+         "min": -90,
+         "name": "configComponent.BigScreenChart.XAxisRotate",
+         "type": 1,
+         "value": 0
+        },
+        {
+         "key": "ChartAxisFontSize",
+         "max": 60,
+         "min": 8,
+         "name": "configComponent.BigScreenChart.AxisFontSize",
+         "type": 1,
+         "value": 12
+        },
+        {
+         "key": "BigScreenRuntimeSection",
+         "name": "configComponent.BigScreenChart.RuntimeSection",
+         "type": 15,
+         "value": ""
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.ModeStatic",
+           "value": "static"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ModeRealtimeSnapshot",
+           "value": "realtimeSnapshot"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ModeRealtimeTrend",
+           "value": "realtimeTrend"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ModeHistory",
+           "value": "history"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ModeHistoryRealtime",
+           "value": "historyRealtime"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ModeHistoryAggregate",
+           "value": "historyAggregate"
+          }
+         ],
+         "key": "BigScreenDataMode",
+         "name": "configComponent.BigScreenChart.DataMode",
+         "type": 6,
+         "value": "realtimeSnapshot"
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.ThemeDark",
+           "value": "dark"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeDefault",
+           "value": "default"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeMacarons",
+           "value": "macarons"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeWalden",
+           "value": "walden"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemePurplePassion",
+           "value": "purple-passion"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeVintage",
+           "value": "vintage"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeChalk",
+           "value": "chalk"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeWesteros",
+           "value": "westeros"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeWonderland",
+           "value": "wonderland"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeEssos",
+           "value": "essos"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeShine",
+           "value": "shine"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeRoma",
+           "value": "roma"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeInfographic",
+           "value": "infographic"
+          }
+         ],
+         "key": "BigScreenTheme",
+         "name": "configComponent.BigScreenChart.Theme",
+         "type": 6,
+         "value": "dark"
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.ChartPublic.PeriodList.oneHour",
+           "value": 0
+          },
+          {
+           "option": "configComponent.ChartPublic.PeriodList.FiveHour",
+           "value": 1
+          },
+          {
+           "option": "configComponent.ChartPublic.PeriodList.FivethHour",
+           "value": 2
+          },
+          {
+           "option": "configComponent.ChartPublic.PeriodList.oneDay",
+           "value": 3
+          },
+          {
+           "option": "configComponent.ChartPublic.PeriodList.threeDay",
+           "value": 4
+          },
+          {
+           "option": "configComponent.ChartPublic.PeriodList.sevenDay",
+           "value": 5
+          },
+          {
+           "option": "configComponent.ChartPublic.PeriodList.fivethDay",
+           "value": 6
+          },
+          {
+           "option": "configComponent.ChartPublic.PeriodList.onemonth",
+           "value": 7
+          }
+         ],
+         "key": "ChartRange",
+         "name": "configComponent.ChartPublic.ChartRange",
+         "showWhen": {
+          "key": "BigScreenDataMode",
+          "value": [
+           "history",
+           "historyRealtime",
+           "historyAggregate"
+          ]
+         },
+         "type": 6,
+         "value": 3
+        },
+        {
+         "key": "TimeInterval",
+         "min": 1,
+         "name": "configComponent.ChartPublic.TimeInterval",
+         "showWhen": {
+          "key": "BigScreenDataMode",
+          "value": [
+           "history",
+           "historyRealtime",
+           "historyAggregate"
+          ]
+         },
+         "type": 1,
+         "value": 5
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.ChartPublic.ValueList.raw",
+           "value": 0
+          },
+          {
+           "option": "configComponent.ChartPublic.ValueList.max",
+           "value": 1
+          },
+          {
+           "option": "configComponent.ChartPublic.ValueList.min",
+           "value": 2
+          },
+          {
+           "option": "configComponent.ChartPublic.ValueList.diff",
+           "value": 3
+          },
+          {
+           "option": "configComponent.ChartPublic.ValueList.sum",
+           "value": 4
+          },
+          {
+           "option": "configComponent.ChartPublic.ValueList.average",
+           "value": 5
+          }
+         ],
+         "key": "ValueType",
+         "name": "configComponent.ChartPublic.ValueType",
+         "showWhen": {
+          "key": "BigScreenDataMode",
+          "value": [
+           "history",
+           "historyRealtime",
+           "historyAggregate"
+          ]
+         },
+         "type": 6,
+         "value": 5
+        },
+        {
+         "key": "HistoryRefreshMinutes",
+         "min": 1,
+         "name": "configComponent.ChartPublic.TimelyRefresh",
+         "showWhen": {
+          "key": "BigScreenDataMode",
+          "value": [
+           "history",
+           "historyRealtime",
+           "historyAggregate"
+          ]
+         },
+         "type": 1,
+         "value": 5
+        },
+        {
+         "key": "RealtimeSampleSeconds",
+         "min": 0.1,
+         "name": "configComponent.BigScreenChart.SampleSeconds",
+         "showWhen": {
+          "key": "BigScreenDataMode",
+          "value": [
+           "realtimeTrend",
+           "historyRealtime"
+          ]
+         },
+         "type": 7,
+         "value": 1
+        },
+        {
+         "key": "MaxPoints",
+         "min": 10,
+         "name": "configComponent.BigScreenChart.MaxPoints",
+         "showWhen": {
+          "key": "BigScreenDataMode",
+          "value": [
+           "realtimeTrend",
+           "history",
+           "historyRealtime"
+          ]
+         },
+         "type": 1,
+         "value": 500
+        },
+        {
+         "key": "ChartMaxValue",
+         "min": 1,
+         "name": "configComponent.ChartPublic.ChartMaxValue",
+         "type": 1,
+         "value": 100
+        },
+        {
+         "key": "BigScreenAdvancedSection",
+         "name": "configComponent.BigScreenChart.AdvancedSection",
+         "type": 15,
+         "value": ""
+        },
+        {
+         "key": "BigScreenOptionPatch",
+         "name": "configComponent.BigScreenChart.OptionPatch",
+         "type": 14,
+         "value": "{}"
+        }
+       ],
+       "position": {
+        "h": 300,
+        "w": 300,
+        "x": 408,
+        "y": 734
+       },
+       "zIndex": 1
+      }
+     }
+    },
+    "height": 300,
+    "id": "de854122-581f-48f7-a22c-402d51989e26",
+    "ports": {
+     "groups": {
+      "bottom": {
+       "attrs": {
+        "circle": {
+         "fill": "#fff",
+         "magnet": true,
+         "r": 4,
+         "stroke": "#5F95FF",
+         "strokeWidth": 1,
+         "style": {
+          "visibility": "hidden"
+         }
+        }
+       },
+       "position": "bottom"
+      },
+      "left": {
+       "attrs": {
+        "circle": {
+         "fill": "#fff",
+         "magnet": true,
+         "r": 4,
+         "stroke": "#5F95FF",
+         "strokeWidth": 1,
+         "style": {
+          "visibility": "hidden"
+         }
+        }
+       },
+       "position": "left"
+      },
+      "right": {
+       "attrs": {
+        "circle": {
+         "fill": "#fff",
+         "magnet": true,
+         "r": 4,
+         "stroke": "#5F95FF",
+         "strokeWidth": 1,
+         "style": {
+          "visibility": "hidden"
+         }
+        }
+       },
+       "position": "right"
+      },
+      "top": {
+       "attrs": {
+        "circle": {
+         "fill": "#fff",
+         "magnet": true,
+         "r": 4,
+         "stroke": "#5F95FF",
+         "strokeWidth": 1,
+         "style": {
+          "visibility": "hidden"
+         }
+        }
+       },
+       "position": "top"
+      }
+     },
+     "items": [
+      {
+       "group": "top",
+       "id": "9a10d405-9e34-4953-8a8b-7a5361502aa8"
+      },
+      {
+       "group": "right",
+       "id": "7b289597-2750-43e7-9cc3-61b2e93f9465"
+      },
+      {
+       "group": "bottom",
+       "id": "fa061cd1-16a3-49b1-ad73-8b2468000754"
+      },
+      {
+       "group": "left",
+       "id": "5f291482-46e0-416a-b7f2-6e809dfe20d7"
+      }
+     ]
+    },
+    "position": {
+     "x": 408,
+     "y": 734
+    },
+    "shape": "ism-view-big-screen-liquid-fill",
+    "size": {
+     "width": 300,
+     "height": 300
+    },
+    "view": "vue-shape-view",
+    "visible": true,
+    "width": 300,
+    "x": 408,
+    "y": 734,
+    "zIndex": 1
+   },
+   {
+    "attrs": {
+     "body": {
+      "fill": "#1890ff",
+      "opacity": 1
+     }
+    },
+    "data": {
+     "locked": false,
+     "UpdateNodeFlag": true,
+     "editMode": true,
+     "showDeviceUuid": "",
+     "IsToolBox": false,
+     "detail": {
+      "identifier": "2f6b23e0-d78c-11f1-8d85-f1df36be4b66",
+      "name": "ism-view-big-screen-progress",
+      "type": "ism-view-big-screen-progress",
+      "action": [],
+      "active": [
+       {
+        "condition": {
+         "deviceSN": "",
+         "selectVideoType": 0,
+         "isBandDevice": false,
+         "bandType": 1,
+         "dataID": "",
+         "dataName": "",
+         "operator": "",
+         "OperatorValue": "",
+         "OperatorMaxValue": "",
+         "AutoSet": [],
+         "DeviceName": "",
+         "PageList": [],
+         "StatusList": [],
+         "dataUnit": ""
+        },
+        "id": "series-1",
+        "isExpression": false,
+        "name": "displayConfig.Properties.ComponentBandData",
+        "result": ""
+       }
+      ],
+      "animate": {
+       "animateElement": [],
+       "animateList": [],
+       "condition": {
+        "deviceSN": "",
+        "selectVideoType": 0,
+        "isBandDevice": false,
+        "bandType": 1,
+        "dataID": "",
+        "dataName": "",
+        "operator": "",
+        "OperatorValue": "",
+        "OperatorMaxValue": "",
+        "AutoSet": [],
+        "DeviceName": "",
+        "PageList": [],
+        "StatusList": [],
+        "dataUnit": ""
+       },
+       "isExpression": false,
+       "move": {
+        "x": {
+         "deviceSN": "",
+         "selectVideoType": 0,
+         "isBandDevice": false,
+         "bandType": 1,
+         "dataID": "",
+         "dataName": "",
+         "operator": "",
+         "OperatorValue": "",
+         "OperatorMaxValue": "",
+         "AutoSet": [],
+         "PageList": [],
+         "StatusList": []
+        },
+        "y": {
+         "deviceSN": "",
+         "selectVideoType": 0,
+         "isBandDevice": false,
+         "bandType": 1,
+         "dataID": "",
+         "dataName": "",
+         "operator": "",
+         "OperatorValue": "",
+         "OperatorMaxValue": "",
+         "AutoSet": [],
+         "PageList": [],
+         "StatusList": []
+        }
+       },
+       "selected": []
+      },
+      "chart": {
+       "presetId": "progress",
+       "version": 2
+      },
+      "dataBind": [],
+      "style": {
+       "visible": 1,
+       "backColor": "transparent",
+       "foreColor": "#dcecff",
+       "fontWeight": 400,
+       "transform": 0,
+       "textAlign": "center",
+       "fontSize": 14,
+       "fontFamily": "Arial",
+       "letterSpacing": 0,
+       "italic": 0,
+       "borderWidth": 0,
+       "BorderEdges": 0,
+       "opacity": 1,
+       "borderStyle": "solid",
+       "borderColor": "#ccccff",
+       "diy": [
+        {
+         "key": "BigScreenContentSection",
+         "name": "configComponent.BigScreenChart.ContentSection",
+         "type": 15,
+         "value": ""
+        },
+        {
+         "key": "ChartTitle",
+         "name": "configComponent.ChartPublic.ChartTitle",
+         "type": 4,
+         "value": ""
+        },
+        {
+         "key": "ChartSubtitle",
+         "name": "configComponent.BigScreenChart.Subtitle",
+         "type": 4,
+         "value": ""
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.PositionLeft",
+           "value": "left"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionCenter",
+           "value": "center"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionRight",
+           "value": "right"
+          }
+         ],
+         "key": "ChartTitlePosition",
+         "name": "configComponent.BigScreenChart.TitlePosition",
+         "type": 6,
+         "value": "left"
+        },
+        {
+         "key": "ChartTitleFontSize",
+         "max": 80,
+         "min": 8,
+         "name": "configComponent.BigScreenChart.TitleFontSize",
+         "type": 1,
+         "value": 18
+        },
+        {
+         "key": "ChartCategoryNames",
+         "name": "configComponent.BigScreenChart.CategoryNames",
+         "rows": 4,
+         "type": 9,
+         "value": ""
+        },
+        {
+         "key": "ChartSeriesNames",
+         "name": "configComponent.BigScreenChart.SeriesNames",
+         "rows": 3,
+         "type": 9,
+         "value": ""
+        },
+        {
+         "key": "ChartStaticValues",
+         "name": "configComponent.BigScreenChart.StaticValues",
+         "rows": 4,
+         "type": 9,
+         "value": ""
+        },
+        {
+         "key": "ChartUnitSuffix",
+         "name": "configComponent.BigScreenChart.UnitSuffix",
+         "type": 4,
+         "value": ""
+        },
+        {
+         "key": "BigScreenDisplaySection",
+         "name": "configComponent.BigScreenChart.DisplaySection",
+         "type": 15,
+         "value": ""
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Show",
+           "value": "show"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Hide",
+           "value": "hide"
+          }
+         ],
+         "key": "ChartShowTooltip",
+         "name": "configComponent.BigScreenChart.ShowTooltip",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Show",
+           "value": "show"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Hide",
+           "value": "hide"
+          }
+         ],
+         "key": "ChartShowLegend",
+         "name": "configComponent.BigScreenChart.ShowLegend",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionTop",
+           "value": "top"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionBottom",
+           "value": "bottom"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionLeft",
+           "value": "left"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionRight",
+           "value": "right"
+          }
+         ],
+         "key": "ChartLegendPosition",
+         "name": "configComponent.BigScreenChart.LegendPosition",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "key": "ChartLegendFontSize",
+         "max": 60,
+         "min": 8,
+         "name": "configComponent.BigScreenChart.LegendFontSize",
+         "type": 1,
+         "value": 14
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Show",
+           "value": "show"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Hide",
+           "value": "hide"
+          }
+         ],
+         "key": "ChartShowDataLabel",
+         "name": "configComponent.BigScreenChart.ShowDataLabel",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionTop",
+           "value": "top"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionRight",
+           "value": "right"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionInside",
+           "value": "inside"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionOutside",
+           "value": "outside"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionCenter",
+           "value": "center"
+          }
+         ],
+         "key": "ChartDataLabelPosition",
+         "name": "configComponent.BigScreenChart.DataLabelPosition",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ContentValue",
+           "value": "value"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ContentName",
+           "value": "name"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ContentNameValue",
+           "value": "nameValue"
+          }
+         ],
+         "key": "ChartDataLabelContent",
+         "name": "configComponent.BigScreenChart.DataLabelContent",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "key": "ChartLabelFontSize",
+         "max": 60,
+         "min": 8,
+         "name": "configComponent.BigScreenChart.LabelFontSize",
+         "type": 1,
+         "value": 28
+        },
+        {
+         "key": "BigScreenAxisSection",
+         "name": "configComponent.BigScreenChart.AxisSection",
+         "type": 15,
+         "value": ""
+        },
+        {
+         "key": "ChartXAxisName",
+         "name": "configComponent.BigScreenChart.XAxisName",
+         "type": 4,
+         "value": ""
+        },
+        {
+         "key": "ChartYAxisName",
+         "name": "configComponent.BigScreenChart.YAxisName",
+         "type": 4,
+         "value": ""
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Show",
+           "value": "show"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Hide",
+           "value": "hide"
+          }
+         ],
+         "key": "ChartShowXAxisLabel",
+         "name": "configComponent.BigScreenChart.ShowXAxisLabel",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Show",
+           "value": "show"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Hide",
+           "value": "hide"
+          }
+         ],
+         "key": "ChartShowYAxisLabel",
+         "name": "configComponent.BigScreenChart.ShowYAxisLabel",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "key": "ChartXAxisRotate",
+         "max": 90,
+         "min": -90,
+         "name": "configComponent.BigScreenChart.XAxisRotate",
+         "type": 1,
+         "value": 0
+        },
+        {
+         "key": "ChartAxisFontSize",
+         "max": 60,
+         "min": 8,
+         "name": "configComponent.BigScreenChart.AxisFontSize",
+         "type": 1,
+         "value": 12
+        },
+        {
+         "key": "BigScreenRuntimeSection",
+         "name": "configComponent.BigScreenChart.RuntimeSection",
+         "type": 15,
+         "value": ""
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.ModeStatic",
+           "value": "static"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ModeRealtimeSnapshot",
+           "value": "realtimeSnapshot"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ModeRealtimeTrend",
+           "value": "realtimeTrend"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ModeHistory",
+           "value": "history"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ModeHistoryRealtime",
+           "value": "historyRealtime"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ModeHistoryAggregate",
+           "value": "historyAggregate"
+          }
+         ],
+         "key": "BigScreenDataMode",
+         "name": "configComponent.BigScreenChart.DataMode",
+         "type": 6,
+         "value": "realtimeSnapshot"
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.ThemeDark",
+           "value": "dark"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeDefault",
+           "value": "default"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeMacarons",
+           "value": "macarons"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeWalden",
+           "value": "walden"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemePurplePassion",
+           "value": "purple-passion"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeVintage",
+           "value": "vintage"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeChalk",
+           "value": "chalk"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeWesteros",
+           "value": "westeros"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeWonderland",
+           "value": "wonderland"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeEssos",
+           "value": "essos"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeShine",
+           "value": "shine"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeRoma",
+           "value": "roma"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeInfographic",
+           "value": "infographic"
+          }
+         ],
+         "key": "BigScreenTheme",
+         "name": "configComponent.BigScreenChart.Theme",
+         "type": 6,
+         "value": "dark"
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.ChartPublic.PeriodList.oneHour",
+           "value": 0
+          },
+          {
+           "option": "configComponent.ChartPublic.PeriodList.FiveHour",
+           "value": 1
+          },
+          {
+           "option": "configComponent.ChartPublic.PeriodList.FivethHour",
+           "value": 2
+          },
+          {
+           "option": "configComponent.ChartPublic.PeriodList.oneDay",
+           "value": 3
+          },
+          {
+           "option": "configComponent.ChartPublic.PeriodList.threeDay",
+           "value": 4
+          },
+          {
+           "option": "configComponent.ChartPublic.PeriodList.sevenDay",
+           "value": 5
+          },
+          {
+           "option": "configComponent.ChartPublic.PeriodList.fivethDay",
+           "value": 6
+          },
+          {
+           "option": "configComponent.ChartPublic.PeriodList.onemonth",
+           "value": 7
+          }
+         ],
+         "key": "ChartRange",
+         "name": "configComponent.ChartPublic.ChartRange",
+         "showWhen": {
+          "key": "BigScreenDataMode",
+          "value": [
+           "history",
+           "historyRealtime",
+           "historyAggregate"
+          ]
+         },
+         "type": 6,
+         "value": 3
+        },
+        {
+         "key": "TimeInterval",
+         "min": 1,
+         "name": "configComponent.ChartPublic.TimeInterval",
+         "showWhen": {
+          "key": "BigScreenDataMode",
+          "value": [
+           "history",
+           "historyRealtime",
+           "historyAggregate"
+          ]
+         },
+         "type": 1,
+         "value": 5
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.ChartPublic.ValueList.raw",
+           "value": 0
+          },
+          {
+           "option": "configComponent.ChartPublic.ValueList.max",
+           "value": 1
+          },
+          {
+           "option": "configComponent.ChartPublic.ValueList.min",
+           "value": 2
+          },
+          {
+           "option": "configComponent.ChartPublic.ValueList.diff",
+           "value": 3
+          },
+          {
+           "option": "configComponent.ChartPublic.ValueList.sum",
+           "value": 4
+          },
+          {
+           "option": "configComponent.ChartPublic.ValueList.average",
+           "value": 5
+          }
+         ],
+         "key": "ValueType",
+         "name": "configComponent.ChartPublic.ValueType",
+         "showWhen": {
+          "key": "BigScreenDataMode",
+          "value": [
+           "history",
+           "historyRealtime",
+           "historyAggregate"
+          ]
+         },
+         "type": 6,
+         "value": 5
+        },
+        {
+         "key": "HistoryRefreshMinutes",
+         "min": 1,
+         "name": "configComponent.ChartPublic.TimelyRefresh",
+         "showWhen": {
+          "key": "BigScreenDataMode",
+          "value": [
+           "history",
+           "historyRealtime",
+           "historyAggregate"
+          ]
+         },
+         "type": 1,
+         "value": 5
+        },
+        {
+         "key": "RealtimeSampleSeconds",
+         "min": 0.1,
+         "name": "configComponent.BigScreenChart.SampleSeconds",
+         "showWhen": {
+          "key": "BigScreenDataMode",
+          "value": [
+           "realtimeTrend",
+           "historyRealtime"
+          ]
+         },
+         "type": 7,
+         "value": 1
+        },
+        {
+         "key": "MaxPoints",
+         "min": 10,
+         "name": "configComponent.BigScreenChart.MaxPoints",
+         "showWhen": {
+          "key": "BigScreenDataMode",
+          "value": [
+           "realtimeTrend",
+           "history",
+           "historyRealtime"
+          ]
+         },
+         "type": 1,
+         "value": 500
+        },
+        {
+         "key": "ChartMaxValue",
+         "min": 1,
+         "name": "configComponent.ChartPublic.ChartMaxValue",
+         "type": 1,
+         "value": 100
+        },
+        {
+         "key": "BigScreenAdvancedSection",
+         "name": "configComponent.BigScreenChart.AdvancedSection",
+         "type": 15,
+         "value": ""
+        },
+        {
+         "key": "BigScreenOptionPatch",
+         "name": "configComponent.BigScreenChart.OptionPatch",
+         "type": 14,
+         "value": "{}"
+        }
+       ],
+       "position": {
+        "h": 280,
+        "w": 360,
+        "x": 782,
+        "y": 732
+       },
+       "zIndex": 1
+      }
+     }
+    },
+    "height": 280,
+    "id": "c9c3fe92-13ae-434a-a176-eb47135f9667",
+    "ports": {
+     "groups": {
+      "bottom": {
+       "attrs": {
+        "circle": {
+         "fill": "#fff",
+         "magnet": true,
+         "r": 4,
+         "stroke": "#5F95FF",
+         "strokeWidth": 1,
+         "style": {
+          "visibility": "hidden"
+         }
+        }
+       },
+       "position": "bottom"
+      },
+      "left": {
+       "attrs": {
+        "circle": {
+         "fill": "#fff",
+         "magnet": true,
+         "r": 4,
+         "stroke": "#5F95FF",
+         "strokeWidth": 1,
+         "style": {
+          "visibility": "hidden"
+         }
+        }
+       },
+       "position": "left"
+      },
+      "right": {
+       "attrs": {
+        "circle": {
+         "fill": "#fff",
+         "magnet": true,
+         "r": 4,
+         "stroke": "#5F95FF",
+         "strokeWidth": 1,
+         "style": {
+          "visibility": "hidden"
+         }
+        }
+       },
+       "position": "right"
+      },
+      "top": {
+       "attrs": {
+        "circle": {
+         "fill": "#fff",
+         "magnet": true,
+         "r": 4,
+         "stroke": "#5F95FF",
+         "strokeWidth": 1,
+         "style": {
+          "visibility": "hidden"
+         }
+        }
+       },
+       "position": "top"
+      }
+     },
+     "items": [
+      {
+       "group": "top",
+       "id": "35af372a-3440-4b19-b1cd-489be76bdca6"
+      },
+      {
+       "group": "right",
+       "id": "c128ff7c-aff2-42b9-b669-24876396b36b"
+      },
+      {
+       "group": "bottom",
+       "id": "762034c5-3225-4ff4-a24a-bfa8daa11e14"
+      },
+      {
+       "group": "left",
+       "id": "6300fc64-5aa4-46a0-8249-57738d929455"
+      }
+     ]
+    },
+    "position": {
+     "x": 782,
+     "y": 732
+    },
+    "shape": "ism-view-big-screen-progress",
+    "size": {
+     "width": 360,
+     "height": 280
+    },
+    "view": "vue-shape-view",
+    "visible": true,
+    "width": 360,
+    "x": 782,
+    "y": 732,
+    "zIndex": 1
+   },
+   {
+    "attrs": {
+     "body": {
+      "fill": "#1890ff",
+      "opacity": 1
+     }
+    },
+    "data": {
+     "locked": false,
+     "UpdateNodeFlag": true,
+     "editMode": true,
+     "showDeviceUuid": "",
+     "IsToolBox": false,
+     "detail": {
+      "identifier": "307eddd0-d78c-11f1-8d85-f1df36be4b66",
+      "name": "ism-view-big-screen-radar",
+      "type": "ism-view-big-screen-radar",
+      "action": [],
+      "active": [
+       {
+        "condition": {
+         "deviceSN": "",
+         "selectVideoType": 0,
+         "isBandDevice": false,
+         "bandType": 1,
+         "dataID": "",
+         "dataName": "",
+         "operator": "",
+         "OperatorValue": "",
+         "OperatorMaxValue": "",
+         "AutoSet": [],
+         "DeviceName": "",
+         "PageList": [],
+         "StatusList": [],
+         "dataUnit": ""
+        },
+        "id": "series-1",
+        "isExpression": false,
+        "name": "displayConfig.Properties.ComponentBandData",
+        "result": ""
+       }
+      ],
+      "animate": {
+       "animateElement": [],
+       "animateList": [],
+       "condition": {
+        "deviceSN": "",
+        "selectVideoType": 0,
+        "isBandDevice": false,
+        "bandType": 1,
+        "dataID": "",
+        "dataName": "",
+        "operator": "",
+        "OperatorValue": "",
+        "OperatorMaxValue": "",
+        "AutoSet": [],
+        "DeviceName": "",
+        "PageList": [],
+        "StatusList": [],
+        "dataUnit": ""
+       },
+       "isExpression": false,
+       "move": {
+        "x": {
+         "deviceSN": "",
+         "selectVideoType": 0,
+         "isBandDevice": false,
+         "bandType": 1,
+         "dataID": "",
+         "dataName": "",
+         "operator": "",
+         "OperatorValue": "",
+         "OperatorMaxValue": "",
+         "AutoSet": [],
+         "PageList": [],
+         "StatusList": []
+        },
+        "y": {
+         "deviceSN": "",
+         "selectVideoType": 0,
+         "isBandDevice": false,
+         "bandType": 1,
+         "dataID": "",
+         "dataName": "",
+         "operator": "",
+         "OperatorValue": "",
+         "OperatorMaxValue": "",
+         "AutoSet": [],
+         "PageList": [],
+         "StatusList": []
+        }
+       },
+       "selected": []
+      },
+      "chart": {
+       "presetId": "radar",
+       "version": 2
+      },
+      "dataBind": [],
+      "style": {
+       "visible": 1,
+       "backColor": "transparent",
+       "foreColor": "#dcecff",
+       "fontWeight": 400,
+       "transform": 0,
+       "textAlign": "center",
+       "fontSize": 14,
+       "fontFamily": "Arial",
+       "letterSpacing": 0,
+       "italic": 0,
+       "borderWidth": 0,
+       "BorderEdges": 0,
+       "opacity": 1,
+       "borderStyle": "solid",
+       "borderColor": "#ccccff",
+       "diy": [
+        {
+         "key": "BigScreenContentSection",
+         "name": "configComponent.BigScreenChart.ContentSection",
+         "type": 15,
+         "value": ""
+        },
+        {
+         "key": "ChartTitle",
+         "name": "configComponent.ChartPublic.ChartTitle",
+         "type": 4,
+         "value": ""
+        },
+        {
+         "key": "ChartSubtitle",
+         "name": "configComponent.BigScreenChart.Subtitle",
+         "type": 4,
+         "value": ""
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.PositionLeft",
+           "value": "left"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionCenter",
+           "value": "center"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionRight",
+           "value": "right"
+          }
+         ],
+         "key": "ChartTitlePosition",
+         "name": "configComponent.BigScreenChart.TitlePosition",
+         "type": 6,
+         "value": "left"
+        },
+        {
+         "key": "ChartTitleFontSize",
+         "max": 80,
+         "min": 8,
+         "name": "configComponent.BigScreenChart.TitleFontSize",
+         "type": 1,
+         "value": 18
+        },
+        {
+         "key": "ChartCategoryNames",
+         "name": "configComponent.BigScreenChart.CategoryNames",
+         "rows": 4,
+         "type": 9,
+         "value": ""
+        },
+        {
+         "key": "ChartSeriesNames",
+         "name": "configComponent.BigScreenChart.SeriesNames",
+         "rows": 3,
+         "type": 9,
+         "value": ""
+        },
+        {
+         "key": "ChartStaticValues",
+         "name": "configComponent.BigScreenChart.StaticValues",
+         "rows": 4,
+         "type": 9,
+         "value": ""
+        },
+        {
+         "key": "ChartUnitSuffix",
+         "name": "configComponent.BigScreenChart.UnitSuffix",
+         "type": 4,
+         "value": ""
+        },
+        {
+         "key": "BigScreenDisplaySection",
+         "name": "configComponent.BigScreenChart.DisplaySection",
+         "type": 15,
+         "value": ""
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Show",
+           "value": "show"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Hide",
+           "value": "hide"
+          }
+         ],
+         "key": "ChartShowTooltip",
+         "name": "configComponent.BigScreenChart.ShowTooltip",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Show",
+           "value": "show"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Hide",
+           "value": "hide"
+          }
+         ],
+         "key": "ChartShowLegend",
+         "name": "configComponent.BigScreenChart.ShowLegend",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionTop",
+           "value": "top"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionBottom",
+           "value": "bottom"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionLeft",
+           "value": "left"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionRight",
+           "value": "right"
+          }
+         ],
+         "key": "ChartLegendPosition",
+         "name": "configComponent.BigScreenChart.LegendPosition",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "key": "ChartLegendFontSize",
+         "max": 60,
+         "min": 8,
+         "name": "configComponent.BigScreenChart.LegendFontSize",
+         "type": 1,
+         "value": 14
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Show",
+           "value": "show"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Hide",
+           "value": "hide"
+          }
+         ],
+         "key": "ChartShowDataLabel",
+         "name": "configComponent.BigScreenChart.ShowDataLabel",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionTop",
+           "value": "top"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionRight",
+           "value": "right"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionInside",
+           "value": "inside"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionOutside",
+           "value": "outside"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionCenter",
+           "value": "center"
+          }
+         ],
+         "key": "ChartDataLabelPosition",
+         "name": "configComponent.BigScreenChart.DataLabelPosition",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ContentValue",
+           "value": "value"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ContentName",
+           "value": "name"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ContentNameValue",
+           "value": "nameValue"
+          }
+         ],
+         "key": "ChartDataLabelContent",
+         "name": "configComponent.BigScreenChart.DataLabelContent",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "key": "ChartLabelFontSize",
+         "max": 60,
+         "min": 8,
+         "name": "configComponent.BigScreenChart.LabelFontSize",
+         "type": 1,
+         "value": 12
+        },
+        {
+         "key": "BigScreenAxisSection",
+         "name": "configComponent.BigScreenChart.AxisSection",
+         "type": 15,
+         "value": ""
+        },
+        {
+         "key": "ChartXAxisName",
+         "name": "configComponent.BigScreenChart.XAxisName",
+         "type": 4,
+         "value": ""
+        },
+        {
+         "key": "ChartYAxisName",
+         "name": "configComponent.BigScreenChart.YAxisName",
+         "type": 4,
+         "value": ""
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Show",
+           "value": "show"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Hide",
+           "value": "hide"
+          }
+         ],
+         "key": "ChartShowXAxisLabel",
+         "name": "configComponent.BigScreenChart.ShowXAxisLabel",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Show",
+           "value": "show"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Hide",
+           "value": "hide"
+          }
+         ],
+         "key": "ChartShowYAxisLabel",
+         "name": "configComponent.BigScreenChart.ShowYAxisLabel",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "key": "ChartXAxisRotate",
+         "max": 90,
+         "min": -90,
+         "name": "configComponent.BigScreenChart.XAxisRotate",
+         "type": 1,
+         "value": 0
+        },
+        {
+         "key": "ChartAxisFontSize",
+         "max": 60,
+         "min": 8,
+         "name": "configComponent.BigScreenChart.AxisFontSize",
+         "type": 1,
+         "value": 12
+        },
+        {
+         "key": "BigScreenRuntimeSection",
+         "name": "configComponent.BigScreenChart.RuntimeSection",
+         "type": 15,
+         "value": ""
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.ModeStatic",
+           "value": "static"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ModeRealtimeSnapshot",
+           "value": "realtimeSnapshot"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ModeRealtimeTrend",
+           "value": "realtimeTrend"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ModeHistory",
+           "value": "history"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ModeHistoryRealtime",
+           "value": "historyRealtime"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ModeHistoryAggregate",
+           "value": "historyAggregate"
+          }
+         ],
+         "key": "BigScreenDataMode",
+         "name": "configComponent.BigScreenChart.DataMode",
+         "type": 6,
+         "value": "realtimeSnapshot"
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.ThemeDark",
+           "value": "dark"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeDefault",
+           "value": "default"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeMacarons",
+           "value": "macarons"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeWalden",
+           "value": "walden"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemePurplePassion",
+           "value": "purple-passion"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeVintage",
+           "value": "vintage"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeChalk",
+           "value": "chalk"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeWesteros",
+           "value": "westeros"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeWonderland",
+           "value": "wonderland"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeEssos",
+           "value": "essos"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeShine",
+           "value": "shine"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeRoma",
+           "value": "roma"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeInfographic",
+           "value": "infographic"
+          }
+         ],
+         "key": "BigScreenTheme",
+         "name": "configComponent.BigScreenChart.Theme",
+         "type": 6,
+         "value": "dark"
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.ChartPublic.PeriodList.oneHour",
+           "value": 0
+          },
+          {
+           "option": "configComponent.ChartPublic.PeriodList.FiveHour",
+           "value": 1
+          },
+          {
+           "option": "configComponent.ChartPublic.PeriodList.FivethHour",
+           "value": 2
+          },
+          {
+           "option": "configComponent.ChartPublic.PeriodList.oneDay",
+           "value": 3
+          },
+          {
+           "option": "configComponent.ChartPublic.PeriodList.threeDay",
+           "value": 4
+          },
+          {
+           "option": "configComponent.ChartPublic.PeriodList.sevenDay",
+           "value": 5
+          },
+          {
+           "option": "configComponent.ChartPublic.PeriodList.fivethDay",
+           "value": 6
+          },
+          {
+           "option": "configComponent.ChartPublic.PeriodList.onemonth",
+           "value": 7
+          }
+         ],
+         "key": "ChartRange",
+         "name": "configComponent.ChartPublic.ChartRange",
+         "showWhen": {
+          "key": "BigScreenDataMode",
+          "value": [
+           "history",
+           "historyRealtime",
+           "historyAggregate"
+          ]
+         },
+         "type": 6,
+         "value": 3
+        },
+        {
+         "key": "TimeInterval",
+         "min": 1,
+         "name": "configComponent.ChartPublic.TimeInterval",
+         "showWhen": {
+          "key": "BigScreenDataMode",
+          "value": [
+           "history",
+           "historyRealtime",
+           "historyAggregate"
+          ]
+         },
+         "type": 1,
+         "value": 5
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.ChartPublic.ValueList.raw",
+           "value": 0
+          },
+          {
+           "option": "configComponent.ChartPublic.ValueList.max",
+           "value": 1
+          },
+          {
+           "option": "configComponent.ChartPublic.ValueList.min",
+           "value": 2
+          },
+          {
+           "option": "configComponent.ChartPublic.ValueList.diff",
+           "value": 3
+          },
+          {
+           "option": "configComponent.ChartPublic.ValueList.sum",
+           "value": 4
+          },
+          {
+           "option": "configComponent.ChartPublic.ValueList.average",
+           "value": 5
+          }
+         ],
+         "key": "ValueType",
+         "name": "configComponent.ChartPublic.ValueType",
+         "showWhen": {
+          "key": "BigScreenDataMode",
+          "value": [
+           "history",
+           "historyRealtime",
+           "historyAggregate"
+          ]
+         },
+         "type": 6,
+         "value": 5
+        },
+        {
+         "key": "HistoryRefreshMinutes",
+         "min": 1,
+         "name": "configComponent.ChartPublic.TimelyRefresh",
+         "showWhen": {
+          "key": "BigScreenDataMode",
+          "value": [
+           "history",
+           "historyRealtime",
+           "historyAggregate"
+          ]
+         },
+         "type": 1,
+         "value": 5
+        },
+        {
+         "key": "RealtimeSampleSeconds",
+         "min": 0.1,
+         "name": "configComponent.BigScreenChart.SampleSeconds",
+         "showWhen": {
+          "key": "BigScreenDataMode",
+          "value": [
+           "realtimeTrend",
+           "historyRealtime"
+          ]
+         },
+         "type": 7,
+         "value": 1
+        },
+        {
+         "key": "MaxPoints",
+         "min": 10,
+         "name": "configComponent.BigScreenChart.MaxPoints",
+         "showWhen": {
+          "key": "BigScreenDataMode",
+          "value": [
+           "realtimeTrend",
+           "history",
+           "historyRealtime"
+          ]
+         },
+         "type": 1,
+         "value": 500
+        },
+        {
+         "key": "ChartMaxValue",
+         "min": 1,
+         "name": "configComponent.ChartPublic.ChartMaxValue",
+         "type": 1,
+         "value": 100
+        },
+        {
+         "key": "BigScreenAdvancedSection",
+         "name": "configComponent.BigScreenChart.AdvancedSection",
+         "type": 15,
+         "value": ""
+        },
+        {
+         "key": "BigScreenOptionPatch",
+         "name": "configComponent.BigScreenChart.OptionPatch",
+         "type": 14,
+         "value": "{}"
+        }
+       ],
+       "position": {
+        "h": 340,
+        "w": 420,
+        "x": 1244,
+        "y": 614
+       },
+       "zIndex": 1
+      }
+     }
+    },
+    "height": 340,
+    "id": "bc6f8800-ca21-4ce4-8203-ac3931326f65",
+    "ports": {
+     "groups": {
+      "bottom": {
+       "attrs": {
+        "circle": {
+         "fill": "#fff",
+         "magnet": true,
+         "r": 4,
+         "stroke": "#5F95FF",
+         "strokeWidth": 1,
+         "style": {
+          "visibility": "hidden"
+         }
+        }
+       },
+       "position": "bottom"
+      },
+      "left": {
+       "attrs": {
+        "circle": {
+         "fill": "#fff",
+         "magnet": true,
+         "r": 4,
+         "stroke": "#5F95FF",
+         "strokeWidth": 1,
+         "style": {
+          "visibility": "hidden"
+         }
+        }
+       },
+       "position": "left"
+      },
+      "right": {
+       "attrs": {
+        "circle": {
+         "fill": "#fff",
+         "magnet": true,
+         "r": 4,
+         "stroke": "#5F95FF",
+         "strokeWidth": 1,
+         "style": {
+          "visibility": "hidden"
+         }
+        }
+       },
+       "position": "right"
+      },
+      "top": {
+       "attrs": {
+        "circle": {
+         "fill": "#fff",
+         "magnet": true,
+         "r": 4,
+         "stroke": "#5F95FF",
+         "strokeWidth": 1,
+         "style": {
+          "visibility": "hidden"
+         }
+        }
+       },
+       "position": "top"
+      }
+     },
+     "items": [
+      {
+       "group": "top",
+       "id": "cf2606aa-2cdf-4114-a074-ad620ea74f39"
+      },
+      {
+       "group": "right",
+       "id": "32368cce-bfac-4fdb-be08-07bb50e99b76"
+      },
+      {
+       "group": "bottom",
+       "id": "cad1b1a7-f2dc-4299-a6b5-ecd69d160877"
+      },
+      {
+       "group": "left",
+       "id": "9770d7a9-eb0d-48ce-bc6f-d9e7dd8c560a"
+      }
+     ]
+    },
+    "position": {
+     "x": 1244,
+     "y": 614
+    },
+    "shape": "ism-view-big-screen-radar",
+    "size": {
+     "width": 420,
+     "height": 340
+    },
+    "view": "vue-shape-view",
+    "visible": true,
+    "width": 420,
+    "x": 1244,
+    "y": 614,
+    "zIndex": 1
+   },
+   {
+    "attrs": {
+     "body": {
+      "fill": "#1890ff",
+      "opacity": 1
+     }
+    },
+    "data": {
+     "locked": false,
+     "UpdateNodeFlag": true,
+     "editMode": true,
+     "showDeviceUuid": "",
+     "IsToolBox": false,
+     "detail": {
+      "identifier": "34c3b370-d78c-11f1-8d85-f1df36be4b66",
+      "name": "ism-view-big-screen-funnel",
+      "type": "ism-view-big-screen-funnel",
+      "action": [],
+      "active": [
+       {
+        "condition": {
+         "deviceSN": "",
+         "selectVideoType": 0,
+         "isBandDevice": false,
+         "bandType": 1,
+         "dataID": "",
+         "dataName": "",
+         "operator": "",
+         "OperatorValue": "",
+         "OperatorMaxValue": "",
+         "AutoSet": [],
+         "DeviceName": "",
+         "PageList": [],
+         "StatusList": [],
+         "dataUnit": ""
+        },
+        "id": "series-1",
+        "isExpression": false,
+        "name": "displayConfig.Properties.ComponentBandData",
+        "result": ""
+       }
+      ],
+      "animate": {
+       "animateElement": [],
+       "animateList": [],
+       "condition": {
+        "deviceSN": "",
+        "selectVideoType": 0,
+        "isBandDevice": false,
+        "bandType": 1,
+        "dataID": "",
+        "dataName": "",
+        "operator": "",
+        "OperatorValue": "",
+        "OperatorMaxValue": "",
+        "AutoSet": [],
+        "DeviceName": "",
+        "PageList": [],
+        "StatusList": [],
+        "dataUnit": ""
+       },
+       "isExpression": false,
+       "move": {
+        "x": {
+         "deviceSN": "",
+         "selectVideoType": 0,
+         "isBandDevice": false,
+         "bandType": 1,
+         "dataID": "",
+         "dataName": "",
+         "operator": "",
+         "OperatorValue": "",
+         "OperatorMaxValue": "",
+         "AutoSet": [],
+         "PageList": [],
+         "StatusList": []
+        },
+        "y": {
+         "deviceSN": "",
+         "selectVideoType": 0,
+         "isBandDevice": false,
+         "bandType": 1,
+         "dataID": "",
+         "dataName": "",
+         "operator": "",
+         "OperatorValue": "",
+         "OperatorMaxValue": "",
+         "AutoSet": [],
+         "PageList": [],
+         "StatusList": []
+        }
+       },
+       "selected": []
+      },
+      "chart": {
+       "presetId": "funnel",
+       "version": 2
+      },
+      "dataBind": [],
+      "style": {
+       "visible": 1,
+       "backColor": "transparent",
+       "foreColor": "#dcecff",
+       "fontWeight": 400,
+       "transform": 0,
+       "textAlign": "center",
+       "fontSize": 14,
+       "fontFamily": "Arial",
+       "letterSpacing": 0,
+       "italic": 0,
+       "borderWidth": 0,
+       "BorderEdges": 0,
+       "opacity": 1,
+       "borderStyle": "solid",
+       "borderColor": "#ccccff",
+       "diy": [
+        {
+         "key": "BigScreenContentSection",
+         "name": "configComponent.BigScreenChart.ContentSection",
+         "type": 15,
+         "value": ""
+        },
+        {
+         "key": "ChartTitle",
+         "name": "configComponent.ChartPublic.ChartTitle",
+         "type": 4,
+         "value": ""
+        },
+        {
+         "key": "ChartSubtitle",
+         "name": "configComponent.BigScreenChart.Subtitle",
+         "type": 4,
+         "value": ""
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.PositionLeft",
+           "value": "left"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionCenter",
+           "value": "center"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionRight",
+           "value": "right"
+          }
+         ],
+         "key": "ChartTitlePosition",
+         "name": "configComponent.BigScreenChart.TitlePosition",
+         "type": 6,
+         "value": "left"
+        },
+        {
+         "key": "ChartTitleFontSize",
+         "max": 80,
+         "min": 8,
+         "name": "configComponent.BigScreenChart.TitleFontSize",
+         "type": 1,
+         "value": 18
+        },
+        {
+         "key": "ChartCategoryNames",
+         "name": "configComponent.BigScreenChart.CategoryNames",
+         "rows": 4,
+         "type": 9,
+         "value": ""
+        },
+        {
+         "key": "ChartSeriesNames",
+         "name": "configComponent.BigScreenChart.SeriesNames",
+         "rows": 3,
+         "type": 9,
+         "value": ""
+        },
+        {
+         "key": "ChartStaticValues",
+         "name": "configComponent.BigScreenChart.StaticValues",
+         "rows": 4,
+         "type": 9,
+         "value": ""
+        },
+        {
+         "key": "ChartUnitSuffix",
+         "name": "configComponent.BigScreenChart.UnitSuffix",
+         "type": 4,
+         "value": ""
+        },
+        {
+         "key": "BigScreenDisplaySection",
+         "name": "configComponent.BigScreenChart.DisplaySection",
+         "type": 15,
+         "value": ""
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Show",
+           "value": "show"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Hide",
+           "value": "hide"
+          }
+         ],
+         "key": "ChartShowTooltip",
+         "name": "configComponent.BigScreenChart.ShowTooltip",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Show",
+           "value": "show"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Hide",
+           "value": "hide"
+          }
+         ],
+         "key": "ChartShowLegend",
+         "name": "configComponent.BigScreenChart.ShowLegend",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionTop",
+           "value": "top"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionBottom",
+           "value": "bottom"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionLeft",
+           "value": "left"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionRight",
+           "value": "right"
+          }
+         ],
+         "key": "ChartLegendPosition",
+         "name": "configComponent.BigScreenChart.LegendPosition",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "key": "ChartLegendFontSize",
+         "max": 60,
+         "min": 8,
+         "name": "configComponent.BigScreenChart.LegendFontSize",
+         "type": 1,
+         "value": 14
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Show",
+           "value": "show"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Hide",
+           "value": "hide"
+          }
+         ],
+         "key": "ChartShowDataLabel",
+         "name": "configComponent.BigScreenChart.ShowDataLabel",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionTop",
+           "value": "top"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionRight",
+           "value": "right"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionInside",
+           "value": "inside"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionOutside",
+           "value": "outside"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionCenter",
+           "value": "center"
+          }
+         ],
+         "key": "ChartDataLabelPosition",
+         "name": "configComponent.BigScreenChart.DataLabelPosition",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ContentValue",
+           "value": "value"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ContentName",
+           "value": "name"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ContentNameValue",
+           "value": "nameValue"
+          }
+         ],
+         "key": "ChartDataLabelContent",
+         "name": "configComponent.BigScreenChart.DataLabelContent",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "key": "ChartLabelFontSize",
+         "max": 60,
+         "min": 8,
+         "name": "configComponent.BigScreenChart.LabelFontSize",
+         "type": 1,
+         "value": 12
+        },
+        {
+         "key": "BigScreenAxisSection",
+         "name": "configComponent.BigScreenChart.AxisSection",
+         "type": 15,
+         "value": ""
+        },
+        {
+         "key": "ChartXAxisName",
+         "name": "configComponent.BigScreenChart.XAxisName",
+         "type": 4,
+         "value": ""
+        },
+        {
+         "key": "ChartYAxisName",
+         "name": "configComponent.BigScreenChart.YAxisName",
+         "type": 4,
+         "value": ""
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Show",
+           "value": "show"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Hide",
+           "value": "hide"
+          }
+         ],
+         "key": "ChartShowXAxisLabel",
+         "name": "configComponent.BigScreenChart.ShowXAxisLabel",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Show",
+           "value": "show"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Hide",
+           "value": "hide"
+          }
+         ],
+         "key": "ChartShowYAxisLabel",
+         "name": "configComponent.BigScreenChart.ShowYAxisLabel",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "key": "ChartXAxisRotate",
+         "max": 90,
+         "min": -90,
+         "name": "configComponent.BigScreenChart.XAxisRotate",
+         "type": 1,
+         "value": 0
+        },
+        {
+         "key": "ChartAxisFontSize",
+         "max": 60,
+         "min": 8,
+         "name": "configComponent.BigScreenChart.AxisFontSize",
+         "type": 1,
+         "value": 12
+        },
+        {
+         "key": "BigScreenRuntimeSection",
+         "name": "configComponent.BigScreenChart.RuntimeSection",
+         "type": 15,
+         "value": ""
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.ModeStatic",
+           "value": "static"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ModeRealtimeSnapshot",
+           "value": "realtimeSnapshot"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ModeRealtimeTrend",
+           "value": "realtimeTrend"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ModeHistory",
+           "value": "history"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ModeHistoryRealtime",
+           "value": "historyRealtime"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ModeHistoryAggregate",
+           "value": "historyAggregate"
+          }
+         ],
+         "key": "BigScreenDataMode",
+         "name": "configComponent.BigScreenChart.DataMode",
+         "type": 6,
+         "value": "realtimeSnapshot"
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.ThemeDark",
+           "value": "dark"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeDefault",
+           "value": "default"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeMacarons",
+           "value": "macarons"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeWalden",
+           "value": "walden"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemePurplePassion",
+           "value": "purple-passion"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeVintage",
+           "value": "vintage"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeChalk",
+           "value": "chalk"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeWesteros",
+           "value": "westeros"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeWonderland",
+           "value": "wonderland"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeEssos",
+           "value": "essos"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeShine",
+           "value": "shine"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeRoma",
+           "value": "roma"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeInfographic",
+           "value": "infographic"
+          }
+         ],
+         "key": "BigScreenTheme",
+         "name": "configComponent.BigScreenChart.Theme",
+         "type": 6,
+         "value": "dark"
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.ChartPublic.PeriodList.oneHour",
+           "value": 0
+          },
+          {
+           "option": "configComponent.ChartPublic.PeriodList.FiveHour",
+           "value": 1
+          },
+          {
+           "option": "configComponent.ChartPublic.PeriodList.FivethHour",
+           "value": 2
+          },
+          {
+           "option": "configComponent.ChartPublic.PeriodList.oneDay",
+           "value": 3
+          },
+          {
+           "option": "configComponent.ChartPublic.PeriodList.threeDay",
+           "value": 4
+          },
+          {
+           "option": "configComponent.ChartPublic.PeriodList.sevenDay",
+           "value": 5
+          },
+          {
+           "option": "configComponent.ChartPublic.PeriodList.fivethDay",
+           "value": 6
+          },
+          {
+           "option": "configComponent.ChartPublic.PeriodList.onemonth",
+           "value": 7
+          }
+         ],
+         "key": "ChartRange",
+         "name": "configComponent.ChartPublic.ChartRange",
+         "showWhen": {
+          "key": "BigScreenDataMode",
+          "value": [
+           "history",
+           "historyRealtime",
+           "historyAggregate"
+          ]
+         },
+         "type": 6,
+         "value": 3
+        },
+        {
+         "key": "TimeInterval",
+         "min": 1,
+         "name": "configComponent.ChartPublic.TimeInterval",
+         "showWhen": {
+          "key": "BigScreenDataMode",
+          "value": [
+           "history",
+           "historyRealtime",
+           "historyAggregate"
+          ]
+         },
+         "type": 1,
+         "value": 5
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.ChartPublic.ValueList.raw",
+           "value": 0
+          },
+          {
+           "option": "configComponent.ChartPublic.ValueList.max",
+           "value": 1
+          },
+          {
+           "option": "configComponent.ChartPublic.ValueList.min",
+           "value": 2
+          },
+          {
+           "option": "configComponent.ChartPublic.ValueList.diff",
+           "value": 3
+          },
+          {
+           "option": "configComponent.ChartPublic.ValueList.sum",
+           "value": 4
+          },
+          {
+           "option": "configComponent.ChartPublic.ValueList.average",
+           "value": 5
+          }
+         ],
+         "key": "ValueType",
+         "name": "configComponent.ChartPublic.ValueType",
+         "showWhen": {
+          "key": "BigScreenDataMode",
+          "value": [
+           "history",
+           "historyRealtime",
+           "historyAggregate"
+          ]
+         },
+         "type": 6,
+         "value": 5
+        },
+        {
+         "key": "HistoryRefreshMinutes",
+         "min": 1,
+         "name": "configComponent.ChartPublic.TimelyRefresh",
+         "showWhen": {
+          "key": "BigScreenDataMode",
+          "value": [
+           "history",
+           "historyRealtime",
+           "historyAggregate"
+          ]
+         },
+         "type": 1,
+         "value": 5
+        },
+        {
+         "key": "RealtimeSampleSeconds",
+         "min": 0.1,
+         "name": "configComponent.BigScreenChart.SampleSeconds",
+         "showWhen": {
+          "key": "BigScreenDataMode",
+          "value": [
+           "realtimeTrend",
+           "historyRealtime"
+          ]
+         },
+         "type": 7,
+         "value": 1
+        },
+        {
+         "key": "MaxPoints",
+         "min": 10,
+         "name": "configComponent.BigScreenChart.MaxPoints",
+         "showWhen": {
+          "key": "BigScreenDataMode",
+          "value": [
+           "realtimeTrend",
+           "history",
+           "historyRealtime"
+          ]
+         },
+         "type": 1,
+         "value": 500
+        },
+        {
+         "key": "ChartMaxValue",
+         "min": 1,
+         "name": "configComponent.ChartPublic.ChartMaxValue",
+         "type": 1,
+         "value": 100
+        },
+        {
+         "key": "BigScreenAdvancedSection",
+         "name": "configComponent.BigScreenChart.AdvancedSection",
+         "type": 15,
+         "value": ""
+        },
+        {
+         "key": "BigScreenOptionPatch",
+         "name": "configComponent.BigScreenChart.OptionPatch",
+         "type": 14,
+         "value": "{}"
+        }
+       ],
+       "position": {
+        "h": 340,
+        "w": 420,
+        "x": 1306,
+        "y": 132
+       },
+       "zIndex": 1
+      }
+     }
+    },
+    "height": 340,
+    "id": "820ea883-5e91-43c1-8a5f-15324d849005",
+    "ports": {
+     "groups": {
+      "bottom": {
+       "attrs": {
+        "circle": {
+         "fill": "#fff",
+         "magnet": true,
+         "r": 4,
+         "stroke": "#5F95FF",
+         "strokeWidth": 1,
+         "style": {
+          "visibility": "hidden"
+         }
+        }
+       },
+       "position": "bottom"
+      },
+      "left": {
+       "attrs": {
+        "circle": {
+         "fill": "#fff",
+         "magnet": true,
+         "r": 4,
+         "stroke": "#5F95FF",
+         "strokeWidth": 1,
+         "style": {
+          "visibility": "hidden"
+         }
+        }
+       },
+       "position": "left"
+      },
+      "right": {
+       "attrs": {
+        "circle": {
+         "fill": "#fff",
+         "magnet": true,
+         "r": 4,
+         "stroke": "#5F95FF",
+         "strokeWidth": 1,
+         "style": {
+          "visibility": "hidden"
+         }
+        }
+       },
+       "position": "right"
+      },
+      "top": {
+       "attrs": {
+        "circle": {
+         "fill": "#fff",
+         "magnet": true,
+         "r": 4,
+         "stroke": "#5F95FF",
+         "strokeWidth": 1,
+         "style": {
+          "visibility": "hidden"
+         }
+        }
+       },
+       "position": "top"
+      }
+     },
+     "items": [
+      {
+       "group": "top",
+       "id": "9268ff34-29c6-4613-a286-88230ae00272"
+      },
+      {
+       "group": "right",
+       "id": "95a136be-103b-4a39-8d9a-8b8a1c3c172a"
+      },
+      {
+       "group": "bottom",
+       "id": "612293b9-fe10-45cd-ae8a-bf8d0c99623f"
+      },
+      {
+       "group": "left",
+       "id": "8e44d14a-47f5-499d-8757-50a2d7d9d60e"
+      }
+     ]
+    },
+    "position": {
+     "x": 1306,
+     "y": 132
+    },
+    "shape": "ism-view-big-screen-funnel",
+    "size": {
+     "width": 420,
+     "height": 340
+    },
+    "view": "vue-shape-view",
+    "visible": true,
+    "width": 420,
+    "x": 1306,
+    "y": 132,
+    "zIndex": 1
+   },
+   {
+    "attrs": {
+     "body": {
+      "fill": "#1890ff",
+      "opacity": 1
+     }
+    },
+    "data": {
+     "locked": false,
+     "UpdateNodeFlag": true,
+     "editMode": true,
+     "showDeviceUuid": "",
+     "IsToolBox": false,
+     "detail": {
+      "identifier": "35d21630-d78c-11f1-8d85-f1df36be4b66",
+      "name": "ism-view-big-screen-vchart-funnel",
+      "type": "ism-view-big-screen-vchart-funnel",
+      "action": [],
+      "active": [
+       {
+        "condition": {
+         "deviceSN": "",
+         "selectVideoType": 0,
+         "isBandDevice": false,
+         "bandType": 1,
+         "dataID": "",
+         "dataName": "",
+         "operator": "",
+         "OperatorValue": "",
+         "OperatorMaxValue": "",
+         "AutoSet": [],
+         "DeviceName": "",
+         "PageList": [],
+         "StatusList": [],
+         "dataUnit": ""
+        },
+        "id": "series-1",
+        "isExpression": false,
+        "name": "displayConfig.Properties.ComponentBandData",
+        "result": ""
+       }
+      ],
+      "animate": {
+       "animateElement": [],
+       "animateList": [],
+       "condition": {
+        "deviceSN": "",
+        "selectVideoType": 0,
+        "isBandDevice": false,
+        "bandType": 1,
+        "dataID": "",
+        "dataName": "",
+        "operator": "",
+        "OperatorValue": "",
+        "OperatorMaxValue": "",
+        "AutoSet": [],
+        "DeviceName": "",
+        "PageList": [],
+        "StatusList": [],
+        "dataUnit": ""
+       },
+       "isExpression": false,
+       "move": {
+        "x": {
+         "deviceSN": "",
+         "selectVideoType": 0,
+         "isBandDevice": false,
+         "bandType": 1,
+         "dataID": "",
+         "dataName": "",
+         "operator": "",
+         "OperatorValue": "",
+         "OperatorMaxValue": "",
+         "AutoSet": [],
+         "PageList": [],
+         "StatusList": []
+        },
+        "y": {
+         "deviceSN": "",
+         "selectVideoType": 0,
+         "isBandDevice": false,
+         "bandType": 1,
+         "dataID": "",
+         "dataName": "",
+         "operator": "",
+         "OperatorValue": "",
+         "OperatorMaxValue": "",
+         "AutoSet": [],
+         "PageList": [],
+         "StatusList": []
+        }
+       },
+       "selected": []
+      },
+      "chart": {
+       "presetId": "vchart-funnel",
+       "version": 2
+      },
+      "dataBind": [],
+      "style": {
+       "visible": 1,
+       "backColor": "transparent",
+       "foreColor": "#dcecff",
+       "fontWeight": 400,
+       "transform": 0,
+       "textAlign": "center",
+       "fontSize": 14,
+       "fontFamily": "Arial",
+       "letterSpacing": 0,
+       "italic": 0,
+       "borderWidth": 0,
+       "BorderEdges": 0,
+       "opacity": 1,
+       "borderStyle": "solid",
+       "borderColor": "#ccccff",
+       "diy": [
+        {
+         "key": "BigScreenContentSection",
+         "name": "configComponent.BigScreenChart.ContentSection",
+         "type": 15,
+         "value": ""
+        },
+        {
+         "key": "ChartTitle",
+         "name": "configComponent.ChartPublic.ChartTitle",
+         "type": 4,
+         "value": ""
+        },
+        {
+         "key": "ChartSubtitle",
+         "name": "configComponent.BigScreenChart.Subtitle",
+         "type": 4,
+         "value": ""
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.PositionLeft",
+           "value": "left"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionCenter",
+           "value": "center"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionRight",
+           "value": "right"
+          }
+         ],
+         "key": "ChartTitlePosition",
+         "name": "configComponent.BigScreenChart.TitlePosition",
+         "type": 6,
+         "value": "left"
+        },
+        {
+         "key": "ChartTitleFontSize",
+         "max": 80,
+         "min": 8,
+         "name": "configComponent.BigScreenChart.TitleFontSize",
+         "type": 1,
+         "value": 18
+        },
+        {
+         "key": "ChartCategoryNames",
+         "name": "configComponent.BigScreenChart.CategoryNames",
+         "rows": 4,
+         "type": 9,
+         "value": ""
+        },
+        {
+         "key": "ChartSeriesNames",
+         "name": "configComponent.BigScreenChart.SeriesNames",
+         "rows": 3,
+         "type": 9,
+         "value": ""
+        },
+        {
+         "key": "ChartStaticValues",
+         "name": "configComponent.BigScreenChart.StaticValues",
+         "rows": 4,
+         "type": 9,
+         "value": ""
+        },
+        {
+         "key": "ChartUnitSuffix",
+         "name": "configComponent.BigScreenChart.UnitSuffix",
+         "type": 4,
+         "value": ""
+        },
+        {
+         "key": "BigScreenDisplaySection",
+         "name": "configComponent.BigScreenChart.DisplaySection",
+         "type": 15,
+         "value": ""
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Show",
+           "value": "show"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Hide",
+           "value": "hide"
+          }
+         ],
+         "key": "ChartShowTooltip",
+         "name": "configComponent.BigScreenChart.ShowTooltip",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Show",
+           "value": "show"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Hide",
+           "value": "hide"
+          }
+         ],
+         "key": "ChartShowLegend",
+         "name": "configComponent.BigScreenChart.ShowLegend",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionTop",
+           "value": "top"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionBottom",
+           "value": "bottom"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionLeft",
+           "value": "left"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionRight",
+           "value": "right"
+          }
+         ],
+         "key": "ChartLegendPosition",
+         "name": "configComponent.BigScreenChart.LegendPosition",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "key": "ChartLegendFontSize",
+         "max": 60,
+         "min": 8,
+         "name": "configComponent.BigScreenChart.LegendFontSize",
+         "type": 1,
+         "value": 14
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Show",
+           "value": "show"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Hide",
+           "value": "hide"
+          }
+         ],
+         "key": "ChartShowDataLabel",
+         "name": "configComponent.BigScreenChart.ShowDataLabel",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionTop",
+           "value": "top"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionRight",
+           "value": "right"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionInside",
+           "value": "inside"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionOutside",
+           "value": "outside"
+          },
+          {
+           "option": "configComponent.BigScreenChart.PositionCenter",
+           "value": "center"
+          }
+         ],
+         "key": "ChartDataLabelPosition",
+         "name": "configComponent.BigScreenChart.DataLabelPosition",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ContentValue",
+           "value": "value"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ContentName",
+           "value": "name"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ContentNameValue",
+           "value": "nameValue"
+          }
+         ],
+         "key": "ChartDataLabelContent",
+         "name": "configComponent.BigScreenChart.DataLabelContent",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "key": "ChartLabelFontSize",
+         "max": 60,
+         "min": 8,
+         "name": "configComponent.BigScreenChart.LabelFontSize",
+         "type": 1,
+         "value": 12
+        },
+        {
+         "key": "BigScreenAxisSection",
+         "name": "configComponent.BigScreenChart.AxisSection",
+         "type": 15,
+         "value": ""
+        },
+        {
+         "key": "ChartXAxisName",
+         "name": "configComponent.BigScreenChart.XAxisName",
+         "type": 4,
+         "value": ""
+        },
+        {
+         "key": "ChartYAxisName",
+         "name": "configComponent.BigScreenChart.YAxisName",
+         "type": 4,
+         "value": ""
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Show",
+           "value": "show"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Hide",
+           "value": "hide"
+          }
+         ],
+         "key": "ChartShowXAxisLabel",
+         "name": "configComponent.BigScreenChart.ShowXAxisLabel",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.Auto",
+           "value": "auto"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Show",
+           "value": "show"
+          },
+          {
+           "option": "configComponent.BigScreenChart.Hide",
+           "value": "hide"
+          }
+         ],
+         "key": "ChartShowYAxisLabel",
+         "name": "configComponent.BigScreenChart.ShowYAxisLabel",
+         "type": 6,
+         "value": "auto"
+        },
+        {
+         "key": "ChartXAxisRotate",
+         "max": 90,
+         "min": -90,
+         "name": "configComponent.BigScreenChart.XAxisRotate",
+         "type": 1,
+         "value": 0
+        },
+        {
+         "key": "ChartAxisFontSize",
+         "max": 60,
+         "min": 8,
+         "name": "configComponent.BigScreenChart.AxisFontSize",
+         "type": 1,
+         "value": 12
+        },
+        {
+         "key": "BigScreenRuntimeSection",
+         "name": "configComponent.BigScreenChart.RuntimeSection",
+         "type": 15,
+         "value": ""
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.ModeStatic",
+           "value": "static"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ModeRealtimeSnapshot",
+           "value": "realtimeSnapshot"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ModeRealtimeTrend",
+           "value": "realtimeTrend"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ModeHistory",
+           "value": "history"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ModeHistoryRealtime",
+           "value": "historyRealtime"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ModeHistoryAggregate",
+           "value": "historyAggregate"
+          }
+         ],
+         "key": "BigScreenDataMode",
+         "name": "configComponent.BigScreenChart.DataMode",
+         "type": 6,
+         "value": "realtimeSnapshot"
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.BigScreenChart.ThemeDark",
+           "value": "dark"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeDefault",
+           "value": "default"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeMacarons",
+           "value": "macarons"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeWalden",
+           "value": "walden"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemePurplePassion",
+           "value": "purple-passion"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeVintage",
+           "value": "vintage"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeChalk",
+           "value": "chalk"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeWesteros",
+           "value": "westeros"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeWonderland",
+           "value": "wonderland"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeEssos",
+           "value": "essos"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeShine",
+           "value": "shine"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeRoma",
+           "value": "roma"
+          },
+          {
+           "option": "configComponent.BigScreenChart.ThemeInfographic",
+           "value": "infographic"
+          }
+         ],
+         "key": "BigScreenTheme",
+         "name": "configComponent.BigScreenChart.Theme",
+         "type": 6,
+         "value": "dark"
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.ChartPublic.PeriodList.oneHour",
+           "value": 0
+          },
+          {
+           "option": "configComponent.ChartPublic.PeriodList.FiveHour",
+           "value": 1
+          },
+          {
+           "option": "configComponent.ChartPublic.PeriodList.FivethHour",
+           "value": 2
+          },
+          {
+           "option": "configComponent.ChartPublic.PeriodList.oneDay",
+           "value": 3
+          },
+          {
+           "option": "configComponent.ChartPublic.PeriodList.threeDay",
+           "value": 4
+          },
+          {
+           "option": "configComponent.ChartPublic.PeriodList.sevenDay",
+           "value": 5
+          },
+          {
+           "option": "configComponent.ChartPublic.PeriodList.fivethDay",
+           "value": 6
+          },
+          {
+           "option": "configComponent.ChartPublic.PeriodList.onemonth",
+           "value": 7
+          }
+         ],
+         "key": "ChartRange",
+         "name": "configComponent.ChartPublic.ChartRange",
+         "showWhen": {
+          "key": "BigScreenDataMode",
+          "value": [
+           "history",
+           "historyRealtime",
+           "historyAggregate"
+          ]
+         },
+         "type": 6,
+         "value": 3
+        },
+        {
+         "key": "TimeInterval",
+         "min": 1,
+         "name": "configComponent.ChartPublic.TimeInterval",
+         "showWhen": {
+          "key": "BigScreenDataMode",
+          "value": [
+           "history",
+           "historyRealtime",
+           "historyAggregate"
+          ]
+         },
+         "type": 1,
+         "value": 5
+        },
+        {
+         "enumList": [
+          {
+           "option": "configComponent.ChartPublic.ValueList.raw",
+           "value": 0
+          },
+          {
+           "option": "configComponent.ChartPublic.ValueList.max",
+           "value": 1
+          },
+          {
+           "option": "configComponent.ChartPublic.ValueList.min",
+           "value": 2
+          },
+          {
+           "option": "configComponent.ChartPublic.ValueList.diff",
+           "value": 3
+          },
+          {
+           "option": "configComponent.ChartPublic.ValueList.sum",
+           "value": 4
+          },
+          {
+           "option": "configComponent.ChartPublic.ValueList.average",
+           "value": 5
+          }
+         ],
+         "key": "ValueType",
+         "name": "configComponent.ChartPublic.ValueType",
+         "showWhen": {
+          "key": "BigScreenDataMode",
+          "value": [
+           "history",
+           "historyRealtime",
+           "historyAggregate"
+          ]
+         },
+         "type": 6,
+         "value": 5
+        },
+        {
+         "key": "HistoryRefreshMinutes",
+         "min": 1,
+         "name": "configComponent.ChartPublic.TimelyRefresh",
+         "showWhen": {
+          "key": "BigScreenDataMode",
+          "value": [
+           "history",
+           "historyRealtime",
+           "historyAggregate"
+          ]
+         },
+         "type": 1,
+         "value": 5
+        },
+        {
+         "key": "RealtimeSampleSeconds",
+         "min": 0.1,
+         "name": "configComponent.BigScreenChart.SampleSeconds",
+         "showWhen": {
+          "key": "BigScreenDataMode",
+          "value": [
+           "realtimeTrend",
+           "historyRealtime"
+          ]
+         },
+         "type": 7,
+         "value": 1
+        },
+        {
+         "key": "MaxPoints",
+         "min": 10,
+         "name": "configComponent.BigScreenChart.MaxPoints",
+         "showWhen": {
+          "key": "BigScreenDataMode",
+          "value": [
+           "realtimeTrend",
+           "history",
+           "historyRealtime"
+          ]
+         },
+         "type": 1,
+         "value": 500
+        },
+        {
+         "key": "ChartMaxValue",
+         "min": 1,
+         "name": "configComponent.ChartPublic.ChartMaxValue",
+         "type": 1,
+         "value": 100
+        },
+        {
+         "key": "BigScreenAdvancedSection",
+         "name": "configComponent.BigScreenChart.AdvancedSection",
+         "type": 15,
+         "value": ""
+        },
+        {
+         "key": "BigScreenOptionPatch",
+         "name": "configComponent.BigScreenChart.OptionPatch",
+         "type": 14,
+         "value": "{}"
+        }
+       ],
+       "position": {
+        "h": 340,
+        "w": 440,
+        "x": 698,
+        "y": -10
+       },
+       "zIndex": 1
+      }
+     }
+    },
+    "height": 340,
+    "id": "205fb56a-81c6-4f1f-949f-2ae10c897332",
+    "ports": {
+     "groups": {
+      "bottom": {
+       "attrs": {
+        "circle": {
+         "fill": "#fff",
+         "magnet": true,
+         "r": 4,
+         "stroke": "#5F95FF",
+         "strokeWidth": 1,
+         "style": {
+          "visibility": "hidden"
+         }
+        }
+       },
+       "position": "bottom"
+      },
+      "left": {
+       "attrs": {
+        "circle": {
+         "fill": "#fff",
+         "magnet": true,
+         "r": 4,
+         "stroke": "#5F95FF",
+         "strokeWidth": 1,
+         "style": {
+          "visibility": "hidden"
+         }
+        }
+       },
+       "position": "left"
+      },
+      "right": {
+       "attrs": {
+        "circle": {
+         "fill": "#fff",
+         "magnet": true,
+         "r": 4,
+         "stroke": "#5F95FF",
+         "strokeWidth": 1,
+         "style": {
+          "visibility": "hidden"
+         }
+        }
+       },
+       "position": "right"
+      },
+      "top": {
+       "attrs": {
+        "circle": {
+         "fill": "#fff",
+         "magnet": true,
+         "r": 4,
+         "stroke": "#5F95FF",
+         "strokeWidth": 1,
+         "style": {
+          "visibility": "hidden"
+         }
+        }
+       },
+       "position": "top"
+      }
+     },
+     "items": [
+      {
+       "group": "top",
+       "id": "5a4c9d94-efcd-459b-9080-921d99647fe9"
+      },
+      {
+       "group": "right",
+       "id": "b71c1916-be08-45a9-893b-c8694ad55ac6"
+      },
+      {
+       "group": "bottom",
+       "id": "f3f41520-15d3-4822-acc3-9706f0c420cb"
+      },
+      {
+       "group": "left",
+       "id": "7984ac57-8e4f-4e60-bbd0-5e4cc4bc1638"
+      }
+     ]
+    },
+    "position": {
+     "x": 698,
+     "y": -10
+    },
+    "shape": "ism-view-big-screen-vchart-funnel",
+    "size": {
+     "width": 440,
+     "height": 340
+    },
+    "view": "vue-shape-view",
+    "visible": true,
+    "width": 440,
+    "x": 698,
+    "y": -10,
+    "zIndex": 1
+   }
+  ]
+ }
+}

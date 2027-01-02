@@ -264,7 +264,17 @@ const scrollContentStyle = computed(() => {
   if (!page) return {};
   const w = (Number(page.layer?.width) || 1920) * props.zoom;
   const h = (Number(page.layer?.height) || 1080) * props.zoom;
-  return { width: `${w + 120}px`, height: `${h + 120}px` };
+  return { width: `${w + 40}px`, height: `${h + 40}px` };
+});
+
+const rulerVars = computed(() => {
+  const page = props.page;
+  const w = (Number(page?.layer?.width) || 1920) * props.zoom;
+  const h = (Number(page?.layer?.height) || 1080) * props.zoom;
+  return {
+    "--rulerWidth": `${Math.max(0, w - 20)}px`,
+    "--rulerHeight": `${Math.max(0, h - 20)}px`
+  } as Record<string, string>;
 });
 
 const stageStyle = computed(() => {
@@ -300,13 +310,13 @@ const gridStyle = computed(() => {
 });
 
 const horizontalTicks = computed(() => {
-  const max = Math.max(1000, Number(props.page?.layer?.width) || 1920);
+  const max = Math.max(0, (Number(props.page?.layer?.width) || 1920) - 20);
   const out: number[] = [];
   for (let i = 0; i <= max; i += 100) out.push(i);
   return out;
 });
 const verticalTicks = computed(() => {
-  const max = Math.max(1000, Number(props.page?.layer?.height) || 1080);
+  const max = Math.max(0, (Number(props.page?.layer?.height) || 1080) - 20);
   const out: number[] = [];
   for (let i = 0; i <= max; i += 100) out.push(i);
   return out;
@@ -797,14 +807,6 @@ function onScroll() {
   if (!scroller) return;
   scrollState.left = scroller.scrollLeft;
   scrollState.top = scroller.scrollTop;
-  if (rulerHRef.value) {
-    const ticks = rulerHRef.value.querySelectorAll<HTMLElement>(".ruler-tick");
-    ticks.forEach((el) => (el.style.transform = `translateX(${-scrollState.left}px)`));
-  }
-  if (rulerVRef.value) {
-    const ticks = rulerVRef.value.querySelectorAll<HTMLElement>(".ruler-tick");
-    ticks.forEach((el) => (el.style.transform = `translateY(${-scrollState.top}px)`));
-  }
 }
 
 /* ------------------------------ 小地图 ------------------------------ */

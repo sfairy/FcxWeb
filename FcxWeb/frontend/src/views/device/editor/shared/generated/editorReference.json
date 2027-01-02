@@ -13381,119 +13381,153 @@
         "name": "智慧园区总览",
         "icon": "fas fa-city",
         "category": "智慧城市",
-        "description": "翠鸟高端数字孪生：玻璃幕墙发光建筑群+地面扫描环+流光数据线+悬浮数据面板+全息投影"
+        "description": "翠鸟高端数字孪生：玻璃幕墙发光建筑群+地面扫描环+流光数据线+悬浮数据面板+全息投影",
+        "previewCount": 37,
+        "previewBackground": "radial-gradient(at 60% 40%, rgba(224, 238, 245, 0.933) 0%, rgb(240, 245, 248) 100%)"
       },
       {
         "id": "station-overview-yard",
         "name": "台站总览园区",
         "icon": "fas fa-broadcast-tower",
         "category": "工业场景",
-        "description": "深色科技风台站总览，冷蓝灯光+流光管线+悬浮数据牌"
+        "description": "深色科技风台站总览，冷蓝灯光+流光管线+悬浮数据牌",
+        "previewCount": 23,
+        "previewBackground": "radial-gradient(at 60% 40%, rgba(224, 245, 245, 0.933) 0%, rgb(240, 248, 248) 100%)"
       },
       {
         "id": "cooling-room-live",
         "name": "冷却机组直播间",
         "icon": "fas fa-snowflake",
         "category": "工业场景",
-        "description": "深色工业风冷却机组监控场景，冷蓝主调+流光管线"
+        "description": "深色工业风冷却机组监控场景，冷蓝主调+流光管线",
+        "previewCount": 22,
+        "previewBackground": "radial-gradient(at 60% 40%, rgba(224, 245, 245, 0.933) 0%, rgb(240, 248, 248) 100%)"
       },
       {
         "id": "smart-city",
         "name": "智慧城市街道",
         "icon": "fas fa-city",
         "category": "智慧城市",
-        "description": "夜景智慧城市街道，冷蓝灯光+霓虹道路+发光建筑窗户"
+        "description": "夜景智慧城市街道，冷蓝灯光+霓虹道路+发光建筑窗户",
+        "previewCount": 36,
+        "previewBackground": "radial-gradient(at 60% 40%, rgba(224, 238, 245, 0.933) 0%, rgb(240, 245, 248) 100%)"
       },
       {
         "id": "factory-line",
         "name": "智慧工厂流水线",
         "icon": "fas fa-industry",
         "category": "工业流水线",
-        "description": "深色工业风智能产线，发光机械臂+流光传送带+数据监控面板"
+        "description": "深色工业风智能产线，发光机械臂+流光传送带+数据监控面板",
+        "previewCount": 30,
+        "previewBackground": "radial-gradient(at 60% 40%, rgba(240, 232, 240, 0.933) 0%, rgb(245, 240, 245) 100%)"
       },
       {
         "id": "data-center",
         "name": "数据中心机房",
         "icon": "fas fa-server",
         "category": "数字孪生",
-        "description": "冷蓝色调数据中心，发光机柜+光纤流光+监控大屏"
+        "description": "冷蓝色调数据中心，发光机柜+光纤流光+监控大屏",
+        "previewCount": 32,
+        "previewBackground": "radial-gradient(at 60% 40%, rgba(230, 242, 242, 0.933) 0%, rgb(240, 248, 248) 100%)"
       },
       {
         "id": "energy-station",
         "name": "能源变电站",
         "icon": "fas fa-bolt",
         "category": "能源电力",
-        "description": "高压工业风变电站，橙色变压器+蓝色电弧光效+光纤通信"
+        "description": "高压工业风变电站，橙色变压器+蓝色电弧光效+光纤通信",
+        "previewCount": 24,
+        "previewBackground": "radial-gradient(at 60% 40%, rgba(245, 239, 224, 0.933) 0%, rgb(248, 245, 240) 100%)"
       },
       {
         "id": "warehouse",
         "name": "仓储物流中心",
         "icon": "fas fa-warehouse",
         "category": "仓储物流",
-        "description": "大型仓储物流中心，发光货架+流光传送带+AGV路径线"
+        "description": "大型仓储物流中心，发光货架+流光传送带+AGV路径线",
+        "previewCount": 30,
+        "previewBackground": "radial-gradient(at 60% 40%, rgba(232, 238, 242, 0.933) 0%, rgb(240, 242, 245) 100%)"
       },
       {
         "id": "transport-hub",
         "name": "城市交通枢纽",
         "icon": "fas fa-bus-alt",
         "category": "交通设施",
-        "description": "夜景城市交通枢纽，发光道路+流光车流+悬浮信息牌"
+        "description": "夜景城市交通枢纽，发光道路+流光车流+悬浮信息牌",
+        "previewCount": 24,
+        "previewBackground": "radial-gradient(at 60% 40%, rgba(232, 236, 245, 0.933) 0%, rgb(240, 242, 248) 100%)"
       },
       {
         "id": "modern-office",
         "name": "现代办公空间",
         "icon": "fas fa-building",
         "category": "室内设施",
-        "description": "明亮现代办公空间，木质工位+大屏显示器+休闲区（夜间模式）"
+        "description": "明亮现代办公空间，木质工位+大屏显示器+休闲区（夜间模式）",
+        "previewCount": 25,
+        "previewBackground": "radial-gradient(at 60% 40%, rgba(245, 240, 232, 0.933) 0%, rgb(248, 245, 240) 100%)"
       },
       {
         "id": "fire-security",
         "name": "消防安防指挥中心",
         "icon": "fas fa-shield-alt",
         "category": "消防安防",
-        "description": "红色警报风消防安防中心，发光灭火器+监控球机+逃生指引光带"
+        "description": "红色警报风消防安防中心，发光灭火器+监控球机+逃生指引光带",
+        "previewCount": 23,
+        "previewBackground": "radial-gradient(at 60% 40%, rgba(245, 232, 232, 0.933) 0%, rgb(248, 240, 240) 100%)"
       },
       {
         "id": "garden-landscape",
         "name": "中式庭院景观",
         "icon": "fas fa-tree",
         "category": "绿化景观",
-        "description": "夜间中式园林庭院，木质凉亭+荷花池+假山石+青石板路"
+        "description": "夜间中式园林庭院，木质凉亭+荷花池+假山石+青石板路",
+        "previewCount": 25,
+        "previewBackground": "radial-gradient(at 60% 40%, rgba(232, 245, 232, 0.933) 0%, rgb(240, 248, 240) 100%)"
       },
       {
         "id": "hospital-ward",
         "name": "智慧医院病房",
         "icon": "fas fa-hospital",
         "category": "医疗设施",
-        "description": "冷白洁净风医院病房，发光监护仪+输液架+MRI/CT设备"
+        "description": "冷白洁净风医院病房，发光监护仪+输液架+MRI/CT设备",
+        "previewCount": 19,
+        "previewBackground": "radial-gradient(at 60% 40%, rgba(232, 240, 245, 0.933) 0%, rgb(240, 245, 248) 100%)"
       },
       {
         "id": "smart-farm",
         "name": "智慧农场",
         "icon": "fas fa-tractor",
         "category": "农业设施",
-        "description": "绿色生态智慧农场，温室大棚+喷灌系统+气象站+无人机监控"
+        "description": "绿色生态智慧农场，温室大棚+喷灌系统+气象站+无人机监控",
+        "previewCount": 20,
+        "previewBackground": "radial-gradient(at 60% 40%, rgba(238, 245, 224, 0.933) 0%, rgb(245, 248, 240) 100%)"
       },
       {
         "id": "water-plant",
         "name": "水处理厂",
         "icon": "fas fa-water",
         "category": "水利水务",
-        "description": "工业蓝水务处理厂，蓝色水池+流光管道+泵站+监控数据面板"
+        "description": "工业蓝水务处理厂，蓝色水池+流光管道+泵站+监控数据面板",
+        "previewCount": 19,
+        "previewBackground": "radial-gradient(at 60% 40%, rgba(224, 238, 245, 0.933) 0%, rgb(240, 245, 248) 100%)"
       },
       {
         "id": "sports-venue",
         "name": "运动场馆",
         "icon": "fas fa-futbol",
         "category": "运动休闲",
-        "description": "夜间体育场，发光球场+看台+记分牌+泛光灯"
+        "description": "夜间体育场，发光球场+看台+记分牌+泛光灯",
+        "previewCount": 18,
+        "previewBackground": "radial-gradient(at 60% 40%, rgba(240, 232, 245, 0.933) 0%, rgb(245, 240, 248) 100%)"
       },
       {
         "id": "research-lab",
         "name": "科研实验室",
         "icon": "fas fa-flask",
         "category": "实验室",
-        "description": "冷蓝科技风科研实验室，发光分析仪+通风橱+培养箱+安全设备"
+        "description": "冷蓝科技风科研实验室，发光分析仪+通风橱+培养箱+安全设备",
+        "previewCount": 20,
+        "previewBackground": "radial-gradient(at 60% 40%, rgba(232, 238, 242, 0.933) 0%, rgb(240, 242, 245) 100%)"
       }
     ],
     "sceneSettingsDefaults": {

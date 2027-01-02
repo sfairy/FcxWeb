@@ -1,157 +1,92 @@
-.advanced-workbench {
-  width: 460px;
-  max-height: 80vh;
-  display: flex;
-  flex-direction: column;
+.advanced-settings-card {
+  width: 420px;
+  max-height: calc(100vh - 80px);
+  overflow: hidden;
   background: #fff;
-  border: 1px solid #d7e6ee;
   border-radius: 10px;
-  box-shadow: 0 12px 32px rgba(15, 60, 90, 0.18);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  font-size: 13px;
+  color: #333;
+}
+
+.advanced-workbench {
+  height: 360px;
+  min-height: 260px;
+  border-bottom: 1px solid #e8e8e8;
+  background: #fff;
   overflow: hidden;
 }
-.panel-head {
+
+.advanced-workbench :deep(.ant-tabs) {
+  height: 100%;
+}
+
+.advanced-workbench :deep(.ant-tabs-content-holder),
+.advanced-workbench :deep(.ant-tabs-content) {
+  height: calc(100% - 38px);
+  overflow: auto;
+  padding: 0 8px 8px;
+}
+
+.workbench-toolbar {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.workbench-toolbar :deep(.ant-btn) {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.workbench-toolbar .anticon svg {
+  display: none;
+}
+
+.camera-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.camera-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 10px 12px;
-  background: linear-gradient(180deg, #f3fbfe, #ffffff);
-  border-bottom: 1px solid #e6eff4;
+  gap: 8px;
+  min-height: 28px;
+  padding: 4px 6px;
+  border: 1px solid #edf0f5;
+  border-radius: 4px;
+  background: #fff;
+  font-size: 12px;
+  cursor: pointer;
 }
-.panel-title {
-  font-size: 13px;
-  font-weight: 600;
-  color: #14506c;
+
+.camera-row.selected {
+  border-color: #13c2c2;
+  background: #e6fffb;
 }
-.panel-close {
+
+.camera-row .camera-name-input {
+  flex: 1;
+  min-width: 0;
+  height: 22px;
+  padding: 0 4px;
+  font-size: 12px;
   border: none;
   background: transparent;
-  cursor: pointer;
-  color: #7a94a8;
-  font-size: 13px;
+  outline: none;
 }
-.wb-tabs {
-  display: flex;
-  gap: 4px;
-  padding: 6px 8px;
-  border-bottom: 1px solid #eef5f9;
-  flex-wrap: wrap;
-}
-.wb-tab {
-  border: none;
-  background: #f3f9fc;
-  color: #5a7a8c;
+
+.camera-row > i.anticon {
+  font-style: normal;
+  color: #8c8c8c;
   font-size: 12px;
-  padding: 4px 8px;
-  border-radius: 5px;
   cursor: pointer;
 }
-.wb-tab.active {
-  background: #0f7a9c;
-  color: #fff;
-  font-weight: 600;
-}
-.wb-body {
-  padding: 10px 12px;
-  overflow-y: auto;
-  flex: 1;
-  min-height: 0;
-}
-.wb-toolbar {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 8px;
-}
-.hint-text {
-  font-size: 11px;
-  color: #8aa2b0;
-  line-height: 1.5;
-  margin-bottom: 8px;
-}
-.wb-empty {
-  font-size: 12px;
-  color: #8aa2b0;
-  text-align: center;
-  padding: 16px 0;
-}
-.wb-card {
-  border: 1px solid #d7e6ee;
-  border-radius: 8px;
-  padding: 8px;
-  margin-bottom: 8px;
-  background: #f8fcfe;
-}
-.wb-card-head {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  margin-bottom: 6px;
-}
-.view-coords {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  font-size: 11px;
-  color: #6b8597;
-}
-.is-default {
-  color: #e8a317;
-}
-.wb-section {
-  margin-top: 10px;
-}
-.section-title {
-  font-size: 12px;
-  font-weight: 600;
-  color: #14506c;
-  margin-bottom: 6px;
-}
-.preset-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-.wb-field {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin-bottom: 8px;
-}
-.wb-field > label {
-  font-size: 12px;
-  color: #5a7a8c;
-}
-.switch-row {
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-}
-.wb-grid-2 {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-.kf-row {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  margin-bottom: 4px;
-}
-.kf-label {
-  font-size: 11px;
-  color: #7a94a8;
-  white-space: nowrap;
-}
-.color-with-input {
-  display: flex;
-  gap: 6px;
-}
-.color-input {
-  width: 40px;
-  height: 30px;
-  border: 1px solid #d9e4ea;
-  border-radius: 4px;
-  padding: 2px;
-  background: #fff;
-  flex-shrink: 0;
+
+.camera-row > i.anticon:hover {
+  color: #13c2c2;
 }

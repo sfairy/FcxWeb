@@ -108,7 +108,7 @@
         </div>
       </aside>
 
-      <main class="ISMCanvas ant-layout-content" style="background: #fff; height: 100%">
+      <main class="ISMCanvas ant-layout-content" style="height: 100%">
         <div class="ant-spin-nested-loading" style="height: 100%">
           <div class="ant-spin-container" style="height: 100%; position: relative">
             <EditorCanvas
@@ -131,10 +131,6 @@
               @node-navigate="onNodeNavigate"
             />
             <div v-if="loading" class="canvas-loading-mask"><span class="spinner"></span><span>正在加载组态数据...</span></div>
-            <div v-if="!loading && currentPage && !currentPage.cells.length" class="canvas-empty-tip">
-              <div>画布为空</div>
-              <div>从左侧组件库点击或拖拽组件到画布，或使用 2D 模板快速创建画面</div>
-            </div>
           </div>
         </div>
       </main>
@@ -247,6 +243,7 @@ import * as displayModelApi from "@/api/services/DisplayModelApi";
 import * as ScriptApi from "@/api/services/ScriptApi";
 import * as SqlReportApi from "@/api/services/SqlReportApi";
 import { encryptSm, decryptSm } from "@/utils/modules/Sm4Crypto";
+import DEMO2D_STARTER from "./editor/shared/generated/demo2dStarter.json";
 import Editor2DToolbar from "./editor2d/EditorToolbar.vue";
 import ToolboxPanel from "./editor2d/ToolboxPanel.vue";
 import ResourcePanel from "./editor2d/ResourcePanel.vue";
@@ -300,13 +297,13 @@ const loading = ref(false);
 const saving = ref(false);
 const dirty = ref(false);
 const saveStatus = ref("已保存");
-const zoom = ref(0.75);
+const zoom = ref(1);
 const showGrid = ref(true);
 const showGuides = ref(true);
-const showMinimap = ref(true);
+const showMinimap = ref(false);
 const snapEnabled = ref(true);
 const leftCollapsed = ref(false);
-const rightCollapsed = ref(typeof window !== "undefined" ? window.innerWidth < 1280 : false);
+const rightCollapsed = ref(true);
 const activeMenu = ref("ISMResources");
 const PANEL_WIDTH = 430;
 const leftSiderStyle = {
@@ -433,6 +430,23 @@ function resetHistory() {
 }
 
 /* ------------------------------ 加载与保存 ------------------------------ */
+function createDemoStarterPage(): Display2DPageModel {
+  const starter: any = DEMO2D_STARTER as any;
+  const raw = {
+    ...(starter.page || {}),
+    layer: deepClone(starter.layer || {}),
+    components: deepClone(starter.components || {}),
+    modelId: uid.value
+  };
+  const page = normalize2DPayload(raw);
+  page.id = makeId("page");
+  page.layer.PageId = page.id;
+  page.layer.modelId = uid.value;
+  page.isHome = true;
+  page.layer.isHome = 1;
+  return page;
+}
+
 async function fetchPages(selectId?: string) {
   const response: any = await displayModelApi.getDisplayModelLayerData({ muid: uid.value, pageType: 1 });
   const data = response?.data || {};
@@ -449,8 +463,7 @@ async function fetchPages(selectId?: string) {
   if (normalized.length) {
     pages.value = normalized;
   } else if (!pages.value.length) {
-    pages.value = [normalize2DPayload(createEmpty2DPage(makeId("page"), "主页", true))];
-    pages.value[0].isHome = true;
+    pages.value = [createDemoStarterPage()];
   } else {
     return;
   }
@@ -477,10 +490,9 @@ async function loadModel() {
   } catch {
     message.error("加载 2D 组态数据失败");
     if (!pages.value.length) {
-      const blank = normalize2DPayload(createEmpty2DPage("page-home", "主页", true));
-      blank.isHome = true;
-      pages.value = [blank];
-      currentPageId.value = blank.id;
+      const starterPage = createDemoStarterPage();
+      pages.value = [starterPage];
+      currentPageId.value = starterPage.id;
     }
   } finally {
     loading.value = false;

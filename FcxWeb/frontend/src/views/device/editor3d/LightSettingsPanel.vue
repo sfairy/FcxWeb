@@ -1,76 +1,102 @@
 <template>
-  <div class="light-settings-panel">
-    <div class="panel-head">
-      <span class="panel-title">☀ 灯光设置</span>
-      <button type="button" class="panel-close" title="关闭" @click="emit('close')">✕</button>
+  <div class="light-settings-card">
+    <div class="light-settings-header">
+      <span class="light-settings-title">
+        <i class="fas fa-lightbulb" style="margin-right: 6px; color: rgb(19, 194, 194)"></i>灯光设置
+      </span>
+      <i title="调整场景光照效果" class="far fa-question-circle" style="color: #999; cursor: pointer; font-size: 13px"></i>
     </div>
-    <div class="light-body">
-      <div class="field-row">
-        <label>光照预设</label>
-        <div class="preset-row">
-          <button
-            v-for="p in presets"
-            :key="p.value"
-            type="button"
-            class="preset-btn"
-            :class="{ active: settings.lightingPreset === p.value }"
-            @click="emit('apply-preset', p.value)"
-          >
-            {{ p.label }}
-          </button>
+    <div class="light-settings-body">
+      <div class="light-section">
+        <div class="light-section-title">
+          <i class="fas fa-globe" style="margin-right: 6px; color: #666"></i>HDRI 环境
+        </div>
+        <div class="light-row">
+          <span class="light-label">强度</span>
+          <div class="light-slider-wrap">
+            <input
+              type="range"
+              min="0"
+              max="5"
+              step="0.1"
+              class="light-slider"
+              :value="num(light.envIntensity, 1)"
+              @input="(e: any) => patchLight({ envIntensity: Number(e.target.value) })"
+            />
+          </div>
+          <span class="light-value">{{ fmt(num(light.envIntensity, 1)) }}</span>
         </div>
       </div>
-
-      <a-divider orientation="left">环境光</a-divider>
-      <div class="field-row">
-        <label>环境光强度 <span class="val">{{ fmt(light.envIntensity) }}</span></label>
-        <a-slider :value="num(light.envIntensity, 1)" :min="0" :max="5" :step="0.1" @update:value="(v: number) => patchLight({ envIntensity: v })" />
-      </div>
-      <div class="field-grid-2">
-        <div class="field-row">
-          <label>环境光颜色</label>
-          <input type="color" class="color-input" :value="safeColor(light.ambientColor, '#ffffff')" @input="(e: any) => patchLight({ ambientColor: e.target.value })" />
+      <div class="light-section">
+        <div class="light-section-title">
+          <i class="far fa-lightbulb" style="margin-right: 6px; color: #666"></i>环境光
         </div>
-        <div class="field-row">
-          <label>环境光色值</label>
-          <a-input :value="light.ambientColor || '#ffffff'" size="small" @update:value="(v: string) => patchLight({ ambientColor: v })" />
+        <div class="light-row">
+          <span class="light-label">颜色</span>
+          <div class="light-color-wrap">
+            <input
+              type="color"
+              class="light-color-input"
+              :value="safeColor(light.ambientColor, '#ffffff')"
+              @input="(e: any) => patchLight({ ambientColor: e.target.value })"
+            />
+            <button type="button" title="清除颜色" class="light-clear-btn" @click="patchLight({ ambientColor: '' })">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+        </div>
+        <div class="light-row">
+          <span class="light-label">强度</span>
+          <div class="light-slider-wrap">
+            <input
+              type="range"
+              min="0"
+              max="3"
+              step="0.1"
+              class="light-slider"
+              :value="num(light.ambientIntensity, 1)"
+              @input="(e: any) => patchLight({ ambientIntensity: Number(e.target.value) })"
+            />
+          </div>
+          <span class="light-value">{{ fmt(num(light.ambientIntensity, 1)) }}</span>
         </div>
       </div>
-      <div class="field-row">
-        <label>环境光强度(精确)</label>
-        <a-input-number :value="num(light.ambientIntensity, 1)" :min="0" :max="3" :step="0.1" style="width: 100%" @update:value="(v: any) => patchLight({ ambientIntensity: Number(v) || 0 })" />
-      </div>
-
-      <a-divider orientation="left">主方向光</a-divider>
-      <div class="field-grid-2">
-        <div class="field-row">
-          <label>方向光颜色</label>
-          <input type="color" class="color-input" :value="safeColor(light.directionalColor, '#ffffff')" @input="(e: any) => patchLight({ directionalColor: e.target.value })" />
+      <div class="light-section">
+        <div class="light-section-title">
+          <i class="fas fa-sun" style="margin-right: 6px; color: #666"></i>方向光
         </div>
-        <div class="field-row">
-          <label>方向光色值</label>
-          <a-input :value="light.directionalColor || '#ffffff'" size="small" @update:value="(v: string) => patchLight({ directionalColor: v })" />
+        <div class="light-row">
+          <span class="light-label">颜色</span>
+          <div class="light-color-wrap">
+            <input
+              type="color"
+              class="light-color-input"
+              :value="safeColor(light.directionalColor, '#ffffff')"
+              @input="(e: any) => patchLight({ directionalColor: e.target.value })"
+            />
+            <button type="button" title="清除颜色" class="light-clear-btn" @click="patchLight({ directionalColor: '' })">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+        </div>
+        <div class="light-row">
+          <span class="light-label">强度</span>
+          <div class="light-slider-wrap">
+            <input
+              type="range"
+              min="0"
+              max="3"
+              step="0.1"
+              class="light-slider"
+              :value="num(light.directionalIntensity, 0.9)"
+              @input="(e: any) => patchLight({ directionalIntensity: Number(e.target.value) })"
+            />
+          </div>
+          <span class="light-value">{{ fmt(num(light.directionalIntensity, 0.9)) }}</span>
         </div>
       </div>
-      <div class="field-row">
-        <label>方向光强度 <span class="val">{{ fmt(light.directionalIntensity) }}</span></label>
-        <a-slider :value="num(light.directionalIntensity, 0.9)" :min="0" :max="3" :step="0.1" @update:value="(v: number) => patchLight({ directionalIntensity: v })" />
-      </div>
-      <div class="field-row">
-        <label>方向光强度(精确)</label>
-        <a-input-number :value="num(light.directionalIntensity, 0.9)" :min="0" :max="3" :step="0.1" style="width: 100%" @update:value="(v: any) => patchLight({ directionalIntensity: Number(v) || 0 })" />
-      </div>
-
-      <a-divider orientation="left">太阳位置</a-divider>
-      <div class="vector-row">
-        <a-input-number v-for="axis in (['x', 'y', 'z'] as const)" :key="axis" :value="sunPosition[axis]" :step="5" :addon-before="axis.toUpperCase()" style="width: 33%" @update:value="(v: any) => patchSun(axis, v)" />
-      </div>
-      <div class="hint-box">太阳位置控制主方向光照射角度，适合调整阴影方向。</div>
-
-      <a-divider orientation="left">快捷操作</a-divider>
-      <div class="quick-row">
-        <a-button size="small" @click="emit('reset-light')">重置灯光</a-button>
-        <a-button size="small" @click="emit('update', { lightingPreset: 'day' })">恢复白天</a-button>
+      <div class="light-hint">
+        <i class="fas fa-info-circle" style="margin-right: 4px; color: rgb(19, 194, 194)"></i> 拖拽场景中的太阳图标调整方向光位置
       </div>
     </div>
   </div>
@@ -78,7 +104,6 @@
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { LIGHTING_PRESETS } from "./scene/sceneSettings";
 
 defineOptions({ name: "Editor3DLightSettingsPanel" });
 
@@ -96,24 +121,17 @@ const emit = defineEmits<{
   (e: "close"): void;
 }>();
 
-const presets = LIGHTING_PRESETS;
 const light = computed<any>(() => props.settings?.lightSettings || {});
-const sunPosition = computed(() => {
-  const raw = props.settings?.sunPosition;
-  return {
-    x: Number(raw?.x ?? raw?.[0] ?? 30),
-    y: Number(raw?.y ?? raw?.[1] ?? 48),
-    z: Number(raw?.z ?? raw?.[2] ?? 26)
-  };
-});
 
 function num(v: any, fallback = 0) {
   const n = Number(v);
   return Number.isFinite(n) ? n : fallback;
 }
+
 function fmt(v: any) {
-  return num(v).toFixed(2);
+  return num(v).toFixed(1);
 }
+
 function safeColor(color: any, fallback: string) {
   const v = String(color || "");
   if (/^#[0-9a-fA-F]{6}$/.test(v)) return v;
@@ -124,10 +142,6 @@ function safeColor(color: any, fallback: string) {
 
 function patchLight(patch: Record<string, any>) {
   emit("update", { lightSettings: { ...light.value, ...patch } });
-}
-
-function patchSun(axis: "x" | "y" | "z", v: any) {
-  emit("update", { sunPosition: { ...sunPosition.value, [axis]: Number(v) || 0 } });
 }
 </script>
 

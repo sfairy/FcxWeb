@@ -31,10 +31,20 @@
               @click="emit('action', btn.action)"
             >
               <i
+                v-if="isSpriteIcon(btn)"
                 class="anticon"
-                :class="[iconClass(btn), iconSizeClass(btn)]"
+                :style="{ fontSize: iconPixelSize(btn) + 'px' }"
+              >
+                <svg width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false">
+                  <use :xlink:href="`#${iconName(btn)}`"></use>
+                </svg>
+              </i>
+              <component
+                :is="antIconComponent(btn)"
+                v-else
+                :style="{ fontSize: iconPixelSize(btn) + 'px' }"
                 :aria-label="`图标: ${btn.icon || btn.key}`"
-              ></i>
+              />
             </button>
           </a-tooltip>
         </template>
@@ -44,6 +54,7 @@
 </template>
 
 <script setup lang="ts">
+import { AppstoreOutlined, DownloadOutlined, ThunderboltOutlined } from "@ant-design/icons-vue";
 import { EDITOR_REFERENCE } from "@/views/device/editor/shared/componentRegistry";
 
 defineOptions({ name: "Editor2DToolbar" });
@@ -132,10 +143,10 @@ const ICON_FONT_OVERRIDES: Record<string, string> = {
   "Canvas.menu.UnGroup": "icon-jiezu"
 };
 
-const ANT_ICON_GLYPHS: Record<string, string> = {
-  download: "fa-download",
-  appstore: "fa-th-large",
-  thunderbolt: "fa-bolt"
+const ANT_ICON_COMPONENTS: Record<string, any> = {
+  download: DownloadOutlined,
+  appstore: AppstoreOutlined,
+  thunderbolt: ThunderboltOutlined
 };
 
 const ICON_FONT_BUTTONS_20 = new Set([
@@ -153,15 +164,20 @@ function iconName(btn: Record<string, any>) {
   return ICON_FONT_OVERRIDES[btn.key] || String(btn.icon || "");
 }
 
-function iconClass(btn: Record<string, any>) {
-  const name = iconName(btn);
-  if (name.startsWith("icon-")) return ["iconfont", name];
-  const fa = ANT_ICON_GLYPHS[btn.icon] || "fa-question";
-  return ["fas", fa];
+function isSpriteIcon(btn: Record<string, any>) {
+  return iconName(btn).startsWith("icon-");
+}
+
+function antIconComponent(btn: Record<string, any>) {
+  return ANT_ICON_COMPONENTS[btn.icon] || DownloadOutlined;
+}
+
+function iconPixelSize(btn: Record<string, any>) {
+  return ANT_ICON_BUTTONS_20.has(btn.key) || ICON_FONT_BUTTONS_20.has(btn.key) ? 20 : 22;
 }
 
 function iconSizeClass(btn: Record<string, any>) {
-  return ICON_FONT_BUTTONS_20.has(btn.key) || ANT_ICON_BUTTONS_20.has(btn.key) ? "toolbar-icon-20" : "toolbar-icon-22";
+  return ANT_ICON_BUTTONS_20.has(btn.key) || ICON_FONT_BUTTONS_20.has(btn.key) ? "toolbar-icon-20" : "toolbar-icon-22";
 }
 
 function buttonClass(btn: Record<string, any>) {

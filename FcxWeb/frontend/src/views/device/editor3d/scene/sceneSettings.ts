@@ -12,11 +12,11 @@ export const ENVIRONMENT_PRESETS: Array<{ value: string; label: string; colors: 
 ];
 
 export const SKYBOX_PRESETS = [
-  { value: "blueSky", label: "蓝天", path: "/static/ism3d/skyboxes/blue-sky.jpg" },
+  { value: "blueSky", label: "晴空", path: "/static/ism3d/skyboxes/blue-sky.jpg" },
   { value: "sunsetGlow", label: "晚霞", path: "/static/ism3d/skyboxes/sunset-glow.jpg" },
   { value: "deepNight", label: "深夜", path: "/static/ism3d/skyboxes/deep-night.jpg" },
-  { value: "customImage", label: "自定义图片", path: "" },
-  { value: "customHdri", label: "自定义 HDRI", path: "" }
+  { value: "customImage", label: "自定义贴图", path: "" },
+  { value: "customHdri", label: "HDRI", path: "" }
 ];
 
 export const GROUND_STYLES = [
@@ -28,20 +28,19 @@ export const GROUND_STYLES = [
 ];
 
 export const LIGHTING_PRESETS = [
-  { value: "day", label: "白天" },
+  { value: "day", label: "日照" },
   { value: "evening", label: "傍晚" },
   { value: "night", label: "夜晚" },
-  { value: "studio", label: "工作室" },
+  { value: "studio", label: "棚拍" },
   { value: "industrial", label: "工业" }
 ];
 
 export const FLOOR_REFLECTIONS = [
   { value: "none", label: "无" },
   { value: "matte", label: "哑光" },
-  { value: "low", label: "低" },
-  { value: "medium", label: "中" },
-  { value: "strong", label: "强" },
-  { value: "soft", label: "柔和" }
+  { value: "low", label: "轻微" },
+  { value: "medium", label: "中等" },
+  { value: "strong", label: "强烈" }
 ];
 
 export const ENVIRONMENT_PRESET_OPTIONS = [
@@ -49,10 +48,8 @@ export const ENVIRONMENT_PRESET_OPTIONS = [
   { value: "sunset", label: "日落" },
   { value: "ocean", label: "海洋" },
   { value: "forest", label: "森林" },
-  { value: "twilight", label: "暮色" },
-  { value: "night", label: "夜晚" },
-  { value: "studio", label: "影棚" },
-  { value: "clearSky", label: "晴空" }
+  { value: "twilight", label: "暮光" },
+  { value: "night", label: "夜晚" }
 ];
 
 export function environmentColors(preset: string): { backgroundColor: string; backgroundColor2: string } {

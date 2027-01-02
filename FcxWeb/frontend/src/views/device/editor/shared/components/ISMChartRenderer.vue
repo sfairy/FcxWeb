@@ -1,11 +1,72 @@
 <template>
-  <div ref="chartEl" class="ism-chart-renderer" :style="containerStyle"></div>
+  <div class="ism-chart-renderer" :style="containerStyle">
+    <div v-show="!liquidState" ref="chartEl" class="ism-chart-renderer__canvas" :style="canvasStyle"></div>
+    <svg
+      v-if="liquidState"
+      class="ism-liquid-fill__svg"
+      :viewBox="`0 0 ${svgW} ${svgH}`"
+      preserveAspectRatio="xMidYMid meet"
+    >
+      <defs>
+        <linearGradient :id="liquidState.gradId" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" :stop-color="liquidState.colorTop" />
+          <stop offset="100%" :stop-color="liquidState.colorBottom" />
+        </linearGradient>
+        <clipPath :id="liquidState.clipId">
+          <circle :cx="liquidState.cx" :cy="liquidState.cy" :r="liquidState.r" />
+        </clipPath>
+      </defs>
+      <circle
+        :cx="liquidState.cx"
+        :cy="liquidState.cy"
+        :r="liquidState.r"
+        :fill="liquidState.bgColor"
+        :stroke="liquidState.borderColor"
+        stroke-width="1"
+      />
+      <g :clip-path="`url(#${liquidState.clipId})`">
+        <rect
+          :x="liquidState.cx - liquidState.r"
+          :y="liquidState.waveY"
+          :width="liquidState.r * 2"
+          :height="liquidState.cy + liquidState.r - liquidState.waveY + 2"
+          :fill="`url(#${liquidState.gradId})`"
+        />
+        <ellipse
+          :cx="liquidState.cx"
+          :cy="liquidState.waveY"
+          :rx="liquidState.r * 0.55"
+          :ry="liquidState.r * 0.045"
+          :fill="liquidState.colorTop"
+          opacity="0.55"
+        >
+          <animate
+            attributeName="rx"
+            :values="`${liquidState.r * 0.35};${liquidState.r * 0.65};${liquidState.r * 0.35}`"
+            dur="2.8s"
+            repeatCount="indefinite"
+          />
+        </ellipse>
+      </g>
+      <text
+        :x="liquidState.cx"
+        :y="liquidState.cy"
+        text-anchor="middle"
+        dominant-baseline="central"
+        :fill="liquidState.labelColor"
+        :font-size="liquidState.labelFontSize"
+        :font-family="liquidState.labelFontFamily"
+      >{{ liquidState.label }}</text>
+    </svg>
+  </div>
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { computed, getCurrentInstance, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import * as echarts from "echarts";
 import type { AnyRec } from "../legacyTypes";
+import { buildBigScreenChartOption, getBigScreenChartPreset, mergeBigScreenChartOption } from "../bigScreenChartEngine.js";
+import { i18n } from "@/locales";
 
 defineOptions({ name: "ISMChartRenderer" });
 
@@ -31,18 +92,39 @@ const props = withDefaults(
 
 const chartEl = ref<HTMLDivElement | null>(null);
 let chart: echarts.ECharts | null = null;
+let chartTheme: string | null | undefined = undefined;
 let resizeObserver: ResizeObserver | null = null;
+const instanceUid = getCurrentInstance()?.uid ?? 0;
 
 const palette = ["#13c2c2", "#1890ff", "#faad14", "#ff7a45", "#9254de", "#52c41a", "#eb2f96", "#2f54eb"];
 
 const containerStyle = computed<Record<string, string>>(() => {
   const style = props.detail?.style || {};
   const color = style.foreColor || "#d9f4ff";
-  return { width: "100%", height: "100%", color };
+  const background = style.backColor && style.backColor !== "transparent" ? style.backColor : "transparent";
+  return { width: "100%", height: "100%", color, background, overflow: "hidden", position: "relative" };
 });
+
+const canvasStyle = computed<Record<string, string>>(() => ({
+  width: "100%",
+  height: "100%",
+  position: "absolute",
+  inset: "0"
+}));
 
 function normalizeShape(): string {
   return String(props.shape || "").toLowerCase();
+}
+
+function diyMap(): Map<string, any> {
+  const map = new Map<string, any>();
+  const diy = props.detail?.style?.diy;
+  if (Array.isArray(diy)) {
+    for (const item of diy) {
+      if (item && item.key !== undefined) map.set(String(item.key), item.value);
+    }
+  }
+  return map;
 }
 
 function diyValue(keys: string[]): any {
@@ -98,7 +180,245 @@ function isGaugeShape(shape: string): boolean {
   return /gauge|liquid-fill|capsule|progress|circularflow|cylindricalflow|animationring/.test(shape);
 }
 
-function buildOption() {
+/* ---------------------- 演示站大屏图表预设引擎 ---------------------- */
+
+function splitLines(raw: any): string[] {
+  return String(raw ?? "")
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line !== "");
+}
+
+function toNumber(raw: any, fallback: number): number {
+  if (raw === "" || raw === null || raw === undefined) return fallback;
+  const num = Number(raw);
+  return Number.isFinite(num) ? num : fallback;
+}
+
+function normalizeTheme(raw: any): string {
+  const value = String(raw ?? "").trim();
+  if (value === "goview" || value === "dark-blue") return "dark";
+  if (value === "light") return "default";
+  return value || "dark";
+}
+
+function resolvePresetId(): string {
+  const shape = String(props.shape || "");
+  const explicit = props.detail?.chart?.presetId;
+  const candidates: string[] = [];
+  if (explicit) candidates.push(String(explicit));
+  if (shape.startsWith("ism-view-big-screen-")) candidates.push(shape.slice("ism-view-big-screen-".length));
+  candidates.push(shape);
+  for (const id of candidates) {
+    try {
+      const preset = getBigScreenChartPreset(id);
+      if (preset && preset.id === id) {
+        return id;
+      }
+    } catch {
+      /* ignore */
+    }
+  }
+  return "";
+}
+
+const bigScreenPresetId = computed(() => {
+  if (props.detail?.chart?.presetId) {
+    try {
+      const preset = getBigScreenChartPreset(String(props.detail.chart.presetId));
+      if (preset && preset.id === String(props.detail.chart.presetId)) return preset.id;
+    } catch {
+      /* ignore */
+    }
+  }
+  if (normalizeShape().startsWith("ism-view-big-screen-")) return resolvePresetId();
+  return "";
+});
+
+function readBigScreenSettings() {
+  const preset = getBigScreenChartPreset(bigScreenPresetId.value);
+  const get = (key: string, fallback: any) => {
+    const map = diyMap();
+    return map.has(key) && map.get(key) !== undefined ? map.get(key) : fallback;
+  };
+  return {
+    mode: String(get("BigScreenDataMode", preset.defaultMode) || preset.defaultMode),
+    theme: normalizeTheme(get("BigScreenTheme", "dark")),
+    title: String(get("ChartTitle", "") || ""),
+    subtitle: String(get("ChartSubtitle", "") || ""),
+    titlePosition: String(get("ChartTitlePosition", "left") || "left"),
+    titleFontSize: Math.max(8, toNumber(get("ChartTitleFontSize", 18), 18)),
+    categoryNames: splitLines(get("ChartCategoryNames", "")),
+    seriesNames: splitLines(get("ChartSeriesNames", "")),
+    staticValueRows: String(get("ChartStaticValues", "") || "")
+      .split(/\r?\n/)
+      .map((line) =>
+        line
+          .split(/[,，;；\s]+/)
+          .filter((item) => item !== "")
+          .map((item) => Number(item))
+          .filter((num) => Number.isFinite(num))
+      )
+      .filter((row) => row.length > 0),
+    unitSuffix: String(get("ChartUnitSuffix", "") || ""),
+    showTooltip: String(get("ChartShowTooltip", "auto") || "auto"),
+    showLegend: String(get("ChartShowLegend", "auto") || "auto"),
+    legendPosition: String(get("ChartLegendPosition", "auto") || "auto"),
+    legendFontSize: Math.max(8, toNumber(get("ChartLegendFontSize", 14), 14)),
+    showDataLabel: String(get("ChartShowDataLabel", "auto") || "auto"),
+    dataLabelPosition: String(get("ChartDataLabelPosition", "auto") || "auto"),
+    dataLabelContent: String(get("ChartDataLabelContent", "auto") || "auto"),
+    labelFontSize: Math.max(
+      8,
+      toNumber(
+        get("ChartLabelFontSize", { "ring-pie": 30, gauge: 28, "liquid-fill": 50, progress: 28 }[preset.id] || 12),
+        { "ring-pie": 30, gauge: 28, "liquid-fill": 50, progress: 28 }[preset.id] || 12
+      )
+    ),
+    xAxisName: String(get("ChartXAxisName", "") || ""),
+    yAxisName: String(get("ChartYAxisName", "") || ""),
+    showXAxisLabel: String(get("ChartShowXAxisLabel", "auto") || "auto"),
+    showYAxisLabel: String(get("ChartShowYAxisLabel", "auto") || "auto"),
+    xAxisRotate: Math.max(-90, Math.min(90, toNumber(get("ChartXAxisRotate", 0), 0))),
+    axisFontSize: Math.max(8, toNumber(get("ChartAxisFontSize", 12), 12)),
+    valueMax: Math.max(1, toNumber(get("ChartMaxValue", 100), 100)),
+    optionPatch: get("BigScreenOptionPatch", "{}")
+  };
+}
+
+function makeBigScreenSampleSeries(preset: any) {
+  const sources: any[] =
+    Array.isArray(preset.sampleSeries) && preset.sampleSeries.length > 0
+      ? preset.sampleSeries
+      : [{ name: translatePresetTitle(preset.title), values: preset.sample }];
+  const now = Date.now();
+  return sources.map((series: any, index: number) => {
+    const values: number[] = Array.isArray(series.values)
+      ? series.values
+      : Array.isArray(series.data)
+        ? series.data.map((item: any) => Number(item))
+        : [];
+    return {
+      id: `sample-${index + 1}`,
+      name: series.name,
+      unit: series.unit || "",
+      data: values.map((value: number, valueIndex: number) => [
+        now - 60 * (values.length - valueIndex - 1) * 1000,
+        value
+      ])
+    };
+  });
+}
+
+function translatePresetTitle(titleKey: string): string {
+  if (!titleKey) return "";
+  try {
+    return String(i18n.global.t(titleKey));
+  } catch {
+    return titleKey;
+  }
+}
+
+function buildBigScreenContext() {
+  const preset = getBigScreenChartPreset(bigScreenPresetId.value);
+  const settings = readBigScreenSettings();
+  let categories: AnyRec[] = [];
+  let series: AnyRec[] = [];
+  const boundNumbers = parseNumbers(props.dataValue ?? props.runtimeData);
+  const hasBound = boundNumbers !== null && boundNumbers.length > 0;
+
+  if (preset.kind === "time") {
+    series = makeBigScreenSampleSeries(preset);
+    if (hasBound && boundNumbers) {
+      const now = Date.now();
+      const values = boundNumbers;
+      series = [
+        {
+          ...(series[0] || { id: "sample-1", name: "", unit: settings.unitSuffix }),
+          name: settings.seriesNames[0] || series[0]?.name || translatePresetTitle(preset.title),
+          unit: settings.unitSuffix || series[0]?.unit || "",
+          data: values.map((value, index) => [now - 60 * (values.length - index - 1) * 1000, value])
+        }
+      ];
+    }
+  } else {
+    categories = Array.isArray(preset.sample) ? preset.sample.map((item: AnyRec) => ({ ...item })) : [];
+    const rows = settings.staticValueRows.reduce((acc: number[], row: number[]) => acc.concat(row), []);
+    const total = Math.max(categories.length, rows.length, settings.categoryNames.length);
+    categories = Array.from({ length: total }, (_item, index) => {
+      const base = categories[index] || { name: String(index + 1), value: 0, unit: "" };
+      return {
+        ...base,
+        name: settings.categoryNames[index] || base.name,
+        value: rows[index] === undefined ? base.value : rows[index],
+        unit: settings.unitSuffix || base.unit || ""
+      };
+    });
+    if (hasBound && boundNumbers) {
+      categories = boundNumbers.map((value, index) => ({
+        name: settings.categoryNames[index] || categories[index]?.name || String(index + 1),
+        value,
+        unit: settings.unitSuffix || ""
+      }));
+      series = [];
+    }
+  }
+  const style = props.detail?.style || {};
+  return {
+    title: settings.title,
+    subtitle: settings.subtitle,
+    titlePosition: settings.titlePosition,
+    titleFontSize: settings.titleFontSize,
+    displayName: translatePresetTitle(preset.title) || preset.title,
+    theme: settings.theme,
+    fontSize: Number(style.fontSize) || 14,
+    fontFamily: style.fontFamily || "Arial",
+    showTooltip: settings.showTooltip,
+    showLegend: settings.showLegend,
+    legendPosition: settings.legendPosition,
+    legendFontSize: settings.legendFontSize,
+    showDataLabel: settings.showDataLabel,
+    dataLabelPosition: settings.dataLabelPosition,
+    dataLabelContent: settings.dataLabelContent,
+    labelFontSize: settings.labelFontSize,
+    xAxisName: settings.xAxisName,
+    yAxisName: settings.yAxisName,
+    showXAxisLabel: settings.showXAxisLabel,
+    showYAxisLabel: settings.showYAxisLabel,
+    xAxisRotate: settings.xAxisRotate,
+    axisFontSize: settings.axisFontSize,
+    seriesNames: hasBound ? [] : settings.seriesNames,
+    unitSuffix: hasBound ? "" : settings.unitSuffix,
+    valueMax: settings.valueMax,
+    categories,
+    series,
+    empty: false,
+    emptyText: ""
+  };
+}
+
+function buildPresetOption(): AnyRec | null {
+  if (!bigScreenPresetId.value) return null;
+  try {
+    const option = buildBigScreenChartOption(bigScreenPresetId.value, buildBigScreenContext()) as AnyRec;
+    const patchRaw = diyMap().get("BigScreenOptionPatch");
+    if (patchRaw) {
+      try {
+        const patch = typeof patchRaw === "string" ? JSON.parse(patchRaw) : patchRaw;
+        if (patch && typeof patch === "object") mergeBigScreenChartOption(option, patch);
+      } catch {
+        /* ignore invalid option patch */
+      }
+    }
+    return option;
+  } catch {
+    return null;
+  }
+}
+
+/* ---------------------- 通用图表（非大屏预设） ---------------------- */
+
+function buildGenericOption() {
   const shape = normalizeShape();
   const style = props.detail?.style || {};
   const foreColor = style.foreColor || "#d9f4ff";
@@ -301,20 +621,150 @@ function buildOption() {
   };
 }
 
+/* ---------------------- 水球图（liquidFill 预设） ---------------------- */
+
+const liquidState = ref<AnyRec | null>(null);
+
+function buildLiquidState(option: AnyRec | null) {
+  if (!option || !Array.isArray(option.series)) {
+    liquidState.value = null;
+    return;
+  }
+  const series = option.series.find((item: AnyRec) => item && item.type === "liquidFill");
+  if (!series) {
+    liquidState.value = null;
+    return;
+  }
+  const rawData = Array.isArray(series.data) ? series.data[0] : 0;
+  const ratio = Math.max(0, Math.min(1, Number(rawData?.value ?? rawData) || 0));
+  const w = Math.max(1, Number(props.width) || 300);
+  const h = Math.max(1, Number(props.height) || 300);
+  const radiusRaw = String(series.radius ?? "90%");
+  const radiusFactor = radiusRaw.endsWith("%") ? Number(radiusRaw.slice(0, -1)) / 100 : 0.9;
+  const r = (Math.min(w, h) / 2) * (Number.isFinite(radiusFactor) ? radiusFactor : 0.9);
+  const cx = w / 2;
+  const cy = h / 2;
+  const colorConf = Array.isArray(series.color) ? series.color[0] : series.color;
+  let colorTop = "#446bf5";
+  let colorBottom = "#2ca3e2";
+  if (colorConf && typeof colorConf === "object" && Array.isArray(colorConf.colorStops)) {
+    colorTop = colorConf.colorStops[0]?.color || colorTop;
+    colorBottom = colorConf.colorStops[colorConf.colorStops.length - 1]?.color || colorBottom;
+  } else if (typeof colorConf === "string") {
+    colorTop = colorConf;
+    colorBottom = colorConf;
+  }
+  const bgStyle = series.backgroundStyle || {};
+  const label = series.label || {};
+  const formatterRaw = label.formatter;
+  let labelText = `${(ratio * 100).toFixed(1)}`;
+  if (typeof formatterRaw === "string") {
+    labelText = formatterRaw.replace("{value}", String(rawData?.value ?? rawData ?? ""));
+  }
+  liquidState.value = {
+    uid: instanceUid,
+    gradId: `ism-liquid-grad-${instanceUid}`,
+    clipId: `ism-liquid-clip-${instanceUid}`,
+    w,
+    h,
+    cx,
+    cy,
+    r,
+    ratio,
+    waveY: cy + r - 2 * r * ratio,
+    colorTop,
+    colorBottom,
+    bgColor: bgStyle.color || "rgba(51, 66, 127, 0.7)",
+    borderColor: bgStyle.borderColor || (bgStyle.borderWidth ? bgStyle.borderColor : "rgba(51, 66, 127, 0.9)"),
+    label: labelText,
+    labelColor: label.color || "#ffffff",
+    labelFontSize: Number(label.fontSize) || 50,
+    labelFontFamily: label.fontFamily || "Arial"
+  };
+}
+
+const svgW = computed(() => liquidState.value?.w || 300);
+const svgH = computed(() => liquidState.value?.h || 300);
+
+/* ---------------------- 渲染 ---------------------- */
+
+function formatAxisTime(value: number): string {
+  const date = new Date(value);
+  if (!Number.isFinite(date.getTime())) return String(value ?? "");
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
+}
+
+function ensureChart(theme: string | null) {
+  if (!chartEl.value) return null;
+  if (chart && chartTheme === theme) return chart;
+  if (chart) {
+    try {
+      chart.dispose();
+    } catch {
+      /* ignore */
+    }
+    chart = null;
+  }
+  chart = echarts.init(chartEl.value, theme || undefined);
+  chartTheme = theme;
+  return chart;
+}
+
 function renderChart() {
   if (!chartEl.value) return;
-  if (!chart) {
-    chart = echarts.init(chartEl.value);
+  const presetOption = buildPresetOption();
+  if (presetOption) {
+    buildLiquidState(presetOption);
+    if (liquidState.value) {
+      return;
+    }
+    const settings = readBigScreenSettings();
+    const themeName = settings.theme === "default" ? null : settings.theme;
+    const instance = ensureChart(themeName);
+    if (!instance) return;
+    const option = presetOption;
+    const axes = Array.isArray(option.xAxis) ? option.xAxis : option.xAxis ? [option.xAxis] : [];
+    let hasTimeAxis = false;
+    for (const axis of axes) {
+      if (axis && axis.type === "time") {
+        hasTimeAxis = true;
+        axis.axisLabel = axis.axisLabel || {};
+        if (!axis.axisLabel.formatter) axis.axisLabel.formatter = formatAxisTime;
+      }
+    }
+    if (hasTimeAxis && option.tooltip) {
+      option.tooltip.formatter = (params: AnyRec) => {
+        const list = Array.isArray(params) ? params : [params];
+        const first = list[0];
+        const head = first?.value?.[0] ? formatAxisTime(first.value[0]) : "";
+        const lines = list.map((item: AnyRec) => {
+          const value = Array.isArray(item.value) ? item.value[1] : item.value;
+          return `${item.marker || ""}${item.seriesName || ""}: ${value ?? ""}`;
+        });
+        return [head, ...lines].filter(Boolean).join("<br/>");
+      };
+    }
+    instance.setOption(option as any, true);
+    instance.resize();
+    return;
   }
-  chart.setOption(buildOption() as any, true);
-  chart.resize();
+  liquidState.value = null;
+  const instance = ensureChart(null);
+  if (!instance) return;
+  instance.setOption(buildGenericOption() as any, true);
+  instance.resize();
 }
 
 onMounted(() => {
   renderChart();
   if (typeof ResizeObserver !== "undefined" && chartEl.value) {
     resizeObserver = new ResizeObserver(() => {
-      if (chart) chart.resize();
+      if (liquidState.value) {
+        renderChart();
+      } else if (chart) {
+        chart.resize();
+      }
     });
     resizeObserver.observe(chartEl.value);
   }

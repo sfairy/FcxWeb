@@ -94,3 +94,221 @@
   stroke-width: 2;
   cursor: move;
 }
+
+/* ---------------------- 画布舞台：节点、网格、选中框与辅助层 ---------------------- */
+.ism-stage-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.x6-backstage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ism-stage-cell {
+  position: absolute;
+  box-sizing: border-box;
+  transform-origin: center center;
+  cursor: move;
+  user-select: none;
+  z-index: 1;
+}
+
+.ism-stage-cell.locked {
+  cursor: not-allowed;
+}
+
+.ism-guide-line {
+  position: absolute;
+  z-index: 25;
+  background: #13e1eb;
+  box-shadow: 0 0 2px rgba(19, 225, 235, 0.7);
+}
+
+.ism-guide-line.guide-h {
+  left: 0;
+  right: 0;
+  height: 1px;
+  margin-top: -0.5px;
+  cursor: ns-resize;
+}
+
+.ism-guide-line.guide-v {
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  margin-left: -0.5px;
+  cursor: ew-resize;
+}
+
+.ism-selection-box {
+  position: absolute;
+  z-index: 30;
+  box-sizing: border-box;
+  border: 1px dashed #13e1eb;
+  pointer-events: none;
+}
+
+.ism-resize-handle {
+  position: absolute;
+  z-index: 32;
+  box-sizing: border-box;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  background: #fff;
+  border: 1px solid #13e1eb;
+  border-radius: 1px;
+  pointer-events: auto;
+}
+.ism-resize-handle.handle-nw { cursor: nwse-resize; }
+.ism-resize-handle.handle-n { cursor: ns-resize; }
+.ism-resize-handle.handle-ne { cursor: nesw-resize; }
+.ism-resize-handle.handle-e { cursor: ew-resize; }
+.ism-resize-handle.handle-se { cursor: nwse-resize; }
+.ism-resize-handle.handle-s { cursor: ns-resize; }
+.ism-resize-handle.handle-sw { cursor: nesw-resize; }
+.ism-resize-handle.handle-w { cursor: ew-resize; }
+
+.ism-rotate-handle {
+  position: absolute;
+  z-index: 33;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  background: #13e1eb;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.2);
+  cursor: grab;
+}
+
+.format-painter-hint {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  z-index: 60;
+  padding: 5px 12px;
+  color: #fff;
+  font-size: 12px;
+  line-height: 18px;
+  background: rgba(19, 194, 194, 0.92);
+  border-radius: 4px;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.ism-context-menu {
+  position: fixed;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  min-width: 156px;
+  max-height: 70vh;
+  padding: 4px;
+  overflow: auto;
+  background: #fff;
+  border: 1px solid #e0e8ee;
+  border-radius: 6px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.ism-context-menu .context-menu-item {
+  padding: 6px 12px;
+  color: #334;
+  font-size: 13px;
+  line-height: 18px;
+  text-align: left;
+  white-space: nowrap;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.ism-context-menu .context-menu-item:hover:not(:disabled) {
+  color: #078c9f;
+  background: #e7f8fa;
+}
+.ism-context-menu .context-menu-item.danger {
+  color: #e5484d;
+}
+.ism-context-menu .context-menu-item.disabled,
+.ism-context-menu .context-menu-item:disabled {
+  color: #b8c2cc;
+  cursor: not-allowed;
+}
+
+/* 小地图 */
+.canvas-minimap {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  z-index: 100;
+  width: 180px;
+  padding: 6px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid #d7e2e8;
+  border-radius: 4px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  cursor: move;
+}
+.canvas-minimap-title {
+  margin-bottom: 4px;
+  color: #5c7386;
+  font-size: 12px;
+  line-height: 16px;
+}
+.canvas-minimap-stage {
+  position: relative;
+  overflow: hidden;
+  background: #f2f5f7;
+  border: 1px solid #e3ebf0;
+}
+.canvas-minimap-cell {
+  position: absolute;
+  background: rgba(19, 160, 196, 0.32);
+  border: 1px solid rgba(19, 160, 196, 0.55);
+  box-sizing: border-box;
+}
+.canvas-minimap-cell.selected {
+  background: rgba(19, 194, 194, 0.5);
+  border-color: #13c2c2;
+}
+.canvas-minimap-view {
+  position: absolute;
+  box-sizing: border-box;
+  background: rgba(20, 160, 196, 0.12);
+  border: 1px solid #14a0c4;
+  pointer-events: none;
+}
+
+/* 画布加载遮罩 */
+.canvas-loading-mask {
+  position: absolute;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  color: #52707f;
+  font-size: 13px;
+  background: rgba(255, 255, 255, 0.72);
+}
+.canvas-loading-mask .spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #cde5ec;
+  border-top-color: #13a6c4;
+  border-radius: 50%;
+  animation: ism-editor-spin 0.8s linear infinite;
+}
+@keyframes ism-editor-spin {
+  to { transform: rotate(360deg); }
+}

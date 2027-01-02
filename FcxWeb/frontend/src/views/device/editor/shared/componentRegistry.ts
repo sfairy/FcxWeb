@@ -4,6 +4,7 @@
  */
 import referenceJson from "./generated/editorReference.json";
 import staticAssetsJson from "./generated/staticAssets.json";
+import { getBigScreenChartBase, getBigScreenChartPreset } from "./bigScreenChartEngine.js";
 import type { AnyRec, Display2DDiyField, Display2DDetail, Display2DScene, Display2DScene as Display2DSceneType, Display3DObject, Display3DScene, Display3DSceneSettings } from "./legacyTypes";
 
 export const EDITOR_REFERENCE: AnyRec = referenceJson;
@@ -116,17 +117,44 @@ export function createDefault2DStyle(shape: string): AnyRec {
 
 export function createDefaultDetail(shape: string, metaOverride?: AnyRec): Display2DDetail {
   const meta = metaOverride || get2DComponentMeta(shape);
-  return {
+  const detail: AnyRec = {
     identifier: `ism-${shape}`,
-    name: meta?.text || shape,
+    name: meta?.text || (shape === "DataHistoryReportComponents" ? "数据历史查询报表" : shape),
     type: shape,
     isCanvas: false,
-    style: createDefault2DStyle(shape) as any,
+    style: createDefault2DStyle(shape),
     dataBind: [],
     action: [],
     active: [],
     animate: JSON.parse(JSON.stringify(DEFAULT_ANIMATE))
   };
+  if (shape === "DataHistoryReportComponents" && !meta) {
+    detail.style.position = { x: 0, y: 0, w: 600, h: 400 };
+    detail.style.zIndex = 1;
+  }
+  if (shape.startsWith("ism-view-big-screen-")) {
+    const presetId = shape.slice("ism-view-big-screen-".length);
+    try {
+      const preset = getBigScreenChartPreset(presetId);
+      if (preset && preset.id === presetId) {
+        detail.chart = { presetId, version: 2 };
+        const base = getBigScreenChartBase(presetId);
+        if (base?.style) {
+          const baseStyle = JSON.parse(JSON.stringify(base.style));
+          const currentPosition = detail.style.position;
+          detail.style = {
+            ...detail.style,
+            ...baseStyle,
+            position: meta ? currentPosition : baseStyle.position || currentPosition
+          };
+          if (!meta && base.info?.animate) detail.animate = JSON.parse(JSON.stringify(base.info.animate));
+        }
+      }
+    } catch {
+      /* ignore preset lookup failure */
+    }
+  }
+  return detail as Display2DDetail;
 }
 
 /* ----------------------------- 2D 工具箱分组 ----------------------------- */
@@ -608,7 +636,10 @@ export function build3DTemplateScene(templateId: string): Display3DScene {
   const prefs = categoryPrefs[meta.category] || categoryPrefs["智慧城市"];
   const types = prefs.filter((t) => CATALOG_FLAT.some((it: AnyRec) => it.type === t) || t.startsWith("dt"));
   const fallback = ["box", "cylinder", "sphere", "cone", "torus"];
-  const useTypes = (types.length >= 4 ? types : [...types, ...fallback]).slice(0, 14);
+  const baseTypes = types.length >= 4 ? types : [...types, ...fallback];
+  const targetCount = Math.max(1, Number(meta?.previewCount) || 20);
+  const modelCount = Math.max(1, targetCount - (meta?.name ? 1 : 0));
+  const useTypes = Array.from({ length: modelCount }, (_, i) => baseTypes[i % baseTypes.length]);
   const objects = useTypes.map((type, index) => {
     const cols = 5;
     const col = index % cols;

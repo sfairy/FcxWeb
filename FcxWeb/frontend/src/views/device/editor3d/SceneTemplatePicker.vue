@@ -1,62 +1,91 @@
 <template>
-  <a-modal :open="open" title="场景模板" width="860px" :footer="null" @cancel="emit('update:open', false)">
-    <div class="template-picker">
-      <div class="template-toolbar">
-        <div class="category-pills">
-          <button type="button" class="category-pill" :class="{ active: activeCategory === '全部' }" @click="activeCategory = '全部'">全部</button>
-          <button
-            v-for="cat in categories"
-            :key="cat"
-            type="button"
-            class="category-pill"
-            :class="{ active: activeCategory === cat }"
-            @click="activeCategory = cat"
-          >
-            {{ cat }}
-          </button>
-        </div>
-        <a-input v-model:value="keyword" size="small" allow-clear placeholder="搜索模板..." style="width: 200px" />
-      </div>
-
-      <div class="template-grid">
-        <div
-          v-for="tpl in filteredTemplates"
-          :key="tpl.id"
-          class="template-card"
-          :class="{ selected: selectedId === tpl.id }"
-          @click="selectedId = tpl.id"
-          @dblclick="applySelected"
-        >
-          <div class="template-preview" :class="{ blank: tpl.id === '__blank__' }">
-            <span class="template-glyph">{{ tpl.id === "__blank__" ? "＋" : glyphForTemplate(tpl) }}</span>
-            <span v-if="tpl.category" class="template-category">{{ tpl.category }}</span>
+  <Teleport to="body">
+    <div v-if="open" class="tpl-overlay" @click.self="close">
+      <div aria-hidden="true" class="tpl-scanlines"></div>
+      <div class="tpl-panel">
+        <div class="tpl-header">
+          <div class="tpl-header-left">
+            <span class="tpl-header-dot tpl-dot-red"></span>
+            <span class="tpl-header-dot tpl-dot-yellow"></span>
+            <span class="tpl-header-dot tpl-dot-green"></span>
           </div>
-          <div class="template-info">
-            <div class="template-name">{{ tpl.name }}</div>
-            <div class="template-desc">{{ tpl.description || "空白场景，自由发挥" }}</div>
+          <div class="tpl-header-title">
+            <i class="fas fa-layer-group tpl-header-icon"></i>
+            <span>场景模板库</span>
+            <span class="tpl-header-badge">{{ templates.length }}</span>
+          </div>
+          <div class="tpl-header-right">
+            <button type="button" title="关闭" class="tpl-close-btn" @click="close">
+              <i class="fas fa-times"></i>
+            </button>
           </div>
         </div>
-        <div v-if="!filteredTemplates.length" class="template-empty">未找到匹配的模板</div>
-      </div>
-
-      <div class="template-footer">
-        <div class="template-tip">应用模板将替换当前页面场景中的全部对象与场景设置（可撤销）。</div>
-        <div class="template-actions">
-          <a-button @click="emit('update:open', false)">取消</a-button>
-          <a-button type="primary" :disabled="!selectedId" @click="applySelected">应用模板</a-button>
+        <div class="tpl-toolbar">
+          <div class="tpl-search-wrap">
+            <i class="fas fa-search tpl-search-icon"></i>
+            <input v-model="keyword" placeholder="搜索场景模板..." autocomplete="off" class="tpl-search" />
+          </div>
+          <div class="tpl-cats">
+            <button type="button" class="tpl-cat-btn" :class="{ active: activeCategory === '全部' }" @click="activeCategory = '全部'"> 全部 </button>
+            <button
+              v-for="cat in categories"
+              :key="cat"
+              type="button"
+              class="tpl-cat-btn"
+              :class="{ active: activeCategory === cat }"
+              @click="activeCategory = cat"
+            >
+              {{ cat }}
+            </button>
+          </div>
+        </div>
+        <div class="tpl-grid-wrap scrollbar">
+          <div class="tpl-grid">
+            <div v-for="tpl in filteredTemplates" :key="tpl.id" class="tpl-card" @click="applyTemplate(tpl.id)">
+              <span class="tpl-card-border tpl-b-tl"></span>
+              <span class="tpl-card-border tpl-b-tr"></span>
+              <span class="tpl-card-border tpl-b-bl"></span>
+              <span class="tpl-card-border tpl-b-br"></span>
+              <div class="tpl-card-preview" :style="{ background: previewBackground(tpl) }">
+                <i class="tpl-card-preview-icon" :class="tpl.icon || 'fas fa-cube'"></i>
+                <div class="tpl-card-count">
+                  <i class="fas fa-cubes" style="margin-right: 4px"></i> {{ templateCount(tpl) }} 个对象
+                </div>
+              </div>
+              <div class="tpl-card-body">
+                <div class="tpl-card-name">{{ tpl.name }}</div>
+                <div class="tpl-card-desc">{{ tpl.description }}</div>
+                <div class="tpl-card-meta">
+                  <span class="tpl-card-category">
+                    <i class="fas fa-tag" style="margin-right: 3px"></i>{{ tpl.category }}
+                  </span>
+                  <button type="button" class="tpl-card-apply-btn" @click.stop="applyTemplate(tpl.id)">
+                    <i class="fas fa-play" style="margin-right: 4px; font-size: 9px"></i>应用
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div v-if="!filteredTemplates.length" class="tpl-empty">未找到匹配的模板</div>
+          </div>
+        </div>
+        <div class="tpl-footer">
+          <span class="tpl-footer-hint">
+            <i class="fas fa-info-circle" style="margin-right: 5px"></i> 点击模板卡片或「应用」按钮将替换当前场景
+          </span>
+          <span class="tpl-footer-count">{{ filteredTemplates.length }} / {{ templates.length }} 个模板</span>
         </div>
       </div>
     </div>
-  </a-modal>
+  </Teleport>
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch } from "vue";
+import { computed, ref } from "vue";
 import { THREE_D_TEMPLATES } from "@/views/device/editor/shared/componentRegistry";
 
 defineOptions({ name: "Editor3DSceneTemplatePicker" });
 
-const props = defineProps<{ open: boolean }>();
+defineProps<{ open: boolean }>();
 const emit = defineEmits<{
   (e: "update:open", value: boolean): void;
   (e: "select", templateId: string): void;
@@ -64,11 +93,9 @@ const emit = defineEmits<{
 
 const keyword = ref("");
 const activeCategory = ref("全部");
-const selectedId = ref("");
 
-const blankTemplate = { id: "__blank__", name: "空白场景", category: "", description: "" };
-const templates = computed(() => [blankTemplate, ...(THREE_D_TEMPLATES || [])]);
-const categories = computed(() => Array.from(new Set((THREE_D_TEMPLATES || []).map((t: any) => t.category).filter(Boolean))) as string[]);
+const templates = computed(() => THREE_D_TEMPLATES || []);
+const categories = computed(() => Array.from(new Set(templates.value.map((t: any) => t.category).filter(Boolean))) as string[]);
 
 const filteredTemplates = computed(() => {
   const kw = keyword.value.trim().toLowerCase();
@@ -79,33 +106,20 @@ const filteredTemplates = computed(() => {
   });
 });
 
-watch(
-  () => props.open,
-  (open) => {
-    if (open && !selectedId.value) {
-      selectedId.value = (THREE_D_TEMPLATES && THREE_D_TEMPLATES[0]?.id) || "__blank__";
-    }
-  }
-);
-
-function glyphForTemplate(tpl: any) {
-  const icon = String(tpl.icon || "");
-  if (icon.includes("city")) return "🏙";
-  if (icon.includes("industry")) return "🏭";
-  if (icon.includes("server") || icon.includes("database")) return "🖥";
-  if (icon.includes("bolt") || icon.includes("tower")) return "⚡";
-  if (icon.includes("warehouse") || icon.includes("box")) return "📦";
-  if (icon.includes("road") || icon.includes("car")) return "🛣";
-  if (icon.includes("tree")) return "🌳";
-  if (icon.includes("hospital")) return "🏥";
-  if (icon.includes("water")) return "💧";
-  if (icon.includes("flask")) return "🧪";
-  return "🧩";
+function templateCount(tpl: any): number {
+  return Number(tpl?.previewCount) || 20;
 }
 
-function applySelected() {
-  if (!selectedId.value) return;
-  emit("select", selectedId.value);
+function previewBackground(tpl: any): string {
+  return tpl?.previewBackground || "radial-gradient(at 60% 40%, rgba(224, 238, 245, 0.933) 0%, rgb(240, 245, 248) 100%)";
+}
+
+function applyTemplate(templateId: string) {
+  emit("select", templateId);
+  close();
+}
+
+function close() {
   emit("update:open", false);
 }
 </script>
